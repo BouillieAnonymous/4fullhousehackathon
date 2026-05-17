@@ -152,7 +152,7 @@ risk_margin = 多人惩罚 + 牌面湿度惩罚 + river 惩罚
 
 它不是单纯看“我有没有对子”，而是把 equity、pot odds、位置、对手数量、牌面结构放在一起。优点是稳定，缺点是当前攻击性偏低，对容易弃牌的实验 bot 利用不足。
 
-## 八个逻辑实验 bot
+## 九个逻辑实验 bot
 
 ### `logic_pot_odds`
 
@@ -385,6 +385,30 @@ dry board 空气牌有低频 bluff
 
 数学弱点：它只是 GTO-ish，不是 solver 结果；混合频率没有经过 regret minimization 校准。
 
+### `logic_random`
+
+路径：`docs/official-fullhouse-engine/bots/logic_random/bot.py`
+
+核心是完全随机合法动作。
+
+它构造一个当前可用动作集合：
+
+```text
+base actions = fold, call, all_in
+if can_check: add check
+if stack + already_bet > min_raise_to: add raise
+```
+
+如果随机到 raise，就在合法总下注区间内随机选一个金额：
+
+```text
+raise_amount = randint(min_raise_to, your_stack + your_bet_this_street)
+```
+
+数学意义：`logic_random` 不估计 EV、equity、pot odds、range 或 board texture。它是一个无策略噪声基线，用来回答“只保证动作合法、不做任何扑克数学，会发生什么”。
+
+数学弱点：随机 all-in、随机跟注和随机大注会让负 EV 行动频率极高。No-Limit 结构会放大这种错误，因为一次随机 stack-off 就可能直接归零。
+
 ## 官方和参考 bot
 
 ### `template`
@@ -487,6 +511,7 @@ otherwise fold
 |---|---|---|
 | 接口模板 | `template` | premium hand + cheap call |
 | 固定赔率 | `mathematician`, `ref_bot_2` | 3:1 pot odds |
+| 完全随机 | `logic_random` | uniform random legal action |
 | 随机攻击 | `aggressor` | fold equity 的粗暴近似 |
 | 紧凶规则 | `shark` | 起手牌范围 + 位置 + 小注防守 |
 | 单项逻辑 | `logic_position`, `logic_texture`, `logic_bluff`, `logic_value`, `logic_risk`, `logic_exploit` | 分别突出一个扑克数学概念 |
