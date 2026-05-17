@@ -1,0 +1,28 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Virtual environments and package caches
+.venv/
+.venv*/
+venv/
+env/
+.uv-cache/
+.wheelhouse/
+
+# Local logs and demo output
+*.log
+demo-server.log
+demo-server.err.log
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Nested clone metadata from copied official sources
+docs/official-fullhouse-engine/.git/
+docs/_git-backups/

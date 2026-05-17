@@ -1,0 +1,209 @@
+# 不同赢牌逻辑 Bot 实验
+
+测试日期：2026-05-17
+
+## 实验目标
+
+把德州扑克常见赢牌逻辑拆成多个独立 bot，观察每种逻辑在官方 Fullhouse 环境里的表现。实验目的不是证明某个 bot 一定赢钱，而是比较不同策略模块的优缺点，为最终综合 bot 提供调参依据。
+
+## 创建的 bot
+
+| Bot | 路径 | 核心逻辑 |
+|---|---|---|
+| LogicPotOdds | `docs/official-fullhouse-engine/bots/logic_pot_odds/bot.py` | equity + pot odds，后翻牌用 `eval7` 做轻量 Monte Carlo |
+| LogicPosition | `docs/official-fullhouse-engine/bots/logic_position/bot.py` | 位置优先：前位紧、后位偷盲和 c-bet |
+| LogicTexture | `docs/official-fullhouse-engine/bots/logic_texture/bot.py` | 根据 dry/wet/paired/connected board 调整下注 |
+| LogicBluff | `docs/official-fullhouse-engine/bots/logic_bluff/bot.py` | fold equity、semi-bluff、dry board bluff |
+| LogicValue | `docs/official-fullhouse-engine/bots/logic_value/bot.py` | value bet 和 protection，少 bluff |
+| LogicRisk | `docs/official-fullhouse-engine/bots/logic_risk/bot.py` | 风险控制、控制底池、减少 stack-off |
+| LogicExploit | `docs/official-fullhouse-engine/bots/logic_exploit/bot.py` | 使用 `match_action_log` 粗略识别对手 aggression |
+| LogicBalanced | `docs/official-fullhouse-engine/bots/logic_balanced/bot.py` | GTO-ish 混合：value/bluff/draw 半随机混合 |
+
+## Validator 结果
+
+全部通过官方 validator，0 errors：
+
+```text
+logic_pot_odds   PASS
+logic_position   PASS
+logic_texture    PASS
+logic_bluff      PASS
+logic_value      PASS
+logic_risk       PASS
+logic_exploit    PASS
+logic_balanced   PASS
+```
+
+## Heads-up 对 Shark
+
+命令模式：
+
+```powershell
+$env:PYTHONUTF8 = "1"
+.\.venv310\Scripts\python.exe sandbox\match.py bots\<bot>\bot.py bots\shark\bot.py --hands 400 --seed <seed> --json
+```
+
+测试 seeds：801, 802, 803。
+
+| Bot | Chip deltas | 平均 |
+|---|---:|---:|
+| LogicPotOdds | `10000, 10000, 10000` | `10000.0` |
+| LogicBalanced | `2476, 5196, -210` | `2487.3` |
+| LogicRisk | `300, 450, -9500` | `-2916.7` |
+| LogicTexture | `-8800, 750, -6950` | `-5000.0` |
+| LogicValue | `-7800, 600, -9000` | `-5400.0` |
+| LogicBluff | `-8900, 750, -9200` | `-5783.3` |
+| LogicPosition | `-10000, 700, -8100` | `-5800.0` |
+| LogicExploit | `-9200, 600, -9200` | `-5933.3` |
+
+结论：
+
+- 单挑环境里，纯 `pot odds + equity` 是最强单逻辑。
+- `balanced` 也比较稳，因为它不会只走一条线。
+- 纯 position、pure bluff、pure exploit 都容易被 shark 这种 tight/value bot 惩罚。
+
+## Heads-up 对 Template
+
+测试 seeds：805, 806, 807。
+
+| Bot | Chip deltas | 平均 |
+|---|---:|---:|
+| LogicPotOdds | `6850, 5300, 3850` | `5333.3` |
+| LogicBalanced | `5000, 5750, 4450` | `5066.7` |
+| LogicTexture | `3550, 3900, 3050` | `3500.0` |
+| LogicPosition | `3350, 2750, 3000` | `3033.3` |
+| LogicValue | `2550, 1800, 1750` | `2033.3` |
+| LogicBluff | `1200, 600, 900` | `900.0` |
+| LogicExploit | `750, 600, 750` | `700.0` |
+| LogicRisk | `750, 450, 450` | `550.0` |
+
+结论：
+
+- template 较弱，所有逻辑 bot 都能赢。
+- pot odds / balanced / texture 对 template 优势最大。
+- risk-control 虽然稳定，但赢得慢。
+
+## Heads-up 对当前综合 mybot
+
+测试 seeds：805, 806, 807。
+
+| Bot | Chip deltas | 平均 |
+|---|---:|---:|
+| LogicValue | `612, 5254, 78` | `1981.3` |
+| LogicTexture | `-10000, 10000, -1002` | `-334.0` |
+| LogicBalanced | `-10000, 414, 5203` | `-1461.0` |
+| LogicPosition | `-1580, -3910, -1630` | `-2373.3` |
+| LogicRisk | `-2000, -3450, -1900` | `-2450.0` |
+| LogicBluff | `-1546, -5634, -704` | `-2628.0` |
+| LogicExploit | `-5786, -6108, 2995` | `-2966.3` |
+| LogicPotOdds | `10000, -10000, -10000` | `-3333.3` |
+
+结论：
+
+- 综合 bot 对单逻辑 bot 通常更稳。
+- LogicValue 在这个小样本里表现不错，说明 value/protection 逻辑值得融入主 bot。
+- LogicPotOdds 方差很大：能碾压，也会被综合风险控制抓住。
+
+## 逻辑 bot 互相 8 人桌
+
+测试 seeds：901, 902, 903，400 hands。
+
+```text
+seed=901
+  logic_exploit      +13533
+  logic_texture      +12142
+  logic_balanced     +12025
+  logic_risk           -300
+  logic_value         -7400
+  logic_pot_odds     -10000
+  logic_position     -10000
+  logic_bluff        -10000
+
+seed=902
+  logic_exploit      +15504
+  logic_bluff         +8482
+  logic_balanced      +5347
+  logic_risk          +2900
+  logic_position      -2233
+  logic_pot_odds     -10000
+  logic_value        -10000
+  logic_texture      -10000
+
+seed=903
+  logic_pot_odds     +40862
+  logic_position     +11484
+  logic_risk          -2346
+  logic_balanced     -10000
+  logic_exploit      -10000
+  logic_texture      -10000
+  logic_bluff        -10000
+  logic_value        -10000
+```
+
+结论：
+
+- 多人桌方差巨大，单一逻辑容易直接 bust。
+- exploit 和 balanced 在多个 seed 中有不错表现，但并不稳定。
+- pot odds 在某些局中爆发力极强，但多人桌里也可能被大底池打穿。
+
+## 参考 bot 混合 9 人桌
+
+参赛 bot：
+
+- logic_pot_odds
+- logic_balanced
+- logic_risk
+- logic_exploit
+- shark
+- template
+- mathematician
+- aggressor
+- ref_bot_2
+
+结果，400 hands seed 904：
+
+```text
+logic_pot_odds   +14140
+logic_exploit    +10442
+logic_risk        +5254
+mathematician     -1100
+shark             -2250
+template          -3236
+ref_bot_2         -3250
+logic_balanced   -10000
+aggressor        -10000
+```
+
+结论：
+
+- 在这局参考混合桌里，pot odds、exploit、risk 都跑赢官方参考 bot。
+- balanced 单局 bust，说明“混合策略”如果没有足够准确的 equity/range 支撑，也会在多人桌里被方差打穿。
+
+## 总体结论
+
+按实测结果，赢牌逻辑的优先级可以这样排序：
+
+1. `equity + pot odds` 是最强基础模块，必须保留。
+2. `value/protection` 是综合 bot 的稳定收益来源，尤其对弱 bot。
+3. `risk control` 在多人桌中很重要，能减少被 aggressor 一手打穿。
+4. `opponent exploit` 有潜力，但需要更多历史统计，否则容易误判。
+5. `position` 单独不够强，但作为 preflop/open/c-bet 调整项很有价值。
+6. `board texture` 单独方差高，但对 turn/river 风控非常重要。
+7. `bluff/fold equity` 必须谨慎使用，不能做成主策略。
+8. `balanced/GTO-ish` 需要和真实 equity/range 结合，否则只是“看起来混合”。
+
+## 对主 bot 的建议
+
+当前最值得合并进主 bot 的改动：
+
+- 从 `logic_pot_odds` 取更直接的 equity/pot-odds call/fold 框架。
+- 从 `logic_value` 取 top pair/two pair/trips 的 value/protection sizing。
+- 从 `logic_risk` 取 preflop stack-off 限制和 underpair 风控。
+- 从 `logic_exploit` 取 `match_action_log` 的 aggression profiling，但只作为轻微调参，不作为主判断。
+- 从 `logic_texture` 取 wet/paired/connected board 的降权逻辑。
+
+不建议直接合并：
+
+- `logic_bluff` 的高频 bluff。
+- `logic_position` 的过度后位偷盲。
+- `logic_balanced` 中没有 equity 支撑的混合 bluff。
