@@ -185,9 +185,19 @@ aggressor        -10000
 
 由于官方 `match.py` 限制一桌最多 9 个 bot，加入 `logic_random` 后不能把 10 个 bot 全部放到同一桌，所以随机 bot 对比都使用轮换缺席法。
 
+更完整的流水记录，包括命令模式、阶段 1 逐 seed 输出、阶段 2/3 的原始 delta 向量，写在 `bot-algorithm-comparison.md`。本节保留实验结论和主表，方便快速回看。
+
 ### 阶段 2：允许随机 all-in
 
 第一版 `logic_random` 随机 fold/call/check/raise/all-in，raise 金额也随机。
+
+Validator：
+
+```text
+logic_random PASS
+errors: 0
+warnings: 0
+```
 
 | Bot | 平均 chip delta | 出场数 |
 |---|---:|---:|
@@ -207,6 +217,14 @@ aggressor        -10000
 ### 阶段 3：禁止随机 all-in
 
 当前 `logic_random` 是 no-all-in 版本：随机 fold/check/call/raise，但不选择显式 all-in，也不选择会导致全下的 call/raise。
+
+Validator：
+
+```text
+logic_random PASS
+errors: 0
+warnings: 0
+```
 
 - 固定参赛：`mybot`、`logic_random`
 - 轮换参赛：八个原逻辑 bot 每次少一个
