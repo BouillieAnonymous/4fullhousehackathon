@@ -19,7 +19,7 @@
 | `logic_balanced` | GTO-ish 混合 value/bluff/draw | 混合频率和主动性参考 |
 | `logic_random` | 完全随机但禁止 all-in 的合法动作和随机 raise 尺寸 | 反例基线，用来衡量无策略噪声 |
 
-## 直接同桌测试
+## 阶段 1：无随机 bot 的直接同桌测试
 
 我把八个逻辑 bot 和 `mybot` 放在同一张 9 人桌，跑 400 hands，seeds 为 1001 到 1005。这个测试的意义是观察它们互相博弈时谁能更好地利用对手弱点。注意，这不是最终比赛强度的唯一标准，因为这张桌全是实验 bot，生态和官方参考 bot 不一样。
 
@@ -37,13 +37,40 @@
 
 直接同桌结果显示，`logic_balanced` 和 `logic_bluff` 在实验 bot 池里非常吃香。原因大概率是这个池里有很多过度保守、容易被 fold equity 压迫的策略。`mybot` 表现靠后，说明它目前更偏稳健和官方参考环境，没有很好利用这类高方差实验桌。`logic_pot_odds` 在这里最差，但这不代表 pot odds 逻辑没用，而是它作为单独 bot 在多人桌里容易被激进下注和大底池波动打穿。
 
-## 加入随机 bot 后的轮换对比
+## 阶段 2：允许随机 all-in 的轮换测试
 
-历史版本说明：
+第一版 `logic_random` 是完全随机合法动作基线。它会随机选择 fold、call、check、raise、all-in；如果随机到 raise，金额也随机。因此它既可能主动 all-in，也可能随机 raise 到全部筹码。
 
-- 没有 `logic_random` 时的原始八逻辑对比，已归档到 `docs/history/bot-algorithm-comparison-2026-05-17-no-random.md`。
-- 第一版允许随机 all-in 的 `logic_random` 结果，已归档到 `docs/history/random-all-in-baseline-2026-05-17.md`。
-- 当前结果使用 no-all-in 随机 bot：它仍然随机 fold/check/call/raise，但不会选择显式 `all_in`，也不会选择会把自己推成 all-in 的 call/raise。
+新增 `logic_random` 后，总共有 10 个待比较 bot，但官方 `sandbox/match.py` 限制一桌最多 9 个 bot。因此本轮使用“轮换缺席法”：
+
+1. 固定放入 `mybot` 和 `logic_random`。
+2. 八个原逻辑 bot 每次轮流少一个。
+3. 每张 9 人桌跑 400 hands。
+4. 每个缺席组合使用 seeds 1101、1102、1103。
+5. 汇总每个 bot 出场时的平均 chip delta。
+
+| 排名 | Bot | 平均 chip delta | 出场数 |
+|---:|---|---:|---:|
+| 1 | `logic_balanced` | `5566.7` | 21 |
+| 2 | `mybot` / RangeFinder | `5345.0` | 24 |
+| 3 | `logic_exploit` | `5137.3` | 21 |
+| 4 | `logic_bluff` | `4791.9` | 21 |
+| 5 | `logic_value` | `4111.2` | 21 |
+| 6 | `logic_texture` | `-996.9` | 21 |
+| 7 | `logic_risk` | `-2203.5` | 21 |
+| 8 | `logic_pot_odds` | `-3992.9` | 21 |
+| 9 | `logic_position` | `-7093.7` | 21 |
+| 10 | `logic_random` | `-10000.0` | 24 |
+
+阶段 2 的信号：
+
+1. `logic_random` 24 次出场全部归零，说明完全随机动作在 No-Limit 环境里极弱。
+2. 随机 all-in 会把单次错误的代价放大到整个 stack。
+3. `mybot` 在这一阶段升到第二，说明它能从乱打/送栈型玩家身上获利。
+
+## 阶段 3：禁止随机 all-in 的轮换测试
+
+第二版 `logic_random` 仍然随机 fold、check、call、raise，但不选择显式 `all_in`，也不选择会把自己推成 all-in 的 call/raise。这个阶段是为了区分两件事：随机策略本身是否很差，以及随机 all-in 是否只是额外放大风险。
 
 新增 `logic_random` 后，总共有 10 个待比较 bot，但官方 `sandbox/match.py` 限制一桌最多 9 个 bot。因此本轮使用“轮换缺席法”：
 
@@ -68,7 +95,7 @@
 | 9 | `logic_pot_odds` | `-4623.3` | 21 |
 | 10 | `logic_random` | `-10000.0` | 24 |
 
-这次结果有三个重要信号：
+阶段 3 的信号：
 
 1. `logic_random` 禁止 all-in 后仍然 24 次全部打到 `-10000`，说明随机策略的问题不只是 all-in，而是不估计 EV、equity、pot odds、range 和下注压力。
 2. `mybot` 在这组 no-all-in 随机桌中平均仍为正，说明综合稳健框架能从无策略玩家身上获利，但单局方差仍然很大。
