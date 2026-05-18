@@ -389,25 +389,26 @@ dry board 空气牌有低频 bluff
 
 路径：`docs/official-fullhouse-engine/bots/logic_random/bot.py`
 
-核心是完全随机合法动作。
+核心是完全随机但禁止 all-in 的合法动作。
 
 它构造一个当前可用动作集合：
 
 ```text
-base actions = fold, call, all_in
+base actions = fold
 if can_check: add check
-if stack + already_bet > min_raise_to: add raise
+if amount_owed == 0 or amount_owed < your_stack: add call
+if your_stack + already_bet - 1 >= min_raise_to: add raise
 ```
 
-如果随机到 raise，就在合法总下注区间内随机选一个金额：
+如果随机到 raise，就在不会全下的合法总下注区间内随机选一个金额：
 
 ```text
-raise_amount = randint(min_raise_to, your_stack + your_bet_this_street)
+raise_amount = randint(min_raise_to, your_stack + your_bet_this_street - 1)
 ```
 
-数学意义：`logic_random` 不估计 EV、equity、pot odds、range 或 board texture。它是一个无策略噪声基线，用来回答“只保证动作合法、不做任何扑克数学，会发生什么”。
+数学意义：`logic_random` 不估计 EV、equity、pot odds、range 或 board texture。它是一个无策略噪声基线，用来回答“只保证动作合法、不做任何扑克数学，会发生什么”。当前版本刻意排除了 all-in，用来区分“随机策略本身很差”和“随机 all-in 额外放大风险”这两个因素。
 
-数学弱点：随机 all-in、随机跟注和随机大注会让负 EV 行动频率极高。No-Limit 结构会放大这种错误，因为一次随机 stack-off 就可能直接归零。
+数学弱点：虽然去掉了 all-in，随机跟注和随机大注仍然会让负 EV 行动频率极高。它不看 pot odds，所以会用弱牌跟不划算的大注；它不看牌力和牌面，所以也会错过 value bet 或在危险牌面乱下注。
 
 ## 官方和参考 bot
 
@@ -511,7 +512,7 @@ otherwise fold
 |---|---|---|
 | 接口模板 | `template` | premium hand + cheap call |
 | 固定赔率 | `mathematician`, `ref_bot_2` | 3:1 pot odds |
-| 完全随机 | `logic_random` | uniform random legal action |
+| 完全随机 | `logic_random` | uniform random non-all-in legal action |
 | 随机攻击 | `aggressor` | fold equity 的粗暴近似 |
 | 紧凶规则 | `shark` | 起手牌范围 + 位置 + 小注防守 |
 | 单项逻辑 | `logic_position`, `logic_texture`, `logic_bluff`, `logic_value`, `logic_risk`, `logic_exploit` | 分别突出一个扑克数学概念 |

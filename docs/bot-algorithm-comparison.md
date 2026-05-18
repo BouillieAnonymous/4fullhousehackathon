@@ -17,7 +17,7 @@
 | `logic_risk` | 控池、减少 marginal stack-off | 多人桌生存和风控模块 |
 | `logic_exploit` | 用 `match_action_log` 粗略识别对手 aggression | 对手画像模块雏形 |
 | `logic_balanced` | GTO-ish 混合 value/bluff/draw | 混合频率和主动性参考 |
-| `logic_random` | 完全随机合法动作和随机 raise 尺寸 | 反例基线，用来衡量无策略噪声 |
+| `logic_random` | 完全随机但禁止 all-in 的合法动作和随机 raise 尺寸 | 反例基线，用来衡量无策略噪声 |
 
 ## 直接同桌测试
 
@@ -39,6 +39,12 @@
 
 ## 加入随机 bot 后的轮换对比
 
+历史版本说明：
+
+- 没有 `logic_random` 时的原始八逻辑对比，已归档到 `docs/history/bot-algorithm-comparison-2026-05-17-no-random.md`。
+- 第一版允许随机 all-in 的 `logic_random` 结果，已归档到 `docs/history/random-all-in-baseline-2026-05-17.md`。
+- 当前结果使用 no-all-in 随机 bot：它仍然随机 fold/check/call/raise，但不会选择显式 `all_in`，也不会选择会把自己推成 all-in 的 call/raise。
+
 新增 `logic_random` 后，总共有 10 个待比较 bot，但官方 `sandbox/match.py` 限制一桌最多 9 个 bot。因此本轮使用“轮换缺席法”：
 
 1. 固定放入 `mybot` 和 `logic_random`。
@@ -51,22 +57,22 @@
 
 | 排名 | Bot | 平均 chip delta | 出场数 |
 |---:|---|---:|---:|
-| 1 | `logic_balanced` | `5566.7` | 21 |
-| 2 | `mybot` / RangeFinder | `5345.0` | 24 |
-| 3 | `logic_exploit` | `5137.3` | 21 |
-| 4 | `logic_bluff` | `4791.9` | 21 |
-| 5 | `logic_value` | `4111.2` | 21 |
-| 6 | `logic_texture` | `-996.9` | 21 |
-| 7 | `logic_risk` | `-2203.5` | 21 |
-| 8 | `logic_pot_odds` | `-3992.9` | 21 |
-| 9 | `logic_position` | `-7093.7` | 21 |
+| 1 | `logic_balanced` | `6702.6` | 21 |
+| 2 | `logic_position` | `5099.1` | 21 |
+| 3 | `mybot` / RangeFinder | `4349.8` | 24 |
+| 4 | `logic_bluff` | `4129.3` | 21 |
+| 5 | `logic_texture` | `707.0` | 21 |
+| 6 | `logic_value` | `-186.9` | 21 |
+| 7 | `logic_exploit` | `-2268.5` | 21 |
+| 8 | `logic_risk` | `-3102.0` | 21 |
+| 9 | `logic_pot_odds` | `-4623.3` | 21 |
 | 10 | `logic_random` | `-10000.0` | 24 |
 
 这次结果有三个重要信号：
 
-1. `logic_random` 24 次全部打到 `-10000`，说明完全随机动作在 No-Limit 环境里会被迅速惩罚，尤其是随机 all-in 和随机跟注会把 stack-off 风险推到最大。
-2. `mybot` 从旧 9 人实验桌的靠后位置提升到第二，说明它面对“乱打、送栈、噪声很高”的玩家时，稳健框架反而能收获筹码。
-3. `logic_balanced` 仍然第一，说明混合 value/bluff/draw 的主动性很有价值；但它和 `mybot` 的差距已经很小，下一版最合理路线仍然是增强 `mybot` 的主动攻击模块，而不是直接替换主架构。
+1. `logic_random` 禁止 all-in 后仍然 24 次全部打到 `-10000`，说明随机策略的问题不只是 all-in，而是不估计 EV、equity、pot odds、range 和下注压力。
+2. `mybot` 在这组 no-all-in 随机桌中平均仍为正，说明综合稳健框架能从无策略玩家身上获利，但单局方差仍然很大。
+3. `logic_balanced` 仍然第一，说明混合 value/bluff/draw 的主动性很有价值；`logic_position` 在本轮样本中大幅上升，但这种轮换多人桌方差很高，不能只凭这一轮把 position 逻辑升为主策略。
 
 ## 参考环境表现
 
@@ -109,7 +115,7 @@
 潜力大，但当前实现太粗。`match_action_log` 可以帮助识别对手是否激进、是否经常 fold、是否喜欢大注，但样本很小时容易误判。下一版应该让 exploit 只做轻微参数修正，不要一票否决 equity 和 pot odds。
 
 `logic_random`：
-完全随机合法动作基线。它随机 fold、call、check、raise、all-in，raise 金额也随机。它不是为了赢，而是为了提供“没有策略时会怎样”的下界。实际测试里它 24 次轮换桌全部输光，说明 No-Limit 德州扑克里动作合法不等于策略合理，随机 all-in 和随机大注会迅速产生负 EV。
+完全随机 no-all-in 合法动作基线。它随机 fold、call、check、raise，raise 金额也随机，但不会选择显式 all-in，也不会选择会把自己推成 all-in 的 call/raise。它不是为了赢，而是为了提供“没有策略时会怎样”的下界。实际测试里它 24 次轮换桌全部输光，说明 No-Limit 德州扑克里动作合法不等于策略合理；即使去掉 all-in，随机 call 和随机大注仍然会迅速产生负 EV。
 
 ## 总体排序
 
@@ -125,17 +131,17 @@
 8. `mybot`
 9. `logic_pot_odds`
 
-如果看加入 `logic_random` 后的轮换 9 人桌，排序是：
+如果看加入 no-all-in `logic_random` 后的轮换 9 人桌，排序是：
 
 1. `logic_balanced`
-2. `mybot`
-3. `logic_exploit`
+2. `logic_position`
+3. `mybot`
 4. `logic_bluff`
-5. `logic_value`
-6. `logic_texture`
-7. `logic_risk`
-8. `logic_pot_odds`
-9. `logic_position`
+5. `logic_texture`
+6. `logic_value`
+7. `logic_exploit`
+8. `logic_risk`
+9. `logic_pot_odds`
 10. `logic_random`
 
 如果按“适合进入最终提交 bot 的价值”排序，我会改成：
@@ -162,4 +168,4 @@
 5. 从 `logic_balanced` 和 `logic_bluff` 引入少量有条件进攻，尤其是 dry board、后位、强 draw、有 blocker 的 spot。
 6. 让 `logic_exploit` 只做小幅度调参，例如对明显 overfold 的对手增加小注 bluff，对明显 aggressive 的对手降低 marginal call。
 
-一句话结论：`mybot` 是最适合继续开发的底盘；`logic_balanced` 和 `logic_bluff` 暴露了当前主 bot 攻击性不足；`logic_pot_odds`、`logic_value`、`logic_texture`、`logic_risk` 是下一版最应该合并进去的核心模块；`logic_random` 证明了无策略随机动作在这个比赛环境里几乎没有生存能力。
+一句话结论：`mybot` 是最适合继续开发的底盘；`logic_balanced` 和 `logic_bluff` 暴露了当前主 bot 攻击性不足；`logic_pot_odds`、`logic_value`、`logic_texture`、`logic_risk` 是下一版最应该合并进去的核心模块；`logic_random` 证明了无策略随机动作在这个比赛环境里几乎没有生存能力，即使禁止 all-in 也一样。

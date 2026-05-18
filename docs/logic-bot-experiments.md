@@ -18,7 +18,7 @@
 | LogicRisk | `docs/official-fullhouse-engine/bots/logic_risk/bot.py` | 风险控制、控制底池、减少 stack-off |
 | LogicExploit | `docs/official-fullhouse-engine/bots/logic_exploit/bot.py` | 使用 `match_action_log` 粗略识别对手 aggression |
 | LogicBalanced | `docs/official-fullhouse-engine/bots/logic_balanced/bot.py` | GTO-ish 混合：value/bluff/draw 半随机混合 |
-| LogicRandom | `docs/official-fullhouse-engine/bots/logic_random/bot.py` | 完全随机合法动作和随机 raise 尺寸 |
+| LogicRandom | `docs/official-fullhouse-engine/bots/logic_random/bot.py` | 完全随机但禁止 all-in 的合法动作和随机 raise 尺寸 |
 
 ## Validator 结果
 
@@ -181,9 +181,14 @@ aggressor        -10000
 - 在这局参考混合桌里，pot odds、exploit、risk 都跑赢官方参考 bot。
 - balanced 单局 bust，说明“混合策略”如果没有足够准确的 equity/range 支撑，也会在多人桌里被方差打穿。
 
-## 加入随机 bot 后的轮换 9 人桌
+## 加入 no-all-in 随机 bot 后的轮换 9 人桌
 
-由于官方 `match.py` 限制一桌最多 9 个 bot，加入 `logic_random` 后不能把 10 个 bot 全部放到同一桌。本轮使用轮换缺席法：
+由于官方 `match.py` 限制一桌最多 9 个 bot，加入 `logic_random` 后不能把 10 个 bot 全部放到同一桌。本轮使用轮换缺席法。当前 `logic_random` 是 no-all-in 版本：随机 fold/check/call/raise，但不选择显式 all-in，也不选择会导致全下的 call/raise。
+
+历史快照：
+
+- 没有随机 bot 的八逻辑对比：`docs/history/bot-algorithm-comparison-2026-05-17-no-random.md`
+- 允许随机 all-in 的旧随机基线：`docs/history/random-all-in-baseline-2026-05-17.md`
 
 - 固定参赛：`mybot`、`logic_random`
 - 轮换参赛：八个原逻辑 bot 每次少一个
@@ -194,22 +199,23 @@ aggressor        -10000
 
 | Bot | 平均 chip delta | 出场数 |
 |---|---:|---:|
-| LogicBalanced | `5566.7` | 21 |
-| mybot / RangeFinder | `5345.0` | 24 |
-| LogicExploit | `5137.3` | 21 |
-| LogicBluff | `4791.9` | 21 |
-| LogicValue | `4111.2` | 21 |
-| LogicTexture | `-996.9` | 21 |
-| LogicRisk | `-2203.5` | 21 |
-| LogicPotOdds | `-3992.9` | 21 |
-| LogicPosition | `-7093.7` | 21 |
+| LogicBalanced | `6702.6` | 21 |
+| LogicPosition | `5099.1` | 21 |
+| mybot / RangeFinder | `4349.8` | 24 |
+| LogicBluff | `4129.3` | 21 |
+| LogicTexture | `707.0` | 21 |
+| LogicValue | `-186.9` | 21 |
+| LogicExploit | `-2268.5` | 21 |
+| LogicRisk | `-3102.0` | 21 |
+| LogicPotOdds | `-4623.3` | 21 |
 | LogicRandom | `-10000.0` | 24 |
 
 结论：
 
-- `logic_random` 在 24 次出场里全部 bust，说明完全随机动作是非常差的 No-Limit 策略基线。
-- `mybot` 在加入随机玩家后表现明显提升，说明稳健综合策略能从乱打玩家身上获利。
+- `logic_random` 禁止 all-in 后仍然在 24 次出场里全部 bust，说明完全随机动作是非常差的 No-Limit 策略基线。
+- `mybot` 在加入 no-all-in 随机玩家后仍然平均为正，说明稳健综合策略能从乱打玩家身上获利。
 - `logic_balanced` 仍然表现最好，说明主 bot 下一版需要吸收更多主动性和混合频率。
+- `logic_position` 本轮排名明显上升，但多人轮换桌方差很高，应把它看成重要调参项，而不是独立主策略。
 
 ## 总体结论
 
@@ -223,7 +229,7 @@ aggressor        -10000
 6. `board texture` 单独方差高，但对 turn/river 风控非常重要。
 7. `bluff/fold equity` 必须谨慎使用，不能做成主策略。
 8. `balanced/GTO-ish` 需要和真实 equity/range 结合，否则只是“看起来混合”。
-9. `random` 只适合作为反例基线，不适合作为比赛策略。
+9. `random` 只适合作为反例基线，不适合作为比赛策略；禁止 all-in 也不能解决它的根本问题。
 
 ## 对主 bot 的建议
 
@@ -240,4 +246,4 @@ aggressor        -10000
 - `logic_bluff` 的高频 bluff。
 - `logic_position` 的过度后位偷盲。
 - `logic_balanced` 中没有 equity 支撑的混合 bluff。
-- `logic_random` 的随机 all-in、随机 call 和随机大注。
+- `logic_random` 的随机 call 和随机大注；历史 all-in 版本更差，已归档。

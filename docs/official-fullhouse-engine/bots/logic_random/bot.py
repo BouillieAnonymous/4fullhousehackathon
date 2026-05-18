@@ -1,4 +1,4 @@
-"""Uniform random legal-action bot for baseline comparisons."""
+"""Uniform random non-all-in action bot for baseline comparisons."""
 
 import random
 
@@ -8,21 +8,26 @@ _RNG = random.Random(20260517)
 
 
 def decide(state: dict) -> dict:
-    """Choose uniformly from simple legal action types, with random raise sizing."""
+    """Choose uniformly from legal actions that do not commit the full stack."""
     try:
         if state.get("type") == "warmup":
             return {"action": "check"}
 
-        actions = [{"action": "fold"}, {"action": "call"}, {"action": "all_in"}]
+        stack = _num(state, "your_stack")
+        owed = _num(state, "amount_owed")
+        actions = [{"action": "fold"}]
+
         if state.get("can_check", False):
             actions.append({"action": "check"})
+        if owed == 0 or owed < stack:
+            actions.append({"action": "call"})
 
-        stack = _num(state, "your_stack")
         already = _num(state, "your_bet_this_street")
         min_raise_to = _num(state, "min_raise_to")
         max_total = stack + already
-        if stack > 0 and max_total > min_raise_to:
-            amount = _RNG.randint(max(1, min_raise_to), max_total)
+        max_non_allin_total = max_total - 1
+        if stack > 1 and max_non_allin_total >= min_raise_to:
+            amount = _RNG.randint(max(1, min_raise_to), max_non_allin_total)
             actions.append({"action": "raise", "amount": amount})
 
         choice = _RNG.choice(actions)
