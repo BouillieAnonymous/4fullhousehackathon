@@ -4,28 +4,28 @@
 
 ## 内部编号
 
-01. 项目调研 - `docs/fullhouse-project-research.md`
-02. Windows 本地部署 - `docs/fullhouse-local-setup-windows.md`
-03. 真人玩家实验 - `docs/fullhouse-human-player-experiment.md`
-04. 德州扑克数学与赢牌逻辑 - `docs/poker-math-winning-logic.md`
-05. Bot 算法横向对比 - `docs/bot-algorithm-comparison.md`
-06. Bot 数学逻辑说明 - `docs/bot-math-logic.md`
-07. A-J 逻辑 Bot 实验 - `docs/logic-bot-experiments.md`
-08. 全 Bot 大乱斗 - `docs/all-bot-battle-royale.md`
-09. MyBot V2 路线对比 - `docs/mybot-v2-route-comparison.md`
-10. MyBot Round 1 / V3 研究 - `docs/mybot-round-1-v3-report.md`
-11. MyBot Round 2 / V4 研究 - `docs/mybot-round-2-v4-report.md`
-12. MyBot Round 3 / V5 研究 - `docs/mybot-round-3-v5-report.md`
-13. 三轮研究最终总结 - `docs/mybot-research-final-summary.md`
-14. Swiss Qualifier 模拟器研究 - `docs/mybot-swiss-qualifier-simulation.md`
-15. MyBot V Final Swiss 研究 - `docs/mybot-v-final-swiss-research.md`
-16. MyBot Final 强桌耐压研究 - `docs/mybot-final-strong-table-endurance.md`
+01. 项目调研 - `docs/research-source-docs/fullhouse-project-research.md`
+02. Windows 本地部署 - `docs/research-source-docs/fullhouse-local-setup-windows.md`
+03. 真人玩家实验 - `docs/research-source-docs/fullhouse-human-player-experiment.md`
+04. 德州扑克数学与赢牌逻辑 - `docs/research-source-docs/poker-math-winning-logic.md`
+05. Bot 算法横向对比 - `docs/research-source-docs/bot-algorithm-comparison.md`
+06. Bot 数学逻辑说明 - `docs/research-source-docs/bot-math-logic.md`
+07. A-J 逻辑 Bot 实验 - `docs/research-source-docs/logic-bot-experiments.md`
+08. 全 Bot 大乱斗 - `docs/research-source-docs/all-bot-battle-royale.md`
+09. MyBot V2 路线对比 - `docs/research-source-docs/mybot-v2-route-comparison.md`
+10. MyBot Round 1 / V3 研究 - `docs/research-source-docs/mybot-round-1-v3-report.md`
+11. MyBot Round 2 / V4 研究 - `docs/research-source-docs/mybot-round-2-v4-report.md`
+12. MyBot Round 3 / V5 研究 - `docs/research-source-docs/mybot-round-3-v5-report.md`
+13. 三轮研究最终总结 - `docs/research-source-docs/mybot-research-final-summary.md`
+14. Swiss Qualifier 模拟器研究 - `docs/research-source-docs/mybot-swiss-qualifier-simulation.md`
+15. MyBot V Final Swiss 研究 - `docs/research-source-docs/mybot-v-final-swiss-research.md`
+16. MyBot Final 强桌耐压研究 - `docs/research-source-docs/mybot-final-strong-table-endurance.md`
 
 ---
 
 ## 01. 项目调研
 
-来源文件：`docs/fullhouse-project-research.md`
+来源文件：`docs/research-source-docs/fullhouse-project-research.md`
 
 以下为该阶段研究文档原文。
 
@@ -178,7 +178,7 @@ python3 sandbox/validator.py bots/mybot/bot.py
 
 ## 02. Windows 本地部署
 
-来源文件：`docs/fullhouse-local-setup-windows.md`
+来源文件：`docs/research-source-docs/fullhouse-local-setup-windows.md`
 
 以下为该阶段研究文档原文。
 
@@ -278,7 +278,7 @@ $env:PYTHONUTF8 = "1"
 
 ## 03. 真人玩家实验
 
-来源文件：`docs/fullhouse-human-player-experiment.md`
+来源文件：`docs/research-source-docs/fullhouse-human-player-experiment.md`
 
 以下为该阶段研究文档原文。
 
@@ -408,7 +408,7 @@ netstat -ano | findstr LISTENING | findstr :5001
 
 ## 04. 德州扑克数学与赢牌逻辑
 
-来源文件：`docs/poker-math-winning-logic.md`
+来源文件：`docs/research-source-docs/poker-math-winning-logic.md`
 
 以下为该阶段研究文档原文。
 
@@ -735,7 +735,7 @@ netstat -ano | findstr LISTENING | findstr :5001
 
 ## 05. Bot 算法横向对比
 
-来源文件：`docs/bot-algorithm-comparison.md`
+来源文件：`docs/research-source-docs/bot-algorithm-comparison.md`
 
 以下为该阶段研究文档原文。
 
@@ -1014,7 +1014,7 @@ logic_random     avg=-10000.0 n=24 [-10000, -10000, -10000, -10000, -10000, -100
 
 ## 参考环境表现
 
-已有实验文档 `docs/logic-bot-experiments.md` 里记录了三类参考测试：
+已有实验文档 `docs/research-source-docs/logic-bot-experiments.md` 里记录了三类参考测试：
 
 | 环境 | 表现最好 | 关键结论 |
 |---|---|---|
@@ -1161,7 +1161,7 @@ logic_tuning   PASS
 
 ## 06. Bot 数学逻辑说明
 
-来源文件：`docs/bot-math-logic.md`
+来源文件：`docs/research-source-docs/bot-math-logic.md`
 
 以下为该阶段研究文档原文。
 
@@ -1807,7 +1807,7 @@ estimated_EV = equity edge + range adjustment + fold equity + position bonus - t
 
 ## 07. A-J 逻辑 Bot 实验
 
-来源文件：`docs/logic-bot-experiments.md`
+来源文件：`docs/research-source-docs/logic-bot-experiments.md`
 
 以下为该阶段研究文档原文。
 
@@ -2157,7 +2157,7 @@ Heads-up match，400 hands，seeds 1301、1302、1303：
 
 ## 08. 全 Bot 大乱斗
 
-来源文件：`docs/all-bot-battle-royale.md`
+来源文件：`docs/research-source-docs/all-bot-battle-royale.md`
 
 以下为该阶段研究文档原文。
 
@@ -2589,7 +2589,7 @@ aggressor        n= 9 avg=  -10000 sum=  -90000 min=  -10000 max=  -10000 errors
 
 ## 09. MyBot V2 路线对比
 
-来源文件：`docs/mybot-v2-route-comparison.md`
+来源文件：`docs/research-source-docs/mybot-v2-route-comparison.md`
 
 以下为该阶段研究文档原文。
 
@@ -2758,7 +2758,7 @@ $env:PYTHONUTF8 = "1"
 
 ## 10. MyBot Round 1 / V3 研究
 
-来源文件：`docs/mybot-round-1-v3-report.md`
+来源文件：`docs/research-source-docs/mybot-round-1-v3-report.md`
 
 以下为该阶段研究文档原文。
 
@@ -2924,7 +2924,7 @@ New bot bottom notes:
 
 ## 11. MyBot Round 2 / V4 研究
 
-来源文件：`docs/mybot-round-2-v4-report.md`
+来源文件：`docs/research-source-docs/mybot-round-2-v4-report.md`
 
 以下为该阶段研究文档原文。
 
@@ -3072,7 +3072,7 @@ Round 3 围绕 `mybot_stable_v4` 做 3 个微调版本：
 
 ## 12. MyBot Round 3 / V5 研究
 
-来源文件：`docs/mybot-round-3-v5-report.md`
+来源文件：`docs/research-source-docs/mybot-round-3-v5-report.md`
 
 以下为该阶段研究文档原文。
 
@@ -3219,7 +3219,7 @@ Round 3 new bot notes:
 
 ## 13. 三轮研究最终总结
 
-来源文件：`docs/mybot-research-final-summary.md`
+来源文件：`docs/research-source-docs/mybot-research-final-summary.md`
 
 以下为该阶段研究文档原文。
 
@@ -3347,9 +3347,9 @@ Recommended `mybot_v_final` merge plan:
 
 ## Reports
 
-- `docs/mybot-round-1-v3-report.md`
-- `docs/mybot-round-2-v4-report.md`
-- `docs/mybot-round-3-v5-report.md`
+- `docs/research-source-docs/mybot-round-1-v3-report.md`
+- `docs/research-source-docs/mybot-round-2-v4-report.md`
+- `docs/research-source-docs/mybot-round-3-v5-report.md`
 
 ## Push status
 
@@ -3365,7 +3365,7 @@ Untracked local directory still present and intentionally not committed:
 
 ## 14. Swiss Qualifier 模拟器研究
 
-来源文件：`docs/mybot-swiss-qualifier-simulation.md`
+来源文件：`docs/research-source-docs/mybot-swiss-qualifier-simulation.md`
 
 以下为该阶段研究文档原文。
 
@@ -3568,7 +3568,7 @@ This should target the actual Swiss qualifier objective: high cumulative chip de
 
 ## 15. MyBot V Final Swiss 研究
 
-来源文件：`docs/mybot-v-final-swiss-research.md`
+来源文件：`docs/research-source-docs/mybot-v-final-swiss-research.md`
 
 以下为该阶段研究文档原文。
 
@@ -3858,7 +3858,7 @@ For now, `mybot_v_final` is the best Swiss qualifier submission candidate from t
 
 ## 16. MyBot Final 强桌耐压研究
 
-来源文件：`docs/mybot-final-strong-table-endurance.md`
+来源文件：`docs/research-source-docs/mybot-final-strong-table-endurance.md`
 
 以下为该阶段研究文档原文。
 

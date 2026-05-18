@@ -15,9 +15,10 @@
 
 Swiss 测试记录见：
 
-- `docs/mybot-swiss-qualifier-simulation.md`
-- `docs/mybot-v-final-swiss-research.md`
-- `docs/mybot-final-strong-table-endurance.md`
+- `docs/fullhouse-research-archive.md`
+- `docs/research-source-docs/mybot-swiss-qualifier-simulation.md`
+- `docs/research-source-docs/mybot-v-final-swiss-research.md`
+- `docs/research-source-docs/mybot-final-strong-table-endurance.md`
 
 ## 项目结构
 
@@ -26,7 +27,9 @@ Swiss 测试记录见：
 - `docs/official-fullhouse-engine/bots/mybot_*`: 后续实验版本。
 - `docs/official-fullhouse-engine/bots/logic_*`: 按 A-J 数学逻辑拆分实现的测试 bot。
 - `scripts/run_swiss_qualifier.py`: Swiss-style 海选模拟器。
-- `docs/`: 中文研究文档、实验报告和路线对比。
+- `docs/fullhouse-research-archive.md`: 按历史顺序合并的研究总档案。
+- `docs/research-source-docs/`: 总档案对应的原始研究文档，按原文件保留。
+- `docs/`: 文档入口、官方环境副本、测试结果和研究材料。
 
 ## 本地环境
 
@@ -73,21 +76,13 @@ $env:PYTHONUTF8 = "1"
 
 ## 主要研究文档
 
-- `docs/fullhouse-project-research.md`: 项目背景和官方环境调研。
-- `docs/fullhouse-local-setup-windows.md`: Windows 本地部署记录。
-- `docs/poker-math-winning-logic.md`: 德州扑克数学原理、论文和赢牌逻辑分类。
-- `docs/bot-math-logic.md`: 所有 bot 的数学策略解释。
-- `docs/logic-bot-experiments.md`: A-J 逻辑 bot 的实现和测试。
-- `docs/bot-algorithm-comparison.md`: 多种逻辑算法横向对比。
-- `docs/all-bot-battle-royale.md`: 早期多 bot 大乱斗记录。
-- `docs/mybot-v2-route-comparison.md`: v2 五路线实验。
-- `docs/mybot-round-1-v3-report.md`: v3 研究轮。
-- `docs/mybot-round-2-v4-report.md`: v4 研究轮。
-- `docs/mybot-round-3-v5-report.md`: v5 研究轮。
-- `docs/mybot-research-final-summary.md`: 3 轮连续研究总结。
-- `docs/mybot-swiss-qualifier-simulation.md`: Swiss 海选模拟结果。
-- `docs/mybot-v-final-swiss-research.md`: final A/B/C 和最终 `mybot_v_final` 的 Swiss 专项研究。
-- `docs/mybot-final-strong-table-endurance.md`: `mybot_v_final` 的强桌耐压窄研究，最终把 final 更新为 draw-discipline 版本。
+推荐先看总档案：
+
+- `docs/fullhouse-research-archive.md`: 01 到 16 按历史顺序合并的完整研究记录。
+
+原始分散文档仍然保留，统一放在：
+
+- `docs/research-source-docs/`
 
 ## 合规约束
 
