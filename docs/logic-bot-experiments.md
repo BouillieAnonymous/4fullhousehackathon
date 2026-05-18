@@ -16,8 +16,10 @@
 | LogicBluff | `docs/official-fullhouse-engine/bots/logic_bluff/bot.py` | fold equity、semi-bluff、dry board bluff |
 | LogicValue | `docs/official-fullhouse-engine/bots/logic_value/bot.py` | value bet 和 protection，少 bluff |
 | LogicRisk | `docs/official-fullhouse-engine/bots/logic_risk/bot.py` | 风险控制、控制底池、减少 stack-off |
+| LogicRange | `docs/official-fullhouse-engine/bots/logic_range/bot.py` | 根据位置、下注尺度、street、历史 aggression 推断对手 range |
 | LogicExploit | `docs/official-fullhouse-engine/bots/logic_exploit/bot.py` | 使用 `match_action_log` 粗略识别对手 aggression |
 | LogicBalanced | `docs/official-fullhouse-engine/bots/logic_balanced/bot.py` | GTO-ish 混合：value/bluff/draw 半随机混合 |
+| LogicTuning | `docs/official-fullhouse-engine/bots/logic_tuning/bot.py` | 静态 regret-tuned 阈值：根据历史亏损 spot 调整 margin/sizing |
 | LogicRandom | `docs/official-fullhouse-engine/bots/logic_random/bot.py` | 完全随机但禁止 all-in 的合法动作和随机 raise 尺寸 |
 
 ## Validator 结果
@@ -31,10 +33,29 @@ logic_texture    PASS
 logic_bluff      PASS
 logic_value      PASS
 logic_risk       PASS
+logic_range      PASS
 logic_exploit    PASS
 logic_balanced   PASS
+logic_tuning     PASS
 logic_random     PASS
 ```
+
+## A-J 逻辑覆盖关系
+
+| 分类 | 逻辑 | Bot |
+|---|---|---|
+| A | 赔率型逻辑 | LogicPotOdds |
+| B | Range 型逻辑 | LogicRange |
+| C | 位置型逻辑 | LogicPosition |
+| D | 牌面结构型逻辑 | LogicTexture |
+| E | Fold equity / bluff 型逻辑 | LogicBluff |
+| F | Value / protection 型逻辑 | LogicValue |
+| G | 风险控制型逻辑 | LogicRisk |
+| H | 均衡/GTO 型逻辑 | LogicBalanced |
+| I | Exploit 型逻辑 | LogicExploit |
+| J | 迭代调参型逻辑 | LogicTuning |
+
+原先八个 bot 覆盖 A、C、D、E、F、G、H、I。本轮补齐了 B 和 J。
 
 ## Heads-up 对 Shark
 
@@ -258,22 +279,26 @@ warnings: 0
 按实测结果，赢牌逻辑的优先级可以这样排序：
 
 1. `equity + pot odds` 是最强基础模块，必须保留。
-2. `value/protection` 是综合 bot 的稳定收益来源，尤其对弱 bot。
-3. `risk control` 在多人桌中很重要，能减少被 aggressor 一手打穿。
-4. `opponent exploit` 有潜力，但需要更多历史统计，否则容易误判。
-5. `position` 单独不够强，但作为 preflop/open/c-bet 调整项很有价值。
-6. `board texture` 单独方差高，但对 turn/river 风控非常重要。
-7. `bluff/fold equity` 必须谨慎使用，不能做成主策略。
-8. `balanced/GTO-ish` 需要和真实 equity/range 结合，否则只是“看起来混合”。
-9. `random` 只适合作为反例基线，不适合作为比赛策略；禁止 all-in 也不能解决它的根本问题。
+2. `range pressure` 是下一版必须补强的模块，因为真实对手不是随机两张牌。
+3. `value/protection` 是综合 bot 的稳定收益来源，尤其对弱 bot。
+4. `risk control` 在多人桌中很重要，能减少被 aggressor 一手打穿。
+5. `regret tuning` 适合把长期亏损 spot 固化成阈值调整。
+6. `opponent exploit` 有潜力，但需要更多历史统计，否则容易误判。
+7. `position` 单独不够强，但作为 preflop/open/c-bet 调整项很有价值。
+8. `board texture` 单独方差高，但对 turn/river 风控非常重要。
+9. `bluff/fold equity` 必须谨慎使用，不能做成主策略。
+10. `balanced/GTO-ish` 需要和真实 equity/range 结合，否则只是“看起来混合”。
+11. `random` 只适合作为反例基线，不适合作为比赛策略；禁止 all-in 也不能解决它的根本问题。
 
 ## 对主 bot 的建议
 
 当前最值得合并进主 bot 的改动：
 
 - 从 `logic_pot_odds` 取更直接的 equity/pot-odds call/fold 框架。
+- 从 `logic_range` 取 range pressure，用对手位置、下注尺度和 street 调整 margin。
 - 从 `logic_value` 取 top pair/two pair/trips 的 value/protection sizing。
 - 从 `logic_risk` 取 preflop stack-off 限制和 underpair 风控。
+- 从 `logic_tuning` 取静态 regret-tuned 阈值，用来修掉反复亏损 spot。
 - 从 `logic_exploit` 取 `match_action_log` 的 aggression profiling，但只作为轻微调参，不作为主判断。
 - 从 `logic_texture` 取 wet/paired/connected board 的降权逻辑。
 
@@ -283,3 +308,34 @@ warnings: 0
 - `logic_position` 的过度后位偷盲。
 - `logic_balanced` 中没有 equity 支撑的混合 bluff。
 - `logic_random` 的随机 call 和随机大注；前一个 all-in 版本更差，结果已经写在上面的流水账里。
+
+## 补齐 A-J 后新增 bot 测试
+
+新增 bot：
+
+- `logic_range`：B 类 Range 型逻辑。
+- `logic_tuning`：J 类迭代调参型逻辑。
+
+Validator：
+
+```text
+logic_range    PASS
+logic_tuning   PASS
+```
+
+Heads-up match，400 hands，seeds 1301、1302、1303：
+
+| Bot | Opponent | Chip deltas | 平均 |
+|---|---|---:|---:|
+| LogicRange | Template | `300, 750, 150` | `400.0` |
+| LogicRange | Shark | `9900, 150, -500` | `3183.3` |
+| LogicRange | mybot | `-1940, -2760, -2730` | `-2476.7` |
+| LogicTuning | Template | `600, 1150, 600` | `783.3` |
+| LogicTuning | Shark | `10000, -50, -690` | `3086.7` |
+| LogicTuning | mybot | `-2004, -1666, -4929` | `-2866.3` |
+
+结论：
+
+- 两个新 bot 都能稳定通过 validator 和 match。
+- 对 template 小赢，对 shark 三 seed 平均为正。
+- 对 mybot 落后，说明它们更适合作为主 bot 的模块，而不是直接替换综合策略。

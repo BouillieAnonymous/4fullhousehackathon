@@ -1,8 +1,8 @@
-# 九个逻辑算法与综合 bot 对比
+# A-J 逻辑算法与综合 bot 对比
 
 测试日期：2026-05-17
 
-本文对比九个单一赢牌逻辑 bot，以及前面生成的综合算法 `mybot`。`mybot` 的 bot 名为 `RangeFinder`，路径为 `docs/official-fullhouse-engine/bots/mybot/bot.py`。
+本文对比 A-J 十类赢牌逻辑 bot、随机反例基线，以及前面生成的综合算法 `mybot`。`mybot` 的 bot 名为 `RangeFinder`，路径为 `docs/official-fullhouse-engine/bots/mybot/bot.py`。
 
 记录原则：
 
@@ -22,9 +22,30 @@
 | `logic_bluff` | fold equity、semi-bluff、dry board bluff | 有限制的诈唬模块 |
 | `logic_value` | value bet 和 protection，少 bluff | 强牌价值下注模块 |
 | `logic_risk` | 控池、减少 marginal stack-off | 多人桌生存和风控模块 |
+| `logic_range` | 根据位置、下注尺度、street、历史 aggression 推断对手 range | Range 调整模块 |
 | `logic_exploit` | 用 `match_action_log` 粗略识别对手 aggression | 对手画像模块雏形 |
 | `logic_balanced` | GTO-ish 混合 value/bluff/draw | 混合频率和主动性参考 |
+| `logic_tuning` | 把前面 match 的亏损模式固化成阈值调整 | 轻量 regret tuning 模块 |
 | `logic_random` | 完全随机但禁止 all-in 的合法动作和随机 raise 尺寸 | 反例基线，用来衡量无策略噪声 |
+
+## A-J 覆盖关系
+
+你列出的 A-J 逻辑和当前 bot 的对应关系如下：
+
+| 分类 | 逻辑 | 当前对应 bot | 状态 |
+|---|---|---|---|
+| A | 赔率型逻辑 | `logic_pot_odds` | 已覆盖 |
+| B | Range 型逻辑 | `logic_range` | 本轮新增 |
+| C | 位置型逻辑 | `logic_position` | 已覆盖 |
+| D | 牌面结构型逻辑 | `logic_texture` | 已覆盖 |
+| E | Fold equity / bluff 型逻辑 | `logic_bluff` | 已覆盖 |
+| F | Value / protection 型逻辑 | `logic_value` | 已覆盖 |
+| G | 风险控制型逻辑 | `logic_risk` | 已覆盖 |
+| H | 均衡/GTO 型逻辑 | `logic_balanced` | 已覆盖，轻量 GTO-ish |
+| I | Exploit 型逻辑 | `logic_exploit` | 已覆盖 |
+| J | 迭代调参型逻辑 | `logic_tuning` | 本轮新增 |
+
+原先八个逻辑 bot 主要覆盖 A、C、D、E、F、G、H、I。`logic_exploit` 有一点 range 思想，但它重点是 exploit，不是完整 B；`mybot` 也有一些调参后的综合阈值，但不是独立 J。因此本轮补了 `logic_range` 和 `logic_tuning`。
 
 ## 阶段 1：无随机 bot 的直接同桌测试
 
@@ -261,6 +282,45 @@ logic_random     avg=-10000.0 n=24 [-10000, -10000, -10000, -10000, -10000, -100
 | heads-up vs `mybot` | `logic_value` 小样本领先 | `value/protection` 对综合 bot 有威胁，值得并入主 bot |
 | 参考 bot 混合 9 人桌 | `logic_pot_odds`、`logic_exploit`、`logic_risk` | 面对官方参考混合池，纯激进不一定稳，pot odds、风控和对手适应更重要 |
 
+## 阶段 4：补齐 A-J 缺口
+
+对照你给出的 A-J 框架后，确认缺少两个独立 bot：
+
+- B：Range 型逻辑。
+- J：迭代调参型逻辑。
+
+因此新增：
+
+| Bot | 路径 | 逻辑 |
+|---|---|---|
+| `logic_range` | `docs/official-fullhouse-engine/bots/logic_range/bot.py` | 根据 preflop 行动、位置、下注尺度、street、`match_action_log` 推断对手 range 强弱，再调整 call/value/bluff |
+| `logic_tuning` | `docs/official-fullhouse-engine/bots/logic_tuning/bot.py` | 把前面实验暴露的亏损点固化为阈值：收紧多人/湿牌/river 大注，保留低频 bluff 和 value/protection |
+
+Validator：
+
+```text
+logic_range    PASS
+logic_tuning   PASS
+```
+
+小规模 heads-up match，400 hands，seeds 1301、1302、1303：
+
+| Bot | Opponent | Chip deltas | 平均 |
+|---|---|---:|---:|
+| `logic_range` | `template` | `300, 750, 150` | `400.0` |
+| `logic_range` | `shark` | `9900, 150, -500` | `3183.3` |
+| `logic_range` | `mybot` | `-1940, -2760, -2730` | `-2476.7` |
+| `logic_tuning` | `template` | `600, 1150, 600` | `783.3` |
+| `logic_tuning` | `shark` | `10000, -50, -690` | `3086.7` |
+| `logic_tuning` | `mybot` | `-2004, -1666, -4929` | `-2866.3` |
+
+阶段 4 的信号：
+
+1. `logic_range` 和 `logic_tuning` 都能稳定通过 validator 和 match。
+2. 两者对 `template` 小赢，对 `shark` 三 seed 平均为正，但对当前综合 `mybot` 落后。
+3. 这说明 B/J 更适合作为主 bot 的模块，而不是直接替换 `mybot`。
+4. 下一版主 bot 应该吸收 `logic_range` 的 range pressure 和 `logic_tuning` 的调参阈值，而不是把它们单独作为提交策略。
+
 ## 单项逻辑评价
 
 `mybot` / RangeFinder：
@@ -281,6 +341,9 @@ logic_random     avg=-10000.0 n=24 [-10000, -10000, -10000, -10000, -10000, -100
 `logic_risk`：
 收益上限低，但多人桌表现相对耐活。它适合给主 bot 加上 stack-off 限制、turn/river 大注防守阈值、弱成牌控池逻辑。比赛里稳定不报错、不轻易送栈很重要。
 
+`logic_range`：
+补齐 B 类 Range 型逻辑。它不猜对手具体两张牌，而是根据 raise 次数、下注压力、激进者位置、turn/river 大注、以及历史 aggression 估计对手 range 强度。range 越强，跟注所需 margin 越高，thin value 和 bluff 越少。
+
 `logic_value`：
 对 `mybot` 的 heads-up 小样本里表现最好，说明 value/protection 模块有实际价值。它的问题是过于诚实，独立运行时容易被会弃牌或会反击的策略压制。应该把它并入强牌下注和湿牌面保护下注。
 
@@ -289,6 +352,9 @@ logic_random     avg=-10000.0 n=24 [-10000, -10000, -10000, -10000, -10000, -100
 
 `logic_exploit`：
 潜力大，但当前实现太粗。`match_action_log` 可以帮助识别对手是否激进、是否经常 fold、是否喜欢大注，但样本很小时容易误判。下一版应该让 exploit 只做轻微参数修正，不要一票否决 equity 和 pot odds。
+
+`logic_tuning`：
+补齐 J 类迭代调参型逻辑。它没有在比赛时写文件或在线学习，而是把前面 match 观察到的亏损模式变成静态阈值：多人、湿牌、river、大注时提高 call margin；强牌保留 value/protection；draw 和 dry board bluff 保持低频。这是轻量 regret tuning 的合规实现。
 
 `logic_random`：
 完全随机 no-all-in 合法动作基线。它随机 fold、call、check、raise，raise 金额也随机，但不会选择显式 all-in，也不会选择会把自己推成 all-in 的 call/raise。它不是为了赢，而是为了提供“没有策略时会怎样”的下界。实际测试里它 24 次轮换桌全部输光，说明 No-Limit 德州扑克里动作合法不等于策略合理；即使去掉 all-in，随机 call 和随机大注仍然会迅速产生负 EV。
@@ -324,24 +390,28 @@ logic_random     avg=-10000.0 n=24 [-10000, -10000, -10000, -10000, -10000, -100
 
 1. `mybot` 作为主架构
 2. `logic_pot_odds` 的 equity/pot-odds 决策
-3. `logic_value` 的 value/protection sizing
-4. `logic_texture` 的 board texture 修正
-5. `logic_risk` 的 stack-off 和大注风控
-6. `logic_balanced` 的混合频率
-7. `logic_bluff` 的低频 fold-equity 进攻
-8. `logic_position` 的位置权重
-9. `logic_exploit` 的轻量对手画像
-10. `logic_random` 只作为测试基线，不并入主策略
+3. `logic_range` 的 range pressure 修正
+4. `logic_value` 的 value/protection sizing
+5. `logic_texture` 的 board texture 修正
+6. `logic_risk` 的 stack-off 和大注风控
+7. `logic_tuning` 的静态 regret-tuned 阈值
+8. `logic_balanced` 的混合频率
+9. `logic_bluff` 的低频 fold-equity 进攻
+10. `logic_position` 的位置权重
+11. `logic_exploit` 的轻量对手画像
+12. `logic_random` 只作为测试基线，不并入主策略
 
 ## 对下一版主 bot 的建议
 
 不建议直接把 `mybot` 换成直接同桌测试第一的 `logic_balanced`。更好的路线是保留 `mybot` 的综合架构，然后吸收其他 bot 的强模块：
 
 1. 用 `logic_pot_odds` 强化所有面对下注时的 call/fold 阈值。
-2. 用 `logic_value` 改进 top pair+、two pair+、trips+ 的 value bet 和 protection sizing。
-3. 用 `logic_texture` 降低 wet/monotone/connected board 上的空气 bluff。
-4. 用 `logic_risk` 限制 turn/river marginal hand 面对大注时的 stack-off。
-5. 从 `logic_balanced` 和 `logic_bluff` 引入少量有条件进攻，尤其是 dry board、后位、强 draw、有 blocker 的 spot。
-6. 让 `logic_exploit` 只做小幅度调参，例如对明显 overfold 的对手增加小注 bluff，对明显 aggressive 的对手降低 marginal call。
+2. 用 `logic_range` 根据位置、下注尺度和 street 调整对手 range 强度。
+3. 用 `logic_value` 改进 top pair+、two pair+、trips+ 的 value bet 和 protection sizing。
+4. 用 `logic_texture` 降低 wet/monotone/connected board 上的空气 bluff。
+5. 用 `logic_risk` 限制 turn/river marginal hand 面对大注时的 stack-off。
+6. 用 `logic_tuning` 把持续亏损 spot 变成静态阈值调整。
+7. 从 `logic_balanced` 和 `logic_bluff` 引入少量有条件进攻，尤其是 dry board、后位、强 draw、有 blocker 的 spot。
+8. 让 `logic_exploit` 只做小幅度调参，例如对明显 overfold 的对手增加小注 bluff，对明显 aggressive 的对手降低 marginal call。
 
-一句话结论：`mybot` 是最适合继续开发的底盘；`logic_balanced` 和 `logic_bluff` 暴露了当前主 bot 攻击性不足；`logic_pot_odds`、`logic_value`、`logic_texture`、`logic_risk` 是下一版最应该合并进去的核心模块；`logic_random` 证明了无策略随机动作在这个比赛环境里几乎没有生存能力，即使禁止 all-in 也一样。
+一句话结论：`mybot` 是最适合继续开发的底盘；`logic_balanced` 和 `logic_bluff` 暴露了当前主 bot 攻击性不足；`logic_pot_odds`、`logic_range`、`logic_value`、`logic_texture`、`logic_risk`、`logic_tuning` 是下一版最应该合并进去的核心模块；`logic_random` 证明了无策略随机动作在这个比赛环境里几乎没有生存能力，即使禁止 all-in 也一样。

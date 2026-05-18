@@ -152,7 +152,24 @@ risk_margin = 多人惩罚 + 牌面湿度惩罚 + river 惩罚
 
 它不是单纯看“我有没有对子”，而是把 equity、pot odds、位置、对手数量、牌面结构放在一起。优点是稳定，缺点是当前攻击性偏低，对容易弃牌的实验 bot 利用不足。
 
-## 九个逻辑实验 bot
+## A-J 逻辑实验 bot 与随机基线
+
+### A-J 覆盖关系
+
+| 分类 | 逻辑 | Bot |
+|---|---|---|
+| A | 赔率型逻辑 | `logic_pot_odds` |
+| B | Range 型逻辑 | `logic_range` |
+| C | 位置型逻辑 | `logic_position` |
+| D | 牌面结构型逻辑 | `logic_texture` |
+| E | Fold equity / bluff 型逻辑 | `logic_bluff` |
+| F | Value / protection 型逻辑 | `logic_value` |
+| G | 风险控制型逻辑 | `logic_risk` |
+| H | 均衡/GTO 型逻辑 | `logic_balanced` |
+| I | Exploit 型逻辑 | `logic_exploit` |
+| J | 迭代调参型逻辑 | `logic_tuning` |
+
+`logic_random` 不是 A-J 策略之一，只是无策略反例基线。
 
 ### `logic_pot_odds`
 
@@ -319,6 +336,44 @@ pair 只面对不超过 18% pot 的小注 call
 
 数学弱点：过度保守，放弃了一些正 EV bluff 和 thin value。
 
+### `logic_range`
+
+路径：`docs/official-fullhouse-engine/bots/logic_range/bot.py`
+
+核心是 Range 型逻辑：不猜对手具体两张牌，而是估计对手范围强弱。
+
+Range strength 输入：
+
+```text
+raise_count
+last_aggressor_position
+amount_owed / pot
+street
+match_action_log 中的 aggression ratio
+```
+
+简化规则：
+
+```text
+早位 raise 比后位 raise 更强
+raise 次数越多，range 越强
+turn/river 大注比 flop c-bet 更强
+passive 对手突然 raise，range 强度额外上调
+频繁激进对手下注，range 强度略微下调
+```
+
+行动逻辑：
+
+```text
+range_strength 越高，call margin 越高
+range_strength 越高，thin value 越少
+range_strength 越高，空气 bluff 越少
+```
+
+数学优势：开始把对手行动映射到 range，而不是假设对手随机两张牌。
+
+数学弱点：range 仍是粗略标量，没有完整 combo 计数，也没有真正按 blocker 移除组合。
+
 ### `logic_exploit`
 
 路径：`docs/official-fullhouse-engine/bots/logic_exploit/bot.py`
@@ -384,6 +439,38 @@ dry board 空气牌有低频 bluff
 数学优势：不像纯规则 bot 那样完全透明，有一定 range protection。
 
 数学弱点：它只是 GTO-ish，不是 solver 结果；混合频率没有经过 regret minimization 校准。
+
+### `logic_tuning`
+
+路径：`docs/official-fullhouse-engine/bots/logic_tuning/bot.py`
+
+核心是迭代调参型逻辑，也就是轻量 regret tuning。
+
+它不在比赛时写文件，也不在线学习；所有调参都在代码里静态固化。来源是前面 match 观察到的亏损模式：
+
+```text
+多人底池 one pair 太贵跟注 -> 提高多人 margin
+湿牌面和 river 大注 bluff-catch 亏损 -> 提高 wet/river margin
+preflop 多次 raise 后 marginal hand 亏损 -> 收紧 3-bet pot call
+强牌在湿牌面需要收费 -> 保留 protection sizing
+完全不 bluff 太透明 -> 保留低频 dry-board bluff
+```
+
+核心公式仍然是：
+
+```text
+call if tuned_equity >= required_equity + tuned_margin
+```
+
+其中：
+
+```text
+tuned_margin = base + wetness_tax + multiway_tax + river_tax + pressure_tax
+```
+
+数学优势：不用完整 CFR，也能把“后悔最多”的动作逐步修掉。
+
+数学弱点：阈值来自小样本实验，可能过拟合当前参考 bot 池。
 
 ### `logic_random`
 
@@ -515,9 +602,10 @@ otherwise fold
 | 完全随机 | `logic_random` | uniform random non-all-in legal action |
 | 随机攻击 | `aggressor` | fold equity 的粗暴近似 |
 | 紧凶规则 | `shark` | 起手牌范围 + 位置 + 小注防守 |
-| 单项逻辑 | `logic_position`, `logic_texture`, `logic_bluff`, `logic_value`, `logic_risk`, `logic_exploit` | 分别突出一个扑克数学概念 |
+| 单项逻辑 | `logic_position`, `logic_texture`, `logic_bluff`, `logic_value`, `logic_risk`, `logic_range`, `logic_exploit` | 分别突出一个扑克数学概念 |
 | Equity 核心 | `logic_pot_odds` | Monte Carlo equity + required equity |
 | 混合策略 | `logic_balanced` | 粗略 equity + mixed frequency |
+| 迭代调参 | `logic_tuning` | static regret-tuned thresholds |
 | 综合策略 | `mybot` | equity + pot odds + position + texture + risk + bluff gate |
 
 ## 下一版主 bot 应该吸收的数学逻辑
@@ -526,11 +614,13 @@ otherwise fold
 
 1. 保留 `mybot` 的综合结构和安全 fallback。
 2. 把 `logic_pot_odds` 的 equity/pot-odds 判断作为所有 call/fold 的核心。
-3. 把 `logic_value` 的 value/protection sizing 加入强牌下注。
-4. 把 `logic_texture` 的 wetness 作为下注大小和 bluff 频率修正。
-5. 把 `logic_risk` 的大注防守阈值加入 turn/river。
-6. 从 `logic_bluff` 和 `logic_balanced` 加少量有条件 bluff，不要高频乱 bluff。
-7. 把 `logic_exploit` 改成轻量调参项，只有样本足够时才影响决策。
+3. 把 `logic_range` 的 range pressure 加入 equity margin 和 bluff/value 决策。
+4. 把 `logic_value` 的 value/protection sizing 加入强牌下注。
+5. 把 `logic_texture` 的 wetness 作为下注大小和 bluff 频率修正。
+6. 把 `logic_risk` 的大注防守阈值加入 turn/river。
+7. 把 `logic_tuning` 的静态 regret-tuned 阈值作为默认安全参数。
+8. 从 `logic_bluff` 和 `logic_balanced` 加少量有条件 bluff，不要高频乱 bluff。
+9. 把 `logic_exploit` 改成轻量调参项，只有样本足够时才影响决策。
 
 最终目标不是让 bot 变得最激进，而是让它在每个节点都尽量满足：
 
@@ -541,7 +631,7 @@ action = argmax estimated_EV(action)
 在 2 秒限制内，第一版可行近似是：
 
 ```text
-estimated_EV = equity edge + fold equity + position bonus - texture risk - stack-off risk
+estimated_EV = equity edge + range adjustment + fold equity + position bonus - texture risk - stack-off risk
 ```
 
 这就是当前项目里所有 bot 共同指向的数学方向。
