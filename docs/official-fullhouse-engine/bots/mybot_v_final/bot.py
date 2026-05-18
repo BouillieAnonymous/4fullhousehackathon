@@ -183,7 +183,19 @@ def _postflop(state):
         if equity >= adjusted_required + 0.035:
             return {"action": "call"}
 
-        if street in ("flop", "turn") and draw_score >= 2 and equity >= required - 0.025 and pressure <= 0.42:
+        if street in ("flop", "turn") and draw_score >= 2 and equity >= required - 0.010 and pressure <= 0.32:
+            if opponents <= 2 or (street == "flop" and position > 0.55):
+                return {"action": "call"}
+            return {"action": "fold"}
+
+        if street == "turn" and draw_score >= 2 and (pressure >= 0.28 or opponents >= 3):
+            if made_rank < 2 and equity < adjusted_required + 0.08:
+                return {"action": "fold"}
+
+        if street == "river" and draw_score > 0 and made_rank < 2 and pressure > 0:
+            return {"action": "fold"}
+
+        if street == "flop" and draw_score >= 3 and equity >= required and pressure <= 0.26 and opponents <= 2:
             return {"action": "call"}
 
         if street == "river" and made_rank >= 2 and pressure <= 0.23:

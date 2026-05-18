@@ -9,14 +9,15 @@
 最新 Swiss 海选模拟显示，单看 battle royale 最高收益并不够。按更接近海选的 Swiss-system 赛制测试后，当前推荐：
 
 - 提交候选：`mybot_v_final`
-- 来源：`mybot_stable_v4` 的干净复制版，独立 `BOT_NAME = "RangeFinderFinal"`
+- 来源：先由 `mybot_stable_v4` 收敛而来，随后在 strong-table endurance study 中吸收 `drawdiscipline_v1` 的高压听牌跟注纪律
 - 暂不推荐直接提交：`mybot_v5_candidate`
-- 下一步建议：只围绕 9-max 长 Swiss 强桌耐压做窄幅调参
+- 下一步建议：加入 hand-history 日志，定位剩余 `-10000` tail risk 的具体街道和动作
 
 Swiss 测试记录见：
 
 - `docs/mybot-swiss-qualifier-simulation.md`
 - `docs/mybot-v-final-swiss-research.md`
+- `docs/mybot-final-strong-table-endurance.md`
 
 ## 项目结构
 
@@ -86,6 +87,7 @@ $env:PYTHONUTF8 = "1"
 - `docs/mybot-research-final-summary.md`: 3 轮连续研究总结。
 - `docs/mybot-swiss-qualifier-simulation.md`: Swiss 海选模拟结果。
 - `docs/mybot-v-final-swiss-research.md`: final A/B/C 和最终 `mybot_v_final` 的 Swiss 专项研究。
+- `docs/mybot-final-strong-table-endurance.md`: `mybot_v_final` 的强桌耐压窄研究，最终把 final 更新为 draw-discipline 版本。
 
 ## 合规约束
 

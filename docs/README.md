@@ -17,6 +17,7 @@
 - `mybot-research-final-summary.md`: 三轮连续实验总总结，记录 commit、push、最佳路线和下一步合并建议。
 - `mybot-swiss-qualifier-simulation.md`: 新增 Swiss-style qualifier simulation 报告，按更接近海选的累计 chip delta 赛制比较各 bot。
 - `mybot-v-final-swiss-research.md`: 围绕 Swiss qualifier 创建 final A/B/C，最终确认 `mybot_v_final` 采用 `mybot_stable_v4` 的干净复制版。
+- `mybot-final-strong-table-endurance.md`: 围绕 `mybot_v_final` 的强桌耐压研究，最终采用 `drawdiscipline_v1` 逻辑更新 final。
 - `official-fullhouse-engine/`: 从官方 GitHub 仓库复制的比赛本地环境，包含引擎、沙盒、参考 bot、demo 和测试。
 - `official-fullhouse-engine-human/`: 官方环境的实验副本，新增 `human_demo.py`。
 
@@ -29,4 +30,4 @@
 .\docs\official-fullhouse-engine\.venv310\Scripts\python.exe scripts\run_swiss_qualifier.py --table-size 9 --rounds 6 --hands 400 --seed 2201
 ```
 
-第一轮 Swiss 测试共跑了 60 场 match、约 24,000 hands。后续 final Swiss 专项又跑了 260 场 match、约 104,000 hands。最新结论是：`mybot_v5_candidate` 不应直接作为默认提交候选；`mybot_v_final` 已创建，采用 `mybot_stable_v4` 的干净复制版作为当前 Swiss qualifier 提交候选。
+第一轮 Swiss 测试共跑了 60 场 match、约 24,000 hands。后续 final Swiss 专项又跑了 260 场 match、约 104,000 hands。强桌耐压窄研究继续跑了 600 场 match、约 240,000 hands。最新结论是：`mybot_v5_candidate` 不应直接作为默认提交候选；`mybot_v_final` 已更新为 draw-discipline 版本，作为当前 Swiss qualifier 提交候选。
