@@ -6,16 +6,17 @@
 
 ## 当前结论
 
-最新 Swiss 海选模拟显示，单看 battle royale 最高收益并不够。按更接近海选的 Swiss-system 赛制测试后，当前更推荐：
+最新 Swiss 海选模拟显示，单看 battle royale 最高收益并不够。按更接近海选的 Swiss-system 赛制测试后，当前推荐：
 
-- 提交候选底盘：`mybot_stable_v4`
-- 可合并模块：`mybot_v5_low_variance` 的部分风控 gate
+- 提交候选：`mybot_v_final`
+- 来源：`mybot_stable_v4` 的干净复制版，独立 `BOT_NAME = "RangeFinderFinal"`
 - 暂不推荐直接提交：`mybot_v5_candidate`
-- 下一步建议：创建 `mybot_v_final`，以 `mybot_stable_v4` 为基础，少量合并低方差风控和 value/protection 逻辑
+- 下一步建议：只围绕 9-max 长 Swiss 强桌耐压做窄幅调参
 
 Swiss 测试记录见：
 
 - `docs/mybot-swiss-qualifier-simulation.md`
+- `docs/mybot-v-final-swiss-research.md`
 
 ## 项目结构
 
@@ -84,6 +85,7 @@ $env:PYTHONUTF8 = "1"
 - `docs/mybot-round-3-v5-report.md`: v5 研究轮。
 - `docs/mybot-research-final-summary.md`: 3 轮连续研究总结。
 - `docs/mybot-swiss-qualifier-simulation.md`: Swiss 海选模拟结果。
+- `docs/mybot-v-final-swiss-research.md`: final A/B/C 和最终 `mybot_v_final` 的 Swiss 专项研究。
 
 ## 合规约束
 
