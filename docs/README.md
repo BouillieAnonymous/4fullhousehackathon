@@ -3,6 +3,7 @@
 这个目录存放 Fullhouse Hackathon 的调研材料、研究总档案、官方环境副本和测试结果。
 
 - `fullhouse-research-archive.md`: 按历史顺序编号合并的完整研究总档案，推荐优先阅读。
+- `research-dashboard.md`: 本地 Streamlit dashboard 的安装、启动和页面说明。
 - `research-source-docs/`: 总档案对应的原始研究文档，全部按原文件保留。
 - `official-fullhouse-engine/`: 从官方 GitHub 仓库复制的比赛本地环境，包含引擎、沙盒、参考 bot、demo 和测试。
 - `official-fullhouse-engine-human/`: 官方环境的实验副本，新增 `human_demo.py`。

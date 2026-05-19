@@ -27,7 +27,9 @@ Swiss 测试记录见：
 - `docs/official-fullhouse-engine/bots/mybot_*`: 后续实验版本。
 - `docs/official-fullhouse-engine/bots/logic_*`: 按 A-J 数学逻辑拆分实现的测试 bot。
 - `scripts/run_swiss_qualifier.py`: Swiss-style 海选模拟器。
+- `tools/research_dashboard.py`: 本地 Streamlit 研究 dashboard，用来可视化版本谱系、Swiss 排名变化、累计 delta 和 collapse。
 - `docs/fullhouse-research-archive.md`: 按历史顺序合并的研究总档案。
+- `docs/research-dashboard.md`: dashboard 安装、启动和页面说明。
 - `docs/research-source-docs/`: 总档案对应的原始研究文档，按原文件保留。
 - `docs/`: 文档入口、官方环境副本、测试结果和研究材料。
 
@@ -73,6 +75,24 @@ $env:PYTHONUTF8 = "1"
 ```
 
 脚本会按累计 chip delta 排序，把分数接近的 bot 分到同桌，调用官方 `sandbox/match.py`，并输出 cumulative delta、median、positive rate、bust count、worst-3 average 等指标。
+
+## 研究 Dashboard
+
+安装依赖：
+
+```powershell
+.\docs\official-fullhouse-engine\.venv310\Scripts\python.exe -m pip install streamlit plotly pandas networkx pyvis
+```
+
+启动：
+
+```powershell
+.\docs\official-fullhouse-engine\.venv310\Scripts\python.exe -m streamlit run tools\research_dashboard.py
+```
+
+说明文档见：
+
+- `docs/research-dashboard.md`
 
 ## 主要研究文档
 
