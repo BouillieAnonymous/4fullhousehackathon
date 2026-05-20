@@ -4,14 +4,18 @@ This document describes the local Streamlit dashboard added at:
 
 `tools/research_dashboard.py`
 
-The dashboard is a read-only visualization tool for the Fullhouse poker bot research. It does not edit bot strategy files, does not run new matches, does not use the network, and does not call any external service.
+The dashboard is a read-only visualization tool for the Fullhouse poker bot research. It does not edit bot strategy files, does not run new matches, and does not call any external service.
 
-A static offline knowledge graph and route table are also available at:
+Tab 2 now embeds a local React Flow knowledge graph. React, ReactDOM, and React Flow browser bundles are vendored under `docs/research-flow-dashboard/vendor/`, so the committed static page can run without a dev server.
+
+A React Flow offline knowledge graph, SVG fallback, and route table are also available at:
 
 ```text
-docs/bot-lineage.html
-docs/bot-lineage.svg
+docs/bot-lineage.html            # React Flow wrapper
+docs/research-flow-dashboard/    # vendored React Flow app
+docs/bot-lineage.svg             # static SVG fallback
 docs/bot-technology-map.md
+docs/research-flow-dashboard/index.html
 ```
 
 ## Installation
@@ -81,8 +85,7 @@ The table can be exported as CSV.
 
 ### 2. Technology Route Map
 
-Displays the Fullhouse bot research knowledge graph using `networkx` and `pyvis`.
-The PyVis graph uses inline resources so it does not need network access.
+Displays the Fullhouse bot research knowledge graph using React Flow. If the static React Flow bundle is missing, the tab falls back to the older PyVis/Plotly graph.
 
 The graph includes:
 
@@ -197,11 +200,12 @@ Each stage records the research question, evidence, and decision.
 
 ## Static Graph Generation
 
-The static graph files are generated from shared metadata in:
+The static graph files and React Flow data are generated from shared metadata in:
 
 ```text
 tools/bot_knowledge_graph_data.py
 tools/generate_bot_technology_map.py
+tools/research_flow_app/
 ```
 
 Regenerate the static artifacts without running any match:
@@ -209,6 +213,19 @@ Regenerate the static artifacts without running any match:
 ```powershell
 .\docs\official-fullhouse-engine\.venv310\Scripts\python.exe tools\generate_bot_technology_map.py
 ```
+
+The generator writes:
+
+```text
+docs/bot-lineage.html
+docs/bot-lineage.svg
+docs/bot-technology-map.md
+docs/bot-knowledge-graph.json
+docs/research-flow-dashboard/index.html
+tools/research_flow_app/src/graphData.json
+```
+
+Optional Vite source is kept in `tools/research_flow_app/`. If `npm` is available, it can be used for local React Flow development, but the committed `docs/research-flow-dashboard/index.html` does not require a build step.
 
 ## Sidebar
 

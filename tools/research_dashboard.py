@@ -502,9 +502,58 @@ def lineage_graph(metrics: pd.DataFrame, rank_lookup: dict[str, dict[str, int]] 
     return graph
 
 
+def build_react_flow_embed() -> str | None:
+    base = ROOT / "docs" / "research-flow-dashboard"
+    files = {
+        "react": base / "vendor" / "react.production.min.js",
+        "react_dom": base / "vendor" / "react-dom.production.min.js",
+        "xyflow": base / "vendor" / "xyflow-react.umd.js",
+        "xyflow_css": base / "vendor" / "xyflow-react.css",
+        "graph_data": base / "graph-data.js",
+        "app": base / "app.js",
+        "styles": base / "styles.css",
+    }
+    if not all(path.exists() for path in files.values()):
+        return None
+    try:
+        chunks = {key: path.read_text(encoding="utf-8") for key, path in files.items()}
+    except Exception:
+        return None
+    return f"""
+<style>{chunks['xyflow_css']}</style>
+<style>{chunks['styles']}</style>
+<div id="root"></div>
+<script>{chunks['react']}</script>
+<script>
+window.jsxRuntime = {{
+  Fragment: React.Fragment,
+  jsx: function(type, props, key) {{
+    if (key !== undefined && props && props.key === undefined) props = Object.assign({{}}, props, {{ key: key }});
+    return React.createElement(type, props);
+  }},
+  jsxs: function(type, props, key) {{
+    if (key !== undefined && props && props.key === undefined) props = Object.assign({{}}, props, {{ key: key }});
+    return React.createElement(type, props);
+  }}
+}};
+</script>
+<script>{chunks['react_dom']}</script>
+<script>{chunks['xyflow']}</script>
+<script>{chunks['graph_data']}</script>
+<script>{chunks['app']}</script>
+"""
+
+
 def draw_technology_route_map(match_df: pd.DataFrame, run_df: pd.DataFrame) -> None:
     st.subheader("Technology Route Map")
     st.caption("A knowledge graph of bot inheritance, technical modules, experiment status, evaluation stages, and objective Swiss ranking badges.")
+    react_flow_html = build_react_flow_embed()
+    if react_flow_html:
+        components.html(react_flow_html, height=860, scrolling=False)
+        st.markdown("Standalone React Flow page: `docs/research-flow-dashboard/index.html`")
+        return
+
+    st.warning("React Flow static bundle was not found; falling back to the PyVis/Plotly graph.")
     metrics = summarize_metrics(match_df, run_df)
     rank_lookup = format_rank_lookup(match_df, run_df)
     graph = lineage_graph(metrics, rank_lookup)

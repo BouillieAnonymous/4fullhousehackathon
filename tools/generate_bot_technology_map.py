@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import csv
 import html
+import shutil
 from collections import defaultdict
 from pathlib import Path
 
@@ -22,6 +23,10 @@ SUMMARY_CSV = ROOT / "docs" / "swiss-objective-benchmark" / "objective-swiss-ben
 OUT_HTML = ROOT / "docs" / "bot-lineage.html"
 OUT_SVG = ROOT / "docs" / "bot-lineage.svg"
 OUT_MD = ROOT / "docs" / "bot-technology-map.md"
+OUT_JSON = ROOT / "docs" / "bot-knowledge-graph.json"
+OUT_REACT_JSON = ROOT / "tools" / "research_flow_app" / "src" / "graphData.json"
+REACT_APP = ROOT / "tools" / "research_flow_app"
+OUT_REACT_STATIC = ROOT / "docs" / "research-flow-dashboard"
 
 
 def load_ranks() -> dict[str, dict[str, int]]:
@@ -178,6 +183,25 @@ def build_html(svg: str) -> str:
 """
 
 
+def build_react_flow_wrapper_html() -> str:
+    return """<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fullhouse React Flow Knowledge Graph</title>
+  <style>
+    html, body { margin: 0; width: 100%; height: 100%; background: #f7f9fb; }
+    iframe { width: 100%; height: 100%; border: 0; display: block; }
+  </style>
+</head>
+<body>
+  <iframe src="./research-flow-dashboard/index.html" title="Fullhouse React Flow Knowledge Graph"></iframe>
+</body>
+</html>
+"""
+
+
 def build_markdown() -> str:
     ranks = load_ranks()
     lines = [
@@ -221,14 +245,158 @@ def build_markdown() -> str:
     return "\n".join(lines) + "\n"
 
 
+def build_react_flow_json() -> str:
+    import json
+
+    ranks = load_ranks()
+    positions, _, _ = phase_layout()
+    phase_titles = {phase["id"]: phase["title"] for phase in PHASES}
+    phase_counts = {phase["id"]: 0 for phase in PHASES}
+    for item in NODES:
+        phase_counts[item["phase"]] = phase_counts.get(item["phase"], 0) + 1
+
+    phase_nodes = []
+    col_width = 360
+    for index, phase in enumerate(PHASES):
+        height = max(220, phase_counts.get(phase["id"], 0) * 92 + 112)
+        phase_nodes.append(
+            {
+                "id": f"phase::{phase['id']}",
+                "type": "phase",
+                "position": {"x": 28 + index * col_width, "y": 18},
+                "data": {"label": phase["title"]},
+                "style": {"width": col_width - 18, "height": height},
+                "selectable": False,
+                "draggable": False,
+            }
+        )
+
+    flow_nodes = []
+    for item in NODES:
+        x, y = positions[item["id"]]
+        rank = ranks.get(item["id"], {})
+        badges = []
+        if rank.get("combined"):
+            badges.append(f"combined #{rank['combined']}")
+        if rank.get("6max"):
+            badges.append(f"6max #{rank['6max']}")
+        if rank.get("9max"):
+            badges.append(f"9max #{rank['9max']}")
+        flow_nodes.append(
+            {
+                "id": item["id"],
+                "type": "routeNode",
+                "position": {"x": x, "y": y},
+                "data": {
+                    **item,
+                    "phaseTitle": phase_titles.get(item["phase"], item["phase"]),
+                    "statusLabel": STATUS_LABELS.get(item["status"], item["status"]),
+                    "color": STATUS_COLORS.get(item["status"], "#7f7f7f"),
+                    "parents": parents_of(item["id"]),
+                    "children": children_of(item["id"]),
+                    "rankBadges": badges,
+                },
+            }
+        )
+
+    flow_edges = [
+        {
+            "id": f"{src}->{dst}:{index}",
+            "source": src,
+            "target": dst,
+            "label": label,
+            "type": "smoothstep",
+        }
+        for index, (src, dst, label) in enumerate(EDGES)
+    ]
+
+    payload = {
+        "generatedFrom": "tools/generate_bot_technology_map.py",
+        "summaryCsv": str(SUMMARY_CSV.relative_to(ROOT)),
+        "phases": PHASES,
+        "statusColors": STATUS_COLORS,
+        "statusLabels": STATUS_LABELS,
+        "nodes": flow_nodes,
+        "phaseNodes": phase_nodes,
+        "edges": flow_edges,
+    }
+    return json.dumps(payload, ensure_ascii=False, indent=2)
+
+
+def write_react_flow_static(graph_json: str) -> None:
+    OUT_REACT_STATIC.mkdir(parents=True, exist_ok=True)
+    vendor_src = REACT_APP / "vendor"
+    vendor_dst = OUT_REACT_STATIC / "vendor"
+    vendor_dst.mkdir(parents=True, exist_ok=True)
+    for name in [
+        "react.production.min.js",
+        "react-dom.production.min.js",
+        "xyflow-react.umd.js",
+        "xyflow-react.css",
+    ]:
+        src = vendor_src / name
+        if src.exists():
+            shutil.copy2(src, vendor_dst / name)
+
+    app_js = (REACT_APP / "standalone" / "app.js").read_text(encoding="utf-8")
+    styles = (REACT_APP / "standalone" / "styles.css").read_text(encoding="utf-8")
+    (OUT_REACT_STATIC / "app.js").write_text(app_js, encoding="utf-8")
+    (OUT_REACT_STATIC / "styles.css").write_text(styles, encoding="utf-8")
+    (OUT_REACT_STATIC / "graph-data.js").write_text(
+        "window.FullhouseGraphData = " + graph_json + ";\n",
+        encoding="utf-8",
+    )
+    index = """<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fullhouse React Flow Research Dashboard</title>
+  <link rel="stylesheet" href="./vendor/xyflow-react.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="root"></div>
+  <script src="./vendor/react.production.min.js"></script>
+  <script>
+    window.jsxRuntime = {
+      Fragment: React.Fragment,
+      jsx: function(type, props, key) {
+        if (key !== undefined && props && props.key === undefined) props = Object.assign({}, props, { key: key });
+        return React.createElement(type, props);
+      },
+      jsxs: function(type, props, key) {
+        if (key !== undefined && props && props.key === undefined) props = Object.assign({}, props, { key: key });
+        return React.createElement(type, props);
+      }
+    };
+  </script>
+  <script src="./vendor/react-dom.production.min.js"></script>
+  <script src="./vendor/xyflow-react.umd.js"></script>
+  <script src="./graph-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
+"""
+    (OUT_REACT_STATIC / "index.html").write_text(index, encoding="utf-8")
+
+
 def main() -> None:
     svg = build_svg()
     OUT_SVG.write_text(svg, encoding="utf-8")
-    OUT_HTML.write_text(build_html(svg), encoding="utf-8")
     OUT_MD.write_text(build_markdown(), encoding="utf-8")
+    graph_json = build_react_flow_json()
+    OUT_JSON.write_text(graph_json, encoding="utf-8")
+    OUT_REACT_JSON.parent.mkdir(parents=True, exist_ok=True)
+    OUT_REACT_JSON.write_text(graph_json, encoding="utf-8")
+    write_react_flow_static(graph_json)
+    OUT_HTML.write_text(build_react_flow_wrapper_html(), encoding="utf-8")
     print(f"Wrote {OUT_HTML}")
     print(f"Wrote {OUT_SVG}")
     print(f"Wrote {OUT_MD}")
+    print(f"Wrote {OUT_JSON}")
+    print(f"Wrote {OUT_REACT_JSON}")
+    print(f"Wrote {OUT_REACT_STATIC / 'index.html'}")
 
 
 if __name__ == "__main__":

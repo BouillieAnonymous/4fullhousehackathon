@@ -6,6 +6,7 @@
 - `bot-lineage.html`: 离线 Fullhouse bot research knowledge graph。
 - `bot-lineage.svg`: 同一张 knowledge graph 的 SVG 版本。
 - `bot-technology-map.md`: 按 bot / phase / route / status / 保留或淘汰原因整理的技术路线表。
+- `research-flow-dashboard/`: React Flow 版本的离线交互式 knowledge graph。
 
 ## Objective Swiss Benchmark
 
