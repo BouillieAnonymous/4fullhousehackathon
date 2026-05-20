@@ -2,6 +2,7 @@
 
 ## Research visualization
 
+- `fullhouse-bot-math-zero-base-guide.zh.md`: 0 基础中文学习文档，解释项目数学逻辑和不同 bot 的数学逻辑。
 - `research-dashboard.md`: Streamlit dashboard 使用说明。
 - `bot-lineage.html`: 离线 Fullhouse bot research knowledge graph。
 - `bot-lineage.svg`: 同一张 knowledge graph 的 SVG 版本。
