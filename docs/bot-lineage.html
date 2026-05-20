@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fullhouse Bot Lineage</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --final: #2ca02c;
+      --kept: #1f77b4;
+      --useful: #f2c94c;
+      --failed: #d62728;
+      --ref: #7f7f7f;
+      --ink: #1f2933;
+      --muted: #617080;
+      --line: #c9d2dc;
+      --bg: #f7f9fb;
+    }
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      letter-spacing: 0;
+    }
+    p {
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin: 18px 0 24px;
+      font-size: 14px;
+    }
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .panel {
+      background: white;
+      border: 1px solid #dce3ea;
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    svg {
+      width: 100%;
+      min-height: 760px;
+      overflow: visible;
+    }
+    .node rect {
+      rx: 8;
+      ry: 8;
+      stroke: rgba(15, 23, 42, 0.24);
+      stroke-width: 1;
+      filter: drop-shadow(0 1px 1px rgba(15, 23, 42, 0.08));
+    }
+    .node text {
+      font-size: 13px;
+      fill: #101828;
+    }
+    .node .sub {
+      font-size: 11px;
+      fill: #475467;
+    }
+    .edge {
+      stroke: var(--line);
+      stroke-width: 2;
+      fill: none;
+      marker-end: url(#arrow);
+    }
+    .cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      border: 1px solid #dce3ea;
+      border-radius: 8px;
+      background: #fff;
+      padding: 14px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+    .card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    code {
+      color: #111827;
+      background: #eef2f7;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Fullhouse Poker Bot Technical Lineage</h1>
+  <p>
+    Static offline route map for the Fullhouse bot research. The Streamlit dashboard
+    at <code>tools/research_dashboard.py</code> provides the interactive version with
+    Swiss rank movement, cumulative delta, collapse analysis, and 6-max / 9-max / combined comparison.
+  </p>
+
+  <div class="legend">
+    <span><i class="dot" style="background: var(--final)"></i> Current final</span>
+    <span><i class="dot" style="background: var(--kept)"></i> Kept branch</span>
+    <span><i class="dot" style="background: var(--useful)"></i> Useful but not submitted</span>
+    <span><i class="dot" style="background: var(--failed)"></i> Frozen / failed branch</span>
+    <span><i class="dot" style="background: var(--ref)"></i> Reference or control bot</span>
+  </div>
+
+  <section class="panel" aria-label="Lineage chart">
+    <svg viewBox="0 0 1240 760" role="img" aria-labelledby="lineage-title lineage-desc">
+      <title id="lineage-title">Fullhouse bot lineage graph</title>
+      <desc id="lineage-desc">Directed graph showing inheritance and research branches for Fullhouse poker bots.</desc>
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#c9d2dc"></path>
+        </marker>
+      </defs>
+
+      <path class="edge" d="M 155 90 C 220 90 220 90 285 90"></path>
+      <path class="edge" d="M 155 90 C 220 90 220 170 285 170"></path>
+      <path class="edge" d="M 155 90 C 220 90 220 250 285 250"></path>
+      <path class="edge" d="M 155 90 C 220 90 220 330 285 330"></path>
+      <path class="edge" d="M 155 90 C 220 90 220 410 285 410"></path>
+      <path class="edge" d="M 445 90 C 500 90 500 130 555 130"></path>
+      <path class="edge" d="M 445 170 C 500 170 500 130 555 130"></path>
+      <path class="edge" d="M 445 250 C 500 250 500 285 555 285"></path>
+      <path class="edge" d="M 445 330 C 500 330 500 285 555 285"></path>
+      <path class="edge" d="M 715 130 C 765 130 765 130 815 130"></path>
+      <path class="edge" d="M 715 130 C 765 130 765 210 815 210"></path>
+      <path class="edge" d="M 715 130 C 765 130 765 290 815 290"></path>
+      <path class="edge" d="M 975 130 C 1015 130 1015 170 1055 170"></path>
+      <path class="edge" d="M 975 130 C 1015 130 1015 250 1055 250"></path>
+      <path class="edge" d="M 975 130 C 1015 130 1015 330 1055 330"></path>
+      <path class="edge" d="M 1215 330 C 1235 330 1235 250 1055 250"></path>
+
+      <g class="node">
+        <rect x="25" y="62" width="130" height="56" fill="#7f7f7f"></rect>
+        <text x="90" y="85" text-anchor="middle">mybot</text>
+        <text class="sub" x="90" y="104" text-anchor="middle">baseline</text>
+      </g>
+
+      <g class="node"><rect x="285" y="62" width="160" height="56" fill="#1f77b4"></rect><text x="365" y="85" text-anchor="middle">mybot_value_v2</text><text class="sub" x="365" y="104" text-anchor="middle">value/protection</text></g>
+      <g class="node"><rect x="285" y="142" width="160" height="56" fill="#1f77b4"></rect><text x="365" y="165" text-anchor="middle">mybot_risk_v2</text><text class="sub" x="365" y="184" text-anchor="middle">risk control</text></g>
+      <g class="node"><rect x="285" y="222" width="160" height="56" fill="#f2c94c"></rect><text x="365" y="245" text-anchor="middle">mybot_balanced_v2</text><text class="sub" x="365" y="264" text-anchor="middle">low-frequency action</text></g>
+      <g class="node"><rect x="285" y="302" width="160" height="56" fill="#f2c94c"></rect><text x="365" y="325" text-anchor="middle">mybot_exploit_v2</text><text class="sub" x="365" y="344" text-anchor="middle">opponent profile</text></g>
+      <g class="node"><rect x="285" y="382" width="160" height="56" fill="#d62728"></rect><text x="365" y="405" text-anchor="middle">mybot_range_v2</text><text class="sub" x="365" y="424" text-anchor="middle">too much pressure</text></g>
+
+      <g class="node"><rect x="555" y="102" width="160" height="56" fill="#1f77b4"></rect><text x="635" y="125" text-anchor="middle">value_risk_v3</text><text class="sub" x="635" y="144" text-anchor="middle">latest objective #1</text></g>
+      <g class="node"><rect x="555" y="257" width="160" height="56" fill="#f2c94c"></rect><text x="635" y="280" text-anchor="middle">balanced_exploit_v3</text><text class="sub" x="635" y="299" text-anchor="middle">high EV / variance</text></g>
+
+      <g class="node"><rect x="815" y="102" width="160" height="56" fill="#1f77b4"></rect><text x="895" y="125" text-anchor="middle">mybot_stable_v4</text><text class="sub" x="895" y="144" text-anchor="middle">Swiss stable base</text></g>
+      <g class="node"><rect x="815" y="182" width="160" height="56" fill="#d62728"></rect><text x="895" y="205" text-anchor="middle">v5_candidate</text><text class="sub" x="895" y="224" text-anchor="middle">battle strong, Swiss less stable</text></g>
+      <g class="node"><rect x="815" y="262" width="160" height="56" fill="#f2c94c"></rect><text x="895" y="285" text-anchor="middle">v5_low_variance</text><text class="sub" x="895" y="304" text-anchor="middle">tail control signal</text></g>
+
+      <g class="node"><rect x="1055" y="142" width="160" height="56" fill="#f2c94c"></rect><text x="1135" y="165" text-anchor="middle">pressure_v1</text><text class="sub" x="1135" y="184" text-anchor="middle">turn/river gates</text></g>
+      <g class="node"><rect x="1055" y="222" width="160" height="56" fill="#2ca02c"></rect><text x="1135" y="245" text-anchor="middle">mybot_v_final</text><text class="sub" x="1135" y="264" text-anchor="middle">current final candidate</text></g>
+      <g class="node"><rect x="1055" y="302" width="160" height="56" fill="#1f77b4"></rect><text x="1135" y="325" text-anchor="middle">drawdiscipline_v1</text><text class="sub" x="1135" y="344" text-anchor="middle">endurance winner</text></g>
+
+      <g class="node"><rect x="25" y="545" width="170" height="56" fill="#7f7f7f"></rect><text x="110" y="568" text-anchor="middle">logic_suite</text><text class="sub" x="110" y="587" text-anchor="middle">A-J concept bots</text></g>
+      <g class="node"><rect x="235" y="492" width="180" height="56" fill="#7f7f7f"></rect><text x="325" y="515" text-anchor="middle">pot odds / range</text><text class="sub" x="325" y="534" text-anchor="middle">call/fold, pressure</text></g>
+      <g class="node"><rect x="235" y="565" width="180" height="56" fill="#7f7f7f"></rect><text x="325" y="588" text-anchor="middle">texture / value / risk</text><text class="sub" x="325" y="607" text-anchor="middle">board, protection, tail</text></g>
+      <g class="node"><rect x="235" y="638" width="180" height="56" fill="#7f7f7f"></rect><text x="325" y="661" text-anchor="middle">balanced / exploit</text><text class="sub" x="325" y="680" text-anchor="middle">mixing, opponent errors</text></g>
+
+      <path class="edge" d="M 195 573 C 215 573 215 520 235 520"></path>
+      <path class="edge" d="M 195 573 C 215 573 215 593 235 593"></path>
+      <path class="edge" d="M 195 573 C 215 573 215 666 235 666"></path>
+    </svg>
+  </section>
+
+  <section class="cols">
+    <div class="card">
+      <h3>Current recommendation</h3>
+      <ul>
+        <li><code>mybot_v_final</code> remains the clean final candidate.</li>
+        <li>The larger objective benchmark ranked <code>mybot_value_risk_v3</code> first overall.</li>
+        <li>The next narrow study should compare value-risk controls against final.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Useful modules</h3>
+      <ul>
+        <li>Value/protection: stronger made hands, wet-board protection.</li>
+        <li>Risk gates: fewer expensive marginal calls.</li>
+        <li>Draw discipline: stricter high-pressure non-nut draw calls.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Frozen routes</h3>
+      <ul>
+        <li>Heavy range pressure raised bust risk.</li>
+        <li>Pure battle-royale EV did not transfer cleanly to Swiss.</li>
+        <li>Special anti-balanced logic was too narrow for broad qualifier pools.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+</body>
+</html>

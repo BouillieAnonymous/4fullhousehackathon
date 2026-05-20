@@ -6,6 +6,12 @@ This document describes the local Streamlit dashboard added at:
 
 The dashboard is a read-only visualization tool for the Fullhouse poker bot research. It does not edit bot strategy files, does not run new matches, does not use the network, and does not call any external service.
 
+A static offline lineage map is also available at:
+
+```text
+docs/bot-lineage.html
+```
+
 ## Installation
 
 The current Python 3.10 virtual environment does not include the dashboard dependencies yet. Install them with:
@@ -57,10 +63,12 @@ The loader is tolerant of missing fields. If a JSON file lacks `table_history`, 
 Shows the focus bot summary table:
 
 - `mybot`
+- `mybot_value_risk_v3`
 - `mybot_stable_v4`
 - `mybot_v5_candidate`
 - `mybot_v5_low_variance`
 - `mybot_v_final`
+- `mybot_v_final_c`
 - `mybot_final_drawdiscipline_v1`
 - `mybot_final_pressure_v1`
 - `mybot_final_potcontrol_v1`
@@ -151,7 +159,13 @@ Allows selecting two or more bots and compares:
 - rank movement
 - cumulative delta
 
-### 7. Research Timeline
+### 7. Format Compare
+
+Shows side-by-side 6-max, 9-max, and combined metrics for selected bots. This is the fastest place to compare whether a route is only strong in one table format or robust across both.
+
+Metrics include cumulative chip delta, average per match, median, positive rate, bust count, worst-3, best-3, average final rank, top-10 finish count, and errors.
+
+### 8. Research Timeline
 
 Shows a concise timeline:
 
@@ -164,6 +178,7 @@ Shows a concise timeline:
 7. old `mybot_v_final`
 8. strong-table endurance
 9. updated `mybot_v_final` from draw discipline
+10. objective Swiss benchmark
 
 Each stage records the hypothesis, best bot, failed/frozen bots, and why the decision changed.
 

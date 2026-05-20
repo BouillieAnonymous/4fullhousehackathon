@@ -53,10 +53,12 @@ DEFAULT_DATA_DIRS = [
 ]
 FOCUS_BOTS = [
     "mybot",
+    "mybot_value_risk_v3",
     "mybot_stable_v4",
     "mybot_v5_candidate",
     "mybot_v5_low_variance",
     "mybot_v_final",
+    "mybot_v_final_c",
     "mybot_final_drawdiscipline_v1",
     "mybot_final_pressure_v1",
     "mybot_final_potcontrol_v1",
@@ -65,6 +67,24 @@ FOCUS_BOTS = [
 
 LINEAGE = {
     "mybot": [],
+    "logic_suite": [],
+    "reference_bots": [],
+    "template": ["reference_bots"],
+    "shark": ["reference_bots"],
+    "mathematician": ["reference_bots"],
+    "ref_bot_2": ["reference_bots"],
+    "aggressor": ["reference_bots"],
+    "logic_pot_odds": ["logic_suite"],
+    "logic_range": ["logic_suite"],
+    "logic_position": ["logic_suite"],
+    "logic_texture": ["logic_suite"],
+    "logic_bluff": ["logic_suite"],
+    "logic_value": ["logic_suite"],
+    "logic_risk": ["logic_suite"],
+    "logic_balanced": ["logic_suite"],
+    "logic_exploit": ["logic_suite"],
+    "logic_tuning": ["logic_suite"],
+    "logic_random": ["logic_suite"],
     "mybot_value_v2": ["mybot"],
     "mybot_risk_v2": ["mybot"],
     "mybot_balanced_v2": ["mybot"],
@@ -85,6 +105,24 @@ LINEAGE = {
 
 BOT_NOTES = {
     "mybot": ("Original baseline", "RangeFinder baseline.", "Old/reference", "Superseded by later Swiss candidates."),
+    "logic_suite": ("Mathematical logic suite", "A-J single-logic bots used to isolate poker concepts.", "Old/reference", "Research controls, not submission bots."),
+    "reference_bots": ("Official/reference pool", "Official and simple comparison bots.", "Old/reference", "Used as local benchmark opponents."),
+    "template": ("Official template", "Minimal legal baseline.", "Old/reference", "Usually weak but useful for sanity checks."),
+    "shark": ("Official shark", "Reference bot supplied with the local engine.", "Old/reference", "Used throughout local match testing."),
+    "mathematician": ("Reference bot", "Probability-oriented reference opponent.", "Old/reference", "Benchmark pool member."),
+    "ref_bot_2": ("Reference bot", "Additional copied/reference opponent.", "Old/reference", "Benchmark pool member."),
+    "aggressor": ("Aggressive reference", "High-aggression comparison opponent.", "Old/reference", "Stress-tests risk control."),
+    "logic_pot_odds": ("Logic bot", "Pure pot-odds call/fold route.", "Old/reference", "Isolated concept bot."),
+    "logic_range": ("Logic bot", "Opponent-range pressure route.", "Old/reference", "Isolated concept bot."),
+    "logic_position": ("Logic bot", "Position-first route.", "Old/reference", "Isolated concept bot."),
+    "logic_texture": ("Logic bot", "Board-texture route.", "Old/reference", "Isolated concept bot."),
+    "logic_bluff": ("Logic bot", "Fold-equity/bluff route.", "Old/reference", "Isolated concept bot."),
+    "logic_value": ("Logic bot", "Value/protection route.", "Old/reference", "Isolated concept bot."),
+    "logic_risk": ("Logic bot", "Risk-control route.", "Old/reference", "Isolated concept bot."),
+    "logic_balanced": ("Logic bot", "Low-frequency balanced route.", "Old/reference", "Important anti-balanced opponent."),
+    "logic_exploit": ("Logic bot", "Exploit-profile route.", "Old/reference", "Isolated concept bot."),
+    "logic_tuning": ("Logic bot", "Static regret-tuning route.", "Old/reference", "Isolated concept bot."),
+    "logic_random": ("Random bot", "Random legal actions except no all-in.", "Old/reference", "Lower-bound control."),
     "mybot_value_v2": ("Value/protection branch", "Improve value and protection betting.", "Kept branch", "Strong in mixed tables."),
     "mybot_risk_v2": ("Risk-control branch", "Reduce bust rate and marginal calls.", "Kept branch", "Useful safety evidence."),
     "mybot_balanced_v2": ("Balanced branch", "Low-frequency bluff/semi-bluff.", "Useful but not submitted", "Strong in some battle royale runs."),
@@ -175,6 +213,13 @@ TIMELINE = [
         "best": "mybot_v_final",
         "frozen": "Further blind parameter tuning",
         "decision": "Next step should add hand-history logging, not another broad route.",
+    },
+    {
+        "stage": "10. Objective Swiss benchmark",
+        "hypothesis": "A larger Swiss sample should judge routes by cumulative, median, busts, and format stability.",
+        "best": "mybot_value_risk_v3 overall; mybot_v_final remained a strong final candidate.",
+        "frozen": "High-variance branches that rely on a few big wins.",
+        "decision": "Next narrow route should compare value-risk controls against the current final instead of broad merging.",
     },
 ]
 
@@ -720,6 +765,87 @@ def draw_bot_compare(match_df: pd.DataFrame, run_df: pd.DataFrame, rank_df: pd.D
         st.plotly_chart(px.line(cum_plot, x="round", y="cumulative_after", color="bot", line_group="run_id", hover_data=["seed", "table_index", "match_delta", "opponents"], title="Cumulative delta by run"), use_container_width=True)
 
 
+def draw_format_compare(match_df: pd.DataFrame, run_df: pd.DataFrame) -> None:
+    st.subheader("6-Max / 9-Max / Combined Compare")
+    if match_df.empty:
+        st.info("No match data found.")
+        return
+
+    available = sorted(match_df["bot"].dropna().unique())
+    default = [bot for bot in FOCUS_BOTS if bot in available]
+    bots = st.multiselect("Bots", available, default=default, key="format_compare_bots")
+    if not bots:
+        st.info("Select at least one bot.")
+        return
+
+    sections = []
+    for label, size_filter in [("6-max", [6]), ("9-max", [9]), ("combined", sorted(match_df["table_size"].dropna().unique()))]:
+        sub_match = match_df[(match_df["bot"].isin(bots)) & (match_df["table_size"].isin(size_filter))]
+        sub_run = run_df[(run_df["bot"].isin(bots)) & (run_df["table_size"].isin(size_filter))] if not run_df.empty else pd.DataFrame()
+        metrics = summarize_metrics(sub_match, sub_run)
+        if metrics.empty:
+            continue
+        metrics.insert(0, "format", label)
+        sections.append(metrics)
+
+    if not sections:
+        st.info("No 6-max, 9-max, or combined data for the selected bots.")
+        return
+
+    table = pd.concat(sections, ignore_index=True)
+    table["rank_in_format"] = table.groupby("format")["total_cumulative"].rank(method="min", ascending=False).astype(int)
+    table = table.sort_values(["format", "rank_in_format", "median"], ascending=[True, True, False])
+
+    display = table.copy()
+    display["positive_rate"] = (display["positive_rate"] * 100).round(1).astype(str) + "%"
+    columns = [
+        "format",
+        "rank_in_format",
+        "bot",
+        "total_cumulative",
+        "avg_match",
+        "median",
+        "positive_rate",
+        "bust_count",
+        "worst_3",
+        "best_3",
+        "avg_final_rank",
+        "top10_finish_count",
+        "errors",
+    ]
+    st.dataframe(display[columns], use_container_width=True, hide_index=True)
+    st.download_button(
+        "Export format comparison CSV",
+        table.to_csv(index=False).encode("utf-8"),
+        file_name="fullhouse_dashboard_format_compare.csv",
+        mime="text/csv",
+    )
+
+    fig = px.bar(
+        table,
+        x="bot",
+        y="total_cumulative",
+        color="format",
+        barmode="group",
+        title="Total cumulative by format",
+        hover_data=["median", "positive_rate", "bust_count", "avg_final_rank"],
+    )
+    fig.update_layout(xaxis_tickangle=-35)
+    st.plotly_chart(fig, use_container_width=True)
+
+    scatter = px.scatter(
+        table,
+        x="median",
+        y="total_cumulative",
+        color="format",
+        symbol="bot",
+        hover_name="bot",
+        hover_data=["positive_rate", "bust_count", "worst_3"],
+        title="Cumulative vs median by format",
+    )
+    st.plotly_chart(scatter, use_container_width=True)
+
+
 def draw_timeline() -> None:
     st.subheader("Research Timeline")
     for item in TIMELINE:
@@ -762,6 +888,7 @@ def main() -> None:
             "Cumulative Delta",
             "Collapse Explorer",
             "Bot Compare",
+            "Format Compare",
             "Research Timeline",
         ]
     )
@@ -778,6 +905,8 @@ def main() -> None:
     with tabs[5]:
         draw_bot_compare(match_df, run_df, rank_df)
     with tabs[6]:
+        draw_format_compare(match_df, run_df)
+    with tabs[7]:
         draw_timeline()
 
 
