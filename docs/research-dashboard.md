@@ -6,10 +6,12 @@ This document describes the local Streamlit dashboard added at:
 
 The dashboard is a read-only visualization tool for the Fullhouse poker bot research. It does not edit bot strategy files, does not run new matches, does not use the network, and does not call any external service.
 
-A static offline lineage map is also available at:
+A static offline knowledge graph and route table are also available at:
 
 ```text
 docs/bot-lineage.html
+docs/bot-lineage.svg
+docs/bot-technology-map.md
 ```
 
 ## Installation
@@ -77,10 +79,20 @@ Metrics include total cumulative, average per match, median, positive rate, bust
 
 The table can be exported as CSV.
 
-### 2. Version Lineage
+### 2. Technology Route Map
 
-Displays the manually defined MyBot version lineage graph using `networkx` and `pyvis`.
+Displays the Fullhouse bot research knowledge graph using `networkx` and `pyvis`.
 The PyVis graph uses inline resources so it does not need network access.
+
+The graph includes:
+
+- bot version inheritance;
+- technical route for each bot;
+- experiment status;
+- phase swimlanes;
+- test framework nodes;
+- keep/freeze decisions;
+- objective Swiss ranking badges.
 
 Node colors:
 
@@ -89,8 +101,9 @@ Node colors:
 - yellow: useful but not submitted
 - red: frozen or failed branch
 - gray: old/reference
+- purple: test framework or decision stage
 
-Hover text shows bot name, source version, design purpose, final decision, and best known result from loaded metrics.
+Hover text shows bot name, phase, technical route, added logic, avoided logic, decision, and best known result. Selecting a bot in the right-side panel shows parents, children, related tests/decisions, 6-max rank, combined rank, final decision, and linked report.
 
 If `pyvis` is unavailable, the page falls back to a Plotly network layout.
 
@@ -165,9 +178,9 @@ Shows side-by-side 6-max, 9-max, and combined metrics for selected bots. This is
 
 Metrics include cumulative chip delta, average per match, median, positive rate, bust count, worst-3, best-3, average final rank, top-10 finish count, and errors.
 
-### 8. Research Timeline
+### 8. Research Decision Flow
 
-Shows a concise timeline:
+Shows a concise decision flow explaining why the recommendation changed:
 
 1. original `mybot`
 2. v2 route exploration
@@ -180,7 +193,22 @@ Shows a concise timeline:
 9. updated `mybot_v_final` from draw discipline
 10. objective Swiss benchmark
 
-Each stage records the hypothesis, best bot, failed/frozen bots, and why the decision changed.
+Each stage records the research question, evidence, and decision.
+
+## Static Graph Generation
+
+The static graph files are generated from shared metadata in:
+
+```text
+tools/bot_knowledge_graph_data.py
+tools/generate_bot_technology_map.py
+```
+
+Regenerate the static artifacts without running any match:
+
+```powershell
+.\docs\official-fullhouse-engine\.venv310\Scripts\python.exe tools\generate_bot_technology_map.py
+```
 
 ## Sidebar
 

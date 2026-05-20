@@ -45,6 +45,31 @@ except ModuleNotFoundError:  # pragma: no cover - optional dependency
 
 
 ROOT = Path(__file__).resolve().parents[1]
+try:
+    from bot_knowledge_graph_data import (
+        DECISION_FLOW,
+        EDGES,
+        NODES,
+        PHASES,
+        STATUS_COLORS as GRAPH_STATUS_COLORS,
+        STATUS_LABELS,
+        children_of,
+        node_map,
+        parents_of,
+    )
+except ModuleNotFoundError:  # pragma: no cover - when imported as package
+    from tools.bot_knowledge_graph_data import (
+        DECISION_FLOW,
+        EDGES,
+        NODES,
+        PHASES,
+        STATUS_COLORS as GRAPH_STATUS_COLORS,
+        STATUS_LABELS,
+        children_of,
+        node_map,
+        parents_of,
+    )
+
 DEFAULT_DATA_DIRS = [
     "docs/swiss-objective-benchmark",
     "docs/swiss-final-results",
@@ -63,165 +88,11 @@ FOCUS_BOTS = [
     "mybot_final_pressure_v1",
     "mybot_final_potcontrol_v1",
 ]
-
-
-LINEAGE = {
-    "mybot": [],
-    "logic_suite": [],
-    "reference_bots": [],
-    "template": ["reference_bots"],
-    "shark": ["reference_bots"],
-    "mathematician": ["reference_bots"],
-    "ref_bot_2": ["reference_bots"],
-    "aggressor": ["reference_bots"],
-    "logic_pot_odds": ["logic_suite"],
-    "logic_range": ["logic_suite"],
-    "logic_position": ["logic_suite"],
-    "logic_texture": ["logic_suite"],
-    "logic_bluff": ["logic_suite"],
-    "logic_value": ["logic_suite"],
-    "logic_risk": ["logic_suite"],
-    "logic_balanced": ["logic_suite"],
-    "logic_exploit": ["logic_suite"],
-    "logic_tuning": ["logic_suite"],
-    "logic_random": ["logic_suite"],
-    "mybot_value_v2": ["mybot"],
-    "mybot_risk_v2": ["mybot"],
-    "mybot_balanced_v2": ["mybot"],
-    "mybot_exploit_v2": ["mybot"],
-    "mybot_range_v2": ["mybot"],
-    "mybot_value_risk_v3": ["mybot_value_v2", "mybot_risk_v2"],
-    "mybot_balanced_exploit_v3": ["mybot_balanced_v2", "mybot_exploit_v2"],
-    "mybot_stable_v4": ["mybot_value_risk_v3"],
-    "mybot_v5_candidate": ["mybot_stable_v4"],
-    "mybot_v5_low_variance": ["mybot_stable_v4"],
-    "mybot_v5_anti_balanced": ["mybot_stable_v4"],
-    "mybot_v_final": ["mybot_stable_v4", "mybot_final_drawdiscipline_v1"],
-    "mybot_final_pressure_v1": ["mybot_v_final"],
-    "mybot_final_potcontrol_v1": ["mybot_v_final"],
-    "mybot_final_drawdiscipline_v1": ["mybot_v_final"],
-}
-
-
-BOT_NOTES = {
-    "mybot": ("Original baseline", "RangeFinder baseline.", "Old/reference", "Superseded by later Swiss candidates."),
-    "logic_suite": ("Mathematical logic suite", "A-J single-logic bots used to isolate poker concepts.", "Old/reference", "Research controls, not submission bots."),
-    "reference_bots": ("Official/reference pool", "Official and simple comparison bots.", "Old/reference", "Used as local benchmark opponents."),
-    "template": ("Official template", "Minimal legal baseline.", "Old/reference", "Usually weak but useful for sanity checks."),
-    "shark": ("Official shark", "Reference bot supplied with the local engine.", "Old/reference", "Used throughout local match testing."),
-    "mathematician": ("Reference bot", "Probability-oriented reference opponent.", "Old/reference", "Benchmark pool member."),
-    "ref_bot_2": ("Reference bot", "Additional copied/reference opponent.", "Old/reference", "Benchmark pool member."),
-    "aggressor": ("Aggressive reference", "High-aggression comparison opponent.", "Old/reference", "Stress-tests risk control."),
-    "logic_pot_odds": ("Logic bot", "Pure pot-odds call/fold route.", "Old/reference", "Isolated concept bot."),
-    "logic_range": ("Logic bot", "Opponent-range pressure route.", "Old/reference", "Isolated concept bot."),
-    "logic_position": ("Logic bot", "Position-first route.", "Old/reference", "Isolated concept bot."),
-    "logic_texture": ("Logic bot", "Board-texture route.", "Old/reference", "Isolated concept bot."),
-    "logic_bluff": ("Logic bot", "Fold-equity/bluff route.", "Old/reference", "Isolated concept bot."),
-    "logic_value": ("Logic bot", "Value/protection route.", "Old/reference", "Isolated concept bot."),
-    "logic_risk": ("Logic bot", "Risk-control route.", "Old/reference", "Isolated concept bot."),
-    "logic_balanced": ("Logic bot", "Low-frequency balanced route.", "Old/reference", "Important anti-balanced opponent."),
-    "logic_exploit": ("Logic bot", "Exploit-profile route.", "Old/reference", "Isolated concept bot."),
-    "logic_tuning": ("Logic bot", "Static regret-tuning route.", "Old/reference", "Isolated concept bot."),
-    "logic_random": ("Random bot", "Random legal actions except no all-in.", "Old/reference", "Lower-bound control."),
-    "mybot_value_v2": ("Value/protection branch", "Improve value and protection betting.", "Kept branch", "Strong in mixed tables."),
-    "mybot_risk_v2": ("Risk-control branch", "Reduce bust rate and marginal calls.", "Kept branch", "Useful safety evidence."),
-    "mybot_balanced_v2": ("Balanced branch", "Low-frequency bluff/semi-bluff.", "Useful but not submitted", "Strong in some battle royale runs."),
-    "mybot_exploit_v2": ("Exploit branch", "Light opponent profiling.", "Useful but not submitted", "Good research signal, not final."),
-    "mybot_range_v2": ("Range branch", "Range pressure adjustment.", "Frozen/failed branch", "High bust risk historically."),
-    "mybot_value_risk_v3": ("Stable value-risk merge", "Combine value/protection and risk controls.", "Kept branch", "Strong 6-max Swiss reference."),
-    "mybot_balanced_exploit_v3": ("High-EV branch", "Combine low-frequency aggression with exploit adjustments.", "Useful but not submitted", "Good battle results, higher variance."),
-    "mybot_stable_v4": ("Stable convergence", "Swiss-style stable base.", "Kept branch", "Best pre-final base."),
-    "mybot_v5_candidate": ("Battle candidate", "High battle-royale EV.", "Frozen/failed branch", "Swiss median/positive rate not stable enough."),
-    "mybot_v5_low_variance": ("Low-variance branch", "Tighter weak steals and draw calls.", "Useful but not submitted", "Some tail-risk value, lower score."),
-    "mybot_v5_anti_balanced": ("Anti-balanced branch", "Specialized versus balanced bots.", "Frozen/failed branch", "Too narrow for broad Swiss."),
-    "mybot_final_pressure_v1": ("Pressure endurance", "Tighter turn/river high-pressure call gate.", "Useful but not submitted", "Excellent 9-max stress seed."),
-    "mybot_final_potcontrol_v1": ("Pot-control endurance", "Reduce marginal thin value/protection bets.", "Useful but not submitted", "Improved old final, not best."),
-    "mybot_final_drawdiscipline_v1": ("Draw discipline", "Tighter high-pressure draw calls.", "Kept branch", "Won 10-seed 6-max endurance aggregate."),
-    "mybot_v_final": ("Current final", "Updated from drawdiscipline_v1 after endurance study.", "Current final", "Current Swiss qualifier candidate."),
-}
-
-
-STATUS_COLORS = {
-    "Current final": "#2ca02c",
-    "Kept branch": "#1f77b4",
-    "Useful but not submitted": "#f2c94c",
-    "Frozen/failed branch": "#d62728",
-    "Old/reference": "#7f7f7f",
-}
-
-
-TIMELINE = [
-    {
-        "stage": "1. Original mybot",
-        "hypothesis": "A stable rule/equity bot can beat the official template.",
-        "best": "mybot",
-        "frozen": "template-level simple baselines",
-        "decision": "Use RangeFinder as the baseline for future branches.",
-    },
-    {
-        "stage": "2. v2 route exploration",
-        "hypothesis": "Separate value, range, balanced, risk, and exploit logic to identify useful modules.",
-        "best": "mybot_value_v2, mybot_risk_v2, mybot_balanced_v2, mybot_exploit_v2",
-        "frozen": "mybot_range_v2 as a main route because of bust risk",
-        "decision": "Value/protection and risk gates looked most reliable; balanced/exploit had high-EV signals.",
-    },
-    {
-        "stage": "3. v3 exploration",
-        "hypothesis": "Merge the best v2 modules without broad overfitting.",
-        "best": "mybot_value_risk_v3, mybot_balanced_exploit_v3",
-        "frozen": "heavy range pressure",
-        "decision": "Value-risk was stable; balanced-exploit had upside but more variance.",
-    },
-    {
-        "stage": "4. v4 stable convergence",
-        "hypothesis": "A stable value-risk base is better for Swiss-style ranking.",
-        "best": "mybot_stable_v4",
-        "frozen": "high-variance routes as direct submissions",
-        "decision": "Use stable_v4 as the main Swiss base.",
-    },
-    {
-        "stage": "5. v5 battle candidate",
-        "hypothesis": "A higher-EV version can win large mixed battle royale pools.",
-        "best": "mybot_v5_candidate in battle settings",
-        "frozen": "anti-balanced as a broad bot",
-        "decision": "v5_candidate was promising before Swiss testing.",
-    },
-    {
-        "stage": "6. Swiss re-evaluation",
-        "hypothesis": "Qualifier-style cumulative delta and strong-table promotion change the recommendation.",
-        "best": "mybot_stable_v4",
-        "frozen": "mybot_v5_candidate as default submission",
-        "decision": "Swiss median and positive rate favored stable_v4.",
-    },
-    {
-        "stage": "7. Old mybot_v_final",
-        "hypothesis": "Copy stable_v4 into a clean final candidate.",
-        "best": "old mybot_v_final",
-        "frozen": "final_a/final_b/final_c as broad replacements",
-        "decision": "A/B/C did not beat stable_v4 overall, so old final copied stable_v4.",
-    },
-    {
-        "stage": "8. Strong-table endurance",
-        "hypothesis": "Small gates can reduce collapse after promotion without broad merging.",
-        "best": "mybot_final_drawdiscipline_v1",
-        "frozen": "pressure_v1 as direct final despite strong 9-max stress; potcontrol_v1 as weaker branch",
-        "decision": "Draw discipline improved 10-seed 6-max endurance and replaced old final.",
-    },
-    {
-        "stage": "9. Updated mybot_v_final",
-        "hypothesis": "Use draw-discipline final until hand-history logs identify remaining tails.",
-        "best": "mybot_v_final",
-        "frozen": "Further blind parameter tuning",
-        "decision": "Next step should add hand-history logging, not another broad route.",
-    },
-    {
-        "stage": "10. Objective Swiss benchmark",
-        "hypothesis": "A larger Swiss sample should judge routes by cumulative, median, busts, and format stability.",
-        "best": "mybot_value_risk_v3 overall; mybot_v_final remained a strong final candidate.",
-        "frozen": "High-variance branches that rely on a few big wins.",
-        "decision": "Next narrow route should compare value-risk controls against the current final instead of broad merging.",
-    },
-]
+LINEAGE = {item["id"]: parents_of(item["id"]) for item in NODES}
+NODE_INFO = node_map()
+STATUS_COLORS = {STATUS_LABELS[key]: color for key, color in GRAPH_STATUS_COLORS.items()}
+PHASE_ORDER = {phase["id"]: index for index, phase in enumerate(PHASES)}
+PHASE_TITLES = {phase["id"]: phase["title"] for phase in PHASES}
 
 
 def resolve_path(path_text: str) -> Path:
@@ -561,84 +432,203 @@ def draw_overview(match_df: pd.DataFrame, run_df: pd.DataFrame) -> None:
     st.plotly_chart(fig, use_container_width=True)
 
 
-def lineage_graph(metrics: pd.DataFrame) -> nx.DiGraph:
+def format_rank_lookup(match_df: pd.DataFrame, run_df: pd.DataFrame) -> dict[str, dict[str, int]]:
+    ranks: dict[str, dict[str, int]] = {}
+    formats = {
+        "6max": [6],
+        "9max": [9],
+        "combined": sorted(match_df["table_size"].dropna().unique().tolist()) if not match_df.empty else [],
+    }
+    for label, sizes in formats.items():
+        if not sizes:
+            continue
+        sub_match = match_df[match_df["table_size"].isin(sizes)]
+        sub_run = run_df[run_df["table_size"].isin(sizes)] if not run_df.empty else pd.DataFrame()
+        metrics = summarize_metrics(sub_match, sub_run)
+        if metrics.empty:
+            continue
+        metrics = metrics.sort_values(["total_cumulative", "median"], ascending=[False, False]).reset_index(drop=True)
+        for index, row in metrics.iterrows():
+            ranks.setdefault(str(row["bot"]), {})[label] = int(index + 1)
+    return ranks
+
+
+def lineage_graph(metrics: pd.DataFrame, rank_lookup: dict[str, dict[str, int]] | None = None) -> nx.DiGraph:
     graph = nx.DiGraph()
     metric_map = metrics.set_index("bot").to_dict("index") if not metrics.empty else {}
-    for bot, parents in LINEAGE.items():
-        source, purpose, decision, default_result = BOT_NOTES.get(bot, ("Unknown", "", "Old/reference", ""))
+    rank_lookup = rank_lookup or {}
+    for item in NODES:
+        bot = item["id"]
         metric = metric_map.get(bot, {})
-        best_result = default_result
+        best_result = item.get("best_known", "")
         if metric:
             best_result = (
                 f"total={metric.get('total_cumulative', 0):.0f}, "
                 f"median={metric.get('median', 0):.1f}, "
                 f"busts={metric.get('bust_count', 0)}"
             )
+        ranks = rank_lookup.get(bot, {})
+        rank_badges = []
+        if ranks.get("combined"):
+            rank_badges.append(f"combined #{ranks['combined']}")
+        if ranks.get("6max"):
+            rank_badges.append(f"6-max #{ranks['6max']}")
+        if ranks.get("9max"):
+            rank_badges.append(f"9-max #{ranks['9max']}")
         graph.add_node(
             bot,
-            source=source,
-            purpose=purpose,
-            decision=decision,
+            label=item.get("label", bot),
+            phase=item.get("phase", ""),
+            phase_title=PHASE_TITLES.get(item.get("phase", ""), item.get("phase", "")),
+            route=item.get("route", ""),
+            route_type=item.get("route_type", ""),
+            status=item.get("status", "reference"),
+            status_label=STATUS_LABELS.get(item.get("status", "reference"), item.get("status", "")),
+            purpose=item.get("reason", ""),
+            decision=item.get("reason", ""),
+            added_logic=item.get("added_logic", ""),
+            avoided_logic=item.get("avoided_logic", ""),
+            report=item.get("report", ""),
+            badge=item.get("badge", ""),
+            rank_badges=", ".join(rank_badges),
             best_result=best_result,
-            color=STATUS_COLORS.get(decision, "#7f7f7f"),
+            color=GRAPH_STATUS_COLORS.get(item.get("status", "reference"), "#7f7f7f"),
+            kind=item.get("kind", "bot"),
+            level=PHASE_ORDER.get(item.get("phase", ""), 0),
         )
-        for parent in parents:
-            graph.add_edge(parent, bot)
+    for src, dst, label in EDGES:
+        if src in graph and dst in graph:
+            graph.add_edge(src, dst, label=label)
     return graph
 
 
-def draw_lineage(match_df: pd.DataFrame, run_df: pd.DataFrame) -> None:
-    st.subheader("Version Lineage")
+def draw_technology_route_map(match_df: pd.DataFrame, run_df: pd.DataFrame) -> None:
+    st.subheader("Technology Route Map")
+    st.caption("A knowledge graph of bot inheritance, technical modules, experiment status, evaluation stages, and objective Swiss ranking badges.")
     metrics = summarize_metrics(match_df, run_df)
-    graph = lineage_graph(metrics)
-    if HAS_PYVIS:
-        net = Network(
-            height="720px",
-            width="100%",
-            directed=True,
-            bgcolor="#ffffff",
-            font_color="#222222",
-            cdn_resources="in_line",
-        )
-        net.force_atlas_2based(gravity=-45, central_gravity=0.01, spring_length=150, spring_strength=0.08)
-        for node, attrs in graph.nodes(data=True):
-            title = (
-                f"<b>{node}</b><br>"
-                f"Source: {attrs.get('source')}<br>"
-                f"Purpose: {attrs.get('purpose')}<br>"
-                f"Decision: {attrs.get('decision')}<br>"
-                f"Best known result: {attrs.get('best_result')}"
-            )
-            net.add_node(node, label=node, title=title, color=attrs.get("color"), shape="dot", size=18)
-        for src, dst in graph.edges():
-            net.add_edge(src, dst)
-        html = net.generate_html(notebook=False)
-        components.html(html, height=760, scrolling=True)
-    else:
-        st.warning("pyvis is not installed; using a Plotly fallback graph.")
-        pos = nx.spring_layout(graph, seed=42)
-        edge_x, edge_y = [], []
-        for src, dst in graph.edges():
-            x0, y0 = pos[src]
-            x1, y1 = pos[dst]
-            edge_x += [x0, x1, None]
-            edge_y += [y0, y1, None]
-        node_x, node_y, labels, colors, hover = [], [], [], [], []
-        for node, attrs in graph.nodes(data=True):
-            x, y = pos[node]
-            node_x.append(x)
-            node_y.append(y)
-            labels.append(node)
-            colors.append(attrs.get("color"))
-            hover.append(f"{node}<br>{attrs.get('purpose')}<br>{attrs.get('decision')}<br>{attrs.get('best_result')}")
-        fig = go.Figure()
-        fig.add_trace(go.Scatter(x=edge_x, y=edge_y, mode="lines", line=dict(color="#aaa", width=1), hoverinfo="skip"))
-        fig.add_trace(go.Scatter(x=node_x, y=node_y, mode="markers+text", text=labels, textposition="top center", marker=dict(size=16, color=colors), hovertext=hover, hoverinfo="text"))
-        fig.update_layout(title="Version lineage", showlegend=False)
-        st.plotly_chart(fig, use_container_width=True)
+    rank_lookup = format_rank_lookup(match_df, run_df)
+    graph = lineage_graph(metrics, rank_lookup)
 
-    legend = pd.DataFrame([{"status": k, "color": v} for k, v in STATUS_COLORS.items()])
+    graph_col, detail_col = st.columns([2.3, 1])
+    with graph_col:
+        phase_options = ["All phases"] + [phase["title"] for phase in PHASES]
+        selected_phase = st.selectbox("Phase filter", phase_options)
+        shown_nodes = set(graph.nodes())
+        if selected_phase != "All phases":
+            selected_phase_id = next((phase["id"] for phase in PHASES if phase["title"] == selected_phase), "")
+            shown_nodes = {node for node, attrs in graph.nodes(data=True) if attrs.get("phase") == selected_phase_id}
+            shown_nodes |= {src for src, dst in graph.edges() if dst in shown_nodes}
+            shown_nodes |= {dst for src, dst in graph.edges() if src in shown_nodes}
+        shown = graph.subgraph(shown_nodes).copy()
+
+        if HAS_PYVIS:
+            net = Network(
+                height="760px",
+                width="100%",
+                directed=True,
+                bgcolor="#ffffff",
+                font_color="#222222",
+                cdn_resources="in_line",
+            )
+            net.set_options(
+                """
+                {
+                  "layout": {"hierarchical": {"enabled": true, "direction": "LR", "sortMethod": "directed", "levelSeparation": 230, "nodeSpacing": 140}},
+                  "physics": {"enabled": false},
+                  "edges": {"smooth": {"type": "cubicBezier"}, "font": {"size": 10, "align": "middle"}}
+                }
+                """
+            )
+            for node_id, attrs in shown.nodes(data=True):
+                badge_text = attrs.get("rank_badges") or attrs.get("badge") or attrs.get("status_label")
+                label = f"{attrs.get('label', node_id)}\n{attrs.get('route', '')} | {badge_text}"
+                title = (
+                    f"<b>{attrs.get('label', node_id)}</b><br>"
+                    f"Phase: {attrs.get('phase_title')}<br>"
+                    f"Route: {attrs.get('route_type')}<br>"
+                    f"Status: {attrs.get('status_label')}<br>"
+                    f"Added: {attrs.get('added_logic')}<br>"
+                    f"Avoided: {attrs.get('avoided_logic')}<br>"
+                    f"Decision: {attrs.get('decision')}<br>"
+                    f"Best known result: {attrs.get('best_result')}<br>"
+                    f"Ranks: {attrs.get('rank_badges')}"
+                )
+                net.add_node(
+                    node_id,
+                    label=label,
+                    title=title,
+                    color={"background": attrs.get("color"), "border": "#14532d" if attrs.get("status") == "current" else "#3b4652"},
+                    shape="box",
+                    level=attrs.get("level", 0),
+                    borderWidth=4 if attrs.get("status") == "current" else 1,
+                    margin=10,
+                )
+            for src, dst, edge_attrs in shown.edges(data=True):
+                net.add_edge(src, dst, label=edge_attrs.get("label", ""), title=edge_attrs.get("label", ""))
+            html = net.generate_html(notebook=False)
+            components.html(html, height=810, scrolling=True)
+        else:
+            st.warning("pyvis is not installed; using a Plotly fallback graph.")
+            pos = nx.multipartite_layout(shown, subset_key="level", align="vertical")
+            edge_x, edge_y = [], []
+            label_x, label_y, edge_labels = [], [], []
+            for src, dst, edge_attrs in shown.edges(data=True):
+                x0, y0 = pos[src]
+                x1, y1 = pos[dst]
+                edge_x += [x0, x1, None]
+                edge_y += [y0, y1, None]
+                label_x.append((x0 + x1) / 2)
+                label_y.append((y0 + y1) / 2)
+                edge_labels.append(edge_attrs.get("label", ""))
+            node_x, node_y, labels, colors, hover = [], [], [], [], []
+            for node_id, attrs in shown.nodes(data=True):
+                x, y = pos[node_id]
+                node_x.append(x)
+                node_y.append(y)
+                labels.append(attrs.get("label", node_id))
+                colors.append(attrs.get("color"))
+                hover.append(f"{attrs.get('label')}<br>{attrs.get('route')}<br>{attrs.get('status_label')}<br>{attrs.get('best_result')}<br>{attrs.get('rank_badges')}")
+            fig = go.Figure()
+            fig.add_trace(go.Scatter(x=edge_x, y=edge_y, mode="lines", line=dict(color="#aaa", width=1), hoverinfo="skip"))
+            fig.add_trace(go.Scatter(x=label_x, y=label_y, mode="text", text=edge_labels, textfont=dict(size=9, color="#667085"), hoverinfo="skip"))
+            fig.add_trace(go.Scatter(x=node_x, y=node_y, mode="markers+text", text=labels, textposition="top center", marker=dict(size=18, color=colors), hovertext=hover, hoverinfo="text"))
+            fig.update_layout(title="Fullhouse bot research knowledge graph", showlegend=False, height=760)
+            st.plotly_chart(fig, use_container_width=True)
+
+    with detail_col:
+        selected = st.selectbox("Select a bot / node", [item["id"] for item in NODES], format_func=lambda key: NODE_INFO[key].get("label", key))
+        item = NODE_INFO[selected]
+        ranks = rank_lookup.get(selected, {})
+        parent_ids = parents_of(selected)
+        child_ids = children_of(selected)
+        parent_bots = [p for p in parent_ids if NODE_INFO.get(p, {}).get("kind") == "bot"]
+        child_bots = [c for c in child_ids if NODE_INFO.get(c, {}).get("kind") == "bot"]
+        test_inputs = [p for p in parent_ids if NODE_INFO.get(p, {}).get("kind") in {"test", "decision"}]
+        test_outputs = [c for c in child_ids if NODE_INFO.get(c, {}).get("kind") in {"test", "decision"}]
+        st.markdown(f"### `{item.get('label', selected)}`")
+        st.markdown(f"**Phase:** {PHASE_TITLES.get(item.get('phase', ''), item.get('phase', ''))}")
+        st.markdown(f"**Route type:** {item.get('route_type') or item.get('route')}")
+        st.markdown(f"**Status:** {STATUS_LABELS.get(item.get('status', ''), item.get('status', ''))}")
+        st.markdown(f"**Parent bots:** {', '.join(f'`{p}`' for p in parent_bots) or 'None'}")
+        st.markdown(f"**Child bots:** {', '.join(f'`{c}`' for c in child_bots) or 'None'}")
+        if test_inputs or test_outputs:
+            st.markdown(f"**Related tests/decisions:** {', '.join(f'`{x}`' for x in test_inputs + test_outputs)}")
+        st.markdown(f"**Added logic:** {item.get('added_logic') or 'N/A'}")
+        st.markdown(f"**Avoided logic:** {item.get('avoided_logic') or 'N/A'}")
+        st.markdown(f"**Best known 6-max rank:** {('#' + str(ranks['6max'])) if ranks.get('6max') else item.get('badge') or 'N/A'}")
+        st.markdown(f"**Best known combined rank:** {('#' + str(ranks['combined'])) if ranks.get('combined') else item.get('best_known') or 'N/A'}")
+        st.markdown(f"**Final decision:** {item.get('reason') or 'N/A'}")
+        if item.get("report"):
+            st.markdown(f"**Related report:** `{item['report']}`")
+
+    legend = pd.DataFrame(
+        [{"status": STATUS_LABELS[key], "color": value} for key, value in GRAPH_STATUS_COLORS.items()]
+    )
     st.dataframe(legend, use_container_width=True, hide_index=True)
+
+
+def draw_lineage(match_df: pd.DataFrame, run_df: pd.DataFrame) -> None:
+    draw_technology_route_map(match_df, run_df)
 
 
 def select_run_controls(df: pd.DataFrame, key_prefix: str) -> pd.DataFrame:
@@ -666,6 +656,12 @@ def draw_rank_movement(rank_df: pd.DataFrame, run_df: pd.DataFrame) -> None:
     top_bots = run_selected.sort_values("final_rank").head(top_n)["bot"].tolist() if not run_selected.empty else selected["bot"].unique().tolist()[:top_n]
     bots = st.multiselect("Bots", sorted(selected["bot"].unique()), default=[b for b in FOCUS_BOTS if b in selected["bot"].unique()] or top_bots)
     invert = st.checkbox("Invert y-axis because rank 1 is best", value=True)
+    if not run_selected.empty:
+        st.dataframe(
+            run_selected.sort_values("final_rank").head(top_n)[["bot", "final_rank", "total_cumulative", "median_delta", "positive_rate", "bust_count", "errors"]],
+            use_container_width=True,
+            hide_index=True,
+        )
     plot_df = selected[selected["bot"].isin(bots or top_bots)].copy()
     fig = px.line(plot_df, x="round", y="rank", color="bot", markers=True, hover_data=["cumulative_after", "seed", "table_size"])
     if invert:
@@ -846,14 +842,46 @@ def draw_format_compare(match_df: pd.DataFrame, run_df: pd.DataFrame) -> None:
     st.plotly_chart(scatter, use_container_width=True)
 
 
-def draw_timeline() -> None:
-    st.subheader("Research Timeline")
-    for item in TIMELINE:
+def draw_research_decision_flow() -> None:
+    st.subheader("Research Decision Flow")
+    st.caption("This is the reasoning path: why each major conclusion changed as the testing standard became more Swiss-like.")
+    rows = []
+    for index, item in enumerate(DECISION_FLOW, start=1):
+        rows.append({"step": index, **item})
+    df = pd.DataFrame(rows)
+
+    fig = go.Figure()
+    fig.add_trace(
+        go.Scatter(
+            x=df["step"],
+            y=[0] * len(df),
+            mode="lines+markers+text",
+            marker=dict(size=18, color=GRAPH_STATUS_COLORS["test"]),
+            line=dict(width=3, color="#b7a7e8"),
+            text=[str(i) for i in df["step"]],
+            textposition="middle center",
+            hovertext=[
+                f"<b>{row.stage}</b><br>Question: {row.question}<br>Evidence: {row.evidence}<br>Decision: {row.decision}"
+                for row in df.itertuples(index=False)
+            ],
+            hoverinfo="text",
+        )
+    )
+    fig.update_yaxes(visible=False)
+    fig.update_xaxes(showgrid=False, tickmode="array", tickvals=df["step"], ticktext=[item["stage"].split(". ", 1)[0] for item in DECISION_FLOW])
+    fig.update_layout(title="How the research conclusion changed", height=260, showlegend=False, margin=dict(l=20, r=20, t=60, b=40))
+    st.plotly_chart(fig, use_container_width=True)
+
+    st.dataframe(df[["step", "stage", "question", "evidence", "decision"]], use_container_width=True, hide_index=True)
+    for item in DECISION_FLOW:
         with st.expander(item["stage"], expanded=item["stage"].startswith("9.")):
-            st.markdown(f"**Main hypothesis:** {item['hypothesis']}")
-            st.markdown(f"**Best bot:** `{item['best']}`")
-            st.markdown(f"**Failed/frozen bots:** {item['frozen']}")
-            st.markdown(f"**Why the decision changed:** {item['decision']}")
+            st.markdown(f"**Question:** {item['question']}")
+            st.markdown(f"**Evidence:** {item['evidence']}")
+            st.markdown(f"**Decision:** {item['decision']}")
+
+
+def draw_timeline() -> None:
+    draw_research_decision_flow()
 
 
 def main() -> None:
@@ -883,13 +911,13 @@ def main() -> None:
     tabs = st.tabs(
         [
             "Overview",
-            "Version Lineage",
+            "Technology Route Map",
             "Swiss Rank Movement",
             "Cumulative Delta",
             "Collapse Explorer",
             "Bot Compare",
             "Format Compare",
-            "Research Timeline",
+            "Research Decision Flow",
         ]
     )
     with tabs[0]:

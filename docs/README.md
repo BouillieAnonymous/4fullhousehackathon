@@ -1,5 +1,12 @@
 # Fullhouse 项目文档
 
+## Research visualization
+
+- `research-dashboard.md`: Streamlit dashboard 使用说明。
+- `bot-lineage.html`: 离线 Fullhouse bot research knowledge graph。
+- `bot-lineage.svg`: 同一张 knowledge graph 的 SVG 版本。
+- `bot-technology-map.md`: 按 bot / phase / route / status / 保留或淘汰原因整理的技术路线表。
+
 ## Objective Swiss Benchmark
 
 最新大样本客观 Swiss 测试结果保存在：
