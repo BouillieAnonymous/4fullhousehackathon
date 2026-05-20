@@ -1,5 +1,15 @@
 # Fullhouse Poker Bot Research
 
+## Objective Swiss Benchmark
+
+最新大样本客观 Swiss 测试结果见：
+
+- `docs/swiss-objective-benchmark/objective-swiss-benchmark.md`
+- `docs/swiss-objective-benchmark/objective-swiss-benchmark-aggregate.json`
+- `docs/swiss-objective-benchmark/objective-swiss-benchmark-summary.csv`
+
+本轮目标配置为 6-max 50 个 seed、9-max 30 个 seed、每个 seed 8 轮、每场 400 hands。实际成功完成 79 个 Swiss run；9-max seed `4028` 在本机测试中超时，已记录到 `objective-swiss-benchmark-run-errors.jsonl`。
+
 这个仓库用于研究和测试 Fullhouse Hackathon 的 No-Limit Texas Hold'em Python bot。
 
 项目目标不是声称某个 bot 能稳定赢钱，而是在官方本地引擎里持续做可复现实验：阅读官方接口，建立数学策略版本，跑 validator、match、混合桌、大乱斗和 Swiss-style qualifier simulation，然后用 Git 记录每一轮结果。

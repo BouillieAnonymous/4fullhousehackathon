@@ -27,6 +27,7 @@ From the repository root:
 The dashboard reads existing files only. Default directories:
 
 ```text
+docs/swiss-objective-benchmark/
 docs/swiss-final-results/
 docs/swiss-endurance-results/
 docs/
@@ -35,6 +36,10 @@ docs/
 Primary JSON files:
 
 ```text
+docs/swiss-objective-benchmark/objective-swiss-benchmark-aggregate.json
+docs/swiss-objective-benchmark/swiss_6max_rounds8_seed3001.json
+...
+docs/swiss-objective-benchmark/swiss_9max_rounds8_seed4030.json
 docs/swiss-endurance-results/mybot_final_endurance_aggregate.json
 docs/swiss-endurance-results/swiss_6max_rounds8_seed2701.json
 ...

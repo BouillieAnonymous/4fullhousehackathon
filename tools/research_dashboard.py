@@ -46,6 +46,7 @@ except ModuleNotFoundError:  # pragma: no cover - optional dependency
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATA_DIRS = [
+    "docs/swiss-objective-benchmark",
     "docs/swiss-final-results",
     "docs/swiss-endurance-results",
     "docs",

@@ -1,5 +1,15 @@
 # Fullhouse 项目文档
 
+## Objective Swiss Benchmark
+
+最新大样本客观 Swiss 测试结果保存在：
+
+- `swiss-objective-benchmark/objective-swiss-benchmark.md`
+- `swiss-objective-benchmark/objective-swiss-benchmark-aggregate.json`
+- `swiss-objective-benchmark/objective-swiss-benchmark-summary.csv`
+
+目标配置为 6-max 50 个 seed、9-max 30 个 seed、每个 seed 8 轮、每场 400 hands。实际成功完成 79 个 Swiss run；9-max seed `4028` 超时，已记录到 `swiss-objective-benchmark/objective-swiss-benchmark-run-errors.jsonl`。
+
 这个目录存放 Fullhouse Hackathon 的调研材料、研究总档案、官方环境副本和测试结果。
 
 - `fullhouse-research-archive.md`: 按历史顺序编号合并的完整研究总档案，推荐优先阅读。
