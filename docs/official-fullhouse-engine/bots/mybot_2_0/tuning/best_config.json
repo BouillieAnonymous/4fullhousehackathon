@@ -1,0 +1,250 @@
+{
+  "base_config_subset": {
+    "call_w_pressure": -0.7,
+    "call_w_risk": -0.65,
+    "call_w_stack_risk": -0.55,
+    "fold_w_pressure": 0.8,
+    "fold_w_risk": 1.45,
+    "fold_w_stack_risk": 0.95,
+    "max_bluff_prob": 0.08,
+    "max_raise_prob": 0.34,
+    "safety_allin_buffer": 0.055,
+    "safety_max_stack_risk_marginal": 0.42,
+    "size_large": 0.82,
+    "temperature": 0.62
+  },
+  "best": {
+    "bust_count": 4,
+    "bust_rate": 0.5,
+    "deltas": [
+      361,
+      -267,
+      -17422,
+      -20000,
+      -6942
+    ],
+    "direct_matches": [
+      {
+        "all_deltas": {
+          "_tmp_mybot_2_0_trial_0007": 361,
+          "aggressor": -10000,
+          "mathematician": -1483,
+          "mybot_v_final": -628,
+          "shark": 11750,
+          "template": 0
+        },
+        "busted": false,
+        "delta": 361,
+        "errors": [],
+        "final_stack": 10361,
+        "hands": 100,
+        "name": "sixmax_3101",
+        "ok": true,
+        "rank": 2,
+        "seed": 3101
+      },
+      {
+        "all_deltas": {
+          "_tmp_mybot_2_0_trial_0007": -267,
+          "aggressor": -10000,
+          "mybot_v_final": -2189,
+          "mybot_value_risk_v3": 18446,
+          "shark": -3990,
+          "template": -2000
+        },
+        "busted": false,
+        "delta": -267,
+        "errors": [],
+        "final_stack": 9733,
+        "hands": 100,
+        "name": "sixmax_3102",
+        "ok": true,
+        "rank": 2,
+        "seed": 3102
+      }
+    ],
+    "error_count": 0,
+    "errors": [],
+    "mean_delta": -8854.0,
+    "median_delta": -6942,
+    "negative_10000_count": 2,
+    "params": {
+      "call_w_pressure": -0.85,
+      "call_w_risk": -0.85,
+      "call_w_stack_risk": -1.15,
+      "fold_w_pressure": 1.1,
+      "fold_w_risk": 1.55,
+      "fold_w_stack_risk": 1.5,
+      "max_bluff_prob": 0.02,
+      "max_raise_prob": 0.24,
+      "safety_allin_buffer": 0.08,
+      "safety_max_stack_risk_marginal": 0.24,
+      "size_large": 0.75,
+      "temperature": 0.5
+    },
+    "rank": 1,
+    "score": -37325.0,
+    "status": "completed",
+    "swiss": [
+      {
+        "average_delta": -8711.0,
+        "bot_count": 68,
+        "bust_count": 1,
+        "cumulative_delta": -17422,
+        "errors": [],
+        "hands": 100,
+        "median_delta": -8711.0,
+        "ok": true,
+        "rank": 58,
+        "rounds": 2,
+        "seed": 3201,
+        "worst_match": -10000
+      },
+      {
+        "average_delta": -10000.0,
+        "bot_count": 68,
+        "bust_count": 2,
+        "cumulative_delta": -20000,
+        "errors": [],
+        "hands": 100,
+        "median_delta": -10000.0,
+        "ok": true,
+        "rank": 59,
+        "rounds": 2,
+        "seed": 3202,
+        "worst_match": -10000
+      },
+      {
+        "average_delta": -3471.0,
+        "bot_count": 68,
+        "bust_count": 1,
+        "cumulative_delta": -6942,
+        "errors": [],
+        "hands": 100,
+        "median_delta": -3471.0,
+        "ok": true,
+        "rank": 49,
+        "rounds": 2,
+        "seed": 3203,
+        "worst_match": -10000
+      }
+    ],
+    "trial_bot": "_tmp_mybot_2_0_trial_0007",
+    "trial_id": "0007",
+    "validator": {
+      "errors": [],
+      "passed": true,
+      "returncode": 0,
+      "stderr_tail": "",
+      "stdout_tail": "",
+      "tests": [
+        {
+          "action": {
+            "action": "call"
+          },
+          "elapsed": 0.001,
+          "passed": true,
+          "test": "preflop_call_or_fold"
+        },
+        {
+          "action": {
+            "action": "check"
+          },
+          "elapsed": 0.0,
+          "passed": true,
+          "test": "postflop_can_check"
+        },
+        {
+          "action": {
+            "action": "fold"
+          },
+          "elapsed": 0.0,
+          "passed": true,
+          "test": "river_facing_large_bet"
+        },
+        {
+          "action": {
+            "action": "fold"
+          },
+          "elapsed": 0.0,
+          "passed": true,
+          "test": "short_stack_all_in_decision"
+        }
+      ],
+      "warnings": []
+    },
+    "worst_delta": -20000
+  },
+  "best_config": {
+    "call_w_draw_strength": 0.55,
+    "call_w_equity": 1.5,
+    "call_w_position": 0.18,
+    "call_w_pot_odds_value": 1.35,
+    "call_w_pressure": -0.85,
+    "call_w_risk": -0.85,
+    "call_w_showdown_value": 1.05,
+    "call_w_stack_risk": -1.15,
+    "call_w_villain_aggression": 0.18,
+    "deterministic_seed_salt": 22001,
+    "fold_w_board_risk": 0.28,
+    "fold_w_equity": -1.55,
+    "fold_w_hand_fragility": 0.55,
+    "fold_w_hand_strength": -1.1,
+    "fold_w_missed_draw": 0.95,
+    "fold_w_multiway": 0.35,
+    "fold_w_position": -0.2,
+    "fold_w_pressure": 1.1,
+    "fold_w_risk": 1.55,
+    "fold_w_stack_risk": 1.5,
+    "max_bluff_prob": 0.02,
+    "max_raise_prob": 0.24,
+    "mc_sims_flop": 42,
+    "mc_sims_multiway_penalty": 0.32,
+    "mc_sims_river": 66,
+    "mc_sims_turn": 54,
+    "min_action_prob": 0.015,
+    "min_profile_actions": 8,
+    "opp_aggression_raise_weight": 1.35,
+    "opp_station_call_weight": 1.15,
+    "opp_tight_fold_weight": 1.2,
+    "pf_w_connected": 0.08,
+    "pf_w_gap_penalty": 0.11,
+    "pf_w_high_card": 0.34,
+    "pf_w_pair": 0.42,
+    "pf_w_position": 0.08,
+    "pf_w_pressure_penalty": 0.19,
+    "pf_w_stack_risk_penalty": 0.18,
+    "pf_w_suited": 0.08,
+    "raise_w_board_risk": -0.52,
+    "raise_w_draw_strength": 0.34,
+    "raise_w_fold_equity": 0.48,
+    "raise_w_hand_strength": 0.85,
+    "raise_w_multiway": -0.48,
+    "raise_w_nut_potential": 1.05,
+    "raise_w_position": 0.3,
+    "raise_w_stack_risk": -0.64,
+    "raise_w_value_confidence": 1.75,
+    "raise_w_villain_station": -0.34,
+    "raise_w_villain_tightness": 0.28,
+    "safety_allin_buffer": 0.08,
+    "safety_high_pressure_threshold": 0.55,
+    "safety_max_stack_risk_air": 0.22,
+    "safety_max_stack_risk_marginal": 0.24,
+    "safety_min_draw_strength_raise": 0.42,
+    "safety_min_equity_call_allin": 0.3,
+    "safety_min_hand_strength_raise": 0.34,
+    "safety_river_missed_draw_pressure": 0.3,
+    "size_bluff_multiplier": 0.78,
+    "size_large": 0.75,
+    "size_medium": 0.58,
+    "size_small": 0.38,
+    "size_station_value_boost": 0.12,
+    "size_value_multiplier": 1.18,
+    "size_wet_board_protection": 0.18,
+    "temperature": 0.5
+  },
+  "generated_at_unix": 1779490475,
+  "quick": true,
+  "seed": 9001,
+  "trials": 30
+}
