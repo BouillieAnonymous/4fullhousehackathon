@@ -4,6 +4,8 @@
 
 本文解释 `docs/official-fullhouse-engine/bots/` 目录下所有 bot 的数学逻辑。这里的“数学逻辑”不是说每个 bot 都实现了完整 GTO 或完整 CFR，而是说明每个 bot 在 `decide(game_state)` 里用什么变量近似德州扑克决策。
 
+限制口径说明：官方硬限制是 2 秒行动、无网络、运行时只读、不能外部服务、不能读取隐藏信息和资源受限。完整 GTO/CFR solver 不是官方按名称禁止；官方允许合规只读 `data/` 携带 blueprint、权重或 equity table。本项目当前阶段没有采用运行时完整 solver，是为了保证速度、稳定性和可验证性。
+
 ## 共同接口
 
 所有 bot 都只需要实现：

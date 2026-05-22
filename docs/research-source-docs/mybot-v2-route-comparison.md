@@ -10,7 +10,7 @@
 - `bots/mybot_risk_v2/bot.py`，`BOT_NAME = "RangeFinderRiskV2"`
 - `bots/mybot_exploit_v2/bot.py`，`BOT_NAME = "RangeFinderExploitV2"`
 
-全部版本继续使用原 `mybot` 的核心骨架：preflop hand class、postflop Monte Carlo equity、pot odds、board wetness、legal action wrapper 和异常 fallback。没有联网、没有运行时读写文件、没有 solver。
+全部版本继续使用原 `mybot` 的核心骨架：preflop hand class、postflop Monte Carlo equity、pot odds、board wetness、legal action wrapper 和异常 fallback。没有联网、没有运行时读写文件，没有采用运行时 solver 或大型实时搜索；这是本轮工程取舍，不是官方按算法名称禁止 GTO/CFR。
 
 ## 路线设计
 

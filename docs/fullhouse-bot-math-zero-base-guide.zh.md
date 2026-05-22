@@ -27,7 +27,7 @@ bot 只能根据 `game_state` 里公开的信息做决定，例如：
 - 有多少玩家还在牌局里；
 - 历史行动记录。
 
-bot 不能看对手底牌，不能联网，不能调用外部 AI，不能写文件，也不能跑很慢的完整求解器。每次行动需要在很短时间内返回合法动作。
+bot 不能看对手底牌，不能联网，不能调用外部 AI，运行时不能写文件。官方允许提交只读 `data/`，例如 blueprint、权重或 equity table，但只能在 import 阶段读取，不能在行动时做文件 I/O。完整 GTO/CFR solver 不是官方按名称禁止；本项目第一阶段暂不采用运行时完整求解器，是为了让 bot 在 2 秒限制内稳定返回合法动作。
 
 所以这个项目的核心问题是：
 
@@ -376,7 +376,7 @@ Balance 的意思是：
 
 > 在一些位置，用少量 bluff 和 semi-bluff 混进 value bet 里，让对手不能轻易判断你一定有强牌。
 
-但本项目第一阶段没有实现完整 GTO solver，因为太慢、太复杂，也不适合每次行动 2 秒的限制。
+但本项目第一阶段没有实现完整运行时 GTO solver。这不是官方按名称禁止 GTO/CFR，而是工程取舍：完整实时求解太慢、太复杂，也不适合每次行动 2 秒的稳定性目标。官方允许合规的只读预计算数据，但当前主线先保持 rule-based、equity-based、risk-controlled。
 
 `logic_balanced`、`mybot_balanced_v2`、`mybot_balanced_exploit_v3`、`mybot_v5_candidate` 都在研究轻量混合策略。
 

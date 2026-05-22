@@ -623,7 +623,7 @@
         "status": "reference",
         "kind": "bot",
         "added_logic": "preflop score, Monte Carlo equity, pot odds, position, texture, risk gates",
-        "avoided_logic": "external services, solver, slow search",
+        "avoided_logic": "external services, runtime solver, slow search",
         "reason": "Original stable baseline.",
         "best_known": "Superseded, but useful as comparison baseline.",
         "report": "docs/fullhouse-research-archive.md",

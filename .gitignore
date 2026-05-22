@@ -26,3 +26,4 @@ Thumbs.db
 # Nested clone metadata from copied official sources
 docs/official-fullhouse-engine/.git/
 docs/_git-backups/
+docs/external-sources/

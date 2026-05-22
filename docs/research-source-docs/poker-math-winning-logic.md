@@ -13,7 +13,7 @@
 - 用对手建模在参考 bot 或弱对手面前做 exploit。
 - 用 CFR/subgame solving/self-play 逼近更稳健的 GTO 风格策略。
 
-第一版 Fullhouse bot 不适合直接实现完整 CFR 或 GTO solver，但可以把这些论文中的思想压缩成轻量规则：preflop range、equity/pot-odds、board texture、risk control、opponent tendency。
+需要区分官方限制和本项目工程取舍：官方没有按算法名称禁止 GTO/CFR，提交包也可以用只读 `data/` 携带 CFR blueprint、神经网络权重或 equity table；但这些数据只能在 import 阶段读取，行动时仍必须 2 秒内返回。第一版 Fullhouse bot 暂不采用运行时完整 CFR/GTO solver，而是把这些论文中的思想压缩成轻量规则：preflop range、equity/pot-odds、board texture、risk control、opponent tendency。
 
 ## 推荐论文与资料
 
@@ -293,9 +293,9 @@
 
 不建议第一版就做：
 
-- 完整 CFR solver。
+- 运行时完整 CFR/GTO solver。
 - 大型神经网络。
-- 运行时读取大文件。
+- 行动时读取大文件；官方 `data/` 只能在 import 阶段读取。
 - 高样本 Monte Carlo。
 - 复杂到可能超过 2 秒限制的实时 tree search。
 

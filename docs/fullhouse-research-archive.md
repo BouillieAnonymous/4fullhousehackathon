@@ -2,6 +2,14 @@
 
 本文件按照研究推进的历史顺序，把分散在 `docs/` 目录里的研究文档合并为一个总档案。原始文档全部保留；下面每一节只增加编号、来源文件名和连接语，节内正文保持原文。
 
+## 统一限制口径
+
+本档案跨越多轮研究，早期段落中“限制”“不使用 solver”等表述按当时实验语境记录。当前统一口径见 `docs/fullhouse-official-constraints.md`：
+
+- 官方硬限制是 2 秒行动、无网络、运行时只读、不能调用外部服务、不能读取隐藏信息、资源受限、不能绕过沙盒。
+- 官方允许提交只读 `data/`，用于 CFR blueprint、神经网络权重、equity table 等；这些数据只能在 import 阶段读取，行动时不能做文件 I/O。
+- 完整 GTO/CFR solver 不是官方按算法名称禁止；本项目当前阶段暂不采用运行时完整 solver 或大型实时 tree search，是为了保持速度、稳定性和可验证性。
+
 ## 内部编号
 
 01. 项目调研 - `docs/research-source-docs/fullhouse-project-research.md`
@@ -59,7 +67,7 @@ def decide(game_state: dict) -> dict:
 - 估算德州扑克手牌胜率和期望收益。
 - 根据位置、底池赔率、下注尺度和对手行为做策略。
 - 在 2 秒行动时限内完成计算。
-- 在沙盒限制下运行，不能联网、不能写文件、不能读取其他 bot 信息。
+- 在沙盒限制下运行，不能联网、不能运行时写文件、不能读取其他 bot 信息；可选只读 `data/` 只能在 import 阶段加载。
 
 ## 赛程与赛制
 
@@ -139,13 +147,15 @@ python3 sandbox/validator.py bots/mybot/bot.py
 
 官方环境强调：
 
-- 每次行动最多 2 秒，超时自动 fold。
-- 比赛时不能联网。
-- 比赛时不能写文件。
+- 每次行动最多 2 秒，超时、异常或非法动作会导致本手牌自动 fold。
+- 比赛运行时不能联网，不能调用外部 LLM/API/服务器、webhook、DNS 或 socket。
+- 比赛运行时不能写文件；沙盒文件系统只读。
 - 运行限制约为 768 MB RAM 和 0.5 CPU core。
-- 可以在 import 阶段读取 `data/`，但行动时不能做文件 I/O。
-- 不能使用外部 LLM/API/服务器辅助决策。
+- 可以提交可选只读 `data/`，例如 CFR blueprint、神经网络权重或 equity table；但只能在 import 阶段读取，行动时不能做文件 I/O。
 - 不能读取其他 bot 的代码、隐藏牌或进程信息。
+- 不能用线程、异步、后台进程、`subprocess`、`os.system` 或反射逃逸绕过沙盒和 2 秒限制。
+
+需要区分的是：完整 GTO/CFR solver 不是官方按名称禁止。本项目第一阶段暂不采用运行时完整 solver 或大型实时 tree search，是为了在 2 秒限制下保持稳定、可验证和可复现。
 
 官方列出的可用库包括：
 
@@ -427,7 +437,7 @@ netstat -ano | findstr LISTENING | findstr :5001
 - 用对手建模在参考 bot 或弱对手面前做 exploit。
 - 用 CFR/subgame solving/self-play 逼近更稳健的 GTO 风格策略。
 
-第一版 Fullhouse bot 不适合直接实现完整 CFR 或 GTO solver，但可以把这些论文中的思想压缩成轻量规则：preflop range、equity/pot-odds、board texture、risk control、opponent tendency。
+需要区分官方限制和本项目工程取舍：官方没有按算法名称禁止 GTO/CFR，提交包也可以用只读 `data/` 携带 CFR blueprint、神经网络权重或 equity table；但这些数据只能在 import 阶段读取，行动时仍必须 2 秒内返回。第一版 Fullhouse bot 暂不采用运行时完整 CFR/GTO solver，而是把这些论文中的思想压缩成轻量规则：preflop range、equity/pot-odds、board texture、risk control、opponent tendency。
 
 ## 推荐论文与资料
 
@@ -707,9 +717,9 @@ netstat -ano | findstr LISTENING | findstr :5001
 
 不建议第一版就做：
 
-- 完整 CFR solver。
+- 运行时完整 CFR/GTO solver。
 - 大型神经网络。
-- 运行时读取大文件。
+- 行动时读取大文件；官方 `data/` 只能在 import 阶段读取。
 - 高样本 Monte Carlo。
 - 复杂到可能超过 2 秒限制的实时 tree search。
 
@@ -2605,7 +2615,7 @@ aggressor        n= 9 avg=  -10000 sum=  -90000 min=  -10000 max=  -10000 errors
 - `bots/mybot_risk_v2/bot.py`，`BOT_NAME = "RangeFinderRiskV2"`
 - `bots/mybot_exploit_v2/bot.py`，`BOT_NAME = "RangeFinderExploitV2"`
 
-全部版本继续使用原 `mybot` 的核心骨架：preflop hand class、postflop Monte Carlo equity、pot odds、board wetness、legal action wrapper 和异常 fallback。没有联网、没有运行时读写文件、没有 solver。
+全部版本继续使用原 `mybot` 的核心骨架：preflop hand class、postflop Monte Carlo equity、pot odds、board wetness、legal action wrapper 和异常 fallback。没有联网、没有运行时读写文件，没有采用运行时 solver 或大型实时搜索；这是本轮工程取舍，不是官方按算法名称禁止 GTO/CFR。
 
 ## 路线设计
 
@@ -3231,7 +3241,7 @@ Round 3 new bot notes:
 
 提出假设 -> 创建新 bot 版本 -> validator -> heads-up/mixed/battle 测试 -> 写报告 -> commit -> push。
 
-没有覆盖原始 `bots/mybot/bot.py`，没有覆盖 v2 版本，没有加入联网、文件读写、solver 或大型搜索。
+没有覆盖原始 `bots/mybot/bot.py`，没有覆盖 v2 版本，没有加入联网、运行时文件读写、运行时 solver 或大型搜索。这里指的是本轮没有采用运行时 solver；官方并不是按算法名称禁止 GTO/CFR，合规只读 `data/` 可以在 import 阶段加载。
 
 ## 每轮概览
 
@@ -3600,7 +3610,7 @@ Avoided on purpose:
 - No range pressure module.
 - No anti-balanced trap expansion.
 - No `v5_candidate` strong-draw aggression as-is.
-- No solver, file writes, network calls, or large tree search.
+- No runtime solver or large tree search, no file writes during gameplay, and no network calls. This is an engineering choice for this candidate; the official rules allow compliant read-only `data/` such as blueprints, weights, or equity tables when loaded at import time.
 
 ## Validator Results
 

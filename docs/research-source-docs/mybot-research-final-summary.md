@@ -6,7 +6,7 @@
 
 提出假设 -> 创建新 bot 版本 -> validator -> heads-up/mixed/battle 测试 -> 写报告 -> commit -> push。
 
-没有覆盖原始 `bots/mybot/bot.py`，没有覆盖 v2 版本，没有加入联网、文件读写、solver 或大型搜索。
+没有覆盖原始 `bots/mybot/bot.py`，没有覆盖 v2 版本，没有加入联网、运行时文件读写、运行时 solver 或大型搜索。这里指的是本轮没有采用运行时 solver；官方并不是按算法名称禁止 GTO/CFR，合规只读 `data/` 可以在 import 阶段加载。
 
 ## 每轮概览
 

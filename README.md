@@ -109,18 +109,28 @@ $env:PYTHONUTF8 = "1"
 推荐先看总档案：
 
 - `docs/fullhouse-research-archive.md`: 01 到 16 按历史顺序合并的完整研究记录。
+- `docs/fullhouse-official-constraints.md`: 官方限制与本项目工程取舍的统一口径。
 
 原始分散文档仍然保留，统一放在：
 
 - `docs/research-source-docs/`
 
-## 合规约束
+## 官方限制与工程取舍
 
-bot 策略遵守 Fullhouse 本地比赛约束：
+bot 策略遵守 Fullhouse 本地比赛约束。统一口径见 `docs/fullhouse-official-constraints.md`。
 
-- 每次行动必须快速返回，目标低于 2 秒。
-- 比赛时不联网。
-- 比赛时不写文件。
-- 不调用外部 LLM、API 或服务器。
-- 不读取其他 bot 的代码、隐藏牌或进程信息。
-- 不使用完整 GTO/CFR solver，第一阶段保持 rule-based、equity-based、risk-controlled。
+官方限制：
+
+- 每次行动必须在 2 秒内返回合法动作；超时、异常或非法动作会导致本手牌自动 fold。
+- 比赛运行时不联网，不调用外部 LLM、API、webhook、DNS、socket 或服务器。
+- 运行时不写文件；沙盒文件系统只读。
+- 可以在模块 import 阶段读取提交包里的只读 `data/`，但行动阶段不能做文件 I/O。
+- 不能读取其他 bot 的代码、隐藏牌、进程信息或内存状态。
+- 资源限制约为 768 MB RAM 和 0.5 CPU core。
+- 不能用线程、异步任务、后台进程、`subprocess`、`os.system` 或反射逃逸绕过沙盒和 2 秒限制。
+
+本项目当前阶段的工程取舍：
+
+- 完整 GTO/CFR solver 不是官方按名称禁止；官方允许用只读 `data/` 携带 CFR blueprint、神经网络权重或 equity table。
+- 当前提交候选没有采用运行时完整 GTO/CFR solver 或大型 tree search。
+- 当前主线保持 rule-based、equity-based、risk-controlled，以优先满足速度、稳定性和可验证性。

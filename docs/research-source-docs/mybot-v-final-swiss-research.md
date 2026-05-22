@@ -26,7 +26,7 @@ Avoided on purpose:
 - No range pressure module.
 - No anti-balanced trap expansion.
 - No `v5_candidate` strong-draw aggression as-is.
-- No solver, file writes, network calls, or large tree search.
+- No runtime solver or large tree search, no file writes during gameplay, and no network calls. This is an engineering choice for this candidate; the official rules allow compliant read-only `data/` such as blueprints, weights, or equity tables when loaded at import time.
 
 ## Validator Results
 
