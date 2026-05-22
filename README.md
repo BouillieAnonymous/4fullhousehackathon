@@ -14,14 +14,27 @@
 
 项目目标不是声称某个 bot 能稳定赢钱，而是在官方本地引擎里持续做可复现实验：阅读官方接口，建立数学策略版本，跑 validator、match、混合桌、大乱斗和 Swiss-style qualifier simulation，然后用 Git 记录每一轮结果。
 
+## Bot 2.0: Continuous Decision Engine
+
+Bot 2.0 是当前新的主开发路线。旧的 `mybot_v_final` / `mybot_value_risk_v3` 系列仍然保留作为稳定 baseline，但 2.0 不是旧 bot 小修，也不是复制 Pav。
+
+Bot 2.0 的目标是建立 `continuous decision vector + softmax probability policy + hard safety filter` 的可调框架，让策略可以后续做 validator、smoke test、CRN A/B、parameter sweep、Pav threat pool 和 objective Swiss validation。
+
+核心路径：
+
+- 新 bot：`docs/official-fullhouse-engine/bots/mybot_2_0/bot.py`
+- 2.0 总设计文档：`docs/official-fullhouse-engine/bots/mybot_2_0/README.md`
+- 2.0 开发设计记录：`docs/official-fullhouse-engine/bots/mybot_2_0/development-design-log.md`
+
 ## 当前结论
 
-最新 Swiss 海选模拟显示，单看 battle royale 最高收益并不够。按更接近海选的 Swiss-system 赛制测试后，当前推荐：
+最新 Swiss 海选模拟显示，单看 battle royale 最高收益并不够。按更接近海选的 Swiss-system 赛制测试后，当前稳定 baseline 仍是 `mybot_v_final` / `mybot_value_risk_v3` 系列；新的主开发路线是 `mybot_2_0`，目标是通过连续评分概率策略和后续 CRN/sweep 追赶 Pav。
 
-- 提交候选：`mybot_v_final`
-- 来源：先由 `mybot_stable_v4` 收敛而来，随后在 strong-table endurance study 中吸收 `drawdiscipline_v1` 的高压听牌跟注纪律
+- 稳定 baseline：`mybot_v_final` / `mybot_value_risk_v3`
+- 新主开发路线：`mybot_2_0`
+- baseline 来源：先由 `mybot_stable_v4` 收敛而来，随后在 strong-table endurance study 中吸收 `drawdiscipline_v1` 的高压听牌跟注纪律
 - 暂不推荐直接提交：`mybot_v5_candidate`
-- 下一步建议：加入 hand-history 日志，定位剩余 `-10000` tail risk 的具体街道和动作
+- 在 `mybot_2_0` 完成 validator、smoke test、CRN A/B 和 Swiss validation 前，旧 bot 仍作为提交 baseline。
 
 Swiss 测试记录见：
 
@@ -35,6 +48,7 @@ Swiss 测试记录见：
 - `docs/official-fullhouse-engine/`: 官方 Fullhouse 引擎本地副本，包含 `sandbox/validator.py`、`sandbox/match.py` 和所有 bot。
 - `docs/official-fullhouse-engine/bots/mybot/`: 原始 baseline bot，也叫 RangeFinder。
 - `docs/official-fullhouse-engine/bots/mybot_*`: 后续实验版本。
+- `docs/official-fullhouse-engine/bots/mybot_2_0/`: Bot 2.0 continuous decision engine，新主开发路线，包含 `bot.py`、`README.md` 和 `development-design-log.md`。
 - `docs/official-fullhouse-engine/bots/logic_*`: 按 A-J 数学逻辑拆分实现的测试 bot。
 - `scripts/run_swiss_qualifier.py`: Swiss-style 海选模拟器。
 - `tools/research_dashboard.py`: 本地 Streamlit 研究 dashboard，用来可视化版本谱系、Swiss 排名变化、累计 delta 和 collapse。
@@ -64,11 +78,35 @@ $env:PYTHONUTF8 = "1"
 .\.venv310\Scripts\python.exe sandbox\validator.py bots\mybot\bot.py --json
 ```
 
+运行 Bot 2.0 validator（Windows PowerShell）：
+
+```powershell
+.\.venv310\Scripts\python.exe sandbox\validator.py bots\mybot_2_0\bot.py --json
+```
+
+运行 Bot 2.0 validator（Linux/macOS）：
+
+```bash
+python sandbox/validator.py bots/mybot_2_0/bot.py --json
+```
+
 运行普通 match：
 
 ```powershell
 .\.venv310\Scripts\python.exe sandbox\match.py bots\mybot\bot.py bots\shark\bot.py --hands 400 --seed 42 --json
 ```
+
+Bot 2.0 开发流程：
+
+1. validator
+2. smoke test
+3. vs old baseline
+4. CRN A/B
+5. small parameter sweep
+6. Pav threat pool
+7. objective Swiss validation
+
+详细技术说明放在 `docs/official-fullhouse-engine/bots/mybot_2_0/README.md`；详细程序设计和开发记录放在 `docs/official-fullhouse-engine/bots/mybot_2_0/development-design-log.md`。
 
 ## Swiss 海选模拟
 
