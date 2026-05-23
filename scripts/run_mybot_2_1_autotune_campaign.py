@@ -14,6 +14,7 @@ import csv
 import importlib.util
 import json
 import math
+import multiprocessing as mp
 import os
 import random
 import shutil
@@ -391,6 +392,35 @@ def ranking_from_cumulative(cumulative: dict[str, int]) -> dict[str, int]:
     return {bot: index + 1 for index, bot in enumerate(ordered)}
 
 
+def _run_match_worker(queue, match_id: str, bot_paths: dict[str, str], hands: int, seed: int) -> None:
+    cwd = Path.cwd()
+    os.chdir(str(ENGINE_DIR))
+    try:
+        result = run_match(match_id=match_id, bot_paths=bot_paths, n_hands=hands, verbose=False, seed=seed)
+        queue.put({"ok": True, "result": result})
+    except Exception as exc:
+        queue.put({"ok": False, "error": str(exc)})
+    finally:
+        os.chdir(str(cwd))
+
+
+def run_match_with_timeout(match_id: str, bot_paths: dict[str, str], hands: int, seed: int, timeout_s: int = 180) -> dict:
+    queue = mp.Queue()
+    process = mp.Process(target=_run_match_worker, args=(queue, match_id, bot_paths, hands, seed))
+    process.start()
+    process.join(timeout_s)
+    if process.is_alive():
+        process.terminate()
+        process.join(10)
+        return {"match_id": match_id, "chip_delta": {bot: 0 for bot in bot_paths}, "final_stacks": {bot: STARTING_STACK for bot in bot_paths}, "bot_errors": {bot: ["match_timeout"] for bot in bot_paths}, "hands": [], "run_error": "match_timeout"}
+    if queue.empty():
+        return {"match_id": match_id, "chip_delta": {bot: 0 for bot in bot_paths}, "final_stacks": {bot: STARTING_STACK for bot in bot_paths}, "bot_errors": {bot: ["match_worker_no_result"] for bot in bot_paths}, "hands": [], "run_error": "match_worker_no_result"}
+    payload = queue.get()
+    if payload.get("ok"):
+        return payload["result"]
+    return {"match_id": match_id, "chip_delta": {bot: 0 for bot in bot_paths}, "final_stacks": {bot: STARTING_STACK for bot in bot_paths}, "bot_errors": {bot: [payload.get("error", "match_error")] for bot in bot_paths}, "hands": [], "run_error": payload.get("error")}
+
+
 def run_league(
     bot_names: list[str],
     seeds: list[int],
@@ -419,12 +449,7 @@ def run_league(
                 match_seed = outer_seed + round_number * 1000 + table_index
                 match_id = f"{match_id_prefix}_{outer_seed}_r{round_number}_t{table_index}_s{match_seed}"
                 bot_paths = {bot: str(BOTS_DIR / bot / "bot.py") for bot in table}
-                cwd = Path.cwd()
-                os.chdir(str(ENGINE_DIR))
-                try:
-                    result = run_match(match_id=match_id, bot_paths=bot_paths, n_hands=hands, verbose=False, seed=match_seed)
-                finally:
-                    os.chdir(str(cwd))
+                result = run_match_with_timeout(match_id=match_id, bot_paths=bot_paths, hands=hands, seed=match_seed)
                 if save_full_logs_dir is not None and target_bot in table:
                     write_json(
                         save_full_logs_dir / "raw" / f"full_match_seed_{outer_seed}_round_{round_number}_table_{table_index}_match_seed_{match_seed}.json",
@@ -1129,19 +1154,32 @@ def run_cycles(
     all_rows = load_existing_cycle_rows(root) if args.resume else []
     parents = load_existing_parents(root) if args.resume else []
     seen = {params_key(row["params"]) for row in all_rows if row.get("params")}
-    completed_cycle_dirs = sorted((root / "search_cycles").glob("cycle_*")) if args.resume else []
+    completed_cycle_dirs = sorted(path for path in (root / "search_cycles").glob("cycle_*") if (path / "trials.jsonl").exists()) if args.resume else []
     start_cycle = len(completed_cycle_dirs)
     for cycle in range(start_cycle, args.max_cycles):
         if time.time() > deadline:
             break
         cycle_dir = root / "search_cycles" / f"cycle_{cycle}"
+        cycle_dir.mkdir(parents=True, exist_ok=True)
         pools = build_pools("PLACEHOLDER", passing_rows, tiers, rng, args.quick)
-        candidate_specs = generate_candidates(cycle, args.population_per_cycle, rng, base_params, smoke_params, [row["params"] for row in parents], seen)
+        candidate_path = cycle_dir / "candidate_specs.json"
+        if candidate_path.exists() and args.resume:
+            candidate_specs = read_json(candidate_path, [])
+        else:
+            candidate_specs = generate_candidates(cycle, args.population_per_cycle, rng, base_params, smoke_params, [row["params"] for row in parents], seen)
+            write_json(candidate_path, candidate_specs)
+        partial_path = cycle_dir / "trials.partial.jsonl"
         rows = []
+        if partial_path.exists() and args.resume:
+            rows = [json.loads(line) for line in partial_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+            all_rows.extend(rows)
+        completed_ids = {row["trial_id"] for row in rows}
         for index, spec in enumerate(candidate_specs, start=1):
             if time.time() > deadline:
                 break
             trial_id = f"c{cycle}_{index:04d}"
+            if trial_id in completed_ids:
+                continue
             trial_pools = {}
             for name, bots in pools.items():
                 trial_pools[name] = [spec_bot if (spec_bot := bot) != "PLACEHOLDER" else TMP_PREFIX + trial_id for bot in bots]
@@ -1150,6 +1188,7 @@ def run_cycles(
             row = evaluate_candidate(trial_id, spec["params"], spec["profile"], base_config, python_exe, trial_pools, args.quick, cycle_dir)
             rows.append(row)
             all_rows.append(row)
+            TUNER.append_jsonl(partial_path, row)
             write_json(root / "artifacts" / "latest_trial_progress.json", {"last_trial": trial_id, "cycles_completed": cycle, "total_trials_evaluated": len(all_rows), "campaign_complete": False})
         rows, clusters = cluster_trials(rows, base_params, smoke_params)
         parents = select_parents(rows, clusters)
@@ -1438,20 +1477,43 @@ def main() -> int:
     long_rows = []
     stress = []
     try:
-        discovery = discover_bots(root, python_exe)
+        discovery_path = root / "bot_discovery" / "local_bots.json"
+        if args.resume and discovery_path.exists():
+            rows = read_json(discovery_path, [])
+            discovery = {"rows": rows, "passing": [row for row in rows if row.get("validator_passed")]}
+        else:
+            discovery = discover_bots(root, python_exe)
         state["local_bots_discovered"] = len(discovery["rows"])
         state["validator_passing_bots"] = len(discovery["passing"])
         mark_stage(state, "bot_discovery")
         save_state(root, state)
-        state["git_push_success"] = checkpoint(root, "bot-discovery", args).get("pushed", False) or state.get("git_push_success", False)
+        if not (args.resume and discovery_path.exists()):
+            state["git_push_success"] = checkpoint(root, "bot-discovery", args).get("pushed", False) or state.get("git_push_success", False)
     except Exception as exc:
         save_error(root, "bot_discovery", exc)
     try:
-        baseline = run_baseline(root, discovery.get("passing", []), args.quick)
+        baseline_path = root / "bot_league_baseline" / "baseline_league.json"
+        tiers_path = root / "bot_league_baseline" / "bot_strength_tiers.json"
+        existing_baseline = read_json(baseline_path, {}) if baseline_path.exists() else {}
+        is_full_baseline = (
+            existing_baseline.get("config", {}).get("seeds") == [3101, 3102, 3103, 3104, 3105]
+            and existing_baseline.get("config", {}).get("rounds") == 4
+            and existing_baseline.get("config", {}).get("hands") == 100
+        )
+        if args.resume and is_full_baseline and tiers_path.exists():
+            tier_rows = read_json(tiers_path, [])
+            baseline = {
+                "league": existing_baseline,
+                "tiers": {row["bot_name"]: {"tier": row.get("tier"), "category_guess": row.get("category_guess")} for row in tier_rows},
+                "bots": existing_baseline.get("config", {}).get("bots", []),
+            }
+        else:
+            baseline = run_baseline(root, discovery.get("passing", []), args.quick)
         state["bot_league_baseline_completed"] = True
         mark_stage(state, "bot_league_baseline")
         save_state(root, state)
-        state["git_push_success"] = checkpoint(root, "bot-league-baseline", args).get("pushed", False) or state.get("git_push_success", False)
+        if not (args.resume and is_full_baseline and tiers_path.exists()):
+            state["git_push_success"] = checkpoint(root, "bot-league-baseline", args).get("pushed", False) or state.get("git_push_success", False)
     except Exception as exc:
         save_error(root, "bot_league_baseline", exc)
         baseline = {"tiers": {}, "bots": []}
