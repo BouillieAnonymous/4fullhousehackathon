@@ -26,15 +26,39 @@ Bot 2.0 的目标是建立 `continuous decision vector + softmax probability pol
 - 2.0 总设计文档：`docs/official-fullhouse-engine/bots/mybot_2_0/README.md`
 - 2.0 开发设计记录：`docs/official-fullhouse-engine/bots/mybot_2_0/development-design-log.md`
 
+## MyBot 2.1: Vector Space v2
+
+MyBot 2.1 是当前新的实验方向。它保留 MyBot 2.0 作为 baseline，不覆盖旧 bot，也不把自己标记为正式主提交 bot。
+
+2.1 的目标是把内部判断从 `hero hand + 粗风险` 升级为：
+
+```text
+hero hand strength
++ table action context
++ villain current-hand range strength
++ price / stack risk
++ board ownership
++ multiway pressure
+= effective_equity / fold_pressure / call_confidence / raise_confidence
+```
+
+核心路径：
+
+- 新 bot：`docs/official-fullhouse-engine/bots/mybot_2_1/bot.py`
+- 2.1 设计文档：`docs/official-fullhouse-engine/bots/mybot_2_1/README.md`
+- 2.1 开发记录：`docs/official-fullhouse-engine/bots/mybot_2_1/development-design-log.md`
+- 2.1 alpha 测试报告：`docs/official-fullhouse-engine/bots/mybot_2_1/test-report-alpha.md`
+
 ## 当前结论
 
-最新 Swiss 海选模拟显示，单看 battle royale 最高收益并不够。按更接近海选的 Swiss-system 赛制测试后，当前稳定 baseline 仍是 `mybot_v_final` / `mybot_value_risk_v3` 系列；新的主开发路线是 `mybot_2_0`，目标是通过连续评分概率策略和后续 CRN/sweep 追赶 Pav。
+最新 Swiss 海选模拟显示，单看 battle royale 最高收益并不够。按更接近海选的 Swiss-system 赛制测试后，当前稳定 baseline 仍是 `mybot_v_final` / `mybot_value_risk_v3` 系列；新的实验主线是 `mybot_2_1`，目标是通过 vector-space-v2、range-aware pressure、board ownership 和 safety gates 改善 MyBot 2.0 暴露出的多人大底池稳定性问题。
 
 - 稳定 baseline：`mybot_v_final` / `mybot_value_risk_v3`
-- 新主开发路线：`mybot_2_0`
+- 保留 baseline framework：`mybot_2_0`
+- 新实验方向：`mybot_2_1`
 - baseline 来源：先由 `mybot_stable_v4` 收敛而来，随后在 strong-table endurance study 中吸收 `drawdiscipline_v1` 的高压听牌跟注纪律
 - 暂不推荐直接提交：`mybot_v5_candidate`
-- 在 `mybot_2_0` 完成 validator、smoke test、CRN A/B 和 Swiss validation 前，旧 bot 仍作为提交 baseline。
+- 在 `mybot_2_1` 完成 CRN A/B、parameter sweep 和 objective Swiss validation 前，旧 bot 仍作为提交 baseline。
 
 Swiss 测试记录见：
 
@@ -49,6 +73,7 @@ Swiss 测试记录见：
 - `docs/official-fullhouse-engine/bots/mybot/`: 原始 baseline bot，也叫 RangeFinder。
 - `docs/official-fullhouse-engine/bots/mybot_*`: 后续实验版本。
 - `docs/official-fullhouse-engine/bots/mybot_2_0/`: Bot 2.0 continuous decision engine，新主开发路线，包含 `bot.py`、`README.md` 和 `development-design-log.md`。
+- `docs/official-fullhouse-engine/bots/mybot_2_1/`: Bot 2.1 vector-space-v2 / range-aware / safety-gated 实验方向，包含 `bot.py`、设计文档、开发记录和 alpha 测试报告。
 - `docs/official-fullhouse-engine/bots/logic_*`: 按 A-J 数学逻辑拆分实现的测试 bot。
 - `scripts/run_swiss_qualifier.py`: Swiss-style 海选模拟器。
 - `tools/research_dashboard.py`: 本地 Streamlit 研究 dashboard，用来可视化版本谱系、Swiss 排名变化、累计 delta 和 collapse。
@@ -88,6 +113,12 @@ $env:PYTHONUTF8 = "1"
 
 ```bash
 python sandbox/validator.py bots/mybot_2_0/bot.py --json
+```
+
+运行 Bot 2.1 validator（Windows PowerShell）：
+
+```powershell
+.\.venv310\Scripts\python.exe sandbox\validator.py bots\mybot_2_1\bot.py --json
 ```
 
 运行普通 match：
