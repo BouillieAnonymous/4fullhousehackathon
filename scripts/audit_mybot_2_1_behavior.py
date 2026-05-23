@@ -10,14 +10,20 @@ from __future__ import annotations
 import importlib.util
 import json
 import sys
+import argparse
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
 BOT_PATH = ROOT / "docs" / "official-fullhouse-engine" / "bots" / "mybot_2_1" / "bot.py"
 OUT_DIR = BOT_PATH.parent
-JSON_PATH = OUT_DIR / "behavior-audit-v21.json"
-MD_PATH = OUT_DIR / "behavior-audit-v21.md"
+DEFAULT_OUTPUT_PREFIX = "behavior-audit-v21"
+PATCH1_BEFORE = {
+    "B2_final_action": "fold",
+    "D4_raise_prob_sum": 0.34,
+    "C1_flop_halfpot_narrowness": 0.819,
+    "C3_river_halfpot_narrowness": 1.0,
+}
 
 
 def load_bot():
@@ -235,6 +241,8 @@ def evaluate_pipeline(bot, state):
     )
     scores = bot.score_actions_v21(vector, bot.CONFIG)
     probabilities = bot.softmax(scores, bot.CONFIG["temperature"])
+    if hasattr(bot, "apply_v21_probability_caps"):
+        probabilities = bot.apply_v21_probability_caps(probabilities, vector, bot.CONFIG)
     raw_intent = bot.sample_action_deterministically(probabilities, state, bot.CONFIG)
     safe_intent = bot.hard_safety_filter_v21(raw_intent, vector, parsed, bot.CONFIG)
     safe_intent_for_call = bot.hard_safety_filter_v21("call", vector, parsed, bot.CONFIG)
@@ -371,6 +379,9 @@ def flatten_result(spot, metrics, verdict, notes):
         "raw_equity": v["raw_equity"],
         "effective_equity": v["effective_equity"],
         "pressure_equity_penalty": vr["pressure_equity_penalty"],
+        "raw_pressure_equity_penalty": v.get("raw_pressure_equity_penalty", vr["pressure_equity_penalty"]),
+        "adjusted_pressure_equity_penalty": v.get("adjusted_pressure_equity_penalty", vr["pressure_equity_penalty"]),
+        "strong_hand_protection": v.get("strong_hand_protection", 0.0),
         "required_equity": v["required_equity"],
         "equity_margin": v["equity_margin"],
         "effective_call_risk": v["effective_call_risk"],
@@ -489,7 +500,25 @@ def fmt(value):
     return str(value)
 
 
-def render_markdown(results):
+def render_patch1_comparison(results):
+    by_name = {r["spot_name"]: r for r in results}
+    b2 = by_name.get("B2_large_call_nut_flush_turn", {})
+    d4 = by_name.get("D4_board_only_straight_river", {})
+    c1 = by_name.get("C1_flop_halfpot_bet", {})
+    c3 = by_name.get("C3_river_halfpot_bet", {})
+    c4 = by_name.get("C4_river_allin", {})
+    b2_action = b2.get("final_decide_action", {}).get("action", "missing")
+    rows = [
+        ["B2 final action", PATCH1_BEFORE["B2_final_action"], b2_action, "pass" if b2_action != "fold" else "fail"],
+        ["D4 raise_prob_sum", PATCH1_BEFORE["D4_raise_prob_sum"], fmt(d4.get("raise_prob_sum", 0.0)), "pass" if d4.get("raise_prob_sum", 1.0) <= 0.05 else "warning"],
+        ["C1 flop half-pot narrowness", PATCH1_BEFORE["C1_flop_halfpot_narrowness"], fmt(c1.get("villain_range_narrowness", 0.0)), "pass" if c1.get("villain_range_narrowness", 1.0) <= 0.65 else "warning"],
+        ["C3 river half-pot narrowness", PATCH1_BEFORE["C3_river_halfpot_narrowness"], fmt(c3.get("villain_range_narrowness", 0.0)), "pass" if c3.get("villain_range_narrowness", 1.0) <= 0.88 else "warning"],
+        ["C4 river all-in narrowness", ">= 0.85", fmt(c4.get("villain_range_narrowness", 0.0)), "pass" if c4.get("villain_range_narrowness", 0.0) >= 0.85 else "warning"],
+    ]
+    return "\n".join(["## Patch 1 Comparison", md_table(["metric", "before/target", "after", "result"], rows), ""])
+
+
+def render_markdown(results, output_prefix=DEFAULT_OUTPUT_PREFIX):
     counts = status_counts(results)
     rec = recommendation(results)
     concerning = "none"
@@ -601,10 +630,17 @@ def render_markdown(results):
         f"- 最优先修复项: {rec['priority']}",
         "",
     ]
+    if output_prefix.endswith("patch1"):
+        parts.insert(6, render_patch1_comparison(results))
     return "\n".join(parts)
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Audit MyBot 2.1 behavior on synthetic spots.")
+    parser.add_argument("--output-prefix", default=DEFAULT_OUTPUT_PREFIX)
+    args = parser.parse_args()
+    json_path = OUT_DIR / f"{args.output_prefix}.json"
+    md_path = OUT_DIR / f"{args.output_prefix}.md"
     bot = load_bot()
     results = []
     for spot in build_spots():
@@ -619,9 +655,9 @@ def main():
         "recommendation": recommendation(results),
         "results": results,
     }
-    JSON_PATH.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8-sig")
-    MD_PATH.write_text(render_markdown(results), encoding="utf-8-sig")
-    print(json.dumps({"json": str(JSON_PATH), "markdown": str(MD_PATH), "counts": payload["counts"]}, ensure_ascii=False))
+    json_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8-sig")
+    md_path.write_text(render_markdown(results, args.output_prefix), encoding="utf-8-sig")
+    print(json.dumps({"json": str(json_path), "markdown": str(md_path), "counts": payload["counts"]}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

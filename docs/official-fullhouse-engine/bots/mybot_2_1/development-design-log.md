@@ -209,3 +209,31 @@ legalize_action
 ## Pav 对照说明
 
 2.1 借鉴 Pav 的工程方向：range pressure、stack preservation、price discipline、pot odds buffer 和 validation mindset。但 2.1 不照抄 Pav 策略，不复制 Pav 代码，也不把 Pav 放入本阶段测试池。当前目标是建立更好的变量空间，后续再用客观测试比较。
+
+## Patch 1 - Range Penalty and Probability Caps
+
+Patch 1 不按 behavior audit 自动生成的 verdict 直接行动，而是按关键数值修复：
+
+- `B2_large_call_nut_flush_turn` 的真实问题不是 large call gate。`safe_intent_for_call` 本身允许 call，但 `raw_intent` 和最终动作变成 fold，原因是 range pressure 把 nut flush 的 `effective_equity` 从 `0.913` 压到约 `0.509`，fold probability 过高。
+- `C1/C2/C3` 说明普通 half-pot bet 被解释得过强，flop/turn/river 的 `villain_range_narrowness` 分别达到 `0.819/0.9234/1.0`。这需要区分 normal bet、raise、3bet 和 all-in。
+- `D4_board_only_straight_river` 的 board-only 识别是正确的：`board_only_strength=0.92`、`private_contribution_score=0.0`、`raise_confidence=0.0`。问题在概率层没有动态 cap，导致 `raise_prob_sum=0.34`。
+
+修复内容：
+
+1. 降低普通 bet 的 range base：新增 `v21_bet_base_flop/turn/river`、`v21_raise_base`、`v21_threebet_base`、`v21_allin_base`，让 normal bet < raise < 3bet < all-in。
+2. 限制普通 half-pot bet 的 narrowness：新增 flop/turn/river half-pot cap，all-in 不受该 cap 影响。
+3. 加入 strong hand protection：在 `build_decision_vector_v21()` 中根据 `value_confidence`、`private_contribution_score`、`nut_potential`、`showdown_value` 计算 `strong_hand_protection`。
+4. 使用 adjusted pressure penalty：`effective_equity` 不再直接用 raw range penalty 扣减，而是用 strong-hand-protection 折扣后的 `adjusted_pressure_equity_penalty`。
+5. 使用 protected equity margin：`score_actions_v21()` 中 fold/call score 使用 `protected_equity_margin`，避免强 made hand 被负 equity margin 完全压死。
+6. 增加动态概率 cap：`apply_v21_probability_caps()` 在 softmax 后根据低 raise confidence、board-only lock、board lock、strong value 控制 raise/fold 概率。
+7. 增加强牌防误弃 gate：`hard_safety_filter_v21()` 对高 `strong_hand_protection`、高 showdown value、高 private contribution、非超高 stack risk 的强牌，把 fold 修正为 call。
+
+Patch 1 behavior audit 结果：
+
+- B2 final action: fold -> call。
+- B2 effective equity: 约 `0.509` -> `0.7444`。
+- D4 raise_prob_sum: `0.34` -> `0.0300`。
+- C1/C2/C3 half-pot narrowness: `0.6500/0.7800/0.8800`。
+- C4 river all-in narrowness 保持 `1.0000`。
+
+Patch 1 后 validator 通过，HU smoke 通过，6-max smoke 无错误；短 Swiss seed `3201` 仍表现差，`mybot_2_1` 为 `-12257`、排名 `8/8`、一次 bust。结论是 Patch 1 修复了明确行为错误，但还不是进入正式提交或大规模 tuning 的充分证据。

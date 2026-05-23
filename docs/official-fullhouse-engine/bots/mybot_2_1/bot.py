@@ -134,6 +134,31 @@ CONFIG = {
     "safety_board_only_strength": 0.72,
     "safety_private_contribution_min": 0.28,
     "safety_board_only_pressure": 0.30,
+    "v21_bet_base_flop": 0.38,
+    "v21_bet_base_turn": 0.48,
+    "v21_bet_base_river": 0.58,
+    "v21_raise_base": 0.68,
+    "v21_threebet_base": 0.78,
+    "v21_allin_base": 0.92,
+    "v21_large_bet_threshold": 0.75,
+    "v21_large_bet_boost": 0.10,
+    "v21_halfpot_max_narrowness_flop": 0.65,
+    "v21_halfpot_max_narrowness_turn": 0.78,
+    "v21_halfpot_max_narrowness_river": 0.88,
+    "v21_strong_hand_protection_weight": 0.58,
+    "v21_strong_hand_fold_discount": 1.15,
+    "v21_strong_hand_call_bonus": 0.85,
+    "v21_strong_hand_min_value": 0.72,
+    "v21_strong_hand_min_private": 0.70,
+    "v21_strong_hand_min_made": 0.72,
+    "v21_raise_cap_low_confidence": 0.05,
+    "v21_raise_cap_board_only": 0.03,
+    "v21_raise_big_cap_board_lock": 0.02,
+    "v21_fold_cap_strong_value": 0.08,
+    "v21_fold_cap_medium_value": 0.18,
+    "v21_fold_w_strong_hand_protection": -1.25,
+    "v21_call_w_strong_hand_protection": 0.95,
+    "v21_raise_w_low_confidence_penalty": -0.85,
 }
 
 
@@ -166,6 +191,7 @@ def decide(game_state: dict) -> dict:
 
         scores = score_actions_v21(vector, CONFIG)
         probs = softmax(scores, CONFIG["temperature"])
+        probs = apply_v21_probability_caps(probs, vector, CONFIG)
         raw_intent = sample_action_deterministically(probs, game_state, CONFIG)
 
         safe_intent = hard_safety_filter_v21(raw_intent, vector, parsed, CONFIG)
@@ -738,25 +764,33 @@ def build_villain_range_context_v21(state, parsed, table_context, board_features
     facing_raise = table_context["facing_raise"]
     facing_3bet = table_context["facing_3bet_or_more"]
     action = table_context["last_aggressor_action"]
+    street_index = parsed["street_index"]
+    bet_pct = table_context["last_aggressor_bet_pct_pot"]
     if not facing_bet or not action:
-        base = 0.18
+        base = 0.16
     elif action == "all_in":
-        base = cfg["villain_range_allin_base"]
+        base = cfg["v21_allin_base"]
     elif facing_3bet:
-        base = 0.82
+        base = cfg["v21_threebet_base"]
     elif facing_raise:
-        base = cfg["villain_range_raise_base"]
+        base = cfg["v21_raise_base"]
     else:
-        base = 0.46
+        if street_index == 1:
+            base = cfg["v21_bet_base_flop"]
+        elif street_index == 2:
+            base = cfg["v21_bet_base_turn"]
+        elif street_index == 3:
+            base = cfg["v21_bet_base_river"]
+        else:
+            base = 0.35
 
-    if parsed["street_index"] == 2:
-        base *= cfg["villain_range_turn_multiplier"]
-    elif parsed["street_index"] == 3:
-        base *= cfg["villain_range_river_multiplier"]
-    if table_context["is_multiway"] and facing_bet:
-        base += cfg["villain_range_multiway_boost"]
-    if table_context["last_aggressor_bet_pct_pot"] > 0.65:
-        base += cfg["villain_range_large_bet_boost"]
+    if facing_bet and action != "all_in":
+        if bet_pct >= cfg["v21_large_bet_threshold"]:
+            base += cfg["v21_large_bet_boost"]
+        elif bet_pct >= 0.35:
+            base += 0.04 + 0.04 * _clamp((bet_pct - 0.35) / 0.40)
+    if table_context["is_multiway"] and facing_bet and (facing_raise or bet_pct > 0.65):
+        base += 0.07
 
     unknown = 1.0 if profile.get("action_count", 0) < cfg["min_profile_actions"] else 0.0
     aggression = profile["villain_aggression"]
@@ -764,11 +798,18 @@ def build_villain_range_context_v21(state, parsed, table_context, board_features
     tightness = profile["villain_tightness"]
     villain_range_narrowness = _clamp(
         base
-        + 0.15 * tightness
-        + 0.10 * station * (1.0 if facing_raise else 0.4)
+        + 0.10 * tightness
+        + station * (0.06 if facing_raise else 0.02)
         + cfg["villain_range_unknown_caution"] * unknown
-        - 0.12 * aggression
+        - 0.10 * aggression
     )
+    if action != "all_in" and not facing_3bet and bet_pct <= 0.50:
+        if street_index <= 1:
+            villain_range_narrowness = min(villain_range_narrowness, cfg["v21_halfpot_max_narrowness_flop"])
+        elif street_index == 2:
+            villain_range_narrowness = min(villain_range_narrowness, cfg["v21_halfpot_max_narrowness_turn"])
+        else:
+            villain_range_narrowness = min(villain_range_narrowness, cfg["v21_halfpot_max_narrowness_river"])
     villain_bluff_density = _clamp(
         0.12 + 0.42 * aggression - 0.22 * tightness - 0.16 * station - 0.10 * table_context["is_multiway"]
     )
@@ -780,7 +821,7 @@ def build_villain_range_context_v21(state, parsed, table_context, board_features
         0.20 * villain_range_narrowness
         + 0.16 * last_aggressor_strength
         + 0.12 * board_features["board_risk"]
-        + 0.08 * (parsed["street_index"] / 3.0)
+        + 0.08 * (street_index / 3.0)
     )
     effective_equity_multiplier = _clamp(1.0 - pressure_equity_penalty)
     range_adjusted_required_buffer = _clamp(
@@ -808,7 +849,24 @@ def build_decision_vector_v21(
     cfg,
 ):
     raw_equity = hand_features["raw_equity"]
-    effective_equity = _clamp(raw_equity - villain_range["pressure_equity_penalty"])
+    strong_hand_protection = _clamp(
+        0.30 * hand_features["value_confidence"]
+        + 0.28 * hand_features["private_contribution_score"]
+        + 0.22 * hand_features["nut_potential"]
+        + 0.20 * hand_features["showdown_value"]
+    )
+    if (
+        hand_features["made_strength"] >= cfg["v21_strong_hand_min_made"]
+        and hand_features["value_confidence"] >= cfg["v21_strong_hand_min_value"]
+        and hand_features["private_contribution_score"] >= cfg["v21_strong_hand_min_private"]
+    ):
+        strong_hand_protection = max(strong_hand_protection, 0.85)
+    raw_pressure_equity_penalty = villain_range["pressure_equity_penalty"]
+    adjusted_pressure_equity_penalty = _clamp(
+        raw_pressure_equity_penalty
+        * (1.0 - cfg["v21_strong_hand_protection_weight"] * strong_hand_protection)
+    )
+    effective_equity = _clamp(raw_equity - adjusted_pressure_equity_penalty)
     required_equity = _clamp(
         price_context["required_equity"] + villain_range["range_adjusted_required_buffer"]
     )
@@ -872,6 +930,9 @@ def build_decision_vector_v21(
     vector = {
         "raw_equity": raw_equity,
         "effective_equity": effective_equity,
+        "raw_pressure_equity_penalty": raw_pressure_equity_penalty,
+        "adjusted_pressure_equity_penalty": adjusted_pressure_equity_penalty,
+        "strong_hand_protection": strong_hand_protection,
         "required_equity": required_equity,
         "equity_margin": equity_margin,
         "pot_odds": price_context["pot_odds"],
@@ -926,6 +987,11 @@ def build_decision_vector_v21(
 
 
 def score_actions_v21(vector, cfg):
+    strong_hand_protection = vector.get("strong_hand_protection", 0.0)
+    protected_equity_margin = max(
+        vector["equity_margin"],
+        -0.20 * (1.0 - strong_hand_protection)
+    )
     fold_score = (
         cfg["fold_w_fold_pressure"] * vector["fold_pressure"]
         + cfg["fold_w_effective_call_risk"] * vector["effective_call_risk"]
@@ -933,16 +999,18 @@ def score_actions_v21(vector, cfg):
         + cfg["fold_w_villain_range"] * vector["villain_range_narrowness"]
         + cfg["fold_w_multiway_board_pressure"] * vector["multiway_board_pressure_risk"]
         + cfg["fold_w_board_only"] * vector["board_only_strength"] * (1.0 - vector["private_contribution_score"])
-        + cfg["fold_w_equity_margin"] * vector["equity_margin"]
+        + cfg["fold_w_equity_margin"] * protected_equity_margin
+        + cfg["v21_fold_w_strong_hand_protection"] * strong_hand_protection
     )
     call_score = (
         cfg["call_w_confidence"] * vector["call_confidence"]
-        + cfg["call_w_equity_margin"] * vector["equity_margin"]
+        + cfg["call_w_equity_margin"] * protected_equity_margin
         + cfg["call_w_showdown_value"] * vector["showdown_value"]
         + cfg["call_w_draw_strength"] * vector["draw_strength"]
         + cfg["call_w_effective_call_risk"] * vector["effective_call_risk"]
         + cfg["call_w_villain_range"] * vector["villain_range_narrowness"]
         + cfg["call_w_multiway_board_pressure"] * vector["multiway_board_pressure_risk"]
+        + cfg["v21_call_w_strong_hand_protection"] * strong_hand_protection
     )
     raise_base = (
         cfg["raise_w_confidence"] * vector["raise_confidence"]
@@ -953,6 +1021,8 @@ def score_actions_v21(vector, cfg):
         + cfg["raise_w_board_lock"] * vector["board_lock_risk"]
         + cfg["raise_w_multiway_board_pressure"] * vector["multiway_board_pressure_risk"]
         + cfg["raise_w_stack_preservation"] * vector["stack_preservation_pressure"]
+        + 0.35 * strong_hand_protection
+        + cfg["v21_raise_w_low_confidence_penalty"] * max(0.0, 0.25 - vector["raise_confidence"])
     )
     raise_small_score = (
         raise_base + 0.10 * vector["fold_equity_proxy"] - 0.10 * vector["effective_call_risk"]
@@ -987,6 +1057,19 @@ def hard_safety_filter_v21(raw_intent, vector, parsed, cfg):
         return "call"
     if intent.startswith("raise") and not parsed["can_raise"]:
         return fallback_non_raise_v21(vector, parsed)
+    if (
+        intent == "fold"
+        and not parsed["can_check"]
+        and vector.get("strong_hand_protection", 0.0) > 0.82
+        and vector["showdown_value"] > 0.78
+        and vector["private_contribution_score"] > 0.75
+        and vector["effective_call_risk"] < 0.50
+        and not (
+            vector["board_only_strength"] > cfg["safety_board_only_strength"]
+            and vector["private_contribution_score"] < cfg["safety_private_contribution_min"]
+        )
+    ):
+        return "call"
 
     if (
         not parsed["can_check"]
@@ -1118,6 +1201,75 @@ def sample_action_deterministically(probs, state, cfg):
         if roll <= cumulative:
             return intent
     return "call"
+
+
+def apply_v21_probability_caps(probs, vector, cfg):
+    capped = dict(probs)
+    if vector.get("raise_confidence", 0.0) < 0.15:
+        capped = cap_probability_total(
+            capped, ("raise_small", "raise_big"), cfg["v21_raise_cap_low_confidence"], vector
+        )
+    if (
+        vector.get("board_only_strength", 0.0) > cfg["safety_board_only_strength"]
+        and vector.get("private_contribution_score", 0.0) < cfg["safety_private_contribution_min"]
+    ):
+        capped = cap_probability_total(
+            capped, ("raise_small", "raise_big"), cfg["v21_raise_cap_board_only"], vector
+        )
+    if vector.get("board_lock_risk", 0.0) > 0.60:
+        capped = cap_probability_total(
+            capped, ("raise_big",), cfg["v21_raise_big_cap_board_lock"], vector
+        )
+    if (
+        vector.get("strong_hand_protection", 0.0) > 0.80
+        and vector.get("showdown_value", 0.0) > 0.75
+        and vector.get("private_contribution_score", 0.0) > 0.70
+        and vector.get("effective_call_risk", 0.0) < 0.50
+    ):
+        capped = cap_probability_total(capped, ("fold",), cfg["v21_fold_cap_strong_value"], vector)
+    elif (
+        vector.get("strong_hand_protection", 0.0) > 0.60
+        and vector.get("showdown_value", 0.0) > 0.60
+        and vector.get("effective_call_risk", 0.0) < 0.35
+    ):
+        capped = cap_probability_total(capped, ("fold",), cfg["v21_fold_cap_medium_value"], vector)
+    return _renormalize(capped)
+
+
+def cap_probability_total(probs, keys, cap, vector):
+    cap = _clamp(cap)
+    current = sum(max(0.0, probs.get(k, 0.0)) for k in keys)
+    if current <= cap or current <= 0.0:
+        return _renormalize(probs)
+    capped = dict(probs)
+    scale = cap / current
+    removed = 0.0
+    for key in keys:
+        old = max(0.0, capped.get(key, 0.0))
+        capped[key] = old * scale
+        removed += old - capped[key]
+
+    receivers = [k for k in INTENTS if k not in keys]
+    if not receivers:
+        return _renormalize(capped)
+    if vector.get("can_check", False) and "call" in receivers:
+        receiver_weights = {k: (1.0 if k == "call" else 0.15) for k in receivers}
+    elif not vector.get("can_check", False):
+        receiver_weights = {
+            k: (1.0 if k == "call" else 0.45 if k == "raise_small" else 0.20)
+            for k in receivers
+        }
+    else:
+        receiver_weights = {k: max(0.05, capped.get(k, 0.0)) for k in receivers}
+    total_weight = sum(receiver_weights.values())
+    if total_weight <= 0.0:
+        share = removed / len(receivers)
+        for key in receivers:
+            capped[key] = capped.get(key, 0.0) + share
+    else:
+        for key in receivers:
+            capped[key] = capped.get(key, 0.0) + removed * receiver_weights[key] / total_weight
+    return _renormalize(capped)
 
 
 def hard_safety_filter(raw_intent, vector, features, profile, cfg):
