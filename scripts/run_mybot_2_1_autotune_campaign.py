@@ -36,6 +36,7 @@ TARGET_BOT = "mybot_2_1"
 STARTING_STACK = 10000
 TMP_PREFIX = "_tmp_mybot_2_1_trial_"
 SMOKE_BEST_NAME = "_tmp_mybot_2_1_smoke_best_0007"
+DEFAULT_MATCH_TIMEOUT_S = 180
 
 sys.path.insert(0, str(ENGINE_DIR))
 from sandbox.match import run_match
@@ -113,6 +114,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--resume", nargs="?", const=True, default=True, type=parse_bool)
     parser.add_argument("--commit-checkpoints", nargs="?", const=True, default=True, type=parse_bool)
     parser.add_argument("--push-checkpoints", nargs="?", const=True, default=True, type=parse_bool)
+    parser.add_argument("--match-timeout-s", type=int, default=DEFAULT_MATCH_TIMEOUT_S)
+    parser.add_argument("--stop-after-cycles", nargs="?", const=True, default=False, type=parse_bool)
     return parser.parse_args()
 
 
@@ -404,7 +407,7 @@ def _run_match_worker(queue, match_id: str, bot_paths: dict[str, str], hands: in
         os.chdir(str(cwd))
 
 
-def run_match_with_timeout(match_id: str, bot_paths: dict[str, str], hands: int, seed: int, timeout_s: int = 5) -> dict:
+def run_match_with_timeout(match_id: str, bot_paths: dict[str, str], hands: int, seed: int, timeout_s: int = DEFAULT_MATCH_TIMEOUT_S) -> dict:
     queue = mp.Queue()
     process = mp.Process(target=_run_match_worker, args=(queue, match_id, bot_paths, hands, seed))
     process.start()
@@ -430,6 +433,7 @@ def run_league(
     target_bot: str | None = None,
     save_full_logs_dir: Path | None = None,
     match_id_prefix: str = "league",
+    match_timeout_s: int = DEFAULT_MATCH_TIMEOUT_S,
 ) -> dict:
     all_match_deltas = {bot: [] for bot in bot_names}
     final_ranks = {bot: [] for bot in bot_names}
@@ -449,7 +453,7 @@ def run_league(
                 match_seed = outer_seed + round_number * 1000 + table_index
                 match_id = f"{match_id_prefix}_{outer_seed}_r{round_number}_t{table_index}_s{match_seed}"
                 bot_paths = {bot: str(BOTS_DIR / bot / "bot.py") for bot in table}
-                result = run_match_with_timeout(match_id=match_id, bot_paths=bot_paths, hands=hands, seed=match_seed)
+                result = run_match_with_timeout(match_id=match_id, bot_paths=bot_paths, hands=hands, seed=match_seed, timeout_s=match_timeout_s)
                 if save_full_logs_dir is not None and target_bot in table:
                     write_json(
                         save_full_logs_dir / "raw" / f"full_match_seed_{outer_seed}_round_{round_number}_table_{table_index}_match_seed_{match_seed}.json",
@@ -487,6 +491,8 @@ def run_league(
                             "target_delta": target_delta,
                             "target_final_stack": final_stacks.get(target_bot),
                             "target_busted": final_stacks.get(target_bot, STARTING_STACK) <= 0 or target_delta <= -10000,
+                            "run_error": result.get("run_error"),
+                            "timeout": result.get("run_error") == "match_timeout",
                         }
                     )
                     target_ledger.extend(TUNER.ledger_rows_for_result(result, target_bot, outer_seed, round_number, table_index, match_seed, match_id, list(table)))
@@ -560,6 +566,8 @@ def summarize_target(table_rows: list[dict], ledger_rows: list[dict], bot_rows: 
         "negative_seed_count": sum(1 for value in seed_values if value < 0),
         "worst_pool_rank_count": 0,
         "error_count": target_bot_row.get("error_count", 0),
+        "timeout_count": sum(1 for row in table_rows if row.get("timeout")),
+        "hands_played": len(ledger_rows),
         "seed_totals": seed_totals,
         "pool_totals": pool_totals,
     }
@@ -771,6 +779,27 @@ def generate_candidates(cycle: int, population: int, rng: random.Random, base_pa
     return candidates
 
 
+def generate_rebuild_candidates(population: int, rng: random.Random, parents: list[dict], seen: set[tuple]) -> list[dict]:
+    candidates = []
+    parent_params = [row["params"] for row in parents if row.get("params")]
+    if not parent_params:
+        return candidates
+    for _ in range(population):
+        for _attempt in range(200):
+            params = mutate(rng.choice(parent_params), rng, "broad_random", sigma_scale=0.10)
+            key = params_key(params)
+            if key not in seen:
+                seen.add(key)
+                candidates.append({"params": params, "profile": "cluster_exploit_rebuild_valid_parent"})
+                break
+    return candidates
+
+
+def invalidated_cycle_exists(root: Path, cycle: int) -> bool:
+    invalidated = root / "search_cycles" / "invalidated"
+    return any(invalidated.glob(f"cycle_{cycle}_invalid*/INVALIDATION.json"))
+
+
 def allocate_counts(population: int, plan: list[tuple[str, float]]) -> list[tuple[str, int]]:
     raw = [(profile, population * weight) for profile, weight in plan]
     counts = [(profile, int(value)) for profile, value in raw]
@@ -840,6 +869,7 @@ def run_candidate_pools(
     prefix: str,
     save_dir: Path | None = None,
     spec: dict | None = None,
+    match_timeout_s: int = DEFAULT_MATCH_TIMEOUT_S,
 ) -> dict:
     all_table_rows = []
     all_ledger = []
@@ -868,6 +898,7 @@ def run_candidate_pools(
             target_bot=target_name,
             save_full_logs_dir=(save_dir / pool_name) if save_dir else None,
             match_id_prefix=f"{prefix}_{pool_name}",
+            match_timeout_s=match_timeout_s,
         )
         metrics = league["target_metrics"]
         total_errors += int(metrics.get("error_count", 0))
@@ -901,6 +932,7 @@ def evaluate_candidate(
     pools: dict[str, list[str]],
     quick: bool,
     cycle_dir: Path,
+    match_timeout_s: int,
 ) -> dict:
     trial_name = TMP_PREFIX + trial_id
     trial_dir = create_config_bot(trial_name, params, base_config)
@@ -922,9 +954,16 @@ def evaluate_candidate(
             row["reason_codes"] = [stage0.get("status", "stage0_failed")]
             return row
         row["hard_gate_passed"] = True
-        metrics = run_candidate_pools(trial_name, pools, quick, trial_id)
+        metrics = run_candidate_pools(trial_name, pools, quick, trial_id, match_timeout_s=match_timeout_s)
         row["metrics"] = metrics
-        row["status"] = "evaluated"
+        if metrics.get("timeout_count", 0) > 0:
+            row["status"] = "invalid_timeout"
+            row["reason_codes"] = ["match_timeout"]
+        elif metrics.get("error_count", 0) > 0:
+            row["status"] = "invalid_error"
+            row["reason_codes"] = ["match_error"]
+        else:
+            row["status"] = "evaluated"
         row["selection_score"] = metrics["selection_score"]
         row["robust_score"] = metrics["robust_score"]
         return row
@@ -970,6 +1009,8 @@ def flatten_trial(row: dict) -> dict:
         "bottom_rank_count": metrics.get("bottom_rank_count"),
         "seed_delta_stddev": metrics.get("seed_delta_stddev"),
         "error_count": metrics.get("error_count"),
+        "timeout_count": metrics.get("timeout_count"),
+        "hands_played": metrics.get("hands_played"),
         "cluster_label": row.get("cluster_label"),
         "label": row.get("label"),
         "reason_codes": row.get("reason_codes"),
@@ -1022,7 +1063,12 @@ def cluster_trials(rows: list[dict], base_params: dict, smoke_params: dict) -> t
 def risk_gate(row: dict) -> bool:
     m = row.get("metrics", {})
     return (
-        row.get("hard_gate_passed")
+        row.get("status") == "evaluated"
+        and row.get("hard_gate_passed") is True
+        and m.get("error_count", 999) == 0
+        and m.get("timeout_count", 999) == 0
+        and row.get("robust_score", m.get("robust_score", -999999999)) > -99999
+        and m.get("hands_played", 0) > 0
         and m.get("bust_count", 999) == 0
         and m.get("count_loss_2000", 999) <= 1
         and m.get("min_hand_delta", -999999) >= -2600
@@ -1030,7 +1076,14 @@ def risk_gate(row: dict) -> bool:
 
 
 def select_parents(rows: list[dict], clusters: list[dict]) -> list[dict]:
-    evaluated = [row for row in rows if row.get("status") == "evaluated" and risk_gate(row)]
+    evaluated = [
+        row for row in rows
+        if row.get("label") != "reject"
+        and row.get("metrics", {}).get("error_count", 999) == 0
+        and row.get("metrics", {}).get("timeout_count", 999) == 0
+        and row.get("robust_score", -999999999) > -99999
+        and risk_gate(row)
+    ]
     selected = []
     def add(items, limit):
         for item in items:
@@ -1142,6 +1195,65 @@ def load_existing_parents(root: Path) -> list[dict]:
     return read_json(paths[-1], [])
 
 
+def revalidate_parent_sources(
+    root: Path,
+    args: argparse.Namespace,
+    prior_rows: list[dict],
+    passing_rows: list[dict],
+    tiers: dict,
+    base_config: dict,
+) -> list[dict]:
+    out_dir = root / "candidate_pool" / "parent_revalidation"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    rng = random.Random(args.seed + 77)
+    ordered = sorted(
+        [row for row in prior_rows if row.get("status") == "evaluated" and row.get("metrics", {}).get("error_count", 0) == 0],
+        key=lambda row: row.get("robust_score", -999999999),
+        reverse=True,
+    )
+    results = []
+    parents = []
+    for index, source_row in enumerate(ordered[:8], start=1):
+        trial_name = TMP_PREFIX + f"parent_revalidation_{index:04d}"
+        pools = build_pools(trial_name, passing_rows, tiers, rng, False)
+        strong_pool = {"strong_mix": pools["strong_mix"]} if "strong_mix" in pools else dict(list(pools.items())[:1])
+        trial_dir = create_config_bot(trial_name, source_row["params"], base_config)
+        try:
+            metrics = run_candidate_pools(
+                trial_name,
+                strong_pool,
+                False,
+                trial_name,
+                spec={"seeds": [3201], "rounds": 1, "hands": 80},
+                match_timeout_s=args.match_timeout_s,
+            )
+        finally:
+            cleanup_temp_bot(trial_name)
+        status = "invalid_timeout" if metrics.get("timeout_count", 0) > 0 else ("invalid_error" if metrics.get("error_count", 0) > 0 else "evaluated")
+        row = {
+            "trial_id": f"parent_{source_row['trial_id']}",
+            "source_trial_id": source_row["trial_id"],
+            "params": source_row["params"],
+            "status": status,
+            "hard_gate_passed": source_row.get("hard_gate_passed", True),
+            "metrics": metrics,
+            "robust_score": metrics["robust_score"],
+            "selection_score": metrics["selection_score"],
+            "label": "candidate",
+        }
+        if not risk_gate(row):
+            row["label"] = "reject"
+        results.append(row)
+        if risk_gate(row):
+            parents.append(row)
+        if len(parents) >= 3:
+            break
+    write_json(out_dir / "parent_revalidation.json", results)
+    write_csv(out_dir / "parent_revalidation.csv", [flatten_trial(row) for row in results])
+    write_json(out_dir / "validated_parents.json", [{"trial_id": row["trial_id"], "source_trial_id": row.get("source_trial_id"), "params": row["params"], "robust_score": row["robust_score"]} for row in parents])
+    return parents
+
+
 def run_cycles(
     root: Path,
     args: argparse.Namespace,
@@ -1160,6 +1272,24 @@ def run_cycles(
     seen = {params_key(row["params"]) for row in all_rows if row.get("params")}
     completed_cycle_dirs = sorted(path for path in (root / "search_cycles").glob("cycle_*") if (path / "trials.jsonl").exists()) if args.resume else []
     start_cycle = len(completed_cycle_dirs)
+    if start_cycle >= 2 and not parents:
+        parents = revalidate_parent_sources(root, args, all_rows, passing_rows, tiers, base_config)
+        if not parents:
+            state["campaign_complete"] = False
+            state["stop_reason"] = "no_valid_parent_after_revalidation"
+            state["remaining_stages"] = ["cycle_2_rebuild"]
+            save_state(root, state)
+            append_log(
+                root,
+                [
+                    "Cycle rebuild halted:",
+                    "- status: no_valid_parent_after_revalidation",
+                    "- source_cycles_checked: cycle_0, cycle_1",
+                    "- next_action: no cycle generated",
+                    "",
+                ],
+            )
+            return all_rows, []
     for cycle in range(start_cycle, args.max_cycles):
         if time.time() > deadline:
             break
@@ -1170,7 +1300,10 @@ def run_cycles(
         if candidate_path.exists() and args.resume:
             candidate_specs = read_json(candidate_path, [])
         else:
-            candidate_specs = generate_candidates(cycle, args.population_per_cycle, rng, base_params, smoke_params, [row["params"] for row in parents], seen)
+            if invalidated_cycle_exists(root, cycle) and parents:
+                candidate_specs = generate_rebuild_candidates(args.population_per_cycle, rng, parents, seen)
+            else:
+                candidate_specs = generate_candidates(cycle, args.population_per_cycle, rng, base_params, smoke_params, [row["params"] for row in parents], seen)
             write_json(candidate_path, candidate_specs)
         partial_path = cycle_dir / "trials.partial.jsonl"
         rows = []
@@ -1189,17 +1322,26 @@ def run_cycles(
                 trial_pools[name] = [spec_bot if (spec_bot := bot) != "PLACEHOLDER" else TMP_PREFIX + trial_id for bot in bots]
                 if TMP_PREFIX + trial_id not in trial_pools[name]:
                     trial_pools[name].insert(0, TMP_PREFIX + trial_id)
-            row = evaluate_candidate(trial_id, spec["params"], spec["profile"], base_config, python_exe, trial_pools, args.quick, cycle_dir)
+            row = evaluate_candidate(trial_id, spec["params"], spec["profile"], base_config, python_exe, trial_pools, args.quick, cycle_dir, args.match_timeout_s)
             rows.append(row)
             all_rows.append(row)
             TUNER.append_jsonl(partial_path, row)
             write_json(root / "artifacts" / "latest_trial_progress.json", {"last_trial": trial_id, "cycles_completed": cycle, "total_trials_evaluated": len(all_rows), "campaign_complete": False})
         rows, clusters = cluster_trials(rows, base_params, smoke_params)
-        parents = select_parents(rows, clusters)
         for row in rows:
-            label_data = label_against(row, {}, {})
-            row["label"] = label_data["label"]
-            row["reason_codes"] = label_data["reason_codes"]
+            if risk_gate(row):
+                row["label"] = "candidate"
+                row.setdefault("reason_codes", [])
+            else:
+                row["label"] = "reject"
+                reasons = row.setdefault("reason_codes", [])
+                if row.get("metrics", {}).get("timeout_count", 0) > 0 and "match_timeout" not in reasons:
+                    reasons.append("match_timeout")
+                if row.get("metrics", {}).get("error_count", 0) > 0 and "match_error" not in reasons:
+                    reasons.append("match_error")
+                if row.get("metrics", {}).get("hands_played", 0) <= 0 and "no_hands_played" not in reasons:
+                    reasons.append("no_hands_played")
+        parents = select_parents(rows, clusters)
         write_cycle_outputs(cycle_dir, rows, clusters, parents)
         state["cycles_completed"] = cycle + 1
         state["total_trials_evaluated"] = len(all_rows)
@@ -1220,11 +1362,12 @@ def run_cycles(
     return all_rows, parents
 
 
-def evaluate_named_config(name: str, params: dict, base_config: dict, pools: dict[str, list[str]], quick: bool, output_dir: Path | None = None) -> dict:
+def evaluate_named_config(name: str, params: dict, base_config: dict, pools: dict[str, list[str]], quick: bool, output_dir: Path | None = None, match_timeout_s: int = DEFAULT_MATCH_TIMEOUT_S) -> dict:
     trial_dir = create_config_bot(name, params, base_config)
     try:
-        metrics = run_candidate_pools(name, pools, quick, name, save_dir=output_dir)
-        return {"trial_id": name, "trial_bot": name, "params": params, "status": "evaluated", "hard_gate_passed": True, "metrics": metrics, "selection_score": metrics["selection_score"], "robust_score": metrics["robust_score"]}
+        metrics = run_candidate_pools(name, pools, quick, name, save_dir=output_dir, match_timeout_s=match_timeout_s)
+        status = "invalid_timeout" if metrics.get("timeout_count", 0) > 0 else ("invalid_error" if metrics.get("error_count", 0) > 0 else "evaluated")
+        return {"trial_id": name, "trial_bot": name, "params": params, "status": status, "hard_gate_passed": True, "metrics": metrics, "selection_score": metrics["selection_score"], "robust_score": metrics["robust_score"]}
     finally:
         if name.startswith("_tmp_"):
             cleanup_temp_bot(name)
@@ -1242,6 +1385,7 @@ def run_validation_set(
     limit: int,
     spec: dict,
     save_logs: bool = False,
+    match_timeout_s: int = DEFAULT_MATCH_TIMEOUT_S,
 ) -> list[dict]:
     out_dir = root / name
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -1260,8 +1404,10 @@ def run_validation_set(
                 trial_name,
                 save_dir=(out_dir / "full_logs" / trial_name) if save_logs else None,
                 spec=spec,
+                match_timeout_s=match_timeout_s,
             )
-            row = {"trial_id": trial_name, "trial_bot": trial_name, "params": candidate["params"], "status": "evaluated", "hard_gate_passed": True, "metrics": metrics, "selection_score": metrics["selection_score"], "robust_score": metrics["robust_score"]}
+            status = "invalid_timeout" if metrics.get("timeout_count", 0) > 0 else ("invalid_error" if metrics.get("error_count", 0) > 0 else "evaluated")
+            row = {"trial_id": trial_name, "trial_bot": trial_name, "params": candidate["params"], "status": status, "hard_gate_passed": True, "metrics": metrics, "selection_score": metrics["selection_score"], "robust_score": metrics["robust_score"]}
         finally:
             cleanup_temp_bot(trial_name)
         row["source_trial_id"] = candidate.get("trial_id")
@@ -1527,13 +1673,30 @@ def main() -> int:
             cycle_rows, parents = run_cycles(root, args, discovery.get("passing", []), baseline.get("tiers", {}), base_config, base_params, smoke_params, deadline, state)
         finally:
             cleanup_temp_bot(SMOKE_BEST_NAME)
-        state["cycles_completed"] = len(list((root / "search_cycles").glob("cycle_*")))
+        state["cycles_completed"] = len([path for path in (root / "search_cycles").glob("cycle_*") if (path / "trials.jsonl").exists()])
         state["total_trials_evaluated"] = len(cycle_rows)
         mark_stage(state, "search_cycles")
         save_state(root, state)
     except Exception as exc:
         cleanup_temp_bot(SMOKE_BEST_NAME)
         save_error(root, "search_cycles", exc)
+    if args.stop_after_cycles:
+        state["campaign_complete"] = False
+        state["stop_reason"] = "cycle_rebuild_completed_validation_pending"
+        state["remaining_stages"] = ["intermediate_validation", "medium_holdout", "long_holdout", "stress_validation"]
+        state["intermediate_validation_completed"] = False
+        state["medium_holdout_completed"] = False
+        state["long_holdout_attempted"] = False
+        state["stress_validation_attempted"] = False
+        mark_stage(state, "search_cycles")
+        save_state(root, state)
+        final_payload = build_final_reports(root, args, state, discovery, baseline, cycle_rows, [], [], [], [], base_params, smoke_params)
+        final_checkpoint = checkpoint(root, "cycle-rebuild", args)
+        if final_checkpoint.get("pushed"):
+            state["git_push_success"] = True
+            save_state(root, state)
+        print(json.dumps(final_payload, ensure_ascii=False))
+        return 0
     try:
         candidates = top_candidates(cycle_rows, 32 if not args.quick else 6)
         write_json(root / "candidate_pool" / "candidate_pool.json", [flatten_trial(row) for row in candidates])
@@ -1544,6 +1707,7 @@ def main() -> int:
                     root, "intermediate_validation", candidates, discovery.get("passing", []), baseline.get("tiers", {}), base_config, args.quick, args.seed + 101,
                     min(len(candidates), 4 if not args.quick else 4),
                     {"seeds": list(range(3251, 3261)), "rounds": 3, "hands": 120} if not args.quick else {"seeds": [3201], "rounds": 1, "hands": 50},
+                    match_timeout_s=args.match_timeout_s,
                 )
                 state["intermediate_validation_completed"] = bool(intermediate)
                 mark_stage(state, "intermediate_validation")
@@ -1552,6 +1716,7 @@ def main() -> int:
                     root, "final_validation/medium_holdout", top_candidates(intermediate, 5), discovery.get("passing", []), baseline.get("tiers", {}), base_config, args.quick, args.seed + 201,
                     min(2 if not args.quick else 4, len(intermediate)),
                     {"seeds": list(range(3301, 3311)), "rounds": 3, "hands": 150} if not args.quick else {"seeds": [3201], "rounds": 1, "hands": 50},
+                    match_timeout_s=args.match_timeout_s,
                 )
                 state["medium_holdout_completed"] = bool(medium)
                 mark_stage(state, "medium_holdout")
@@ -1564,6 +1729,7 @@ def main() -> int:
                         min(1, len(medium)),
                         {"seeds": list(range(3401, 3421)), "rounds": 4, "hands": 200},
                         save_logs=True,
+                        match_timeout_s=args.match_timeout_s,
                     )
                     mark_stage(state, "long_holdout")
                 if not args.quick and time.time() < deadline:
@@ -1574,6 +1740,7 @@ def main() -> int:
                         min(1, len(medium + long_rows)),
                         {"seeds": list(range(3501, 3511)), "rounds": 4, "hands": 200},
                         save_logs=True,
+                        match_timeout_s=args.match_timeout_s,
                     )
                     mark_stage(state, "stress_validation")
             finally:
