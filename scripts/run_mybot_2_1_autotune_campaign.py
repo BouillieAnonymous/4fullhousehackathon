@@ -1,0 +1,1393 @@
+#!/usr/bin/env python
+"""Autonomous tuning campaign runner for MyBot 2.1.
+
+The campaign creates temporary bot directories for candidate CONFIG values,
+runs validator/audit checks, evaluates candidates with direct run_match()
+Swiss pools, and writes checkpoint artifacts under the campaign output
+directory. It never modifies the canonical mybot_2_1/bot.py.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import importlib.util
+import json
+import math
+import os
+import random
+import shutil
+import statistics
+import subprocess
+import sys
+import time
+import traceback
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+ENGINE_DIR = ROOT / "docs" / "official-fullhouse-engine"
+BOTS_DIR = ENGINE_DIR / "bots"
+TUNING_DIR = BOTS_DIR / "mybot_2_1" / "tuning"
+SOURCE_BOT = BOTS_DIR / "mybot_2_1" / "bot.py"
+DEFAULT_CAMPAIGN_NAME = "autotune_campaign_9701"
+TARGET_BOT = "mybot_2_1"
+STARTING_STACK = 10000
+TMP_PREFIX = "_tmp_mybot_2_1_trial_"
+SMOKE_BEST_NAME = "_tmp_mybot_2_1_smoke_best_0007"
+
+sys.path.insert(0, str(ENGINE_DIR))
+from sandbox.match import run_match
+
+
+def load_tuner_module():
+    path = ROOT / "scripts" / "tune_mybot_2_1_params.py"
+    spec = importlib.util.spec_from_file_location("tune_mybot_2_1_params", path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"Cannot import tuner from {path}")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+TUNER = load_tuner_module()
+PARAM_RANGES = TUNER.PARAM_RANGES
+
+
+PROFILE_OVERRIDES = {
+    "broad_random": {},
+    "exploit_0007": {},
+    "cluster_exploit": {},
+    "safety_preserving_aggression": {
+        "max_raise_prob": (0.18, 0.30),
+        "max_bluff_prob": (0.015, 0.045),
+        "raise_w_confidence": (1.25, 1.60),
+        "raise_w_private_contribution": (0.90, 1.20),
+        "call_w_draw_strength": (0.50, 0.75),
+        "v21_raise_commitment_score_penalty": (1.05, 1.35),
+        "v21_raise_big_commitment_score_penalty": (1.15, 1.60),
+        "v21_raise_cap_high_commit": (0.06, 0.10),
+        "v21_raise_cap_extreme_commit": (0.02, 0.045),
+    },
+    "conservative_baseline": {
+        "max_raise_prob": (0.14, 0.24),
+        "size_large": (0.58, 0.70),
+        "v21_raise_commitment_score_penalty": (1.15, 1.45),
+        "v21_raise_big_commitment_score_penalty": (1.30, 1.75),
+        "v21_reraise_commit_penalty": (1.10, 1.55),
+        "v21_postflop_raise_fold_penalty": (1.10, 1.50),
+        "raise_w_confidence": (1.10, 1.40),
+        "call_w_draw_strength": (0.40, 0.65),
+    },
+}
+
+PRIORITY_BOTS = [
+    "mybot_2_1",
+    "mybot_2_0",
+    "mybot_v_final",
+    "mybot_value_risk_v3",
+    "shark",
+    "aggressor",
+    "mathematician",
+    "template",
+]
+
+
+def parse_bool(value) -> bool:
+    if isinstance(value, bool):
+        return value
+    text = str(value).strip().lower()
+    return text in {"1", "true", "yes", "y", "on"}
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--campaign-name", default=DEFAULT_CAMPAIGN_NAME)
+    parser.add_argument("--time-budget-hours", type=float, default=5.0)
+    parser.add_argument("--seed", type=int, default=9701)
+    parser.add_argument("--max-cycles", type=int, default=4)
+    parser.add_argument("--population-per-cycle", type=int, default=48)
+    parser.add_argument("--quick", nargs="?", const=True, default=False, type=parse_bool)
+    parser.add_argument("--resume", nargs="?", const=True, default=True, type=parse_bool)
+    parser.add_argument("--commit-checkpoints", nargs="?", const=True, default=True, type=parse_bool)
+    parser.add_argument("--push-checkpoints", nargs="?", const=True, default=True, type=parse_bool)
+    return parser.parse_args()
+
+
+def now_unix() -> int:
+    return int(time.time())
+
+
+def campaign_root(name: str) -> Path:
+    return TUNING_DIR / name
+
+
+def default_python() -> str:
+    return TUNER.default_python()
+
+
+def ensure_dirs(root: Path) -> None:
+    for rel in [
+        "",
+        "bot_discovery",
+        "bot_league_baseline",
+        "search_cycles",
+        "intermediate_validation",
+        "candidate_pool",
+        "final_validation",
+        "final_validation/medium_holdout",
+        "final_validation/long_holdout",
+        "stress_validation",
+        "reports",
+        "artifacts",
+        "errors",
+    ]:
+        (root / rel).mkdir(parents=True, exist_ok=True)
+
+
+def write_json(path: Path, payload) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def read_json(path: Path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8-sig"))
+    except Exception:
+        return default
+
+
+def append_log(root: Path, lines: list[str]) -> None:
+    path = root / "campaign_log.md"
+    with path.open("a", encoding="utf-8") as handle:
+        handle.write("\n".join(lines) + "\n")
+
+
+def write_csv(path: Path, rows: list[dict], fieldnames: list[str] | None = None) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if fieldnames is None:
+        keys = []
+        for row in rows:
+            for key in row:
+                if key not in keys:
+                    keys.append(key)
+        fieldnames = keys
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fieldnames, extrasaction="ignore")
+        writer.writeheader()
+        for row in rows:
+            writer.writerow({key: csv_value(row.get(key)) for key in fieldnames})
+
+
+def csv_value(value):
+    if isinstance(value, (dict, list)):
+        return json.dumps(value, ensure_ascii=False)
+    return value
+
+
+def md_table(headers: list[str], rows: list[list]) -> str:
+    lines = ["| " + " | ".join(headers) + " |", "| " + " | ".join("---" for _ in headers) + " |"]
+    for row in rows:
+        lines.append("| " + " | ".join("" if value is None else str(value) for value in row) + " |")
+    return "\n".join(lines)
+
+
+def run_command(cmd: list[str], cwd: Path | None = None, timeout: int = 600) -> dict:
+    try:
+        proc = subprocess.run(cmd, cwd=str(cwd) if cwd else None, text=True, capture_output=True, timeout=timeout)
+        return {
+            "ok": proc.returncode == 0,
+            "returncode": proc.returncode,
+            "stdout": proc.stdout,
+            "stderr": proc.stderr,
+        }
+    except Exception as exc:
+        return {"ok": False, "returncode": -1, "stdout": "", "stderr": str(exc)}
+
+
+def save_error(root: Path, stage: str, exc: BaseException) -> None:
+    path = root / "errors" / f"{stage}_{now_unix()}.txt"
+    path.write_text(traceback.format_exc(), encoding="utf-8")
+
+
+def load_state(root: Path) -> dict:
+    state_path = root / "campaign_state.json"
+    if state_path.exists():
+        return read_json(state_path, {})
+    return {
+        "campaign_complete": False,
+        "completed_stages": [],
+        "cycles_completed": 0,
+        "total_trials_evaluated": 0,
+        "started_at_unix": now_unix(),
+        "last_update_unix": now_unix(),
+    }
+
+
+def save_state(root: Path, state: dict) -> None:
+    state["last_update_unix"] = now_unix()
+    write_json(root / "campaign_state.json", state)
+
+
+def checkpoint(root: Path, stage: str, args: argparse.Namespace) -> dict:
+    result = {"stage": stage, "commit": None, "pushed": False, "status": "skipped"}
+    if not args.commit_checkpoints and not args.push_checkpoints:
+        return result
+    add_cmd = [
+        "git",
+        "add",
+        "scripts/tune_mybot_2_1_params.py",
+        "scripts/run_mybot_2_1_autotune_campaign.py",
+        str(root.relative_to(ROOT)),
+    ]
+    run_command(add_cmd, cwd=ROOT)
+    status = run_command(["git", "status", "--short"], cwd=ROOT)
+    if not status["stdout"].strip():
+        result["status"] = "no_changes"
+        return result
+    if args.commit_checkpoints:
+        commit = run_command(["git", "commit", "-m", f"Checkpoint MyBot 2.1 autotune campaign {stage}"], cwd=ROOT, timeout=120)
+        result["status"] = "committed" if commit["ok"] else "commit_failed"
+        if commit["ok"]:
+            log = run_command(["git", "log", "--oneline", "-1"], cwd=ROOT)
+            result["commit"] = (log["stdout"].strip().split() or [None])[0]
+    if args.push_checkpoints:
+        push = run_command(["git", "push"], cwd=ROOT, timeout=600)
+        result["pushed"] = push["ok"]
+    return result
+
+
+def write_campaign_readme(root: Path, args: argparse.Namespace) -> None:
+    text = f"""# MyBot 2.1 Autonomous Long Tuning Campaign
+
+- campaign_name: {args.campaign_name}
+- target_bot: mybot_2_1
+- source_bot_path: docs/official-fullhouse-engine/bots/mybot_2_1/bot.py
+- formal_bot_modified: false
+- time_budget_hours: {args.time_budget_hours}
+- max_cycles: {args.max_cycles}
+- population_per_cycle: {args.population_per_cycle}
+- seed: {args.seed}
+
+Artifacts are written inside this campaign directory. Candidate bots are created as temporary bot directories and removed after each evaluation.
+"""
+    (root / "README.md").write_text(text, encoding="utf-8")
+
+
+def category_guess(bot_name: str) -> str:
+    lower = bot_name.lower()
+    if lower.startswith("mybot"):
+        return "mybot"
+    if "pav" in lower or "threat" in lower or "strong" in lower:
+        return "threat"
+    if "shark" in lower:
+        return "shark"
+    if "aggress" in lower or "bluff" in lower:
+        return "aggressive"
+    if "math" in lower or "pot_odds" in lower or "gto" in lower:
+        return "math"
+    if "template" in lower or "random" in lower or "ref" in lower:
+        return "template"
+    if "logic" in lower:
+        return "baseline"
+    return "unknown"
+
+
+def discover_bots(root: Path, python_exe: str) -> dict:
+    rows = []
+    for bot_dir in sorted(BOTS_DIR.iterdir()):
+        if not bot_dir.is_dir():
+            continue
+        name = bot_dir.name
+        if name.startswith("_tmp_") or name == "tuning":
+            continue
+        bot_py = bot_dir / "bot.py"
+        if not bot_py.is_file():
+            continue
+        validator = run_command([python_exe, "sandbox/validator.py", f"bots/{name}/bot.py", "--json"], cwd=ENGINE_DIR, timeout=120)
+        payload = read_json_from_text(validator.get("stdout", ""))
+        passed = bool(validator["ok"] and payload.get("passed", False))
+        errors = payload.get("errors", [])
+        if not passed and validator.get("stderr"):
+            errors = errors + [validator["stderr"][:1000]]
+        rows.append(
+            {
+                "bot_name": name,
+                "path": str(bot_py.relative_to(ROOT)),
+                "validator_passed": passed,
+                "category_guess": category_guess(name),
+                "errors": errors,
+            }
+        )
+    out_dir = root / "bot_discovery"
+    write_json(out_dir / "local_bots.json", rows)
+    write_csv(out_dir / "local_bots.csv", rows, ["bot_name", "path", "validator_passed", "category_guess", "errors"])
+    passing = [row for row in rows if row["validator_passed"]]
+    report = [
+        "# Bot Discovery Report",
+        "",
+        md_table(
+            ["metric", "value"],
+            [
+                ["local_bots_discovered", len(rows)],
+                ["validator_passing_bots", len(passing)],
+                ["bot_pool_small", len(passing) < 8],
+            ],
+        ),
+        "",
+        md_table(
+            ["bot_name", "validator_passed", "category_guess"],
+            [[row["bot_name"], row["validator_passed"], row["category_guess"]] for row in rows],
+        ),
+        "",
+    ]
+    (out_dir / "bot-discovery-report.md").write_text("\n".join(report), encoding="utf-8")
+    return {"rows": rows, "passing": passing}
+
+
+def read_json_from_text(text: str) -> dict:
+    try:
+        return json.loads(text)
+    except Exception:
+        return {}
+
+
+def select_league_bots(passing_rows: list[dict], limit: int = 50) -> list[str]:
+    names = [row["bot_name"] for row in passing_rows]
+    picked = []
+    for name in PRIORITY_BOTS:
+        if name in names and name not in picked:
+            picked.append(name)
+    threat = [name for name in names if category_guess(name) == "threat" and name not in picked]
+    for name in threat:
+        picked.append(name)
+        if len(picked) >= limit:
+            return picked
+    for name in names:
+        if name not in picked:
+            picked.append(name)
+        if len(picked) >= limit:
+            break
+    return picked
+
+
+def make_tables(standings: dict[str, int], tie_break: dict[str, int], table_size: int) -> list[list[str]]:
+    ordered = sorted(standings, key=lambda bot: (-standings[bot], tie_break[bot], bot))
+    tables = [ordered[i : i + table_size] for i in range(0, len(ordered), table_size)]
+    if len(tables) > 1 and len(tables[-1]) == 1:
+        tables[-1].insert(0, tables[-2].pop())
+    return tables
+
+
+def ranking_from_cumulative(cumulative: dict[str, int]) -> dict[str, int]:
+    ordered = sorted(cumulative, key=lambda bot: (-cumulative[bot], bot))
+    return {bot: index + 1 for index, bot in enumerate(ordered)}
+
+
+def run_league(
+    bot_names: list[str],
+    seeds: list[int],
+    rounds: int,
+    hands: int,
+    table_size: int,
+    target_bot: str | None = None,
+    save_full_logs_dir: Path | None = None,
+    match_id_prefix: str = "league",
+) -> dict:
+    all_match_deltas = {bot: [] for bot in bot_names}
+    final_ranks = {bot: [] for bot in bot_names}
+    bot_errors = {bot: 0 for bot in bot_names}
+    table_history = {bot: [] for bot in bot_names}
+    target_ledger = []
+    table_rows = []
+    for outer_seed in seeds:
+        rng = random.Random(outer_seed)
+        shuffled = list(bot_names)
+        rng.shuffle(shuffled)
+        tie_break = {bot: index for index, bot in enumerate(shuffled)}
+        cumulative = {bot: 0 for bot in bot_names}
+        for round_number in range(1, rounds + 1):
+            tables = make_tables(cumulative, tie_break, table_size)
+            for table_index, table in enumerate(tables, start=1):
+                match_seed = outer_seed + round_number * 1000 + table_index
+                match_id = f"{match_id_prefix}_{outer_seed}_r{round_number}_t{table_index}_s{match_seed}"
+                bot_paths = {bot: str(BOTS_DIR / bot / "bot.py") for bot in table}
+                cwd = Path.cwd()
+                os.chdir(str(ENGINE_DIR))
+                try:
+                    result = run_match(match_id=match_id, bot_paths=bot_paths, n_hands=hands, verbose=False, seed=match_seed)
+                finally:
+                    os.chdir(str(cwd))
+                if save_full_logs_dir is not None and target_bot in table:
+                    write_json(
+                        save_full_logs_dir / "raw" / f"full_match_seed_{outer_seed}_round_{round_number}_table_{table_index}_match_seed_{match_seed}.json",
+                        result,
+                    )
+                deltas = {bot: int(delta) for bot, delta in (result.get("chip_delta") or {}).items()}
+                final_stacks = result.get("final_stacks") or {}
+                errors = result.get("bot_errors") or {}
+                for bot in table:
+                    delta = deltas.get(bot, 0)
+                    cumulative[bot] += delta
+                    all_match_deltas[bot].append(delta)
+                    if errors.get(bot):
+                        bot_errors[bot] += 1
+                    table_history[bot].append(
+                        {
+                            "outer_seed": outer_seed,
+                            "round": round_number,
+                            "table_index": table_index,
+                            "match_seed": match_seed,
+                            "delta": delta,
+                            "cumulative_after": cumulative[bot],
+                        }
+                    )
+                if target_bot and target_bot in table:
+                    target_delta = deltas.get(target_bot, 0)
+                    table_rows.append(
+                        {
+                            "outer_swiss_seed": outer_seed,
+                            "round": round_number,
+                            "table_index": table_index,
+                            "match_seed": match_seed,
+                            "match_id": match_id,
+                            "table_bots": list(table),
+                            "target_delta": target_delta,
+                            "target_final_stack": final_stacks.get(target_bot),
+                            "target_busted": final_stacks.get(target_bot, STARTING_STACK) <= 0 or target_delta <= -10000,
+                        }
+                    )
+                    target_ledger.extend(TUNER.ledger_rows_for_result(result, target_bot, outer_seed, round_number, table_index, match_seed, match_id, list(table)))
+        ranks = ranking_from_cumulative(cumulative)
+        for bot, rank in ranks.items():
+            final_ranks[bot].append(rank)
+    bot_rows = []
+    for bot in bot_names:
+        values = all_match_deltas.get(bot, [])
+        bot_rows.append(
+            {
+                "bot_name": bot,
+                "matches": len(values),
+                "average_delta": round(statistics.mean(values), 4) if values else 0,
+                "median_delta": statistics.median(values) if values else 0,
+                "worst_match": min(values) if values else 0,
+                "best_match": max(values) if values else 0,
+                "bust_count": sum(1 for value in values if value <= -10000),
+                "final_rank_average": round(statistics.mean(final_ranks.get(bot, [])), 4) if final_ranks.get(bot) else 0,
+                "error_count": bot_errors.get(bot, 0),
+                "table_history": table_history.get(bot, []),
+            }
+        )
+    return {
+        "config": {"seeds": seeds, "rounds": rounds, "hands": hands, "table_size": table_size, "bots": bot_names},
+        "bots": bot_rows,
+        "target_metrics": summarize_target(table_rows, target_ledger, bot_rows, target_bot) if target_bot else {},
+        "target_ledger": target_ledger,
+        "target_table_rows": table_rows,
+    }
+
+
+def summarize_target(table_rows: list[dict], ledger_rows: list[dict], bot_rows: list[dict], target_bot: str | None) -> dict:
+    match_deltas = [int(row["target_delta"]) for row in table_rows]
+    hand_deltas = [int(row["hand_delta"]) for row in ledger_rows]
+    target_bot_row = next((row for row in bot_rows if row["bot_name"] == target_bot), {})
+    seed_totals = {}
+    pool_totals = {}
+    for row in table_rows:
+        seed_key = row["outer_swiss_seed"]
+        seed_totals[seed_key] = seed_totals.get(seed_key, 0) + int(row["target_delta"])
+        pool_key = row.get("pool_name", "pool")
+        pool_totals[pool_key] = pool_totals.get(pool_key, 0) + int(row["target_delta"])
+    seed_values = list(seed_totals.values())
+    metrics = {
+        "total_delta": sum(match_deltas),
+        "mean_delta": round(statistics.mean(match_deltas), 4) if match_deltas else 0,
+        "median_delta": statistics.median(match_deltas) if match_deltas else 0,
+        "worst_match": min(match_deltas) if match_deltas else 0,
+        "worst_seed_delta": min(seed_values) if seed_values else 0,
+        "median_seed_delta": statistics.median(seed_values) if seed_values else 0,
+        "worst_seed": min(seed_totals, key=seed_totals.get) if seed_totals else None,
+        "final_rank_mean": target_bot_row.get("final_rank_average", 0),
+        "positive_seed_rate": round(sum(1 for value in seed_values if value > 0) / len(seed_values), 4) if seed_values else 0,
+        "positive_pool_rate": round(sum(1 for value in pool_totals.values() if value > 0) / len(pool_totals), 4) if pool_totals else 0,
+        "bust_count": sum(1 for row in table_rows if row.get("target_busted")),
+        "min_hand_delta": min(hand_deltas) if hand_deltas else 0,
+        "max_hand_delta": max(hand_deltas) if hand_deltas else 0,
+        "count_loss_1000": sum(1 for row in ledger_rows if row.get("loss_1000")),
+        "count_loss_2000": sum(1 for row in ledger_rows if row.get("loss_2000")),
+        "count_all_in_loss": sum(1 for row in ledger_rows if row.get("all_in_loss")),
+        "count_bust_hand": sum(1 for row in ledger_rows if row.get("bust_hand")),
+        "count_win_1000": sum(1 for row in ledger_rows if row.get("win_1000")),
+        "count_win_2000": sum(1 for row in ledger_rows if row.get("win_2000")),
+        "raise_fold_big_loss_count": sum(1 for row in ledger_rows if row.get("raise_fold_big_loss")),
+        "largest_raise_fold_loss": min([row["hand_delta"] for row in ledger_rows if row.get("raise_fold_big_loss")] or [0]),
+        "count_preflop_reraise_fold_loss": sum(1 for row in ledger_rows if row.get("preflop_reraise_fold_loss")),
+        "count_postflop_raise_fold_loss": sum(1 for row in ledger_rows if row.get("postflop_raise_fold_loss")),
+        "bottom_rank_count": sum(1 for row in bot_rows if row["bot_name"] == target_bot and row.get("final_rank_average", 0) >= 6),
+        "seed_delta_stddev": round(statistics.pstdev(seed_values), 4) if len(seed_values) > 1 else 0,
+        "negative_seed_count": sum(1 for value in seed_values if value < 0),
+        "worst_pool_rank_count": 0,
+        "error_count": target_bot_row.get("error_count", 0),
+        "seed_totals": seed_totals,
+        "pool_totals": pool_totals,
+    }
+    metrics["selection_score"] = selection_score(metrics)
+    metrics["robust_score"] = robust_score(metrics)
+    return metrics
+
+
+def selection_score(metrics: dict) -> float:
+    profit_score = (
+        metrics.get("mean_delta", 0)
+        + 0.40 * metrics.get("median_delta", 0)
+        + 0.35 * metrics.get("worst_match", 0)
+        + 1200 * metrics.get("positive_seed_rate", metrics.get("positive_rate", 0))
+        + 450 * metrics.get("count_win_1000", 0)
+        + 800 * metrics.get("count_win_2000", 0)
+    )
+    safety_score = (
+        -25000 * metrics.get("bust_count", 0)
+        -8000 * metrics.get("count_loss_2000", 0)
+        -2500 * metrics.get("count_loss_1000", 0)
+        -1.5 * max(0, abs(metrics.get("min_hand_delta", 0)) - 1500)
+        -5000 * metrics.get("count_all_in_loss", 0)
+        -3000 * metrics.get("raise_fold_big_loss_count", 0)
+    )
+    score = profit_score + safety_score - 20000 * metrics.get("error_count", 0)
+    if metrics.get("min_hand_delta", 0) < -3500:
+        score -= 12000
+    if metrics.get("bust_count", 0) > 0:
+        score -= 25000 * metrics.get("bust_count", 0)
+    return round(score, 4)
+
+
+def robust_score(metrics: dict) -> float:
+    profit_component = (
+        metrics.get("total_delta", 0)
+        + 0.50 * metrics.get("median_seed_delta", 0)
+        + 0.35 * metrics.get("worst_seed_delta", 0)
+        + 1500 * metrics.get("positive_seed_rate", 0)
+        + 300 * metrics.get("count_win_1000", 0)
+        + 600 * metrics.get("count_win_2000", 0)
+    )
+    safety_component = (
+        -30000 * metrics.get("bust_count", 0)
+        -10000 * metrics.get("count_loss_2000", 0)
+        -3000 * metrics.get("count_loss_1000", 0)
+        -2.0 * max(0, abs(metrics.get("min_hand_delta", 0)) - 1500)
+        -7000 * metrics.get("count_all_in_loss", 0)
+        -4500 * metrics.get("raise_fold_big_loss_count", 0)
+        -2000 * metrics.get("bottom_rank_count", 0)
+    )
+    stability_component = (
+        -0.35 * metrics.get("seed_delta_stddev", 0)
+        -1000 * metrics.get("negative_seed_count", 0)
+        -1500 * metrics.get("worst_pool_rank_count", 0)
+    )
+    return round(profit_component + safety_component + stability_component - 25000 * metrics.get("error_count", 0), 4)
+
+
+def assign_tiers(root: Path, league: dict) -> dict:
+    rows = list(league["bots"])
+    sorted_rows = sorted(rows, key=lambda row: row["average_delta"], reverse=True)
+    count = len(sorted_rows)
+    tier_rows = []
+    tiers = {}
+    for index, row in enumerate(sorted_rows):
+        if row["bust_count"] > 0 or row["worst_match"] <= -10000:
+            tier = "unstable"
+        elif index < max(1, math.ceil(count * 0.25)):
+            tier = "strong"
+        elif index >= math.floor(count * 0.75):
+            tier = "weak"
+        else:
+            tier = "mid"
+        item = dict(row)
+        item["tier"] = tier
+        item["category_guess"] = category_guess(row["bot_name"])
+        tier_rows.append(item)
+        tiers[row["bot_name"]] = {"tier": tier, "category_guess": item["category_guess"]}
+    out = root / "bot_league_baseline"
+    write_json(out / "bot_strength_tiers.json", tier_rows)
+    write_csv(out / "bot_strength_tiers.csv", tier_rows)
+    return tiers
+
+
+def run_baseline(root: Path, passing_rows: list[dict], quick: bool) -> dict:
+    bots = select_league_bots(passing_rows, limit=50)
+    seeds = [3101] if quick else [3101, 3102, 3103, 3104, 3105]
+    rounds = 1 if quick else 4
+    hands = 50 if quick else 100
+    league = run_league(bots, seeds=seeds, rounds=rounds, hands=hands, table_size=6, match_id_prefix="baseline")
+    tiers = assign_tiers(root, league)
+    out = root / "bot_league_baseline"
+    write_json(out / "baseline_league.json", league)
+    write_csv(out / "baseline_league.csv", league["bots"])
+    report = [
+        "# Bot League Report",
+        "",
+        md_table(
+            ["metric", "value"],
+            [["bots", len(bots)], ["seeds", seeds], ["rounds", rounds], ["hands", hands]],
+        ),
+        "",
+        md_table(
+            ["bot_name", "average_delta", "median_delta", "worst_match", "bust_count", "final_rank_average", "tier"],
+            [
+                [row["bot_name"], row["average_delta"], row["median_delta"], row["worst_match"], row["bust_count"], row["final_rank_average"], tiers.get(row["bot_name"], {}).get("tier")]
+                for row in sorted(league["bots"], key=lambda item: item["average_delta"], reverse=True)
+            ],
+        ),
+        "",
+    ]
+    (out / "bot-league-report.md").write_text("\n".join(report), encoding="utf-8")
+    return {"league": league, "tiers": tiers, "bots": bots}
+
+
+def profile_ranges(profile: str) -> dict:
+    ranges = dict(PARAM_RANGES)
+    ranges.update(PROFILE_OVERRIDES.get(profile, {}))
+    return ranges
+
+
+def clamp(value: float, low: float, high: float) -> float:
+    return max(low, min(high, value))
+
+
+def round_params(params: dict) -> dict:
+    return {key: round(float(value), 4) for key, value in params.items()}
+
+
+def sample_uniform(rng: random.Random, profile: str) -> dict:
+    ranges = profile_ranges(profile)
+    return round_params({key: rng.uniform(low, high) for key, (low, high) in ranges.items()})
+
+
+def mutate(parent: dict, rng: random.Random, profile: str, sigma_scale: float = 0.10) -> dict:
+    ranges = profile_ranges(profile)
+    out = {}
+    for key, (low, high) in ranges.items():
+        base = float(parent.get(key, (low + high) / 2.0))
+        out[key] = clamp(rng.gauss(base, (high - low) * sigma_scale), low, high)
+    return round_params(out)
+
+
+def params_key(params: dict) -> tuple:
+    return tuple((key, round(float(params[key]), 4)) for key in sorted(PARAM_RANGES))
+
+
+def load_base_config() -> dict:
+    return TUNER.extract_config(SOURCE_BOT.read_text(encoding="utf-8"))
+
+
+def extract_params(config: dict) -> dict:
+    return round_params({key: float(config[key]) for key in PARAM_RANGES})
+
+
+def load_smoke_best_params(base_params: dict) -> dict:
+    payload = read_json(TUNING_DIR / "best_config.json", {})
+    cfg = payload.get("best_config") or payload.get("best_params") or {}
+    return round_params({key: float(cfg.get(key, base_params[key])) for key in PARAM_RANGES})
+
+
+def create_config_bot(name: str, params: dict, base_config: dict) -> Path:
+    return TUNER.create_trial_bot(SOURCE_BOT.read_text(encoding="utf-8"), base_config, params, name)
+
+
+def cleanup_temp_bot(name: str) -> None:
+    path = BOTS_DIR / name
+    if path.is_dir() and name.startswith("_tmp_"):
+        TUNER.remove_tree(path)
+
+
+def generate_candidates(cycle: int, population: int, rng: random.Random, base_params: dict, smoke_params: dict, parents: list[dict], seen: set[tuple]) -> list[dict]:
+    candidates = []
+    if cycle == 0:
+        plan = [
+            ("broad_random", 0.35),
+            ("exploit_0007", 0.25),
+            ("safety_preserving_aggression", 0.25),
+            ("conservative_baseline", 0.15),
+        ]
+    else:
+        plan = [
+            ("cluster_exploit", 0.40),
+            ("exploit_0007", 0.25),
+            ("safety_preserving_aggression", 0.20),
+            ("conservative_baseline", 0.10),
+            ("broad_random", 0.05),
+        ]
+    counts = allocate_counts(population, plan)
+    for profile, count in counts:
+        for _ in range(count):
+            for _attempt in range(100):
+                if profile == "exploit_0007":
+                    params = mutate(smoke_params, rng, "broad_random", sigma_scale=0.08)
+                elif profile == "cluster_exploit" and parents:
+                    params = mutate(rng.choice(parents), rng, "broad_random", sigma_scale=0.10)
+                elif profile == "conservative_baseline":
+                    params = mutate(base_params, rng, profile, sigma_scale=0.08)
+                elif profile == "safety_preserving_aggression":
+                    params = sample_uniform(rng, profile)
+                else:
+                    params = sample_uniform(rng, "broad_random")
+                key = params_key(params)
+                if key not in seen:
+                    seen.add(key)
+                    candidates.append({"params": params, "profile": profile})
+                    break
+    return candidates
+
+
+def allocate_counts(population: int, plan: list[tuple[str, float]]) -> list[tuple[str, int]]:
+    raw = [(profile, population * weight) for profile, weight in plan]
+    counts = [(profile, int(value)) for profile, value in raw]
+    remaining = population - sum(count for _profile, count in counts)
+    fractions = sorted(((value - int(value), idx) for idx, (_profile, value) in enumerate(raw)), reverse=True)
+    for _frac, idx in fractions[:remaining]:
+        profile, count = counts[idx]
+        counts[idx] = (profile, count + 1)
+    return counts
+
+
+def build_pools(target: str, passing_rows: list[dict], tiers: dict, rng: random.Random, quick: bool) -> dict[str, list[str]]:
+    passing = [row["bot_name"] for row in passing_rows if row["validator_passed"]]
+    by_tier = {"strong": [], "mid": [], "weak": [], "unstable": []}
+    by_cat = {}
+    for name in passing:
+        meta = tiers.get(name, {"tier": "mid", "category_guess": category_guess(name)})
+        by_tier.setdefault(meta.get("tier", "mid"), []).append(name)
+        by_cat.setdefault(meta.get("category_guess", category_guess(name)), []).append(name)
+    def uniq(items):
+        out = []
+        for item in items:
+            if item and item in passing + [target, SMOKE_BEST_NAME] and item not in out:
+                out.append(item)
+        return out
+    def fill(items, size=12):
+        out = uniq(items)
+        fill_source = [name for name in passing if name not in out and name != TARGET_BOT]
+        rng.shuffle(fill_source)
+        for name in fill_source:
+            if len(out) >= size:
+                break
+            out.append(name)
+        return out[:18]
+    pools = {
+        "strong_mix": fill([target, TARGET_BOT, SMOKE_BEST_NAME] + by_tier.get("strong", []) + ["mybot_v_final", "mybot_value_risk_v3", "shark"]),
+        "style_mix": fill([target, TARGET_BOT, SMOKE_BEST_NAME] + by_cat.get("aggressive", [])[:4] + by_cat.get("math", [])[:4] + by_cat.get("template", [])[:3] + ["shark", "aggressor", "mathematician"]),
+        "random_diverse": fill([target, TARGET_BOT, SMOKE_BEST_NAME] + stratified_sample(passing, tiers, rng, 10)),
+        "weak_mid_harvest": fill([target, TARGET_BOT, SMOKE_BEST_NAME] + by_tier.get("mid", [])[:5] + by_tier.get("weak", [])[:5] + by_cat.get("template", [])[:3]),
+        "threat_if_available": fill([target, TARGET_BOT, SMOKE_BEST_NAME] + by_cat.get("threat", []) + ["mybot_v_final", "mybot_value_risk_v3", "shark"]),
+    }
+    if not by_cat.get("threat"):
+        pools["threat_if_available"] = []
+    if quick:
+        return {key: pools[key] for key in ("strong_mix", "style_mix") if pools[key]}
+    return {key: value for key, value in pools.items() if value}
+
+
+def stratified_sample(names: list[str], tiers: dict, rng: random.Random, count: int) -> list[str]:
+    buckets = {}
+    for name in names:
+        key = (tiers.get(name, {}).get("tier", "mid"), tiers.get(name, {}).get("category_guess", category_guess(name)))
+        buckets.setdefault(key, []).append(name)
+    picked = []
+    for bucket in buckets.values():
+        rng.shuffle(bucket)
+        if bucket:
+            picked.append(bucket[0])
+    rng.shuffle(picked)
+    return picked[:count]
+
+
+def run_candidate_pools(target_name: str, pools: dict[str, list[str]], quick: bool, prefix: str, save_dir: Path | None = None) -> dict:
+    all_table_rows = []
+    all_ledger = []
+    seed_results = []
+    pool_results = []
+    seeds = [3201] if quick else [3201, 3202]
+    rounds = 1 if quick else 2
+    hands = 50 if quick else 80
+    for pool_name, bots in pools.items():
+        if not bots:
+            continue
+        if target_name not in bots:
+            bots = [target_name] + list(bots)
+        league = run_league(
+            bots,
+            seeds=seeds,
+            rounds=rounds,
+            hands=hands,
+            table_size=6,
+            target_bot=target_name,
+            save_full_logs_dir=(save_dir / pool_name) if save_dir else None,
+            match_id_prefix=f"{prefix}_{pool_name}",
+        )
+        metrics = league["target_metrics"]
+        pool_results.append({"pool_name": pool_name, **strip_large(metrics)})
+        for row in league["target_table_rows"]:
+            row["pool_name"] = pool_name
+            all_table_rows.append(row)
+        for row in league["target_ledger"]:
+            row["pool_name"] = pool_name
+            all_ledger.append(row)
+        for seed, delta in metrics.get("seed_totals", {}).items():
+            seed_results.append({"pool_name": pool_name, "seed": seed, "delta": delta})
+    metrics = summarize_target(all_table_rows, all_ledger, [{"bot_name": target_name, "error_count": 0, "final_rank_average": 0}], target_name)
+    metrics["seed_results"] = seed_results
+    metrics["pool_results"] = pool_results
+    return metrics
+
+
+def strip_large(metrics: dict) -> dict:
+    return {key: value for key, value in metrics.items() if key not in {"seed_totals", "pool_totals"}}
+
+
+def evaluate_candidate(
+    trial_id: str,
+    params: dict,
+    profile: str,
+    base_config: dict,
+    python_exe: str,
+    pools: dict[str, list[str]],
+    quick: bool,
+    cycle_dir: Path,
+) -> dict:
+    trial_name = TMP_PREFIX + trial_id
+    trial_dir = create_config_bot(trial_name, params, base_config)
+    row = {
+        "trial_id": trial_id,
+        "trial_bot": trial_name,
+        "profile": profile,
+        "params": params,
+        "status": "started",
+        "hard_gate_passed": False,
+        "metrics": {},
+    }
+    try:
+        stage0 = TUNER.run_stage0(python_exe, trial_name, trial_dir, trial_id)
+        row["stage0"] = stage0
+        if stage0.get("status") != "audit_passed":
+            row["status"] = "rejected_by_hard_gate"
+            row["reason_codes"] = [stage0.get("status", "stage0_failed")]
+            return row
+        row["hard_gate_passed"] = True
+        metrics = run_candidate_pools(trial_name, pools, quick, trial_id)
+        row["metrics"] = metrics
+        row["status"] = "evaluated"
+        row["selection_score"] = metrics["selection_score"]
+        row["robust_score"] = metrics["robust_score"]
+        return row
+    except Exception as exc:
+        row["status"] = "exception"
+        row["reason_codes"] = ["exception"]
+        row["error"] = str(exc)
+        return row
+    finally:
+        cleanup_temp_bot(trial_name)
+
+
+def flatten_trial(row: dict) -> dict:
+    metrics = row.get("metrics", {})
+    return {
+        "trial_id": row.get("trial_id"),
+        "profile": row.get("profile"),
+        "status": row.get("status"),
+        "hard_gate_passed": row.get("hard_gate_passed"),
+        "selection_score": row.get("selection_score", metrics.get("selection_score")),
+        "robust_score": row.get("robust_score", metrics.get("robust_score")),
+        "total_delta": metrics.get("total_delta"),
+        "mean_delta": metrics.get("mean_delta"),
+        "median_delta": metrics.get("median_delta"),
+        "worst_match": metrics.get("worst_match"),
+        "worst_seed_delta": metrics.get("worst_seed_delta"),
+        "final_rank_mean": metrics.get("final_rank_mean"),
+        "positive_seed_rate": metrics.get("positive_seed_rate"),
+        "positive_pool_rate": metrics.get("positive_pool_rate"),
+        "bust_count": metrics.get("bust_count"),
+        "min_hand_delta": metrics.get("min_hand_delta"),
+        "max_hand_delta": metrics.get("max_hand_delta"),
+        "count_loss_1000": metrics.get("count_loss_1000"),
+        "count_loss_2000": metrics.get("count_loss_2000"),
+        "count_all_in_loss": metrics.get("count_all_in_loss"),
+        "count_bust_hand": metrics.get("count_bust_hand"),
+        "count_win_1000": metrics.get("count_win_1000"),
+        "count_win_2000": metrics.get("count_win_2000"),
+        "raise_fold_big_loss_count": metrics.get("raise_fold_big_loss_count"),
+        "largest_raise_fold_loss": metrics.get("largest_raise_fold_loss"),
+        "count_preflop_reraise_fold_loss": metrics.get("count_preflop_reraise_fold_loss"),
+        "count_postflop_raise_fold_loss": metrics.get("count_postflop_raise_fold_loss"),
+        "bottom_rank_count": metrics.get("bottom_rank_count"),
+        "seed_delta_stddev": metrics.get("seed_delta_stddev"),
+        "error_count": metrics.get("error_count"),
+        "cluster_label": row.get("cluster_label"),
+        "label": row.get("label"),
+        "reason_codes": row.get("reason_codes"),
+        "params": row.get("params"),
+    }
+
+
+def distance(params_a: dict, params_b: dict) -> float:
+    values = []
+    for key, (low, high) in PARAM_RANGES.items():
+        denom = max(1e-9, high - low)
+        values.append(abs(float(params_a.get(key, low)) - float(params_b.get(key, low))) / denom)
+    return round(sum(values) / len(values), 4) if values else 0
+
+
+def cluster_trials(rows: list[dict], base_params: dict, smoke_params: dict) -> tuple[list[dict], list[dict]]:
+    for row in rows:
+        params = row.get("params", {})
+        d_smoke = distance(params, smoke_params)
+        d_base = distance(params, base_params)
+        row["distance_to_0007"] = d_smoke
+        row["distance_to_baseline"] = d_base
+        if d_smoke <= 0.18:
+            label = "smoke_like"
+        elif d_base <= 0.18:
+            label = "baseline_like"
+        else:
+            label = "independent_region"
+        row["cluster_label"] = label
+    clusters = []
+    for label in sorted({row.get("cluster_label") for row in rows}):
+        group = [row for row in rows if row.get("cluster_label") == label]
+        evaluated = [row for row in group if row.get("status") == "evaluated"]
+        clusters.append(
+            {
+                "cluster_label": label,
+                "candidate_count": len(group),
+                "average_total_delta": round(statistics.mean([row["metrics"]["total_delta"] for row in evaluated]), 4) if evaluated else 0,
+                "average_robust_score": round(statistics.mean([row["robust_score"] for row in evaluated]), 4) if evaluated else 0,
+                "average_min_hand_delta": round(statistics.mean([row["metrics"]["min_hand_delta"] for row in evaluated]), 4) if evaluated else 0,
+                "count_loss_2000_sum": sum(row["metrics"].get("count_loss_2000", 0) for row in evaluated),
+                "best_candidate_id": max(evaluated, key=lambda row: row.get("robust_score", -999999999))["trial_id"] if evaluated else None,
+                "worst_candidate_id": min(evaluated, key=lambda row: row.get("robust_score", 999999999))["trial_id"] if evaluated else None,
+                "parents_selected_count": 0,
+            }
+        )
+    return rows, clusters
+
+
+def risk_gate(row: dict) -> bool:
+    m = row.get("metrics", {})
+    return (
+        row.get("hard_gate_passed")
+        and m.get("bust_count", 999) == 0
+        and m.get("count_loss_2000", 999) <= 1
+        and m.get("min_hand_delta", -999999) >= -2600
+    )
+
+
+def select_parents(rows: list[dict], clusters: list[dict]) -> list[dict]:
+    evaluated = [row for row in rows if row.get("status") == "evaluated" and risk_gate(row)]
+    selected = []
+    def add(items, limit):
+        for item in items:
+            if item["trial_id"] not in {row["trial_id"] for row in selected}:
+                selected.append(item)
+            if len(selected) >= limit:
+                return
+    add(sorted(evaluated, key=lambda row: row.get("robust_score", -999999999), reverse=True), 5)
+    add(sorted([row for row in evaluated if row.get("cluster_label") == "smoke_like"], key=lambda row: row.get("robust_score", -999999999), reverse=True), 8)
+    add(sorted([row for row in evaluated if row.get("cluster_label") == "independent_region"], key=lambda row: row.get("robust_score", -999999999), reverse=True), 11)
+    add(sorted([row for row in evaluated if row.get("cluster_label") == "baseline_like"], key=lambda row: row.get("min_hand_delta", -999999), reverse=True), 13)
+    add(sorted(evaluated, key=lambda row: (row["metrics"].get("min_hand_delta", -999999), row.get("robust_score", -999999999)), reverse=True), 15)
+    selected_ids = {row["trial_id"] for row in selected}
+    for cluster in clusters:
+        cluster["parents_selected_count"] = sum(1 for row in selected if row.get("cluster_label") == cluster["cluster_label"])
+    return selected
+
+
+def label_against(row: dict, baseline: dict, smoke: dict) -> dict:
+    metrics = row.get("metrics", row)
+    baseline_m = baseline.get("metrics", baseline)
+    smoke_m = smoke.get("metrics", smoke)
+    reason_codes = []
+    label = "reject"
+    if not row.get("hard_gate_passed", True):
+        reason_codes.append("hard_gate_failed")
+    if metrics.get("error_count", 0) > 0:
+        reason_codes.append("error_count")
+    if metrics.get("bust_count", 0) > 0:
+        reason_codes.append("bust_count")
+    if metrics.get("count_loss_2000", 0) >= 3:
+        reason_codes.append("count_loss_2000")
+    if metrics.get("min_hand_delta", 0) < -3500:
+        reason_codes.append("min_hand_delta")
+    if metrics.get("raise_fold_big_loss_count", 0) >= 3:
+        reason_codes.append("raise_fold_big_loss_count")
+    beats_baseline = metrics.get("total_delta", -999999999) > baseline_m.get("total_delta", 999999999) and metrics.get("robust_score", -999999999) > baseline_m.get("robust_score", 999999999)
+    beats_smoke = metrics.get("total_delta", -999999999) > smoke_m.get("total_delta", 999999999) or metrics.get("robust_score", -999999999) > smoke_m.get("robust_score", 999999999)
+    if not beats_baseline:
+        reason_codes.append("baseline_comparison")
+    if not reason_codes and metrics.get("positive_seed_rate", 0) >= 0.40:
+        label = "candidate"
+        if beats_smoke and metrics.get("count_loss_2000", 99) <= 1 and metrics.get("min_hand_delta", -999999) >= -2500 and metrics.get("raise_fold_big_loss_count", 99) <= 1 and metrics.get("positive_seed_rate", 0) >= 0.50:
+            label = "finalist"
+            if (
+                metrics.get("total_delta", -1) > 0
+                and metrics.get("bust_count", 1) == 0
+                and metrics.get("count_loss_2000", 1) == 0
+                and metrics.get("min_hand_delta", -999999) >= -2200
+                and metrics.get("raise_fold_big_loss_count", 1) == 0
+                and metrics.get("positive_seed_rate", 0) >= 0.55
+                and metrics.get("positive_pool_rate", 0) >= 0.50
+                and metrics.get("count_loss_1000", 0) <= baseline_m.get("count_loss_1000", 0) + 2
+                and metrics.get("bottom_rank_count", 0) <= baseline_m.get("bottom_rank_count", 0)
+            ):
+                label = "apply_candidate"
+    return {"label": label, "reason_codes": reason_codes, "beats_patch2_baseline": beats_baseline, "beats_smoke_best_0007": beats_smoke}
+
+
+def write_cycle_outputs(cycle_dir: Path, rows: list[dict], clusters: list[dict], parents: list[dict]) -> None:
+    cycle_dir.mkdir(parents=True, exist_ok=True)
+    for row in rows:
+        TUNER.append_jsonl(cycle_dir / "trials.jsonl", row)
+    flat = [flatten_trial(row) for row in rows]
+    write_csv(cycle_dir / "summary.csv", flat)
+    write_json(cycle_dir / "cluster_summary.json", clusters)
+    write_csv(cycle_dir / "cluster_summary.csv", clusters)
+    write_json(cycle_dir / "parents_for_next_cycle.json", [{"trial_id": row["trial_id"], "params": row["params"], "cluster_label": row.get("cluster_label"), "robust_score": row.get("robust_score")} for row in parents])
+    top = sorted([row for row in rows if row.get("status") == "evaluated"], key=lambda row: row.get("robust_score", -999999999), reverse=True)
+    best = top[0] if top else {}
+    write_json(
+        cycle_dir / "best_config.json",
+        {
+            "best_trial": best.get("trial_id"),
+            "best_params": best.get("params"),
+            "top_trials": [flatten_trial(row) for row in top[:10]],
+        },
+    )
+    report = [
+        f"# Cycle {cycle_dir.name.split('_')[-1]} Report",
+        "",
+        md_table(
+            ["metric", "value"],
+            [["trials", len(rows)], ["evaluated", sum(1 for row in rows if row.get("status") == "evaluated")], ["parents", len(parents)]],
+        ),
+        "",
+        md_table(
+            ["trial_id", "profile", "cluster", "robust_score", "total_delta", "min_hand_delta", "count_loss_2000", "label"],
+            [[row.get("trial_id"), row.get("profile"), row.get("cluster_label"), row.get("robust_score"), row.get("metrics", {}).get("total_delta"), row.get("metrics", {}).get("min_hand_delta"), row.get("metrics", {}).get("count_loss_2000"), row.get("label")] for row in top[:20]],
+        ),
+        "",
+    ]
+    (cycle_dir / "cycle-report.md").write_text("\n".join(report), encoding="utf-8")
+
+
+def run_cycles(root: Path, args: argparse.Namespace, passing_rows: list[dict], tiers: dict, base_config: dict, base_params: dict, smoke_params: dict, deadline: float) -> tuple[list[dict], list[dict]]:
+    python_exe = default_python()
+    rng = random.Random(args.seed)
+    parents = []
+    all_rows = []
+    seen = set()
+    for cycle in range(args.max_cycles):
+        if time.time() > deadline:
+            break
+        cycle_dir = root / "search_cycles" / f"cycle_{cycle}"
+        pools = build_pools("PLACEHOLDER", passing_rows, tiers, rng, args.quick)
+        candidate_specs = generate_candidates(cycle, args.population_per_cycle, rng, base_params, smoke_params, [row["params"] for row in parents], seen)
+        rows = []
+        for index, spec in enumerate(candidate_specs, start=1):
+            if time.time() > deadline:
+                break
+            trial_id = f"c{cycle}_{index:04d}"
+            trial_pools = {}
+            for name, bots in pools.items():
+                trial_pools[name] = [spec_bot if (spec_bot := bot) != "PLACEHOLDER" else TMP_PREFIX + trial_id for bot in bots]
+                if TMP_PREFIX + trial_id not in trial_pools[name]:
+                    trial_pools[name].insert(0, TMP_PREFIX + trial_id)
+            row = evaluate_candidate(trial_id, spec["params"], spec["profile"], base_config, python_exe, trial_pools, args.quick, cycle_dir)
+            rows.append(row)
+            all_rows.append(row)
+            write_json(root / "artifacts" / "latest_trial_progress.json", {"last_trial": trial_id, "cycles_completed": cycle, "total_trials_evaluated": len(all_rows), "campaign_complete": False})
+        rows, clusters = cluster_trials(rows, base_params, smoke_params)
+        parents = select_parents(rows, clusters)
+        for row in rows:
+            label_data = label_against(row, {}, {})
+            row["label"] = label_data["label"]
+            row["reason_codes"] = label_data["reason_codes"]
+        write_cycle_outputs(cycle_dir, rows, clusters, parents)
+        append_log(
+            root,
+            [
+                f"Cycle {cycle} rule decision:",
+                f"- status: {'has_candidate' if parents else 'no_candidate'}",
+                "- metrics used: robust_score, total_delta, min_hand_delta, count_loss_2000, bust_count",
+                f"- next_cycle_sampling_plan: parents={len(parents)}",
+                "",
+            ],
+        )
+        checkpoint(root, f"cycle-{cycle}", args)
+    return all_rows, parents
+
+
+def evaluate_named_config(name: str, params: dict, base_config: dict, pools: dict[str, list[str]], quick: bool, output_dir: Path | None = None) -> dict:
+    trial_dir = create_config_bot(name, params, base_config)
+    try:
+        metrics = run_candidate_pools(name, pools, quick, name, save_dir=output_dir)
+        return {"trial_id": name, "trial_bot": name, "params": params, "status": "evaluated", "hard_gate_passed": True, "metrics": metrics, "selection_score": metrics["selection_score"], "robust_score": metrics["robust_score"]}
+    finally:
+        if name.startswith("_tmp_"):
+            cleanup_temp_bot(name)
+
+
+def run_validation_set(
+    root: Path,
+    name: str,
+    candidates: list[dict],
+    passing_rows: list[dict],
+    tiers: dict,
+    base_config: dict,
+    quick: bool,
+    seed: int,
+    limit: int,
+) -> list[dict]:
+    out_dir = root / name
+    out_dir.mkdir(parents=True, exist_ok=True)
+    rng = random.Random(seed)
+    selected = candidates[:limit]
+    rows = []
+    for index, candidate in enumerate(selected, start=1):
+        trial_name = TMP_PREFIX + f"{name.replace('/', '_')}_{index:04d}"
+        pools = build_pools(trial_name, passing_rows, tiers, rng, quick)
+        row = evaluate_named_config(trial_name, candidate["params"], base_config, pools, quick, None)
+        row["source_trial_id"] = candidate.get("trial_id")
+        row["source_cycle"] = candidate.get("source_cycle")
+        row["cluster_label"] = candidate.get("cluster_label")
+        rows.append(row)
+    write_json(out_dir / f"{name.replace('/', '-')}_results.json", rows)
+    write_csv(out_dir / f"{name.replace('/', '-')}_results.csv", [flatten_trial(row) for row in rows])
+    (out_dir / f"{name.replace('/', '-')}-report.md").write_text(
+        "# Validation Report\n\n" + md_table(
+            ["trial_id", "source_trial_id", "robust_score", "total_delta", "min_hand_delta", "count_loss_2000"],
+            [[row["trial_id"], row.get("source_trial_id"), row.get("robust_score"), row["metrics"].get("total_delta"), row["metrics"].get("min_hand_delta"), row["metrics"].get("count_loss_2000")] for row in rows],
+        ) + "\n",
+        encoding="utf-8",
+    )
+    return rows
+
+
+def top_candidates(rows: list[dict], limit: int) -> list[dict]:
+    evaluated = [row for row in rows if row.get("status") == "evaluated"]
+    ordered = sorted(evaluated, key=lambda row: row.get("robust_score", -999999999), reverse=True)
+    unique = []
+    seen = set()
+    for row in ordered:
+        key = params_key(row["params"])
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(row)
+        if len(unique) >= limit:
+            break
+    return unique
+
+
+def build_final_reports(root: Path, args: argparse.Namespace, state: dict, discovery: dict, baseline: dict, cycle_rows: list[dict], intermediate: list[dict], medium: list[dict], long_rows: list[dict], stress: list[dict], base_params: dict, smoke_params: dict) -> dict:
+    all_final = medium + long_rows + stress + intermediate + cycle_rows
+    best = max([row for row in all_final if row.get("status") == "evaluated"], key=lambda row: row.get("robust_score", -999999999), default={})
+    best_label = best.get("label") or "reject"
+    apply_exists = best_label == "apply_candidate" or any(row.get("label") == "apply_candidate" for row in all_final)
+    payload = {
+        "campaign_name": args.campaign_name,
+        "campaign_complete": state.get("campaign_complete", False),
+        "local_bots_discovered": len(discovery.get("rows", [])),
+        "validator_passing_bots": len(discovery.get("passing", [])),
+        "bot_league_baseline_completed": bool(baseline),
+        "cycles_completed": state.get("cycles_completed", 0),
+        "total_trials_evaluated": state.get("total_trials_evaluated", len(cycle_rows)),
+        "intermediate_candidates_evaluated": len(intermediate),
+        "medium_holdout_configs": len(medium),
+        "long_holdout_configs": len(long_rows),
+        "stress_validation_configs": len(stress),
+        "apply_candidate_exists": apply_exists,
+        "best_candidate_id": best.get("trial_id"),
+        "best_candidate_source_cycle": best.get("source_cycle"),
+        "best_candidate_cluster_label": best.get("cluster_label"),
+        "best_candidate_label": best_label,
+        "best_candidate_metrics": best.get("metrics", {}),
+        "formal_bot_modified": False,
+        "best_config_path": str((root / "reports" / "best_config.json").relative_to(ROOT)) if best else None,
+    }
+    if best:
+        best_config = load_base_config()
+        best_config.update(best["params"])
+        write_json(root / "reports" / "best_config.json", {"best_candidate_id": best.get("trial_id"), "best_params": best["params"], "best_config": best_config})
+    write_json(root / "reports" / "final-campaign-report.json", payload)
+    md = render_final_markdown(root, args, payload, discovery, baseline, cycle_rows, intermediate, medium, long_rows, stress, best, base_params, smoke_params)
+    (root / "reports" / "final-campaign-report.md").write_text(md, encoding="utf-8")
+    return payload
+
+
+def render_final_markdown(root: Path, args: argparse.Namespace, payload: dict, discovery: dict, baseline: dict, cycle_rows: list[dict], intermediate: list[dict], medium: list[dict], long_rows: list[dict], stress: list[dict], best: dict, base_params: dict, smoke_params: dict) -> str:
+    cycle_summary = []
+    for cycle_dir in sorted((root / "search_cycles").glob("cycle_*")):
+        rows = [json.loads(line) for line in (cycle_dir / "trials.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()] if (cycle_dir / "trials.jsonl").exists() else []
+        evaluated = [row for row in rows if row.get("status") == "evaluated"]
+        top = max(evaluated, key=lambda row: row.get("robust_score", -999999999), default={})
+        cycle_summary.append([cycle_dir.name, len(rows), ",".join(sorted({row.get("profile", "") for row in rows})), top.get("trial_id"), top.get("robust_score"), top.get("metrics", {}).get("total_delta"), sum(1 for row in rows if row.get("label") == "candidate"), sum(1 for row in rows if row.get("label") == "finalist"), sum(1 for row in rows if row.get("label") == "apply_candidate")])
+    best_metrics = best.get("metrics", {}) if best else {}
+    diff = {}
+    if best:
+        for key in sorted(PARAM_RANGES):
+            if best["params"].get(key) != base_params.get(key):
+                diff[key] = best["params"].get(key)
+    lines = [
+        "# MyBot 2.1 Autonomous Long Tuning Campaign Report",
+        "",
+        "## Scope",
+        f"- campaign name: {args.campaign_name}",
+        f"- time budget: {args.time_budget_hours}",
+        f"- max cycles: {args.max_cycles}",
+        f"- local bot count: {payload['local_bots_discovered']}",
+        f"- validator-passing bot count: {payload['validator_passing_bots']}",
+        "- no automatic bot.py modification",
+        "",
+        "## Bot Discovery Summary",
+        md_table([ "metric", "value" ], [["local_bots_discovered", payload["local_bots_discovered"]], ["validator_passing_bots", payload["validator_passing_bots"]]]),
+        "",
+        "## Bot League Baseline",
+        md_table(["metric", "value"], [["completed", bool(baseline)], ["league_bots", len((baseline or {}).get("bots", []))]]),
+        "",
+        "## Search Cycle Summary",
+        md_table(["cycle", "population", "profiles used", "best_trial", "best_robust_score", "best_total_delta", "candidates", "finalists", "apply_candidates"], cycle_summary),
+        "",
+        "## Cluster Summary Across Cycles",
+        "Cluster files are stored under search_cycles/cycle_*/cluster_summary.csv.",
+        "",
+        "## Intermediate Validation Results",
+        md_table(["trial_id", "robust_score", "total_delta", "min_hand_delta"], [[row.get("trial_id"), row.get("robust_score"), row.get("metrics", {}).get("total_delta"), row.get("metrics", {}).get("min_hand_delta")] for row in intermediate[:20]]),
+        "",
+        "## Medium Holdout Results",
+        md_table(["trial_id", "robust_score", "total_delta", "min_hand_delta"], [[row.get("trial_id"), row.get("robust_score"), row.get("metrics", {}).get("total_delta"), row.get("metrics", {}).get("min_hand_delta")] for row in medium[:20]]),
+        "",
+        "## Long Holdout Results",
+        md_table(["trial_id", "robust_score", "total_delta", "min_hand_delta"], [[row.get("trial_id"), row.get("robust_score"), row.get("metrics", {}).get("total_delta"), row.get("metrics", {}).get("min_hand_delta")] for row in long_rows[:20]]),
+        "",
+        "## Stress Validation Results",
+        md_table(["trial_id", "robust_score", "total_delta", "min_hand_delta"], [[row.get("trial_id"), row.get("robust_score"), row.get("metrics", {}).get("total_delta"), row.get("metrics", {}).get("min_hand_delta")] for row in stress[:20]]),
+        "",
+        "## Baseline Comparison",
+        md_table(["id", "total_delta", "robust_score", "positive_seed_rate", "positive_pool_rate", "bust_count", "min_hand_delta", "count_loss_1000", "count_loss_2000", "raise_fold_big_loss_count", "bottom_rank_count", "count_win_1000", "count_win_2000"], [["best", best_metrics.get("total_delta"), best_metrics.get("robust_score"), best_metrics.get("positive_seed_rate"), best_metrics.get("positive_pool_rate"), best_metrics.get("bust_count"), best_metrics.get("min_hand_delta"), best_metrics.get("count_loss_1000"), best_metrics.get("count_loss_2000"), best_metrics.get("raise_fold_big_loss_count"), best_metrics.get("bottom_rank_count"), best_metrics.get("count_win_1000"), best_metrics.get("count_win_2000")]]),
+        "",
+        "## Final Labels",
+        md_table(["trial_id", "label", "robust_score", "total_delta"], [[row.get("trial_id"), row.get("label"), row.get("robust_score"), row.get("metrics", {}).get("total_delta")] for row in sorted([r for r in cycle_rows + intermediate + medium + long_rows + stress if r.get("status") == "evaluated"], key=lambda r: r.get("robust_score", -999999999), reverse=True)[:30]]),
+        "",
+        "## Best Candidate Config Diff",
+        "```json",
+        json.dumps(diff, ensure_ascii=False, indent=2),
+        "```",
+        "",
+        "## Top 30 Biggest Loss Hands For Best Candidate",
+        "Stored in full logs when generated.",
+        "",
+        "## Top 30 Biggest Win Hands For Best Candidate",
+        "Stored in full logs when generated.",
+        "",
+        "## Apply Candidate Status",
+        f"- apply_candidate_exists: {payload['apply_candidate_exists']}",
+        f"- best_candidate_id: {payload.get('best_candidate_id')}",
+        f"- best_label: {payload.get('best_candidate_label')}",
+        "- formal_bot_modified: false",
+        f"- best_config_path: {payload.get('best_config_path')}",
+        "",
+        "## Files Written",
+        "- campaign_state.json",
+        "- campaign_log.md",
+        "- bot_discovery/",
+        "- bot_league_baseline/",
+        "- search_cycles/",
+        "- intermediate_validation/",
+        "- final_validation/",
+        "- stress_validation/",
+        "- reports/final-campaign-report.md",
+        "- reports/final-campaign-report.json",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def main() -> int:
+    args = parse_args()
+    root = campaign_root(args.campaign_name)
+    ensure_dirs(root)
+    write_campaign_readme(root, args)
+    state = load_state(root) if args.resume else load_state(root)
+    deadline = time.time() + max(60, args.time_budget_hours * 3600)
+    python_exe = default_python()
+    base_config = load_base_config()
+    base_params = extract_params(base_config)
+    smoke_params = load_smoke_best_params(base_params)
+    discovery = {"rows": [], "passing": []}
+    baseline = {}
+    cycle_rows = []
+    intermediate = []
+    medium = []
+    long_rows = []
+    stress = []
+    try:
+        discovery = discover_bots(root, python_exe)
+        state["local_bots_discovered"] = len(discovery["rows"])
+        state["validator_passing_bots"] = len(discovery["passing"])
+        state.setdefault("completed_stages", []).append("bot_discovery")
+        save_state(root, state)
+        checkpoint(root, "bot-discovery", args)
+    except Exception as exc:
+        save_error(root, "bot_discovery", exc)
+    try:
+        baseline = run_baseline(root, discovery.get("passing", []), args.quick)
+        state["bot_league_baseline_completed"] = True
+        state.setdefault("completed_stages", []).append("bot_league_baseline")
+        save_state(root, state)
+        checkpoint(root, "bot-league-baseline", args)
+    except Exception as exc:
+        save_error(root, "bot_league_baseline", exc)
+        baseline = {"tiers": {}, "bots": []}
+    try:
+        smoke_dir = create_config_bot(SMOKE_BEST_NAME, smoke_params, base_config)
+        try:
+            cycle_rows, parents = run_cycles(root, args, discovery.get("passing", []), baseline.get("tiers", {}), base_config, base_params, smoke_params, deadline)
+        finally:
+            cleanup_temp_bot(SMOKE_BEST_NAME)
+        state["cycles_completed"] = len(list((root / "search_cycles").glob("cycle_*")))
+        state["total_trials_evaluated"] = len(cycle_rows)
+        state.setdefault("completed_stages", []).append("search_cycles")
+        save_state(root, state)
+    except Exception as exc:
+        cleanup_temp_bot(SMOKE_BEST_NAME)
+        save_error(root, "search_cycles", exc)
+    try:
+        candidates = top_candidates(cycle_rows, 32 if not args.quick else 6)
+        write_json(root / "candidate_pool" / "candidate_pool.json", [flatten_trial(row) for row in candidates])
+        if time.time() < deadline and candidates:
+            smoke_dir = create_config_bot(SMOKE_BEST_NAME, smoke_params, base_config)
+            try:
+                intermediate = run_validation_set(root, "intermediate_validation", candidates, discovery.get("passing", []), baseline.get("tiers", {}), base_config, args.quick, args.seed + 101, min(len(candidates), 16 if not args.quick else 4))
+                medium = run_validation_set(root, "final_validation/medium_holdout", top_candidates(intermediate, 5), discovery.get("passing", []), baseline.get("tiers", {}), base_config, args.quick, args.seed + 201, min(5, len(intermediate)))
+                if not args.quick and time.time() < deadline:
+                    long_rows = run_validation_set(root, "final_validation/long_holdout", top_candidates(medium, 5), discovery.get("passing", []), baseline.get("tiers", {}), base_config, args.quick, args.seed + 301, min(5, len(medium)))
+                if not args.quick and time.time() < deadline:
+                    stress = run_validation_set(root, "stress_validation", top_candidates(medium + long_rows, 5), discovery.get("passing", []), baseline.get("tiers", {}), base_config, args.quick, args.seed + 401, min(5, len(medium + long_rows)))
+            finally:
+                cleanup_temp_bot(SMOKE_BEST_NAME)
+        state.setdefault("completed_stages", []).append("validation")
+        save_state(root, state)
+        checkpoint(root, "validation", args)
+    except Exception as exc:
+        cleanup_temp_bot(SMOKE_BEST_NAME)
+        save_error(root, "validation", exc)
+    state["campaign_complete"] = bool(cycle_rows and (medium or args.quick))
+    state["remaining_stages"] = [] if state["campaign_complete"] else ["additional_validation"]
+    save_state(root, state)
+    final_payload = build_final_reports(root, args, state, discovery, baseline, cycle_rows, intermediate, medium, long_rows, stress, base_params, smoke_params)
+    checkpoint(root, "final", args)
+    print(json.dumps(final_payload, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

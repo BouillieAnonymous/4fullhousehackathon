@@ -68,6 +68,33 @@ PARAM_RANGES = {
     "v21_fold_cap_medium_value": (0.12, 0.24),
 }
 
+SEARCH_PROFILE_OVERRIDES = {
+    "broad_random": {},
+    "exploit_0007": {},
+    "cluster_exploit": {},
+    "safety_preserving_aggression": {
+        "max_raise_prob": (0.18, 0.30),
+        "max_bluff_prob": (0.015, 0.045),
+        "raise_w_confidence": (1.25, 1.60),
+        "raise_w_private_contribution": (0.90, 1.20),
+        "call_w_draw_strength": (0.50, 0.75),
+        "v21_raise_commitment_score_penalty": (1.05, 1.35),
+        "v21_raise_big_commitment_score_penalty": (1.15, 1.60),
+        "v21_raise_cap_high_commit": (0.06, 0.10),
+        "v21_raise_cap_extreme_commit": (0.02, 0.045),
+    },
+    "conservative_baseline": {
+        "max_raise_prob": (0.14, 0.24),
+        "size_large": (0.58, 0.70),
+        "v21_raise_commitment_score_penalty": (1.15, 1.45),
+        "v21_raise_big_commitment_score_penalty": (1.30, 1.75),
+        "v21_reraise_commit_penalty": (1.10, 1.55),
+        "v21_postflop_raise_fold_penalty": (1.10, 1.50),
+        "raise_w_confidence": (1.10, 1.40),
+        "call_w_draw_strength": (0.40, 0.65),
+    },
+}
+
 DEFAULT_BOTS = [
     "mybot_2_0",
     "mybot_v_final",
@@ -89,6 +116,14 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--save-full-logs-top-k", type=int, default=3)
     parser.add_argument("--quick", action="store_true")
     parser.add_argument("--base-config-path")
+    parser.add_argument("--output-dir")
+    parser.add_argument("--search-profile", default="broad_random", choices=tuple(SEARCH_PROFILE_OVERRIDES))
+    parser.add_argument("--candidate-configs")
+    parser.add_argument("--top-n", type=int)
+    parser.add_argument("--use-local-bot-pool", action="store_true")
+    parser.add_argument("--bot-pool-manifest")
+    parser.add_argument("--pool-profile", default="standard")
+    parser.add_argument("--run-name")
     parser.add_argument("--no-run", action="store_true")
     parser.add_argument("--resume", action="store_true")
     return parser.parse_args()
@@ -148,13 +183,21 @@ def params_key(params: dict) -> tuple:
     return tuple((key, rounded[key]) for key in sorted(rounded))
 
 
-def random_uniform_sampler(rng: random.Random) -> dict:
-    return round_params({key: rng.uniform(low, high) for key, (low, high) in PARAM_RANGES.items()})
+def ranges_for_profile(profile: str) -> dict:
+    ranges = dict(PARAM_RANGES)
+    ranges.update(SEARCH_PROFILE_OVERRIDES.get(profile, {}))
+    return ranges
 
 
-def mutate_from_parent(parent: dict, rng: random.Random, sigma_scale: float | None = None) -> dict:
+def random_uniform_sampler(rng: random.Random, ranges: dict | None = None) -> dict:
+    ranges = ranges or PARAM_RANGES
+    return round_params({key: rng.uniform(low, high) for key, (low, high) in ranges.items()})
+
+
+def mutate_from_parent(parent: dict, rng: random.Random, sigma_scale: float | None = None, ranges: dict | None = None) -> dict:
+    ranges = ranges or PARAM_RANGES
     out = {}
-    for key, (low, high) in PARAM_RANGES.items():
+    for key, (low, high) in ranges.items():
         base = float(parent.get(key, (low + high) / 2.0))
         width = high - low
         scale = sigma_scale if sigma_scale is not None else rng.uniform(0.08, 0.15)
@@ -168,16 +211,18 @@ def mixed_generation_sampler(
     top_parents: list[dict],
     base_params: dict,
     seen: set,
+    ranges: dict | None = None,
 ) -> list[dict]:
+    ranges = ranges or PARAM_RANGES
     out = []
     while len(out) < population:
         roll = rng.random()
         if roll < 0.70 and top_parents:
-            params = mutate_from_parent(rng.choice(top_parents), rng)
+            params = mutate_from_parent(rng.choice(top_parents), rng, ranges=ranges)
         elif roll < 0.90:
-            params = mutate_from_parent(base_params, rng, sigma_scale=0.10)
+            params = mutate_from_parent(base_params, rng, sigma_scale=0.10, ranges=ranges)
         else:
-            params = random_uniform_sampler(rng)
+            params = random_uniform_sampler(rng, ranges=ranges)
         key = params_key(params)
         if key in seen:
             continue
@@ -189,12 +234,25 @@ def mixed_generation_sampler(
 def sample_population(args: argparse.Namespace, base_params: dict, parents: list[dict] | None = None) -> list[dict]:
     rng = random.Random(args.seed)
     population = effective_population(args)
+    ranges = ranges_for_profile(getattr(args, "search_profile", "broad_random"))
     seen = set()
     out = []
     if parents:
-        return mixed_generation_sampler(rng, population, parents, base_params, seen)
+        return mixed_generation_sampler(rng, population, parents, base_params, seen, ranges=ranges)
+    if getattr(args, "candidate_configs", None):
+        payload = parse_json_file(Path(args.candidate_configs))
+        configs = payload if isinstance(payload, list) else payload.get("configs", payload.get("top_trials", []))
+        for item in configs or []:
+            params = item.get("params") or item.get("best_params") or item.get("best_config") or item
+            picked = round_params({key: float(params.get(key, base_params.get(key, sum(ranges[key]) / 2.0))) for key in ranges})
+            key = params_key(picked)
+            if key not in seen:
+                seen.add(key)
+                out.append(picked)
+            if len(out) >= population:
+                return out
     while len(out) < population:
-        params = random_uniform_sampler(rng)
+        params = random_uniform_sampler(rng, ranges=ranges)
         key = params_key(params)
         if key in seen:
             continue
@@ -958,7 +1016,16 @@ hard gates：
 
 
 def main() -> int:
+    global TUNING_DIR, DEFAULT_BOTS
     args = parse_args()
+    if args.output_dir:
+        output_path = Path(args.output_dir)
+        TUNING_DIR = output_path if output_path.is_absolute() else ROOT / output_path
+    if args.bot_pool_manifest:
+        manifest = parse_json_file(Path(args.bot_pool_manifest))
+        pool = manifest.get("bots", manifest if isinstance(manifest, list) else [])
+        names = [row.get("bot_name", row) if isinstance(row, dict) else row for row in pool]
+        DEFAULT_BOTS = [name for name in names if name != TARGET_CANONICAL and (BOTS_DIR / name / "bot.py").is_file()]
     TUNING_DIR.mkdir(parents=True, exist_ok=True)
     cleanup_tmp_dirs()
     python_exe = default_python()
