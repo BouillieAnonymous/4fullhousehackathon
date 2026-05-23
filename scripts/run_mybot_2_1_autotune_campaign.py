@@ -230,6 +230,12 @@ def save_state(root: Path, state: dict) -> None:
     write_json(root / "campaign_state.json", state)
 
 
+def mark_stage(state: dict, stage: str) -> None:
+    stages = state.setdefault("completed_stages", [])
+    if stage not in stages:
+        stages.append(stage)
+
+
 def checkpoint(root: Path, stage: str, args: argparse.Namespace) -> dict:
     result = {"stage": stage, "commit": None, "pushed": False, "status": "skipped"}
     if not args.commit_checkpoints and not args.push_checkpoints:
@@ -802,14 +808,26 @@ def stratified_sample(names: list[str], tiers: dict, rng: random.Random, count: 
     return picked[:count]
 
 
-def run_candidate_pools(target_name: str, pools: dict[str, list[str]], quick: bool, prefix: str, save_dir: Path | None = None) -> dict:
+def run_candidate_pools(
+    target_name: str,
+    pools: dict[str, list[str]],
+    quick: bool,
+    prefix: str,
+    save_dir: Path | None = None,
+    spec: dict | None = None,
+) -> dict:
     all_table_rows = []
     all_ledger = []
     seed_results = []
     pool_results = []
-    seeds = [3201] if quick else [3201, 3202]
-    rounds = 1 if quick else 2
-    hands = 50 if quick else 80
+    spec = spec or {
+        "seeds": [3201] if quick else [3201, 3202],
+        "rounds": 1 if quick else 2,
+        "hands": 50 if quick else 80,
+    }
+    seeds = spec["seeds"]
+    rounds = spec["rounds"]
+    hands = spec["hands"]
     for pool_name, bots in pools.items():
         if not bots:
             continue
@@ -1079,13 +1097,41 @@ def write_cycle_outputs(cycle_dir: Path, rows: list[dict], clusters: list[dict],
     (cycle_dir / "cycle-report.md").write_text("\n".join(report), encoding="utf-8")
 
 
-def run_cycles(root: Path, args: argparse.Namespace, passing_rows: list[dict], tiers: dict, base_config: dict, base_params: dict, smoke_params: dict, deadline: float) -> tuple[list[dict], list[dict]]:
+def load_existing_cycle_rows(root: Path) -> list[dict]:
+    rows = []
+    for path in sorted((root / "search_cycles").glob("cycle_*/trials.jsonl")):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                rows.append(json.loads(line))
+    return rows
+
+
+def load_existing_parents(root: Path) -> list[dict]:
+    paths = sorted((root / "search_cycles").glob("cycle_*/parents_for_next_cycle.json"))
+    if not paths:
+        return []
+    return read_json(paths[-1], [])
+
+
+def run_cycles(
+    root: Path,
+    args: argparse.Namespace,
+    passing_rows: list[dict],
+    tiers: dict,
+    base_config: dict,
+    base_params: dict,
+    smoke_params: dict,
+    deadline: float,
+    state: dict,
+) -> tuple[list[dict], list[dict]]:
     python_exe = default_python()
     rng = random.Random(args.seed)
-    parents = []
-    all_rows = []
-    seen = set()
-    for cycle in range(args.max_cycles):
+    all_rows = load_existing_cycle_rows(root) if args.resume else []
+    parents = load_existing_parents(root) if args.resume else []
+    seen = {params_key(row["params"]) for row in all_rows if row.get("params")}
+    completed_cycle_dirs = sorted((root / "search_cycles").glob("cycle_*")) if args.resume else []
+    start_cycle = len(completed_cycle_dirs)
+    for cycle in range(start_cycle, args.max_cycles):
         if time.time() > deadline:
             break
         cycle_dir = root / "search_cycles" / f"cycle_{cycle}"
@@ -1112,6 +1158,11 @@ def run_cycles(root: Path, args: argparse.Namespace, passing_rows: list[dict], t
             row["label"] = label_data["label"]
             row["reason_codes"] = label_data["reason_codes"]
         write_cycle_outputs(cycle_dir, rows, clusters, parents)
+        state["cycles_completed"] = cycle + 1
+        state["total_trials_evaluated"] = len(all_rows)
+        state["campaign_complete"] = False
+        state["stop_reason"] = "running"
+        save_state(root, state)
         append_log(
             root,
             [
@@ -1146,6 +1197,8 @@ def run_validation_set(
     quick: bool,
     seed: int,
     limit: int,
+    spec: dict,
+    save_logs: bool = False,
 ) -> list[dict]:
     out_dir = root / name
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -1155,7 +1208,19 @@ def run_validation_set(
     for index, candidate in enumerate(selected, start=1):
         trial_name = TMP_PREFIX + f"{name.replace('/', '_')}_{index:04d}"
         pools = build_pools(trial_name, passing_rows, tiers, rng, quick)
-        row = evaluate_named_config(trial_name, candidate["params"], base_config, pools, quick, None)
+        trial_dir = create_config_bot(trial_name, candidate["params"], base_config)
+        try:
+            metrics = run_candidate_pools(
+                trial_name,
+                pools,
+                quick,
+                trial_name,
+                save_dir=(out_dir / "full_logs" / trial_name) if save_logs else None,
+                spec=spec,
+            )
+            row = {"trial_id": trial_name, "trial_bot": trial_name, "params": candidate["params"], "status": "evaluated", "hard_gate_passed": True, "metrics": metrics, "selection_score": metrics["selection_score"], "robust_score": metrics["robust_score"]}
+        finally:
+            cleanup_temp_bot(trial_name)
         row["source_trial_id"] = candidate.get("trial_id")
         row["source_cycle"] = candidate.get("source_cycle")
         row["cluster_label"] = candidate.get("cluster_label")
@@ -1190,12 +1255,18 @@ def top_candidates(rows: list[dict], limit: int) -> list[dict]:
 
 def build_final_reports(root: Path, args: argparse.Namespace, state: dict, discovery: dict, baseline: dict, cycle_rows: list[dict], intermediate: list[dict], medium: list[dict], long_rows: list[dict], stress: list[dict], base_params: dict, smoke_params: dict) -> dict:
     all_final = medium + long_rows + stress + intermediate + cycle_rows
-    best = max([row for row in all_final if row.get("status") == "evaluated"], key=lambda row: row.get("robust_score", -999999999), default={})
+    preferred = long_rows or medium or intermediate or cycle_rows
+    best = max([row for row in preferred if row.get("status") == "evaluated"], key=lambda row: row.get("robust_score", -999999999), default={})
     best_label = best.get("label") or "reject"
     apply_exists = best_label == "apply_candidate" or any(row.get("label") == "apply_candidate" for row in all_final)
     payload = {
         "campaign_name": args.campaign_name,
         "campaign_complete": state.get("campaign_complete", False),
+        "stop_reason": state.get("stop_reason"),
+        "time_budget_hours_requested": args.time_budget_hours,
+        "quick": bool(args.quick),
+        "max_cycles": args.max_cycles,
+        "population_per_cycle": args.population_per_cycle,
         "local_bots_discovered": len(discovery.get("rows", [])),
         "validator_passing_bots": len(discovery.get("passing", [])),
         "bot_league_baseline_completed": bool(baseline),
@@ -1205,6 +1276,10 @@ def build_final_reports(root: Path, args: argparse.Namespace, state: dict, disco
         "medium_holdout_configs": len(medium),
         "long_holdout_configs": len(long_rows),
         "stress_validation_configs": len(stress),
+        "intermediate_validation_completed": bool(state.get("intermediate_validation_completed")),
+        "medium_holdout_completed": bool(state.get("medium_holdout_completed")),
+        "long_holdout_attempted": bool(state.get("long_holdout_attempted")),
+        "stress_validation_attempted": bool(state.get("stress_validation_attempted")),
         "apply_candidate_exists": apply_exists,
         "best_candidate_id": best.get("trial_id"),
         "best_candidate_source_cycle": best.get("source_cycle"),
@@ -1249,6 +1324,23 @@ def render_final_markdown(root: Path, args: argparse.Namespace, payload: dict, d
         f"- local bot count: {payload['local_bots_discovered']}",
         f"- validator-passing bot count: {payload['validator_passing_bots']}",
         "- no automatic bot.py modification",
+        "",
+        "## Run Scale Check",
+        md_table(
+            ["metric", "required", "actual", "pass"],
+            [
+                ["time_budget_hours", "5", payload.get("time_budget_hours_requested"), payload.get("time_budget_hours_requested") >= 5],
+                ["quick", "false", payload.get("quick"), not payload.get("quick")],
+                ["max_cycles", "4", payload.get("max_cycles"), payload.get("max_cycles") >= 4],
+                ["cycles_completed", ">=3", payload.get("cycles_completed"), payload.get("cycles_completed") >= 3],
+                ["population_per_cycle", ">=48", payload.get("population_per_cycle"), payload.get("population_per_cycle") >= 48],
+                ["total_trials_evaluated", ">=96", payload.get("total_trials_evaluated"), payload.get("total_trials_evaluated") >= 96],
+                ["intermediate_validation", "true", payload.get("intermediate_validation_completed"), payload.get("intermediate_validation_completed")],
+                ["medium_holdout", "true", payload.get("medium_holdout_completed"), payload.get("medium_holdout_completed")],
+                ["long_holdout_attempted", "true", payload.get("long_holdout_attempted"), payload.get("long_holdout_attempted")],
+                ["git_push_success", "true", payload.get("git_push_success"), payload.get("git_push_success")],
+            ],
+        ),
         "",
         "## Bot Discovery Summary",
         md_table([ "metric", "value" ], [["local_bots_discovered", payload["local_bots_discovered"]], ["validator_passing_bots", payload["validator_passing_bots"]]]),
@@ -1322,6 +1414,17 @@ def main() -> int:
     ensure_dirs(root)
     write_campaign_readme(root, args)
     state = load_state(root) if args.resume else load_state(root)
+    state.update(
+        {
+            "campaign_complete": False,
+            "stop_reason": "running",
+            "time_budget_hours_requested": args.time_budget_hours,
+            "quick": bool(args.quick),
+            "max_cycles": args.max_cycles,
+            "population_per_cycle": args.population_per_cycle,
+        }
+    )
+    save_state(root, state)
     deadline = time.time() + max(60, args.time_budget_hours * 3600)
     python_exe = default_python()
     base_config = load_base_config()
@@ -1338,29 +1441,29 @@ def main() -> int:
         discovery = discover_bots(root, python_exe)
         state["local_bots_discovered"] = len(discovery["rows"])
         state["validator_passing_bots"] = len(discovery["passing"])
-        state.setdefault("completed_stages", []).append("bot_discovery")
+        mark_stage(state, "bot_discovery")
         save_state(root, state)
-        checkpoint(root, "bot-discovery", args)
+        state["git_push_success"] = checkpoint(root, "bot-discovery", args).get("pushed", False) or state.get("git_push_success", False)
     except Exception as exc:
         save_error(root, "bot_discovery", exc)
     try:
         baseline = run_baseline(root, discovery.get("passing", []), args.quick)
         state["bot_league_baseline_completed"] = True
-        state.setdefault("completed_stages", []).append("bot_league_baseline")
+        mark_stage(state, "bot_league_baseline")
         save_state(root, state)
-        checkpoint(root, "bot-league-baseline", args)
+        state["git_push_success"] = checkpoint(root, "bot-league-baseline", args).get("pushed", False) or state.get("git_push_success", False)
     except Exception as exc:
         save_error(root, "bot_league_baseline", exc)
         baseline = {"tiers": {}, "bots": []}
     try:
         smoke_dir = create_config_bot(SMOKE_BEST_NAME, smoke_params, base_config)
         try:
-            cycle_rows, parents = run_cycles(root, args, discovery.get("passing", []), baseline.get("tiers", {}), base_config, base_params, smoke_params, deadline)
+            cycle_rows, parents = run_cycles(root, args, discovery.get("passing", []), baseline.get("tiers", {}), base_config, base_params, smoke_params, deadline, state)
         finally:
             cleanup_temp_bot(SMOKE_BEST_NAME)
         state["cycles_completed"] = len(list((root / "search_cycles").glob("cycle_*")))
         state["total_trials_evaluated"] = len(cycle_rows)
-        state.setdefault("completed_stages", []).append("search_cycles")
+        mark_stage(state, "search_cycles")
         save_state(root, state)
     except Exception as exc:
         cleanup_temp_bot(SMOKE_BEST_NAME)
@@ -1371,25 +1474,72 @@ def main() -> int:
         if time.time() < deadline and candidates:
             smoke_dir = create_config_bot(SMOKE_BEST_NAME, smoke_params, base_config)
             try:
-                intermediate = run_validation_set(root, "intermediate_validation", candidates, discovery.get("passing", []), baseline.get("tiers", {}), base_config, args.quick, args.seed + 101, min(len(candidates), 16 if not args.quick else 4))
-                medium = run_validation_set(root, "final_validation/medium_holdout", top_candidates(intermediate, 5), discovery.get("passing", []), baseline.get("tiers", {}), base_config, args.quick, args.seed + 201, min(5, len(intermediate)))
+                intermediate = run_validation_set(
+                    root, "intermediate_validation", candidates, discovery.get("passing", []), baseline.get("tiers", {}), base_config, args.quick, args.seed + 101,
+                    min(len(candidates), 4 if not args.quick else 4),
+                    {"seeds": list(range(3251, 3261)), "rounds": 3, "hands": 120} if not args.quick else {"seeds": [3201], "rounds": 1, "hands": 50},
+                )
+                state["intermediate_validation_completed"] = bool(intermediate)
+                mark_stage(state, "intermediate_validation")
+                save_state(root, state)
+                medium = run_validation_set(
+                    root, "final_validation/medium_holdout", top_candidates(intermediate, 5), discovery.get("passing", []), baseline.get("tiers", {}), base_config, args.quick, args.seed + 201,
+                    min(2 if not args.quick else 4, len(intermediate)),
+                    {"seeds": list(range(3301, 3311)), "rounds": 3, "hands": 150} if not args.quick else {"seeds": [3201], "rounds": 1, "hands": 50},
+                )
+                state["medium_holdout_completed"] = bool(medium)
+                mark_stage(state, "medium_holdout")
+                save_state(root, state)
                 if not args.quick and time.time() < deadline:
-                    long_rows = run_validation_set(root, "final_validation/long_holdout", top_candidates(medium, 5), discovery.get("passing", []), baseline.get("tiers", {}), base_config, args.quick, args.seed + 301, min(5, len(medium)))
+                    state["long_holdout_attempted"] = True
+                    save_state(root, state)
+                    long_rows = run_validation_set(
+                        root, "final_validation/long_holdout", top_candidates(medium, 5), discovery.get("passing", []), baseline.get("tiers", {}), base_config, args.quick, args.seed + 301,
+                        min(1, len(medium)),
+                        {"seeds": list(range(3401, 3421)), "rounds": 4, "hands": 200},
+                        save_logs=True,
+                    )
+                    mark_stage(state, "long_holdout")
                 if not args.quick and time.time() < deadline:
-                    stress = run_validation_set(root, "stress_validation", top_candidates(medium + long_rows, 5), discovery.get("passing", []), baseline.get("tiers", {}), base_config, args.quick, args.seed + 401, min(5, len(medium + long_rows)))
+                    state["stress_validation_attempted"] = True
+                    save_state(root, state)
+                    stress = run_validation_set(
+                        root, "stress_validation", top_candidates(medium + long_rows, 5), discovery.get("passing", []), baseline.get("tiers", {}), base_config, args.quick, args.seed + 401,
+                        min(1, len(medium + long_rows)),
+                        {"seeds": list(range(3501, 3511)), "rounds": 4, "hands": 200},
+                        save_logs=True,
+                    )
+                    mark_stage(state, "stress_validation")
             finally:
                 cleanup_temp_bot(SMOKE_BEST_NAME)
-        state.setdefault("completed_stages", []).append("validation")
+        mark_stage(state, "validation")
         save_state(root, state)
-        checkpoint(root, "validation", args)
+        state["git_push_success"] = checkpoint(root, "validation", args).get("pushed", False) or state.get("git_push_success", False)
     except Exception as exc:
         cleanup_temp_bot(SMOKE_BEST_NAME)
         save_error(root, "validation", exc)
-    state["campaign_complete"] = bool(cycle_rows and (medium or args.quick))
-    state["remaining_stages"] = [] if state["campaign_complete"] else ["additional_validation"]
+    scale_checks = {
+        "time_budget_hours": args.time_budget_hours >= 5,
+        "quick": not args.quick,
+        "max_cycles": args.max_cycles >= 4,
+        "cycles_completed": state.get("cycles_completed", 0) >= 3,
+        "population_per_cycle": args.population_per_cycle >= 48,
+        "total_trials_evaluated": state.get("total_trials_evaluated", 0) >= 96,
+        "intermediate_validation": bool(state.get("intermediate_validation_completed")),
+        "medium_holdout": bool(state.get("medium_holdout_completed")),
+        "long_holdout_attempted": bool(state.get("long_holdout_attempted")),
+        "git_push_success": bool(state.get("git_push_success")),
+    }
+    state["run_scale_check"] = scale_checks
+    state["campaign_complete"] = all(scale_checks.values())
+    state["remaining_stages"] = [key for key, passed in scale_checks.items() if not passed]
+    state["stop_reason"] = "scale_check_passed" if state["campaign_complete"] else "scale_check_incomplete"
     save_state(root, state)
     final_payload = build_final_reports(root, args, state, discovery, baseline, cycle_rows, intermediate, medium, long_rows, stress, base_params, smoke_params)
-    checkpoint(root, "final", args)
+    final_checkpoint = checkpoint(root, "final", args)
+    if final_checkpoint.get("pushed"):
+        state["git_push_success"] = True
+        save_state(root, state)
     print(json.dumps(final_payload, ensure_ascii=False))
     return 0
 
