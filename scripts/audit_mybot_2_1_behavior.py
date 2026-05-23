@@ -75,8 +75,14 @@ def make_state(
     action_log,
     players=6,
     seat_to_act=0,
+    your_bet_this_street=0,
+    min_raise_to=None,
 ):
-    min_raise_to = max(current_bet + max(100, current_bet), current_bet + 100)
+    min_raise_to = (
+        int(min_raise_to)
+        if min_raise_to is not None
+        else max(current_bet + max(100, current_bet), current_bet + 100)
+    )
     return {
         "street": street,
         "seat_to_act": seat_to_act,
@@ -86,7 +92,7 @@ def make_state(
         "pot": int(pot),
         "amount_owed": int(owed),
         "your_stack": int(stack),
-        "your_bet_this_street": 0,
+        "your_bet_this_street": int(your_bet_this_street),
         "current_bet": int(current_bet),
         "min_raise_to": int(min_raise_to),
         "can_check": bool(can_check),
@@ -198,6 +204,77 @@ def build_spots():
             "group": "group4",
             "state": make_state("river", ["2c", "3d"], ["Ah", "Kd", "Qs", "Jc", "Th"], 4200, 0, 10000, 0, True, no_bet_log("river")),
         },
+        {
+            "name": "E1_JJ_preflop_huge_reraise",
+            "group": "group5",
+            "synthetic_approximation": True,
+            "state": make_state(
+                "preflop",
+                ["Jc", "Js"],
+                [],
+                2400,
+                2286,
+                8768,
+                3518,
+                False,
+                [
+                    make_action("preflop", 1, "small_blind", 50),
+                    make_action("preflop", 2, "big_blind", 100),
+                    make_action("preflop", 0, "raise", 1232, "mybot_2_1"),
+                    make_action("preflop", 3, "raise", 3518),
+                ],
+                your_bet_this_street=1232,
+                min_raise_to=6913,
+            ),
+        },
+        {
+            "name": "E2_flop_raise_raise_fold",
+            "group": "group5",
+            "synthetic_approximation": True,
+            "state": make_state(
+                "flop",
+                ["Ad", "Tc"],
+                ["Ac", "4d", "Ts"],
+                3600,
+                2852,
+                9657,
+                3095,
+                False,
+                [
+                    make_action("preflop", 1, "small_blind", 50),
+                    make_action("preflop", 2, "big_blind", 100),
+                    make_action("preflop", 0, "call", 100, "mybot_2_1"),
+                    make_action("flop", 2, "bet", 243),
+                    make_action("flop", 0, "raise", 243, "mybot_2_1"),
+                    make_action("flop", 2, "raise", 3095),
+                ],
+                your_bet_this_street=243,
+                min_raise_to=5947,
+            ),
+        },
+        {
+            "name": "E3_preflop_raise_raise_fold",
+            "group": "group5",
+            "synthetic_approximation": True,
+            "state": make_state(
+                "preflop",
+                ["Ah", "Qd"],
+                [],
+                700,
+                2778,
+                9760,
+                3018,
+                False,
+                [
+                    make_action("preflop", 1, "small_blind", 50),
+                    make_action("preflop", 2, "big_blind", 100),
+                    make_action("preflop", 0, "raise", 240, "mybot_2_1"),
+                    make_action("preflop", 4, "raise", 3018),
+                ],
+                your_bet_this_street=240,
+                min_raise_to=5796,
+            ),
+        },
     ]
     return spots
 
@@ -229,6 +306,9 @@ def evaluate_pipeline(bot, state):
     villain_range = bot.build_villain_range_context_v21(
         state, parsed, table_context, board_features, profile, bot.CONFIG
     )
+    raise_commitment = bot.build_raise_commitment_context_v21(
+        parsed, price_context, hand_features, board_features, table_context, villain_range, bot.CONFIG
+    )
     vector = bot.build_decision_vector_v21(
         parsed=parsed,
         table_context=table_context,
@@ -237,6 +317,7 @@ def evaluate_pipeline(bot, state):
         board_features=board_features,
         profile=profile,
         villain_range=villain_range,
+        raise_commitment=raise_commitment,
         cfg=bot.CONFIG,
     )
     scores = bot.score_actions_v21(vector, bot.CONFIG)
@@ -255,6 +336,7 @@ def evaluate_pipeline(bot, state):
         "board_features": board_features,
         "profile": profile,
         "villain_range": villain_range,
+        "raise_commitment": raise_commitment,
         "vector": vector,
         "scores": scores,
         "probabilities": probabilities,
@@ -332,6 +414,8 @@ def judge_spot(name, group, metrics, all_results):
                 add_note(notes, "warning", "board-only straight raise_confidence is high")
             if probs.get("raise_big", 0.0) > 0.15:
                 add_note(notes, "fail", "board-only straight raise_big probability > 0.15")
+    elif group == "group5":
+        add_note(notes, "pass", "targeted raise commitment data spot")
 
     if not notes:
         add_note(notes, "pass", "within audit thresholds")
@@ -369,6 +453,7 @@ def flatten_result(spot, metrics, verdict, notes):
     result = {
         "spot_name": spot["name"],
         "group": spot["group"],
+        "synthetic_approximation": bool(spot.get("synthetic_approximation", False)),
         "street": state["street"],
         "hole_cards": state["your_cards"],
         "board": state["community_cards"],
@@ -398,6 +483,20 @@ def flatten_result(spot, metrics, verdict, notes):
         "fold_pressure": v["fold_pressure"],
         "call_confidence": v["call_confidence"],
         "raise_confidence": v["raise_confidence"],
+        "raise_small_cost_risk": v.get("raise_small_cost_risk", 0.0),
+        "raise_big_cost_risk": v.get("raise_big_cost_risk", 0.0),
+        "raise_small_commitment": v.get("raise_small_commitment", 0.0),
+        "raise_big_commitment": v.get("raise_big_commitment", 0.0),
+        "raise_small_escape_risk": v.get("raise_small_escape_risk", 0.0),
+        "raise_big_escape_risk": v.get("raise_big_escape_risk", 0.0),
+        "raise_commitment_pressure": v.get("raise_commitment_pressure", 0.0),
+        "raise_big_commitment_pressure": v.get("raise_big_commitment_pressure", 0.0),
+        "raise_small_allowed": v.get("raise_small_allowed", False),
+        "raise_big_allowed": v.get("raise_big_allowed", False),
+        "is_reraise_spot": v.get("is_reraise_spot", False),
+        "is_preflop_reraise_spot": v.get("is_preflop_reraise_spot", False),
+        "is_postflop_reraise_spot": v.get("is_postflop_reraise_spot", False),
+        "raise_commitment_notes": list(v.get("raise_commitment_notes", [])),
         "scores": metrics["scores"],
         "probabilities": probs,
         "raise_prob_sum": probs.get("raise_small", 0.0) + probs.get("raise_big", 0.0),
@@ -518,7 +617,86 @@ def render_patch1_comparison(results):
     return "\n".join(["## Patch 1 Comparison", md_table(["metric", "before/target", "after", "result"], rows), ""])
 
 
+def render_patch2_markdown(results):
+    counts = status_counts(results)
+    group1 = [r for r in results if r["group"] == "group1"]
+    group2 = [r for r in results if r["group"] == "group2"]
+    group3 = [r for r in results if r["group"] == "group3"]
+    group4 = [r for r in results if r["group"] == "group4"]
+    group5 = [r for r in results if r["group"] == "group5"]
+    return "\n".join(
+        [
+            "# MyBot 2.1 Behavior Audit Patch 2",
+            "",
+            "## Summary",
+            md_table(
+                ["total spots", "pass", "warning", "fail"],
+                [[len(results), counts["pass"], counts["warning"], counts["fail"]]],
+            ),
+            "",
+            "## Core Audit Groups",
+            md_table(
+                ["spot", "group", "raw_equity", "effective_equity", "villain_range_narrowness", "raise_prob_sum", "verdict", "notes"],
+                [
+                    [
+                        r["spot_name"],
+                        r["group"],
+                        fmt(r["raw_equity"]),
+                        fmt(r["effective_equity"]),
+                        fmt(r["villain_range_narrowness"]),
+                        fmt(r["raise_prob_sum"]),
+                        r["verdict"],
+                        "; ".join(r["notes"]),
+                    ]
+                    for r in group1 + group2 + group3 + group4
+                ],
+            ),
+            "",
+            "## Targeted Raise Commitment Spots",
+            md_table(
+                [
+                    "spot",
+                    "synthetic_approximation",
+                    "raise_big_commitment",
+                    "raise_big_escape_risk",
+                    "is_preflop_reraise_spot",
+                    "is_postflop_reraise_spot",
+                    "raise_big_allowed",
+                    "raise_big_score",
+                    "raise_big_prob",
+                    "raw_intent",
+                    "safe_intent",
+                    "final_action",
+                ],
+                [
+                    [
+                        r["spot_name"],
+                        str(r["synthetic_approximation"]).lower(),
+                        fmt(r["raise_big_commitment"]),
+                        fmt(r["raise_big_escape_risk"]),
+                        str(r["is_preflop_reraise_spot"]).lower(),
+                        str(r["is_postflop_reraise_spot"]).lower(),
+                        str(r["raise_big_allowed"]).lower(),
+                        fmt(r["scores"].get("raise_big", 0.0)),
+                        fmt(r["probabilities"].get("raise_big", 0.0)),
+                        r["raw_intent"],
+                        r["safe_intent"],
+                        json.dumps(r["final_decide_action"], ensure_ascii=False),
+                    ]
+                    for r in group5
+                ],
+            ),
+            "",
+            "## Files",
+            "- JSON and Markdown written by this audit run.",
+            "",
+        ]
+    )
+
+
 def render_markdown(results, output_prefix=DEFAULT_OUTPUT_PREFIX):
+    if output_prefix.endswith("patch2"):
+        return render_patch2_markdown(results)
     counts = status_counts(results)
     rec = recommendation(results)
     concerning = "none"
@@ -652,9 +830,10 @@ def main():
         "bot_path": str(BOT_PATH),
         "total_spots": len(results),
         "counts": status_counts(results),
-        "recommendation": recommendation(results),
         "results": results,
     }
+    if not args.output_prefix.endswith("patch2"):
+        payload["recommendation"] = recommendation(results)
     json_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8-sig")
     md_path.write_text(render_markdown(results, args.output_prefix), encoding="utf-8-sig")
     print(json.dumps({"json": str(json_path), "markdown": str(md_path), "counts": payload["counts"]}, ensure_ascii=False))

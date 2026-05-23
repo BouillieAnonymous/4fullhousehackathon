@@ -237,3 +237,11 @@ Patch 1 behavior audit 结果：
 - C4 river all-in narrowness 保持 `1.0000`。
 
 Patch 1 后 validator 通过，HU smoke 通过，6-max smoke 无错误；短 Swiss seed `3201` 仍表现差，`mybot_2_1` 为 `-12257`、排名 `8/8`、一次 bust。结论是 Patch 1 修复了明确行为错误，但还不是进入正式提交或大规模 tuning 的充分证据。
+## Patch 2 - Raise Commitment Control
+
+- Patch 2 adds `build_raise_commitment_context_v21()` and stores raise commitment fields in the v21 decision vector.
+- Patch 2 adds score penalties for high-commitment raise and re-raise paths in `score_actions_v21()`.
+- Patch 2 adds probability caps for high-commitment raise paths in `apply_v21_probability_caps()`.
+- Patch 2 adds hard safety gates for disallowed raise paths in `hard_safety_filter_v21()`.
+- Patch 2 updates `sizing_engine()` to read raise commitment fields before emitting raise actions.
+- Patch 2 adds targeted audit fields for real-hand inspired spots in `behavior-audit-v21-patch2.json` and `behavior-audit-v21-patch2.md`.

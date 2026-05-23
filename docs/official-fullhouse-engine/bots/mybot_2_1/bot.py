@@ -159,6 +159,34 @@ CONFIG = {
     "v21_fold_w_strong_hand_protection": -1.25,
     "v21_call_w_strong_hand_protection": 0.95,
     "v21_raise_w_low_confidence_penalty": -0.85,
+    "v21_raise_commitment_medium": 0.22,
+    "v21_raise_commitment_high": 0.35,
+    "v21_raise_commitment_extreme": 0.52,
+    "v21_raise_cost_medium": 0.18,
+    "v21_raise_cost_high": 0.30,
+    "v21_raise_cost_extreme": 0.45,
+    "v21_post_raise_spr_low": 1.2,
+    "v21_post_raise_spr_medium": 2.2,
+    "v21_min_value_for_high_commit_raise": 0.68,
+    "v21_min_private_for_high_commit_raise": 0.62,
+    "v21_min_nut_for_high_commit_raise": 0.55,
+    "v21_min_equity_margin_for_high_commit_raise": 0.06,
+    "v21_min_value_for_extreme_commit_raise": 0.78,
+    "v21_min_private_for_extreme_commit_raise": 0.72,
+    "v21_min_nut_for_extreme_commit_raise": 0.68,
+    "v21_min_equity_margin_for_extreme_commit_raise": 0.10,
+    "v21_reraise_commit_penalty": 1.25,
+    "v21_preflop_pair_reraise_caution": 0.85,
+    "v21_postflop_raise_fold_penalty": 1.10,
+    "v21_raise_commitment_score_penalty": 1.15,
+    "v21_raise_big_commitment_score_penalty": 1.45,
+    "v21_raise_cap_high_commit": 0.08,
+    "v21_raise_cap_extreme_commit": 0.03,
+    "v21_raise_big_cap_high_commit": 0.02,
+    "v21_non_allin_raise_max_commitment": 0.55,
+    "v21_jam_or_fold_commitment": 0.70,
+    "v21_min_raise_confidence_high_commit": 0.62,
+    "v21_min_raise_confidence_extreme_commit": 0.76,
 }
 
 
@@ -177,6 +205,15 @@ def decide(game_state: dict) -> dict:
         villain_range = build_villain_range_context_v21(
             game_state, parsed, table_context, board_features, profile, CONFIG
         )
+        raise_commitment = build_raise_commitment_context_v21(
+            parsed,
+            price_context,
+            hand_features,
+            board_features,
+            table_context,
+            villain_range,
+            CONFIG,
+        )
 
         vector = build_decision_vector_v21(
             parsed=parsed,
@@ -186,6 +223,7 @@ def decide(game_state: dict) -> dict:
             board_features=board_features,
             profile=profile,
             villain_range=villain_range,
+            raise_commitment=raise_commitment,
             cfg=CONFIG,
         )
 
@@ -838,6 +876,148 @@ def build_villain_range_context_v21(state, parsed, table_context, board_features
     }
 
 
+def build_raise_commitment_context_v21(
+    parsed, price_context, hand_features, board_features, table_context, villain_range, cfg
+):
+    stack = max(0, parsed["stack"])
+    already = max(0, parsed["bet_this_street"])
+    pot = max(1, parsed["pot"])
+    owed = max(0, parsed["owed"])
+    current_bet = max(0, parsed["current_bet"])
+    min_raise_to = max(0, parsed["min_raise_to"])
+    max_total = max(0, parsed["max_total_bet"])
+    can_raise = bool(parsed["can_raise"])
+
+    raise_small_to = min_raise_to
+    baseline_big_to = current_bet + int((pot + owed) * max(cfg.get("size_large", 0.66), 0.40))
+    raise_big_to = max(min_raise_to, baseline_big_to)
+    raise_small_to = min(max_total, max(raise_small_to, min_raise_to))
+    raise_big_to = min(max_total, max(raise_big_to, min_raise_to))
+
+    raise_small_cost = max(0, raise_small_to - already)
+    raise_big_cost = max(0, raise_big_to - already)
+    raise_small_cost_risk = raise_small_cost / max(1, stack)
+    raise_big_cost_risk = raise_big_cost / max(1, stack)
+    raise_small_commitment = raise_small_cost / max(1, stack + pot)
+    raise_big_commitment = raise_big_cost / max(1, stack + pot)
+    post_raise_small_stack = max(0, stack - raise_small_cost)
+    post_raise_big_stack = max(0, stack - raise_big_cost)
+    post_raise_small_spr = post_raise_small_stack / max(1, pot + raise_small_cost)
+    post_raise_big_spr = post_raise_big_stack / max(1, pot + raise_big_cost)
+
+    is_reraise_spot = bool(
+        table_context["facing_raise"]
+        or (table_context["num_raisers_this_street"] >= 1 and not parsed["can_check"])
+        or (current_bet > 100 and owed > 100)
+    )
+    is_preflop_reraise_spot = parsed["street"] == "preflop" and is_reraise_spot
+    is_postflop_reraise_spot = parsed["street"] != "preflop" and is_reraise_spot
+
+    raise_small_escape_risk = _clamp(
+        0.30 * raise_small_cost_risk
+        + 0.28 * raise_small_commitment
+        + 0.16 * (1.0 - _clamp(post_raise_small_spr / max(cfg["v21_post_raise_spr_medium"], 1e-9)))
+        + 0.10 * table_context["street_action_pressure"]
+        + 0.10 * villain_range["villain_range_narrowness"]
+        + 0.06 * min(1.0, table_context["num_raisers_this_street"] / 2.0)
+    )
+    raise_big_escape_risk = _clamp(
+        0.32 * raise_big_cost_risk
+        + 0.30 * raise_big_commitment
+        + 0.18 * (1.0 - _clamp(post_raise_big_spr / max(cfg["v21_post_raise_spr_medium"], 1e-9)))
+        + 0.10 * table_context["street_action_pressure"]
+        + 0.10 * villain_range["villain_range_narrowness"]
+        + 0.10 * min(1.0, table_context["num_raisers_this_street"] / 2.0)
+    )
+    raise_commitment_pressure = _clamp(
+        0.42 * raise_small_commitment
+        + 0.24 * raise_small_cost_risk
+        + 0.20 * raise_small_escape_risk
+        + 0.14 * (1.0 if is_reraise_spot else 0.0)
+    )
+    raise_big_commitment_pressure = _clamp(
+        0.44 * raise_big_commitment
+        + 0.24 * raise_big_cost_risk
+        + 0.20 * raise_big_escape_risk
+        + 0.12 * (1.0 if is_reraise_spot else 0.0)
+    )
+
+    value_confidence = hand_features["value_confidence"]
+    private_score = hand_features["private_contribution_score"]
+    nut_potential = hand_features["nut_potential"]
+    made_strength = hand_features["made_strength"]
+    preflop_strength = hand_features["preflop_strength"]
+    equity_margin_proxy = hand_features["raw_equity"] - price_context["required_equity"]
+    notes = []
+
+    meets_high = (
+        value_confidence >= cfg["v21_min_value_for_high_commit_raise"]
+        and private_score >= cfg["v21_min_private_for_high_commit_raise"]
+        and (
+            nut_potential >= cfg["v21_min_nut_for_high_commit_raise"]
+            or equity_margin_proxy >= cfg["v21_min_equity_margin_for_high_commit_raise"]
+        )
+    )
+    meets_extreme = (
+        value_confidence >= cfg["v21_min_value_for_extreme_commit_raise"]
+        and private_score >= cfg["v21_min_private_for_extreme_commit_raise"]
+        and (
+            nut_potential >= cfg["v21_min_nut_for_extreme_commit_raise"]
+            or equity_margin_proxy >= cfg["v21_min_equity_margin_for_extreme_commit_raise"]
+        )
+    )
+    raise_small_allowed = can_raise
+    raise_big_allowed = can_raise
+    if not can_raise:
+        raise_small_allowed = False
+        raise_big_allowed = False
+        notes.append("cannot_raise")
+    if raise_small_commitment > cfg["v21_raise_commitment_high"] and not meets_high:
+        raise_small_allowed = False
+        notes.append("small_high_commit_block")
+    if raise_big_commitment > cfg["v21_raise_commitment_high"] and not meets_high:
+        raise_big_allowed = False
+        notes.append("big_high_commit_block")
+    if raise_big_commitment > cfg["v21_raise_commitment_extreme"] and not meets_extreme:
+        raise_big_allowed = False
+        notes.append("big_extreme_commit_block")
+    if is_postflop_reraise_spot and not (
+        value_confidence >= cfg["v21_min_value_for_high_commit_raise"]
+        or nut_potential >= cfg["v21_min_nut_for_high_commit_raise"]
+    ):
+        raise_big_allowed = False
+        notes.append("postflop_reraise_block")
+    if is_preflop_reraise_spot and 0.50 <= preflop_strength <= 0.75 and preflop_strength < 0.82:
+        if raise_big_commitment > cfg["v21_raise_commitment_high"]:
+            raise_big_allowed = False
+            notes.append("preflop_medium_pair_caution")
+
+    return {
+        "raise_small_to": raise_small_to,
+        "raise_big_to": raise_big_to,
+        "raise_small_cost": raise_small_cost,
+        "raise_big_cost": raise_big_cost,
+        "raise_small_cost_risk": _clamp(raise_small_cost_risk),
+        "raise_big_cost_risk": _clamp(raise_big_cost_risk),
+        "raise_small_commitment": _clamp(raise_small_commitment),
+        "raise_big_commitment": _clamp(raise_big_commitment),
+        "post_raise_small_stack": post_raise_small_stack,
+        "post_raise_big_stack": post_raise_big_stack,
+        "post_raise_small_spr": max(0.0, post_raise_small_spr),
+        "post_raise_big_spr": max(0.0, post_raise_big_spr),
+        "raise_small_escape_risk": raise_small_escape_risk,
+        "raise_big_escape_risk": raise_big_escape_risk,
+        "is_reraise_spot": is_reraise_spot,
+        "is_preflop_reraise_spot": is_preflop_reraise_spot,
+        "is_postflop_reraise_spot": is_postflop_reraise_spot,
+        "raise_commitment_pressure": raise_commitment_pressure,
+        "raise_big_commitment_pressure": raise_big_commitment_pressure,
+        "raise_small_allowed": raise_small_allowed,
+        "raise_big_allowed": raise_big_allowed,
+        "raise_commitment_notes": notes,
+    }
+
+
 def build_decision_vector_v21(
     parsed,
     table_context,
@@ -846,6 +1026,7 @@ def build_decision_vector_v21(
     board_features,
     profile,
     villain_range,
+    raise_commitment,
     cfg,
 ):
     raw_equity = hand_features["raw_equity"]
@@ -943,6 +1124,7 @@ def build_decision_vector_v21(
         "commitment_risk": price_context["commitment_risk"],
         "made_strength": hand_features["made_strength"],
         "hand_strength": hand_features["made_strength"],
+        "preflop_strength": hand_features["preflop_strength"],
         "draw_strength": hand_features["draw_strength"],
         "nut_potential": hand_features["nut_potential"],
         "private_contribution_score": hand_features["private_contribution_score"],
@@ -970,6 +1152,28 @@ def build_decision_vector_v21(
         "bluff_quality": bluff_quality,
         "semi_bluff_quality": semi_bluff_quality,
         "fold_equity_proxy": fold_equity_proxy,
+        "raise_small_cost_risk": raise_commitment["raise_small_cost_risk"],
+        "raise_big_cost_risk": raise_commitment["raise_big_cost_risk"],
+        "raise_small_commitment": raise_commitment["raise_small_commitment"],
+        "raise_big_commitment": raise_commitment["raise_big_commitment"],
+        "raise_small_escape_risk": raise_commitment["raise_small_escape_risk"],
+        "raise_big_escape_risk": raise_commitment["raise_big_escape_risk"],
+        "raise_commitment_pressure": raise_commitment["raise_commitment_pressure"],
+        "raise_big_commitment_pressure": raise_commitment["raise_big_commitment_pressure"],
+        "raise_small_allowed": raise_commitment["raise_small_allowed"],
+        "raise_big_allowed": raise_commitment["raise_big_allowed"],
+        "raise_small_to": raise_commitment["raise_small_to"],
+        "raise_big_to": raise_commitment["raise_big_to"],
+        "raise_small_cost": raise_commitment["raise_small_cost"],
+        "raise_big_cost": raise_commitment["raise_big_cost"],
+        "post_raise_small_stack": raise_commitment["post_raise_small_stack"],
+        "post_raise_big_stack": raise_commitment["post_raise_big_stack"],
+        "post_raise_small_spr": raise_commitment["post_raise_small_spr"],
+        "post_raise_big_spr": raise_commitment["post_raise_big_spr"],
+        "is_reraise_spot": raise_commitment["is_reraise_spot"],
+        "is_preflop_reraise_spot": raise_commitment["is_preflop_reraise_spot"],
+        "is_postflop_reraise_spot": raise_commitment["is_postflop_reraise_spot"],
+        "raise_commitment_notes": list(raise_commitment["raise_commitment_notes"]),
         "can_check": parsed["can_check"],
         "can_raise": parsed["can_raise"],
         "is_preflop": parsed["street_index"] == 0,
@@ -1023,9 +1227,13 @@ def score_actions_v21(vector, cfg):
         + cfg["raise_w_stack_preservation"] * vector["stack_preservation_pressure"]
         + 0.35 * strong_hand_protection
         + cfg["v21_raise_w_low_confidence_penalty"] * max(0.0, 0.25 - vector["raise_confidence"])
+        - cfg["v21_raise_commitment_score_penalty"] * vector.get("raise_commitment_pressure", 0.0)
     )
     raise_small_score = (
-        raise_base + 0.10 * vector["fold_equity_proxy"] - 0.10 * vector["effective_call_risk"]
+        raise_base
+        + 0.10 * vector["fold_equity_proxy"]
+        - 0.10 * vector["effective_call_risk"]
+        - 0.65 * cfg["v21_raise_commitment_score_penalty"] * vector.get("raise_small_escape_risk", 0.0)
     )
     raise_big_score = (
         raise_base
@@ -1034,7 +1242,21 @@ def score_actions_v21(vector, cfg):
         - 0.25 * vector["board_lock_risk"]
         - 0.20 * vector["multiway_board_pressure_risk"]
         - 0.20 * vector["stack_preservation_pressure"]
+        - cfg["v21_raise_big_commitment_score_penalty"] * vector.get("raise_big_commitment_pressure", 0.0)
     )
+    if vector.get("is_reraise_spot"):
+        raise_small_score -= cfg["v21_reraise_commit_penalty"] * vector.get("raise_small_commitment", 0.0)
+        raise_big_score -= cfg["v21_reraise_commit_penalty"] * vector.get("raise_big_commitment", 0.0)
+    if vector.get("is_preflop_reraise_spot"):
+        pf_strength = vector.get("preflop_strength", vector.get("made_strength", 0.0))
+        if 0.50 <= pf_strength <= 0.75 and pf_strength < 0.82:
+            raise_big_score -= cfg["v21_preflop_pair_reraise_caution"]
+    if vector.get("is_postflop_reraise_spot"):
+        raise_big_score -= cfg["v21_postflop_raise_fold_penalty"] * vector.get("raise_big_escape_risk", 0.0)
+    if not vector.get("raise_small_allowed", True):
+        raise_small_score -= 4.0
+    if not vector.get("raise_big_allowed", True):
+        raise_big_score -= 5.0
     if vector["can_check"]:
         fold_score -= 2.6
         call_score += 0.25
@@ -1056,7 +1278,7 @@ def hard_safety_filter_v21(raw_intent, vector, parsed, cfg):
     if intent == "fold" and parsed["can_check"]:
         return "call"
     if intent.startswith("raise") and not parsed["can_raise"]:
-        return fallback_non_raise_v21(vector, parsed)
+        return fallback_non_raise_v21(vector, parsed, cfg)
     if (
         intent == "fold"
         and not parsed["can_check"]
@@ -1104,7 +1326,32 @@ def hard_safety_filter_v21(raw_intent, vector, parsed, cfg):
         and vector["value_confidence"] < 0.48
         and vector["draw_strength"] < 0.45
     ):
-        return fallback_non_raise_v21(vector, parsed)
+        return fallback_non_raise_v21(vector, parsed, cfg)
+    if intent == "raise_big" and not vector.get("raise_big_allowed", True):
+        return "raise_small" if vector.get("raise_small_allowed", False) else fallback_non_raise_v21(vector, parsed, cfg)
+    if intent == "raise_small" and not vector.get("raise_small_allowed", True):
+        return fallback_non_raise_v21(vector, parsed, cfg)
+    if (
+        intent.startswith("raise")
+        and vector.get("raise_big_commitment", 0.0) > cfg["v21_raise_commitment_extreme"]
+        and vector.get("strong_hand_protection", 0.0) < 0.82
+    ):
+        return fallback_non_raise_v21(vector, parsed, cfg)
+    if (
+        intent == "raise_big"
+        and vector.get("is_reraise_spot", False)
+        and vector.get("raise_big_commitment", 0.0) > cfg["v21_raise_commitment_high"]
+        and vector.get("value_confidence", 0.0) < cfg["v21_min_value_for_high_commit_raise"]
+    ):
+        return fallback_non_raise_v21(vector, parsed, cfg)
+    if (
+        intent == "raise_big"
+        and vector.get("is_postflop_reraise_spot", False)
+        and vector.get("raise_big_escape_risk", 0.0) > 0.65
+        and vector.get("nut_potential", 0.0) < 0.65
+        and vector.get("value_confidence", 0.0) < 0.72
+    ):
+        return fallback_non_raise_v21(vector, parsed, cfg)
     if (
         intent == "raise_big"
         and vector["value_confidence"] < 0.62
@@ -1221,6 +1468,30 @@ def apply_v21_probability_caps(probs, vector, cfg):
             capped, ("raise_big",), cfg["v21_raise_big_cap_board_lock"], vector
         )
     if (
+        vector.get("raise_big_commitment", 0.0) > cfg["v21_raise_commitment_high"]
+        or vector.get("raise_commitment_pressure", 0.0) > 0.65
+    ):
+        capped = cap_probability_total(
+            capped, ("raise_small", "raise_big"), cfg["v21_raise_cap_high_commit"], vector
+        )
+    if (
+        vector.get("raise_big_commitment", 0.0) > cfg["v21_raise_commitment_extreme"]
+        or vector.get("raise_big_commitment_pressure", 0.0) > 0.78
+    ):
+        capped = cap_probability_total(
+            capped, ("raise_small", "raise_big"), cfg["v21_raise_cap_extreme_commit"], vector
+        )
+    if vector.get("raise_big_commitment", 0.0) > cfg["v21_raise_commitment_high"]:
+        capped = cap_probability_total(
+            capped, ("raise_big",), cfg["v21_raise_big_cap_high_commit"], vector
+        )
+    if not vector.get("raise_small_allowed", True):
+        capped = cap_probability_total(capped, ("raise_small",), 0.01, vector)
+    if not vector.get("raise_big_allowed", True):
+        capped = cap_probability_total(capped, ("raise_big",), 0.005, vector)
+    if vector.get("is_reraise_spot", False) and vector.get("strong_hand_protection", 0.0) < 0.70:
+        capped = cap_probability_total(capped, ("raise_small", "raise_big"), 0.06, vector)
+    if (
         vector.get("strong_hand_protection", 0.0) > 0.80
         and vector.get("showdown_value", 0.0) > 0.75
         and vector.get("private_contribution_score", 0.0) > 0.70
@@ -1336,6 +1607,12 @@ def sizing_engine(intent, vector, features, state, cfg):
         return {"action": "check"} if can_check else {"action": "call"}
     if not intent.startswith("raise") or not can_raise:
         return {"action": "check"} if can_check else {"action": "call"}
+    if intent == "raise_big" and not vector.get("raise_big_allowed", True):
+        intent = "raise_small" if vector.get("raise_small_allowed", False) else "call"
+    if intent == "raise_small" and not vector.get("raise_small_allowed", True):
+        intent = "call"
+    if not intent.startswith("raise"):
+        return {"action": "check"} if can_check else {"action": "call"}
 
     pot = max(1, _to_int(features.get("pot", vector.get("pot", 1)), 1))
     owed = max(0, _to_int(features.get("owed", vector.get("owed", 0)), 0))
@@ -1376,7 +1653,21 @@ def sizing_engine(intent, vector, features, state, cfg):
 
     effective_pot = pot + owed
     target = current_bet + int(effective_pot * max(0.20, frac))
+    if intent == "raise_small" and vector.get("raise_small_to", 0) > 0:
+        target = min(target, _to_int(vector.get("raise_small_to"), target))
+    elif intent == "raise_big" and vector.get("raise_big_to", 0) > 0:
+        target = min(target, _to_int(vector.get("raise_big_to"), target))
     target = max(min_raise_to, target)
+    cost = max(0, target - already)
+    cost_risk = cost / max(1, stack)
+    commitment = cost / max(1, stack + pot)
+    if (
+        cost_risk > cfg["v21_raise_cost_high"]
+        and vector.get("strong_hand_protection", 0.0) < 0.82
+    ):
+        return {"action": "check"} if can_check else {"action": "call"}
+    if commitment > cfg["v21_non_allin_raise_max_commitment"] and target < max_total:
+        return {"action": "check"} if can_check else {"action": "call"}
     if target >= max_total or (target - already) >= stack:
         return {"action": "all_in"}
     return {"action": "raise", "amount": int(target)}
@@ -1758,10 +2049,15 @@ def fallback_non_raise(vector, features):
     return "fold"
 
 
-def fallback_non_raise_v21(vector, parsed):
+def fallback_non_raise_v21(vector, parsed, cfg):
     if parsed["can_check"]:
         return "call"
-    if vector.get("equity_margin", -1.0) > 0.04 or vector.get("showdown_value", 0.0) > 0.52:
+    if vector.get("equity_margin", -1.0) > 0.04 or vector.get("showdown_value", 0.0) > 0.58:
+        return "call"
+    if (
+        vector.get("strong_hand_protection", 0.0) > 0.72
+        and vector.get("effective_call_risk", 1.0) < 0.40
+    ):
         return "call"
     return "fold"
 
