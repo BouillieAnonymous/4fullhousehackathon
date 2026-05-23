@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BOT_PATH = ROOT / "docs" / "official-fullhouse-engine" / "bots" / "mybot_2_1" / "bot.py"
 OUT_DIR = BOT_PATH.parent
+BOT_NAME = "mybot_2_1"
 DEFAULT_OUTPUT_PREFIX = "behavior-audit-v21"
 PATCH1_BEFORE = {
     "B2_final_action": "fold",
@@ -26,10 +27,11 @@ PATCH1_BEFORE = {
 }
 
 
-def load_bot():
-    spec = importlib.util.spec_from_file_location("mybot_2_1_audit_target", BOT_PATH)
+def load_bot(bot_path=None):
+    path = Path(bot_path) if bot_path is not None else BOT_PATH
+    spec = importlib.util.spec_from_file_location("mybot_2_1_audit_target", path)
     if spec is None or spec.loader is None:
-        raise RuntimeError(f"Cannot import bot from {BOT_PATH}")
+        raise RuntimeError(f"Cannot import bot from {path}")
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module
     spec.loader.exec_module(module)
@@ -57,7 +59,7 @@ def make_players(players, seat_to_act, hero_stack, current_bet):
                 "bet_this_street": 0 if is_hero else (current_bet if current_bet else 0),
                 "is_folded": False,
                 "is_all_in": False,
-                "bot_id": "mybot_2_1" if is_hero else f"villain_{seat}",
+                "bot_id": BOT_NAME if is_hero else f"villain_{seat}",
             }
         )
     return result
@@ -109,7 +111,7 @@ def blinds_and_preflop():
         make_action("preflop", 3, "call", 100),
         make_action("preflop", 4, "fold", 0),
         make_action("preflop", 5, "call", 100),
-        make_action("preflop", 0, "check", 0, "mybot_2_1"),
+        make_action("preflop", 0, "check", 0, BOT_NAME),
     ]
 
 
@@ -220,7 +222,7 @@ def build_spots():
                 [
                     make_action("preflop", 1, "small_blind", 50),
                     make_action("preflop", 2, "big_blind", 100),
-                    make_action("preflop", 0, "raise", 1232, "mybot_2_1"),
+                    make_action("preflop", 0, "raise", 1232, BOT_NAME),
                     make_action("preflop", 3, "raise", 3518),
                 ],
                 your_bet_this_street=1232,
@@ -243,9 +245,9 @@ def build_spots():
                 [
                     make_action("preflop", 1, "small_blind", 50),
                     make_action("preflop", 2, "big_blind", 100),
-                    make_action("preflop", 0, "call", 100, "mybot_2_1"),
+                    make_action("preflop", 0, "call", 100, BOT_NAME),
                     make_action("flop", 2, "bet", 243),
-                    make_action("flop", 0, "raise", 243, "mybot_2_1"),
+                    make_action("flop", 0, "raise", 243, BOT_NAME),
                     make_action("flop", 2, "raise", 3095),
                 ],
                 your_bet_this_street=243,
@@ -268,7 +270,7 @@ def build_spots():
                 [
                     make_action("preflop", 1, "small_blind", 50),
                     make_action("preflop", 2, "big_blind", 100),
-                    make_action("preflop", 0, "raise", 240, "mybot_2_1"),
+                    make_action("preflop", 0, "raise", 240, BOT_NAME),
                     make_action("preflop", 4, "raise", 3018),
                 ],
                 your_bet_this_street=240,
@@ -814,12 +816,18 @@ def render_markdown(results, output_prefix=DEFAULT_OUTPUT_PREFIX):
 
 
 def main():
+    global BOT_PATH, OUT_DIR, BOT_NAME
     parser = argparse.ArgumentParser(description="Audit MyBot 2.1 behavior on synthetic spots.")
     parser.add_argument("--output-prefix", default=DEFAULT_OUTPUT_PREFIX)
+    parser.add_argument("--bot-path", default=str(BOT_PATH))
+    parser.add_argument("--bot-name", default="mybot_2_1")
     args = parser.parse_args()
+    BOT_PATH = Path(args.bot_path)
+    BOT_NAME = args.bot_name
+    OUT_DIR = BOT_PATH.parent
     json_path = OUT_DIR / f"{args.output_prefix}.json"
     md_path = OUT_DIR / f"{args.output_prefix}.md"
-    bot = load_bot()
+    bot = load_bot(BOT_PATH)
     results = []
     for spot in build_spots():
         metrics = evaluate_pipeline(bot, spot["state"])
