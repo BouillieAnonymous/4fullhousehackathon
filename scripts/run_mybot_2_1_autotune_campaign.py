@@ -404,7 +404,7 @@ def _run_match_worker(queue, match_id: str, bot_paths: dict[str, str], hands: in
         os.chdir(str(cwd))
 
 
-def run_match_with_timeout(match_id: str, bot_paths: dict[str, str], hands: int, seed: int, timeout_s: int = 180) -> dict:
+def run_match_with_timeout(match_id: str, bot_paths: dict[str, str], hands: int, seed: int, timeout_s: int = 5) -> dict:
     queue = mp.Queue()
     process = mp.Process(target=_run_match_worker, args=(queue, match_id, bot_paths, hands, seed))
     process.start()
@@ -845,6 +845,7 @@ def run_candidate_pools(
     all_ledger = []
     seed_results = []
     pool_results = []
+    total_errors = 0
     spec = spec or {
         "seeds": [3201] if quick else [3201, 3202],
         "rounds": 1 if quick else 2,
@@ -869,6 +870,7 @@ def run_candidate_pools(
             match_id_prefix=f"{prefix}_{pool_name}",
         )
         metrics = league["target_metrics"]
+        total_errors += int(metrics.get("error_count", 0))
         pool_results.append({"pool_name": pool_name, **strip_large(metrics)})
         for row in league["target_table_rows"]:
             row["pool_name"] = pool_name
@@ -878,7 +880,9 @@ def run_candidate_pools(
             all_ledger.append(row)
         for seed, delta in metrics.get("seed_totals", {}).items():
             seed_results.append({"pool_name": pool_name, "seed": seed, "delta": delta})
-    metrics = summarize_target(all_table_rows, all_ledger, [{"bot_name": target_name, "error_count": 0, "final_rank_average": 0}], target_name)
+        if total_errors > 0:
+            break
+    metrics = summarize_target(all_table_rows, all_ledger, [{"bot_name": target_name, "error_count": total_errors, "final_rank_average": 0}], target_name)
     metrics["seed_results"] = seed_results
     metrics["pool_results"] = pool_results
     return metrics
