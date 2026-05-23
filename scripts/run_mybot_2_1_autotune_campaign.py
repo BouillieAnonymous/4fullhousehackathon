@@ -21,6 +21,7 @@ import shutil
 import statistics
 import subprocess
 import sys
+import tempfile
 import time
 import traceback
 from pathlib import Path
@@ -395,33 +396,41 @@ def ranking_from_cumulative(cumulative: dict[str, int]) -> dict[str, int]:
     return {bot: index + 1 for index, bot in enumerate(ordered)}
 
 
-def _run_match_worker(queue, match_id: str, bot_paths: dict[str, str], hands: int, seed: int) -> None:
+def _run_match_worker(result_path: str, match_id: str, bot_paths: dict[str, str], hands: int, seed: int) -> None:
     cwd = Path.cwd()
     os.chdir(str(ENGINE_DIR))
     try:
         result = run_match(match_id=match_id, bot_paths=bot_paths, n_hands=hands, verbose=False, seed=seed)
-        queue.put({"ok": True, "result": result})
+        payload = {"ok": True, "result": result}
     except Exception as exc:
-        queue.put({"ok": False, "error": str(exc)})
+        payload = {"ok": False, "error": str(exc)}
     finally:
         os.chdir(str(cwd))
+    Path(result_path).write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
 
 
 def run_match_with_timeout(match_id: str, bot_paths: dict[str, str], hands: int, seed: int, timeout_s: int = DEFAULT_MATCH_TIMEOUT_S) -> dict:
-    queue = mp.Queue()
-    process = mp.Process(target=_run_match_worker, args=(queue, match_id, bot_paths, hands, seed))
-    process.start()
-    process.join(timeout_s)
-    if process.is_alive():
-        process.terminate()
-        process.join(10)
-        return {"match_id": match_id, "chip_delta": {bot: 0 for bot in bot_paths}, "final_stacks": {bot: STARTING_STACK for bot in bot_paths}, "bot_errors": {bot: ["match_timeout"] for bot in bot_paths}, "hands": [], "run_error": "match_timeout"}
-    if queue.empty():
-        return {"match_id": match_id, "chip_delta": {bot: 0 for bot in bot_paths}, "final_stacks": {bot: STARTING_STACK for bot in bot_paths}, "bot_errors": {bot: ["match_worker_no_result"] for bot in bot_paths}, "hands": [], "run_error": "match_worker_no_result"}
-    payload = queue.get()
-    if payload.get("ok"):
-        return payload["result"]
-    return {"match_id": match_id, "chip_delta": {bot: 0 for bot in bot_paths}, "final_stacks": {bot: STARTING_STACK for bot in bot_paths}, "bot_errors": {bot: [payload.get("error", "match_error")] for bot in bot_paths}, "hands": [], "run_error": payload.get("error")}
+    temp_dir = TUNING_DIR / ".match_worker_results"
+    temp_dir.mkdir(parents=True, exist_ok=True)
+    handle, temp_name = tempfile.mkstemp(prefix="match_", suffix=".json", dir=str(temp_dir))
+    os.close(handle)
+    result_path = Path(temp_name)
+    process = mp.Process(target=_run_match_worker, args=(str(result_path), match_id, bot_paths, hands, seed))
+    try:
+        process.start()
+        process.join(timeout_s)
+        if process.is_alive():
+            process.terminate()
+            process.join(10)
+            return {"match_id": match_id, "chip_delta": {bot: 0 for bot in bot_paths}, "final_stacks": {bot: STARTING_STACK for bot in bot_paths}, "bot_errors": {bot: ["match_timeout"] for bot in bot_paths}, "hands": [], "run_error": "match_timeout"}
+        payload = read_json(result_path, {})
+        if not payload:
+            return {"match_id": match_id, "chip_delta": {bot: 0 for bot in bot_paths}, "final_stacks": {bot: STARTING_STACK for bot in bot_paths}, "bot_errors": {bot: ["match_worker_no_result"] for bot in bot_paths}, "hands": [], "run_error": "match_worker_no_result"}
+        if payload.get("ok"):
+            return payload["result"]
+        return {"match_id": match_id, "chip_delta": {bot: 0 for bot in bot_paths}, "final_stacks": {bot: STARTING_STACK for bot in bot_paths}, "bot_errors": {bot: [payload.get("error", "match_error")] for bot in bot_paths}, "hands": [], "run_error": payload.get("error")}
+    finally:
+        result_path.unlink(missing_ok=True)
 
 
 def run_league(
@@ -653,12 +662,20 @@ def assign_tiers(root: Path, league: dict) -> dict:
     return tiers
 
 
-def run_baseline(root: Path, passing_rows: list[dict], quick: bool) -> dict:
+def run_baseline(root: Path, passing_rows: list[dict], quick: bool, match_timeout_s: int = DEFAULT_MATCH_TIMEOUT_S) -> dict:
     bots = select_league_bots(passing_rows, limit=50)
     seeds = [3101] if quick else [3101, 3102, 3103, 3104, 3105]
     rounds = 1 if quick else 4
     hands = 50 if quick else 100
-    league = run_league(bots, seeds=seeds, rounds=rounds, hands=hands, table_size=6, match_id_prefix="baseline")
+    league = run_league(
+        bots,
+        seeds=seeds,
+        rounds=rounds,
+        hands=hands,
+        table_size=6,
+        match_id_prefix="baseline",
+        match_timeout_s=match_timeout_s,
+    )
     tiers = assign_tiers(root, league)
     out = root / "bot_league_baseline"
     write_json(out / "baseline_league.json", league)
@@ -738,6 +755,16 @@ def cleanup_temp_bot(name: str) -> None:
     path = BOTS_DIR / name
     if path.is_dir() and name.startswith("_tmp_"):
         TUNER.remove_tree(path)
+
+
+def cleanup_stale_runtime_artifacts() -> None:
+    for path in BOTS_DIR.glob("_tmp_mybot_2_1_*"):
+        if path.is_dir():
+            TUNER.remove_tree(path)
+    worker_results = TUNING_DIR / ".match_worker_results"
+    if worker_results.is_dir():
+        for path in worker_results.glob("match_*.json"):
+            path.unlink(missing_ok=True)
 
 
 def generate_candidates(cycle: int, population: int, rng: random.Random, base_params: dict, smoke_params: dict, parents: list[dict], seen: set[tuple]) -> list[dict]:
@@ -1240,9 +1267,12 @@ def revalidate_parent_sources(
             "robust_score": metrics["robust_score"],
             "selection_score": metrics["selection_score"],
             "label": "candidate",
+            "parent_revalidation_passed": False,
         }
         if not risk_gate(row):
             row["label"] = "reject"
+        else:
+            row["parent_revalidation_passed"] = True
         results.append(row)
         if risk_gate(row):
             parents.append(row)
@@ -1272,24 +1302,29 @@ def run_cycles(
     seen = {params_key(row["params"]) for row in all_rows if row.get("params")}
     completed_cycle_dirs = sorted(path for path in (root / "search_cycles").glob("cycle_*") if (path / "trials.jsonl").exists()) if args.resume else []
     start_cycle = len(completed_cycle_dirs)
-    if start_cycle >= 2 and not parents:
+    rebuilding_invalid_cycle = invalidated_cycle_exists(root, start_cycle)
+    if rebuilding_invalid_cycle:
         parents = revalidate_parent_sources(root, args, all_rows, passing_rows, tiers, base_config)
-        if not parents:
-            state["campaign_complete"] = False
-            state["stop_reason"] = "no_valid_parent_after_revalidation"
-            state["remaining_stages"] = ["cycle_2_rebuild"]
-            save_state(root, state)
-            append_log(
-                root,
-                [
-                    "Cycle rebuild halted:",
-                    "- status: no_valid_parent_after_revalidation",
-                    "- source_cycles_checked: cycle_0, cycle_1",
-                    "- next_action: no cycle generated",
-                    "",
-                ],
-            )
-            return all_rows, []
+    elif start_cycle >= 2 and not parents:
+        parents = revalidate_parent_sources(root, args, all_rows, passing_rows, tiers, base_config)
+    if rebuilding_invalid_cycle:
+        parents = [row for row in parents if row.get("parent_revalidation_passed") is True and risk_gate(row)]
+    if start_cycle >= 2 and not parents:
+        state["campaign_complete"] = False
+        state["stop_reason"] = "no_valid_parent_after_revalidation"
+        state["remaining_stages"] = ["cycle_2_rebuild"]
+        save_state(root, state)
+        append_log(
+            root,
+            [
+                "Cycle rebuild halted:",
+                "- status: no_valid_parent_after_revalidation",
+                "- source_cycles_checked: cycle_0, cycle_1",
+                "- next_action: no cycle generated",
+                "",
+            ],
+        )
+        return all_rows, []
     for cycle in range(start_cycle, args.max_cycles):
         if time.time() > deadline:
             break
@@ -1601,6 +1636,7 @@ def main() -> int:
     args = parse_args()
     root = campaign_root(args.campaign_name)
     ensure_dirs(root)
+    cleanup_stale_runtime_artifacts()
     write_campaign_readme(root, args)
     state = load_state(root) if args.resume else load_state(root)
     state.update(
@@ -1658,7 +1694,7 @@ def main() -> int:
                 "bots": existing_baseline.get("config", {}).get("bots", []),
             }
         else:
-            baseline = run_baseline(root, discovery.get("passing", []), args.quick)
+            baseline = run_baseline(root, discovery.get("passing", []), args.quick, match_timeout_s=args.match_timeout_s)
         state["bot_league_baseline_completed"] = True
         mark_stage(state, "bot_league_baseline")
         save_state(root, state)
