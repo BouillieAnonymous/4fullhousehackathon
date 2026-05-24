@@ -73,6 +73,20 @@ def main():
         if ln not in lines_covered:
             errors.append(f"Line {ln} not covered by any negative fixture")
 
+    # 10.5 data_quality consistency
+    for f in fixtures:
+        dq = f.get("data_quality", {})
+        has_act = bool(f.get("hero_actions") or f.get("action_chain"))
+        if dq.get("has_action_chain") and not has_act:
+            errors.append(f"{f['fixture_id']}: has_action_chain=true but hero_actions/action_chain empty")
+        if dq.get("has_cards") and not (f.get("hero_cards") or f.get("your_cards")):
+            errors.append(f"{f['fixture_id']}: has_cards=true but no hero_cards/your_cards")
+        if dq.get("has_board") and not (f.get("board_cards") or f.get("community_cards")):
+            errors.append(f"{f['fixture_id']}: has_board=true but no board_cards/community_cards")
+        if dq.get("state_level_replayable"):
+            if not (dq.get("has_cards") and dq.get("has_board") and has_act):
+                errors.append(f"{f['fixture_id']}: state_level_replayable=true but missing cards/board/actions")
+
     # 11. README exists
     readme = FIXTURES_PATH.parent / "README.md"
     if not readme.exists():

@@ -38,5 +38,12 @@
   },
   "positive_controls_note": "Extracted from non-showdown big wins with aggressive actions. Board/cards not logged.",
   "data_level": "ledger-level",
-  "state_level_replayable": false
+  "state_level_replayable": false,
+  "data_quality_summary": {
+    "fixtures_with_action_chain": 60,
+    "fixtures_missing_action_chain": 0,
+    "fixtures_with_cards": 0,
+    "fixtures_with_board": 0,
+    "state_level_replayable": 0
+  }
 }

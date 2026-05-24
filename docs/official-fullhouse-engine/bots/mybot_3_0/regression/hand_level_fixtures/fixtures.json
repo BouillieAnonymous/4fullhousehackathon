@@ -14,8 +14,34 @@
     "pot": 30050,
     "showdown": true,
     "street_ended": "river",
-    "hero_actions": [],
-    "action_chain": "",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 100
+      },
+      {
+        "street": "flop",
+        "action": "check",
+        "amount": 0
+      },
+      {
+        "street": "turn",
+        "action": "check",
+        "amount": 0
+      },
+      {
+        "street": "river",
+        "action": "raise",
+        "amount": 1113
+      },
+      {
+        "street": "river",
+        "action": "all_in",
+        "amount": 9900
+      }
+    ],
+    "action_chain": "preflop:call(100) → flop:check → turn:check → river:raise(1113) → river:all_in(9900)",
     "tags": [
       "large_pot_showdown_loss",
       "large_pot_loss"
@@ -47,8 +73,34 @@
     "pot": 21519,
     "showdown": true,
     "street_ended": "river",
-    "hero_actions": [],
-    "action_chain": "",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 101
+      },
+      {
+        "street": "flop",
+        "action": "raise",
+        "amount": 365
+      },
+      {
+        "street": "turn",
+        "action": "raise",
+        "amount": 1023
+      },
+      {
+        "street": "turn",
+        "action": "raise",
+        "amount": 9180
+      },
+      {
+        "street": "river",
+        "action": "check",
+        "amount": 0
+      }
+    ],
+    "action_chain": "preflop:call(101) → flop:raise(365) → turn:raise(1023) → turn:raise(9180) → river:check",
     "tags": [
       "large_pot_showdown_loss",
       "large_pot_loss"
@@ -80,8 +132,34 @@
     "pot": 19989,
     "showdown": true,
     "street_ended": "river",
-    "hero_actions": [],
-    "action_chain": "",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "check",
+        "amount": 0
+      },
+      {
+        "street": "flop",
+        "action": "check",
+        "amount": 0
+      },
+      {
+        "street": "flop",
+        "action": "raise",
+        "amount": 874
+      },
+      {
+        "street": "flop",
+        "action": "raise",
+        "amount": 4326
+      },
+      {
+        "street": "flop",
+        "action": "call",
+        "amount": 5123
+      }
+    ],
+    "action_chain": "preflop:check → flop:check → flop:raise(874) → flop:raise(4326) → flop:call(5123)",
     "tags": [
       "large_pot_showdown_loss",
       "large_pot_loss"
@@ -113,8 +191,34 @@
     "pot": 19996,
     "showdown": true,
     "street_ended": "river",
-    "hero_actions": [],
-    "action_chain": "",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 101
+      },
+      {
+        "street": "flop",
+        "action": "check",
+        "amount": 0
+      },
+      {
+        "street": "flop",
+        "action": "call",
+        "amount": 902
+      },
+      {
+        "street": "turn",
+        "action": "raise",
+        "amount": 2359
+      },
+      {
+        "street": "turn",
+        "action": "call",
+        "amount": 5680
+      }
+    ],
+    "action_chain": "preflop:call(101) → flop:check → flop:call(902) → turn:raise(2359) → turn:call(5680)",
     "tags": [
       "large_pot_showdown_loss",
       "large_pot_loss"
@@ -146,8 +250,34 @@
     "pot": 21000,
     "showdown": true,
     "street_ended": "river",
-    "hero_actions": [],
-    "action_chain": "",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 101
+      },
+      {
+        "street": "flop",
+        "action": "check",
+        "amount": 0
+      },
+      {
+        "street": "flop",
+        "action": "call",
+        "amount": 402
+      },
+      {
+        "street": "turn",
+        "action": "raise",
+        "amount": 1437
+      },
+      {
+        "street": "river",
+        "action": "raise",
+        "amount": 4826
+      }
+    ],
+    "action_chain": "preflop:call(101) → flop:check → flop:call(402) → turn:raise(1437) → river:raise(4826)",
     "tags": [
       "large_pot_showdown_loss",
       "large_pot_loss"
@@ -179,8 +309,34 @@
     "pot": 11321,
     "showdown": true,
     "street_ended": "river",
-    "hero_actions": [],
-    "action_chain": "",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 101
+      },
+      {
+        "street": "flop",
+        "action": "check",
+        "amount": 0
+      },
+      {
+        "street": "flop",
+        "action": "call",
+        "amount": 356
+      },
+      {
+        "street": "turn",
+        "action": "raise",
+        "amount": 1283
+      },
+      {
+        "street": "river",
+        "action": "raise",
+        "amount": 3695
+      }
+    ],
+    "action_chain": "preflop:call(101) → flop:check → flop:call(356) → turn:raise(1283) → river:raise(3695)",
     "tags": [
       "large_pot_showdown_loss",
       "large_pot_loss"
@@ -212,8 +368,34 @@
     "pot": 10652,
     "showdown": true,
     "street_ended": "river",
-    "hero_actions": [],
-    "action_chain": "",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 100
+      },
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 300
+      },
+      {
+        "street": "flop",
+        "action": "raise",
+        "amount": 532
+      },
+      {
+        "street": "turn",
+        "action": "raise",
+        "amount": 1309
+      },
+      {
+        "street": "river",
+        "action": "raise",
+        "amount": 3010
+      }
+    ],
+    "action_chain": "preflop:call(100) → preflop:call(300) → flop:raise(532) → turn:raise(1309) → river:raise(3010)",
     "tags": [
       "large_pot_showdown_loss",
       "large_pot_loss"
@@ -245,8 +427,39 @@
     "pot": 13787,
     "showdown": false,
     "street_ended": "river",
-    "hero_actions": [],
-    "action_chain": "",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 201
+      },
+      {
+        "street": "flop",
+        "action": "check",
+        "amount": 0
+      },
+      {
+        "street": "flop",
+        "action": "call",
+        "amount": 1053
+      },
+      {
+        "street": "turn",
+        "action": "raise",
+        "amount": 2868
+      },
+      {
+        "street": "river",
+        "action": "check",
+        "amount": 0
+      },
+      {
+        "street": "river",
+        "action": "fold",
+        "amount": 0
+      }
+    ],
+    "action_chain": "preflop:call(201) → flop:check → flop:call(1053) → turn:raise(2868) → river:check → river:fold",
     "tags": [
       "passive_call_down",
       "non_showdown_large_loss",
@@ -279,8 +492,29 @@
     "pot": 7883,
     "showdown": true,
     "street_ended": "river",
-    "hero_actions": [],
-    "action_chain": "",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 101
+      },
+      {
+        "street": "flop",
+        "action": "raise",
+        "amount": 365
+      },
+      {
+        "street": "turn",
+        "action": "raise",
+        "amount": 898
+      },
+      {
+        "street": "river",
+        "action": "raise",
+        "amount": 2352
+      }
+    ],
+    "action_chain": "preflop:call(101) → flop:raise(365) → turn:raise(898) → river:raise(2352)",
     "tags": [
       "large_pot_showdown_loss",
       "large_pot_loss"
@@ -312,8 +546,34 @@
     "pot": 6680,
     "showdown": true,
     "street_ended": "river",
-    "hero_actions": [],
-    "action_chain": "",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 100
+      },
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 201
+      },
+      {
+        "street": "flop",
+        "action": "raise",
+        "amount": 547
+      },
+      {
+        "street": "turn",
+        "action": "raise",
+        "amount": 1993
+      },
+      {
+        "street": "river",
+        "action": "check",
+        "amount": 0
+      }
+    ],
+    "action_chain": "preflop:call(100) → preflop:call(201) → flop:raise(547) → turn:raise(1993) → river:check",
     "tags": [
       "large_pot_showdown_loss",
       "large_pot_loss"
@@ -345,8 +605,34 @@
     "pot": 30050,
     "showdown": true,
     "street_ended": "river",
-    "hero_actions": [],
-    "action_chain": "",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 100
+      },
+      {
+        "street": "flop",
+        "action": "check",
+        "amount": 0
+      },
+      {
+        "street": "turn",
+        "action": "check",
+        "amount": 0
+      },
+      {
+        "street": "river",
+        "action": "raise",
+        "amount": 1113
+      },
+      {
+        "street": "river",
+        "action": "all_in",
+        "amount": 9900
+      }
+    ],
+    "action_chain": "preflop:call(100) → flop:check → turn:check → river:raise(1113) → river:all_in(9900)",
     "tags": [
       "large_pot_showdown_loss",
       "large_pot_loss"
@@ -378,8 +664,34 @@
     "pot": 21519,
     "showdown": true,
     "street_ended": "river",
-    "hero_actions": [],
-    "action_chain": "",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 101
+      },
+      {
+        "street": "flop",
+        "action": "raise",
+        "amount": 365
+      },
+      {
+        "street": "turn",
+        "action": "raise",
+        "amount": 1023
+      },
+      {
+        "street": "turn",
+        "action": "raise",
+        "amount": 9180
+      },
+      {
+        "street": "river",
+        "action": "check",
+        "amount": 0
+      }
+    ],
+    "action_chain": "preflop:call(101) → flop:raise(365) → turn:raise(1023) → turn:raise(9180) → river:check",
     "tags": [
       "large_pot_showdown_loss",
       "large_pot_loss"
@@ -411,8 +723,34 @@
     "pot": 19989,
     "showdown": true,
     "street_ended": "river",
-    "hero_actions": [],
-    "action_chain": "",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "check",
+        "amount": 0
+      },
+      {
+        "street": "flop",
+        "action": "check",
+        "amount": 0
+      },
+      {
+        "street": "flop",
+        "action": "raise",
+        "amount": 874
+      },
+      {
+        "street": "flop",
+        "action": "raise",
+        "amount": 4326
+      },
+      {
+        "street": "flop",
+        "action": "call",
+        "amount": 5123
+      }
+    ],
+    "action_chain": "preflop:check → flop:check → flop:raise(874) → flop:raise(4326) → flop:call(5123)",
     "tags": [
       "large_pot_showdown_loss",
       "large_pot_loss"
@@ -444,8 +782,34 @@
     "pot": 19996,
     "showdown": true,
     "street_ended": "river",
-    "hero_actions": [],
-    "action_chain": "",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 101
+      },
+      {
+        "street": "flop",
+        "action": "check",
+        "amount": 0
+      },
+      {
+        "street": "flop",
+        "action": "call",
+        "amount": 902
+      },
+      {
+        "street": "turn",
+        "action": "raise",
+        "amount": 2359
+      },
+      {
+        "street": "turn",
+        "action": "call",
+        "amount": 5680
+      }
+    ],
+    "action_chain": "preflop:call(101) → flop:check → flop:call(902) → turn:raise(2359) → turn:call(5680)",
     "tags": [
       "large_pot_showdown_loss",
       "large_pot_loss"
@@ -477,8 +841,34 @@
     "pot": 21000,
     "showdown": true,
     "street_ended": "river",
-    "hero_actions": [],
-    "action_chain": "",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 101
+      },
+      {
+        "street": "flop",
+        "action": "check",
+        "amount": 0
+      },
+      {
+        "street": "flop",
+        "action": "call",
+        "amount": 402
+      },
+      {
+        "street": "turn",
+        "action": "raise",
+        "amount": 1437
+      },
+      {
+        "street": "river",
+        "action": "raise",
+        "amount": 4826
+      }
+    ],
+    "action_chain": "preflop:call(101) → flop:check → flop:call(402) → turn:raise(1437) → river:raise(4826)",
     "tags": [
       "large_pot_showdown_loss",
       "large_pot_loss"
@@ -510,8 +900,34 @@
     "pot": 11321,
     "showdown": true,
     "street_ended": "river",
-    "hero_actions": [],
-    "action_chain": "",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 101
+      },
+      {
+        "street": "flop",
+        "action": "check",
+        "amount": 0
+      },
+      {
+        "street": "flop",
+        "action": "call",
+        "amount": 356
+      },
+      {
+        "street": "turn",
+        "action": "raise",
+        "amount": 1283
+      },
+      {
+        "street": "river",
+        "action": "raise",
+        "amount": 3695
+      }
+    ],
+    "action_chain": "preflop:call(101) → flop:check → flop:call(356) → turn:raise(1283) → river:raise(3695)",
     "tags": [
       "large_pot_showdown_loss",
       "large_pot_loss"
@@ -543,8 +959,34 @@
     "pot": 10652,
     "showdown": true,
     "street_ended": "river",
-    "hero_actions": [],
-    "action_chain": "",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 100
+      },
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 300
+      },
+      {
+        "street": "flop",
+        "action": "raise",
+        "amount": 532
+      },
+      {
+        "street": "turn",
+        "action": "raise",
+        "amount": 1309
+      },
+      {
+        "street": "river",
+        "action": "raise",
+        "amount": 3010
+      }
+    ],
+    "action_chain": "preflop:call(100) → preflop:call(300) → flop:raise(532) → turn:raise(1309) → river:raise(3010)",
     "tags": [
       "large_pot_showdown_loss",
       "large_pot_loss"
@@ -576,8 +1018,39 @@
     "pot": 13787,
     "showdown": false,
     "street_ended": "river",
-    "hero_actions": [],
-    "action_chain": "",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 201
+      },
+      {
+        "street": "flop",
+        "action": "check",
+        "amount": 0
+      },
+      {
+        "street": "flop",
+        "action": "call",
+        "amount": 1053
+      },
+      {
+        "street": "turn",
+        "action": "raise",
+        "amount": 2868
+      },
+      {
+        "street": "river",
+        "action": "check",
+        "amount": 0
+      },
+      {
+        "street": "river",
+        "action": "fold",
+        "amount": 0
+      }
+    ],
+    "action_chain": "preflop:call(201) → flop:check → flop:call(1053) → turn:raise(2868) → river:check → river:fold",
     "tags": [
       "passive_call_down",
       "non_showdown_large_loss",
@@ -610,8 +1083,29 @@
     "pot": 7883,
     "showdown": true,
     "street_ended": "river",
-    "hero_actions": [],
-    "action_chain": "",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 101
+      },
+      {
+        "street": "flop",
+        "action": "raise",
+        "amount": 365
+      },
+      {
+        "street": "turn",
+        "action": "raise",
+        "amount": 898
+      },
+      {
+        "street": "river",
+        "action": "raise",
+        "amount": 2352
+      }
+    ],
+    "action_chain": "preflop:call(101) → flop:raise(365) → turn:raise(898) → river:raise(2352)",
     "tags": [
       "large_pot_showdown_loss",
       "large_pot_loss"
@@ -643,8 +1137,34 @@
     "pot": 6680,
     "showdown": true,
     "street_ended": "river",
-    "hero_actions": [],
-    "action_chain": "",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 100
+      },
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 201
+      },
+      {
+        "street": "flop",
+        "action": "raise",
+        "amount": 547
+      },
+      {
+        "street": "turn",
+        "action": "raise",
+        "amount": 1993
+      },
+      {
+        "street": "river",
+        "action": "check",
+        "amount": 0
+      }
+    ],
+    "action_chain": "preflop:call(100) → preflop:call(201) → flop:raise(547) → turn:raise(1993) → river:check",
     "tags": [
       "large_pot_showdown_loss",
       "large_pot_loss"
