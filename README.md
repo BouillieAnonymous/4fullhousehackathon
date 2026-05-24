@@ -61,6 +61,13 @@ MyBot 2.2 是 MyBot 2.1 的结构性安全升级版本，并以独立目录保�
 - synthetic safety audit：`scripts/audit_mybot_2_2_behavior.py`
 - safety-first tuner：`scripts/tune_mybot_2_2_params.py`
 
+Safety-first tuning 状态：
+
+- `autotune_campaign_2201` 已完成两个短 search cycles，共评估 `48` 个 trials。
+- 本轮产生 `15` 个 valid parents；最好候选为 `c0_0024`，仅作为 holdout candidate。
+- 下一验证阶段为 medium holdout。
+- 当前没有将任何 `best_config` 应用到正式 `mybot_2_2/bot.py`。
+
 ## 当前结论
 
 最新 Swiss 海选模拟显示，单看 battle royale 最高收益并不够。按更接近海选的 Swiss-system 赛制测试后，当前稳定 baseline 仍是 `mybot_v_final` / `mybot_value_risk_v3` 系列；`mybot_2_1` 保留为 vector-space-v2 实验基线，新的结构性安全升级方向为 `mybot_2_2`。
