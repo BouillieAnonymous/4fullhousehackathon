@@ -113,6 +113,7 @@ def parse_args() -> argparse.Namespace:
         default=None,
     )
     parser.add_argument("--require-push-checkpoint", nargs="?", const=True, default=True, type=parse_bool)
+    parser.add_argument("--validation-stage", choices=["medium_holdout"], default=None)
     args = parser.parse_args()
     if args.match_worker_timeout_s is None:
         args.match_worker_timeout_s = args.match_timeout_s
@@ -2201,6 +2202,31 @@ def main() -> int:
     except Exception as exc:
         save_error(root, "bot_league_baseline", exc)
         baseline = {"tiers": {}, "bots": []}
+    if args.run_mode == "validation_only" and args.validation_stage == "medium_holdout":
+        cycle_rows = load_existing_cycle_rows(root)
+        parents = load_existing_parents(root)
+        top = top_candidates(cycle_rows, 5)
+        if not top:
+            print(json.dumps({"error": "no valid candidates for medium holdout"}))
+            return 1
+        medium = run_validation_set(
+            root, "final_validation/medium_holdout", top,
+            discovery.get("passing", []), baseline.get("tiers", {}),
+            base_config, args.quick, args.seed + 201,
+            min(2 if not args.quick else 4, len(top)),
+            {"seeds": list(range(2251, 2261)), "rounds": 3, "hands": 150},
+            match_worker_timeout_s=args.match_worker_timeout_s,
+        )
+        state["medium_holdout_completed"] = bool(medium)
+        mark_stage(state, "medium_holdout")
+        save_state(root, state)
+        final_payload = build_final_reports(root, args, state, discovery, baseline, cycle_rows, [], medium, [], [], base_params, safety_baseline_params)
+        next_action = write_compact_outputs(root, args, state, cycle_rows, parents, medium)
+        write_tuning_summary(root, cycle_rows, parents, next_action)
+        final_checkpoint = checkpoint(root, "medium-holdout", args, state, cycle_rows, parents)
+        checkpoint_history.append(final_checkpoint)
+        print(json.dumps({"report": final_payload, "checkpoint": final_checkpoint, "next_action": next_action}, ensure_ascii=False))
+        return 0 if not final_checkpoint.get("stop_long_run") else 2
     try:
         smoke_dir = create_config_bot(SAFETY_BASELINE_NAME, safety_baseline_params, base_config)
         try:
