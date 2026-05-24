@@ -89,4 +89,4 @@ MyBot 2.2 的 safety-first tuning 恢复了可通过风险门控的 parent 输�
 - 不应用 `best_config`。
 - 仅验证 top parents 与 `c0_0024` 等 risk-gate-passing candidates。
 - 生成独立 holdout report。
-- holdout 结果稳定后，再决定是否运行 long holdout 或测试有限进攻恢复。
+- holdout 有安全 survivor 后，依据 `tuning/TUNING_ARCHITECTURE.md` 规划独立 safety-only calibration；后续 aggression recovery 与 long holdout 均需新的确认。
