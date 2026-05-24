@@ -46,12 +46,15 @@ MyBot 2.2 bootstrap 调参在其搜索 seeds 上产出了通过 risk gate 的 pa
 10 个候选 baseline + 5 个 Pav skantbot（7, 7_3, 7_4, 7_5, 7_6）作为强参考池。
 500 场 match（10 candidates × 5 pools × 5 seeds × 2 rounds × 100 hands），6-max。
 
-### Core A / Core B 选定
+### Core A / B / C 选定
 
-| 角色 | Bot | total_delta | loss_2000 | bust | collapse | 选择理由 |
+| 角色 | Bot | total_delta | loss_2000 | bust | collapse | 定位 |
 |---|---|---|---|---|---|---|
-| **Core A** | `mybot_v_final_c` | +117,156 | 10 | 3 | 5 | 最高收益，最低 bust/collapse |
-| **Core B** | `mybot_v5_candidate` | +46,818 | 13 | 6 | 12 | 次低尾部风险，pav_latest 正收益 |
+| **Core A** | `mybot_v_final_c` | +117,156 | 10 | 3 | 5 | 主赚钱底座 |
+| **Core B** | `mybot_final_drawdiscipline_v1` | +47,425 | 15 | 6 | 10 | 安全/抽牌纪律，保守备用 |
+| **Core C** | `mybot_v5_candidate` | +46,818 | 13 | 6 | 12 | Pav 适应性对照，pav_latest +24k |
+
+B 是安全假设（draw discipline 保守），C 是 Pav 适应性假设（强参考池更有韧性）。Phase 2 同时给三条线加 safety veto，比较后决定主线。
 
 ### 完整排名
 

@@ -83,12 +83,15 @@ Pav 衍生 bot 可选成为 `strong_reference_pool` 成员，与本地强历史 
 
 ### 4.1 Baseline Core
 
-实现 Hybrid V3 bot 之前必须选定两个 baseline 角色：
+实现 Hybrid V3 bot 之前必须选定三个 baseline 角色：
 
 | 角色 | 定义 |
 |---|---|
-| `Core A` | 在显式 tail-risk 限制内收益最高的 baseline |
-| `Core B` | 仍保留可用正收益的前提下 tail-risk 最低的 baseline |
+| `Core A` | 在显式 tail-risk 限制内收益最高的 baseline — 主赚钱底座 |
+| `Core B` | tail-risk 最低且仍有可用收益的 baseline — 安全/保守备用 |
+| `Core C` | Pav 强参考池中适应性最好的 baseline — 强对手场景对照 |
+
+Phase 2 同时为三条线加 safety veto，比较后决定主线。不提前二选一。
 
 初始候选：
 
@@ -397,10 +400,15 @@ Final holdout 结果不得反复馈入调参。
 
 ### 8.2 选定 Core
 
-| 角色 | Bot | total_delta | loss_2000 | bust | collapse |
-|---|---|---|---|---|---|
-| **Core A** | `mybot_v_final_c` | +117,156 | 10 | 3 | 5 |
-| **Core B** | `mybot_v5_candidate` | +46,818 | 13 | 6 | 12 |
+三条线，各对应不同假设：
+
+| 角色 | Bot | total_delta | loss_2000 | bust | collapse | 假设 |
+|---|---|---|---|---|---|---|
+| **Core A** | `mybot_v_final_c` | +117,156 | 10 | 3 | 5 | 最高收益，加 veto 后稳住就是主线 |
+| **Core B** | `mybot_final_drawdiscipline_v1` | +47,425 | 15 | 6 | 10 | 保守 + draw discipline，安全假设 |
+| **Core C** | `mybot_v5_candidate` | +46,818 | 13 | 6 | 12 | pav_latest +24k，Pav 适应性假设 |
+
+Phase 2 同时给三条线加 safety veto，比较收益/大亏/误杀后决定主线。不提前二选一。
 
 ### 8.3 全部排名
 
@@ -466,9 +474,9 @@ Pav pools 的加入彻底改变了排名。`mybot_risk_v2` 从 Phase 1A 的 #1 �
 
 ## 9. 当前 Next Action
 
-当前已授权的下一执行阶段为 **Phase 2：真实损失回归语料**（待用户审查 Core A/B 选择后确认）。
+当前已授权的下一执行阶段为 **Phase 2：真实损失回归语料**（待用户审查 Core A/B/C 选择后确认）。
 
 不得创建 `mybot_3_0/bot.py`，除非：
 
-1. `Core A` 与 `Core B` 从 Phase 1 数据中已选出（已完成）；且
+1. `Core A`、`Core B`、`Core C` 从 Phase 1 数据中已选出（已完成）；且
 2. 用户授权实现阶段（待确认）。
