@@ -381,10 +381,11 @@ def decide_next_action(state: dict, cycle_rows: list[dict], parents: list[dict],
         "run_mode": state.get("run_mode", args.run_mode if args else "cycle_rebuild"),
         "official_decide_timeout_s": OFFICIAL_DECIDE_TIMEOUT_S,
         "match_worker_timeout_s": timeout_s,
-        "last_checkpoint_stage": state.get("last_checkpoint_stage"),
-        "last_checkpoint_commit": state.get("last_checkpoint_commit"),
-        "last_checkpoint_pushed": bool(state.get("last_checkpoint_pushed", False)),
-        "checkpoint_push_success": bool(state.get("checkpoint_push_success", False)),
+        "checkpoint_stage_prepared": state.get("last_checkpoint_stage"),
+        "previous_checkpoint_commit": state.get("previous_checkpoint_commit"),
+        "current_checkpoint_commit": None,
+        "current_checkpoint_pushed": None,
+        "checkpoint_note": "current checkpoint commit hash is reported by the runner after commit; it is not written into the same commit to avoid a second status commit",
     }
 
 
@@ -444,12 +445,12 @@ def write_compact_outputs(root: Path, args: argparse.Namespace, state: dict, cyc
         "- Pav 只是强参考池成员之一；训练目标是 general robust poker bot。",
         "",
         "## Checkpoint",
-        f"- last_checkpoint_stage: {state.get('last_checkpoint_stage')}",
-        f"- last_checkpoint_commit: {state.get('last_checkpoint_commit')}",
-        f"- last_checkpoint_pushed: {state.get('last_checkpoint_pushed', False)}",
-        f"- checkpoint_push_success: {state.get('checkpoint_push_success', False)}",
+        f"- checkpoint_stage_prepared: {state.get('last_checkpoint_stage')}",
+        f"- previous_checkpoint_commit: {state.get('previous_checkpoint_commit')}",
+        "- current_checkpoint_commit: reported after commit in process output",
+        "- current_checkpoint_pushed: reported after push in process output",
         f"- require_push_checkpoint: {bool(args.require_push_checkpoint)}",
-        f"- git_status_clean_at_checkpoint: {state.get('git_status_clean_at_checkpoint')}",
+        "- note: current commit hash is not written into this same commit to avoid double-commit status updates.",
         "",
         "## Next action",
         f"- next_action: {next_action['next_action']}",
@@ -479,9 +480,17 @@ def checkpoint(root: Path, stage: str, args: argparse.Namespace, state: dict | N
         save_state(root, state)
         result.update({"status": "unexpected_worktree_changes", "stop_long_run": True})
         return result
+    previous_commit = run_command(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT).get("stdout", "").strip() or None
+    state["previous_checkpoint_commit"] = previous_commit
     state["last_checkpoint_stage"] = stage
+    state["last_checkpoint_commit"] = None
+    state["last_checkpoint_commit_note"] = (
+        "current checkpoint commit hash is reported in process output and visible in git log; "
+        "files retain no self-referential current hash to avoid a second status commit"
+    )
     state["last_checkpoint_pushed"] = False
     state["checkpoint_push_success"] = False
+    state["git_status_clean_at_checkpoint"] = False
     write_compact_outputs(root, args, state, cycle_rows, parents)
     save_state(root, state)
     if not args.commit_checkpoints and not args.push_checkpoints:
@@ -518,32 +527,19 @@ def checkpoint(root: Path, stage: str, args: argparse.Namespace, state: dict | N
     if args.push_checkpoints:
         push = run_command(["git", "push"], cwd=ROOT, timeout=600)
         if not push["ok"]:
-            state["checkpoint_push_success"] = False
-            state["last_push_error"] = push.get("stderr", "")[-2000:]
-            state["stop_reason"] = "checkpoint_push_failed"
-            write_compact_outputs(root, args, state, cycle_rows, parents)
-            save_state(root, state)
-            result.update({"status": "push_failed", "stop_long_run": bool(args.require_push_checkpoint)})
+            result.update(
+                {
+                    "status": "push_failed",
+                    "pushed": False,
+                    "stop_long_run": bool(args.require_push_checkpoint),
+                    "push_error": push.get("stderr", "")[-2000:],
+                    "next_action": "fix_git_push_before_more_tests",
+                    "safe_to_continue_search": False,
+                }
+            )
             return result
         result["pushed"] = True
-        state["checkpoint_push_success"] = True
-        state["last_checkpoint_pushed"] = True
-        state["last_checkpoint_commit"] = result["commit"]
-        state.pop("last_push_error", None)
-        write_compact_outputs(root, args, state, cycle_rows, parents)
-        save_state(root, state)
-        run_command(["git", "add", str(root.relative_to(ROOT))], cwd=ROOT)
-        status_commit = run_command(["git", "commit", "-m", f"Checkpoint MyBot 2.1 autotune: {stage.replace('-', ' ')} status"], cwd=ROOT, timeout=120)
-        if status_commit["ok"]:
-            status_push = run_command(["git", "push"], cwd=ROOT, timeout=600)
-            result["pushed"] = status_push["ok"]
-            if not status_push["ok"]:
-                state["checkpoint_push_success"] = False
-                state["last_push_error"] = status_push.get("stderr", "")[-2000:]
-                state["stop_reason"] = "checkpoint_push_failed"
-                write_compact_outputs(root, args, state, cycle_rows, parents)
-                save_state(root, state)
-                result.update({"status": "push_failed", "stop_long_run": bool(args.require_push_checkpoint)})
+        result["status"] = "pushed"
     return result
 
 
@@ -1998,7 +1994,10 @@ def main() -> int:
         state["match_worker_timeout_s"] = reported_match_worker_timeout_s(args)
         write_compact_outputs(root, args, state)
         save_state(root, state)
-        print(json.dumps(read_json(root / "next_action.json", {}), ensure_ascii=False))
+        checkpoint_result = None
+        if args.commit_checkpoints or args.push_checkpoints:
+            checkpoint_result = checkpoint(root, "compact-summary", args, state)
+        print(json.dumps({"next_action": read_json(root / "next_action.json", {}), "checkpoint": checkpoint_result}, ensure_ascii=False))
         return 0
     cleanup_stale_runtime_artifacts()
     write_campaign_readme(root, args)
@@ -2044,9 +2043,7 @@ def main() -> int:
         save_state(root, state)
         if not (args.resume and discovery_path.exists()):
             result = checkpoint(root, "bot-discovery", args, state)
-            state["git_push_success"] = result.get("pushed", False) or state.get("git_push_success", False)
             if result.get("stop_long_run") and args.require_push_checkpoint:
-                write_compact_outputs(root, args, state)
                 return 2
     except Exception as exc:
         save_error(root, "bot_discovery", exc)
@@ -2073,9 +2070,7 @@ def main() -> int:
         save_state(root, state)
         if not (args.resume and is_full_baseline and tiers_path.exists()):
             result = checkpoint(root, "baseline-league", args, state)
-            state["git_push_success"] = result.get("pushed", False) or state.get("git_push_success", False)
             if result.get("stop_long_run") and args.require_push_checkpoint:
-                write_compact_outputs(root, args, state)
                 return 2
     except Exception as exc:
         save_error(root, "bot_league_baseline", exc)
@@ -2094,7 +2089,6 @@ def main() -> int:
         cleanup_temp_bot(SMOKE_BEST_NAME)
         save_error(root, "search_cycles", exc)
     if state.get("checkpoint_blocked") and args.require_push_checkpoint:
-        write_compact_outputs(root, args, state, cycle_rows, [])
         return 2
     if args.stop_after_cycles:
         state["campaign_complete"] = False
@@ -2108,9 +2102,6 @@ def main() -> int:
         save_state(root, state)
         final_payload = build_final_reports(root, args, state, discovery, baseline, cycle_rows, [], [], [], [], base_params, smoke_params)
         final_checkpoint = checkpoint(root, "cycle-rebuild", args, state, cycle_rows, parents)
-        if final_checkpoint.get("pushed"):
-            state["git_push_success"] = True
-            save_state(root, state)
         print(json.dumps(final_payload, ensure_ascii=False))
         return 0
     try:
@@ -2177,7 +2168,6 @@ def main() -> int:
                 cleanup_temp_bot(SMOKE_BEST_NAME)
         mark_stage(state, "validation")
         save_state(root, state)
-        state["git_push_success"] = state.get("checkpoint_push_success", False) or state.get("git_push_success", False)
     except Exception as exc:
         cleanup_temp_bot(SMOKE_BEST_NAME)
         save_error(root, "validation", exc)
@@ -2212,10 +2202,7 @@ def main() -> int:
     final_payload = build_final_reports(root, args, state, discovery, baseline, cycle_rows, intermediate, medium, long_rows, stress, base_params, smoke_params)
     write_compact_outputs(root, args, state, cycle_rows, parents, intermediate + medium + long_rows + stress)
     final_checkpoint = checkpoint(root, "final-report", args, state, cycle_rows, parents)
-    if final_checkpoint.get("pushed"):
-        state["git_push_success"] = True
-        save_state(root, state)
-    print(json.dumps(final_payload, ensure_ascii=False))
+    print(json.dumps({"report": final_payload, "checkpoint": final_checkpoint}, ensure_ascii=False))
     return 0
 
 
