@@ -393,6 +393,7 @@ def decide_next_action(state: dict, cycle_rows: list[dict], parents: list[dict],
         action, reason, safe_continue = "pause_safe", "campaign is paused; no recovery test has completed", False
     elif cycle_rows and not valid_parents:
         action, reason, safe_continue = "structural_patch_needed_or_expand_param_space", "no risk-gate-passing parent available", False
+        command = "none: structural patch or parameter-space update required before further search"
     elif valid_parents and state.get("stop_after_cycles"):
         action, reason = "run_holdout_validation", "rebuilt cycle has valid parent output"
     return {
@@ -1669,6 +1670,8 @@ def run_cycles(
     seen = {params_key(row["params"]) for row in all_rows if row.get("params")}
     completed_cycle_dirs = sorted(path for path in (root / "search_cycles").glob("cycle_*") if (path / "trials.jsonl").exists()) if args.resume else []
     start_cycle = len(completed_cycle_dirs)
+    if args.resume and state.get("search_halted_unsafe_next_action"):
+        return all_rows, []
     rebuilding_invalid_cycle = invalidated_cycle_exists(root, start_cycle)
     if rebuilding_invalid_cycle:
         state["parent_revalidation_status"] = "pending"
@@ -1769,7 +1772,20 @@ def run_cycles(
         state["cycles_completed"] = cycle + 1
         state["total_trials_evaluated"] = len(all_rows)
         state["campaign_complete"] = False
-        state["stop_reason"] = "running"
+        post_cycle_action = decide_next_action(state, all_rows, parents, args=args)
+        state["search_halted_no_valid_parent"] = post_cycle_action["next_action"] == "structural_patch_needed_or_expand_param_space"
+        state["search_halted_unsafe_next_action"] = not post_cycle_action["safe_to_continue_search"]
+        if state["search_halted_unsafe_next_action"]:
+            state["stop_reason"] = post_cycle_action["next_action"]
+            state["remaining_stages"] = [
+                "structural_patch_or_parameter_space_update",
+                "intermediate_validation",
+                "medium_holdout",
+                "long_holdout",
+                "stress_validation",
+            ]
+        else:
+            state["stop_reason"] = "running"
         save_state(root, state)
         append_log(
             root,
@@ -1787,6 +1803,8 @@ def run_cycles(
             state["stop_reason"] = "checkpoint_required_before_more_tests"
             state["checkpoint_blocked"] = True
             save_state(root, state)
+            break
+        if state["search_halted_unsafe_next_action"]:
             break
     return all_rows, parents
 
@@ -2152,6 +2170,23 @@ def main() -> int:
         save_error(root, "search_cycles", exc)
     if state.get("checkpoint_blocked") and args.require_push_checkpoint:
         return 2
+    if state.get("search_halted_unsafe_next_action"):
+        state["campaign_complete"] = False
+        state["stop_reason"] = state.get("stop_reason", "unsafe_next_action")
+        state["remaining_stages"] = [
+            "structural_patch_or_parameter_space_update",
+            "intermediate_validation",
+            "medium_holdout",
+            "long_holdout",
+            "stress_validation",
+        ]
+        save_state(root, state)
+        final_payload = build_final_reports(root, args, state, discovery, baseline, cycle_rows, [], [], [], [], base_params, smoke_params)
+        write_compact_outputs(root, args, state, cycle_rows, parents)
+        final_checkpoint = checkpoint(root, "safe-stop-no-valid-parent", args, state, cycle_rows, parents)
+        checkpoint_history.append(final_checkpoint)
+        print(json.dumps({"report": final_payload, "checkpoint": final_checkpoint}, ensure_ascii=False))
+        return 0 if not final_checkpoint.get("stop_long_run") else 2
     if args.stop_after_cycles:
         state["campaign_complete"] = False
         state["stop_reason"] = "cycle_rebuild_completed_validation_pending"
