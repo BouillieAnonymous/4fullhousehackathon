@@ -78,7 +78,7 @@ B 是安全假设（draw discipline 保守），C 是 Pav 适应性假设（强�
 | Core | vs pav_latest | vs pav_version_stack |
 |---|---|---|
 | Core A (v_final_c) | -19,658 | -23,650 |
-| Core B (v5_candidate) | **+24,364** | -28,747 |
+| Core C (v5_candidate) | **+24,364** | -28,747 |
 
 ### Per-Pool 明细（10 candidates × 5 pools）
 
@@ -139,11 +139,14 @@ scripts/
 | 阶段 | 工作项 | 产出 | 状态 |
 |---|---|---|---|
 | 1 | 重新验证旧 baseline bot | `Core A` 与 `Core B` 选择报告 | **已完成** |
-| 2 | 构建固定真实损失回归语料 | 手牌 fixtures 与预期安全标签 | 待授权 |
-| 3 | 实现独立的 `mybot_3_0/bot.py` | baseline + safety veto | 待 Phase 2 |
+| 2 | 构建固定真实损失回归语料 | 手牌 fixtures 与预期安全标签 | **已完成（37 fixtures, 13 positive）** |
+| 2.5 | 升级 regression runner + 声明 ledger-level | `run_regression.py` 可对比基线/候选 | **当前阶段** |
+| 3 | 实现独立的 `mybot_3_0/bot.py` | baseline + raise_fold_disaster + catastrophic_loss veto（仅两个） | 待 Phase 2.5 |
 | 4 | 仅调 veto 阈值 | 小候选集 | 待 Phase 3 |
 | 5 | 运行 CRN A/B 对比 | 配对安全/收益报告 | 待 Phase 4 |
 | 6 | 运行最终 Swiss holdout | 仅验收报告 | 待 Phase 5 |
+
+**Phase 3 初版范围：** 只实现 raise_fold_disaster_veto + catastrophic_loss_veto。暂不实现 river_polarized、shared_board、all_in_call veto。回归是 ledger-level（重跑 seeds/pools 对比手级 delta），非 state-level replay。
 
 ## 受保护文件
 

@@ -97,6 +97,41 @@ scripts/
   run_regression.py
 ```
 
-## 9. Next
+## 9. Corpus Level: Ledger (Not State-Level Replay)
 
-Phase 2 gate passed. Ready for Phase 3: implement `mybot_3_0/bot.py` with baseline + safety veto.
+This corpus is **ledger-level**: each fixture records hand outcome (delta, actions, showdown, street) but does NOT contain the full game state needed for deterministic replay. Full state-level regression would require engine-level checkpointing of all bot states, cards, and action history at the decision point.
+
+**What ledger-level regression CAN do:**
+- Re-run baseline and hybrid on the same seeds/pools
+- Compare per-hand delta changes
+- Count loss_2000, raise_fold_big_loss, all_in_loss changes
+- Verify positive controls remain profitable
+
+**What it CANNOT do:**
+- Replay the EXACT same hand with the EXACT same state
+- Guarantee the same hand will appear (opponent behavior may differ)
+- Pinpoint which specific veto triggered on which specific hand
+
+This limitation is acceptable for Phase 2.5/3 because:
+- The regression gate checks aggregate metrics (loss_2000 down, rf_loss down, profit stable)
+- Positive controls verify the veto doesn't over-block
+- If a candidate fails, the failure reason is clear from aggregate metrics
+
+Full state-level replay can be added later if needed.
+
+## 10. Phase 3 Initial Scope
+
+初版 Hybrid V3 只实现两个 veto：
+
+1. **raise_fold_disaster_veto**: baseline 提议 raise → raise_fold_disaster_risk > 阈值 → 降级为 call
+2. **catastrophic_loss_veto**: baseline 提议 call/raise → catastrophic_loss_risk > 阈值且保护不足 → 降级为 fold/check
+
+暂不实现：
+- river_polarized_call_veto（Forensics 中非主要失败模式）
+- shared_board_raise_veto（Forensics 中非主要失败模式）
+- all_in_call_veto（2.2 holdout 中 all_in_loss = 0）
+
+## 11. Next
+
+Phase 2.5 gate: regression runner operational, corpus declared as ledger-level.
+Ready for Phase 3: implement `mybot_3_0/bot.py` (baseline Core A + raise_fold_disaster veto + catastrophic_loss veto).

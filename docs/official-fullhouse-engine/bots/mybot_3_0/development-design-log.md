@@ -264,11 +264,21 @@ positive_control
 
 目的：创建 `mybot_3_0/bot.py` 作为独立 bot。
 
+**初版范围（Phase 2.5 → 3）：**
+
+1. 嵌入 Core A（mybot_v_final_c）的 decide 逻辑作为 baseline；
+2. 从 MyBot 2.2 提取 v22 safety evaluator（仅 risk signal 计算，不含 action scoring）；
+3. 实现两个窄 veto：
+   - `raise_fold_disaster_veto`：baseline 提议 raise 且 raise_fold_disaster_risk > 阈值时，降级为 call
+   - `catastrophic_loss_veto`：baseline 提议 call/raise 且 catastrophic_loss_risk > 阈值且保护不足时，降级为 fold/check
+4. 暂不实现 river_polarized_call_veto 和 shared_board_raise_veto（Forensics 数据中 raise_fold_big_loss 是最主要的失败模式）；
+5. 暂不实现 all_in_call_veto（2.2 holdout 中 all_in_loss = 0）；
+6. 添加专用 regression runner：重跑 baseline vs hybrid 的同一批 seeds/pools，比较手级 delta。
+
 允许的实现：
 
-- 嵌入选定的 baseline core；
-- 实现安全评估器与四个窄 veto；
-- 添加专用 audit/regression runner；
+- 嵌入选定的 baseline core（复制代码，不 import）；
+- 实现安全评估器与两个窄 veto；
 - 保持源 baseline 和 MyBot 2.2 不变。
 
 进入 Phase 4 的门控：
@@ -447,7 +457,7 @@ Phase 2 同时给三条线加 safety veto，比较收益/大亏/误杀后决定�
 | Core | vs pav_latest_reference | vs pav_version_stack |
 |---|---|---|
 | Core A (v_final_c) | -19,658 | -23,650 |
-| Core B (v5_candidate) | +24,364 | -28,747 |
+| Core C (v5_candidate) | +24,364 | -28,747 |
 
 Core B 是唯一在 `pav_latest_reference` 中仍保持正收益的候选之一。
 
