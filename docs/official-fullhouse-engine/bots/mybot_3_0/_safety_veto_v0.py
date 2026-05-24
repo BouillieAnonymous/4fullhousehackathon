@@ -1,9 +1,24 @@
 """Phase 3 v0 Narrow Safety Veto for Hybrid MyBot 3.0.
 Only two veto types: raise_fold_disaster + catastrophic_loss.
 Uses only raw game_state dict — no dependency on baseline-specific features.
+Telemetry: set MYBOT30_VETO_LOG=/path/to/file.jsonl to log veto events.
 """
 
+import os as _os
+import json as _json
+
 _VETO_TELEMETRY = []
+
+
+def _log_veto(entry):
+    log_path = _os.environ.get("MYBOT30_VETO_LOG", "")
+    if log_path:
+        try:
+            with open(log_path, "a", encoding="utf-8") as _f:
+                _f.write(_json.dumps(entry, ensure_ascii=False, default=str) + "\n")
+        except Exception:
+            pass
+    _VETO_TELEMETRY.append(entry)
 
 
 def reset_telemetry():
@@ -148,6 +163,25 @@ def safety_veto_v0(game_state, baseline_action):
     paired = _paired_board(game_state)
     position = _position(game_state)
 
+    # Telemetry context (common to all vetoes in this decision)
+    _ctx = {
+        "hand_id": _gs(game_state, "hand_id", ""),
+        "hand_num": _gs(game_state, "hand_num", -1),
+        "street": street,
+        "pot": pot,
+        "owed": owed,
+        "stack": stack,
+        "stack_risk": round(stack_risk, 2),
+        "bet_pct_pot": round(bet_pct, 2),
+        "reraise": reraise,
+        "opponents": opponents,
+        "paired_board": paired,
+        "position": position,
+        "can_check": can_check,
+        "baseline_action": action_type,
+        "baseline_amount": _gs(baseline_action, "amount", 0),
+    }
+
     # ── Veto 1: raise_fold_disaster ──
     # Intercept raise/all_in when we face a likely re-raise that would force us off the hand
     if action_type in ("raise", "all_in"):
@@ -183,15 +217,17 @@ def safety_veto_v0(game_state, baseline_action):
         if position < 0:
             disaster_score += 0.10
 
-        if disaster_score >= 0.70:
+        # Require reraise for raise_fold_disaster to trigger (Phase 4.2 telemetry finding)
+        rf_threshold = 0.70 if reraise else 0.85
+        if disaster_score >= rf_threshold:
             # Demote raise to call only in extreme conditions
             if owed > 0 and owed <= pot * 0.8 and stack >= owed * 2:
-                _VETO_TELEMETRY.append({"veto": "raise_fold_disaster", "original": action_type, "fallback": "call", "score": round(disaster_score, 2), "street": street, "reraise": reraise, "stack_risk": round(stack_risk, 2)})
+                _log_veto({**_ctx, "veto": "raise_fold_disaster", "original": action_type, "fallback": "call", "score": round(disaster_score, 2), "threshold": rf_threshold})
                 return {"action": "call"}, True, f"raise_fold_disaster(score={disaster_score:.2f})"
             # Only fold as last resort when stack risk is enormous
-            if stack_risk > 0.60 and street == "river":
+            if stack_risk > 0.60 and street == "river" and reraise:
                 fb = "check" if can_check else "fold"
-                _VETO_TELEMETRY.append({"veto": "raise_fold_disaster", "original": action_type, "fallback": fb, "score": round(disaster_score, 2), "street": street, "reraise": reraise, "stack_risk": round(stack_risk, 2)})
+                _log_veto({**_ctx, "veto": "raise_fold_disaster", "original": action_type, "fallback": fb, "score": round(disaster_score, 2), "threshold": rf_threshold})
                 if can_check:
                     return {"action": "check"}, True, f"raise_fold_disaster(score={disaster_score:.2f}, fallback=check)"
                 return {"action": "fold"}, True, f"raise_fold_disaster(score={disaster_score:.2f}, fallback=fold)"
@@ -233,19 +269,19 @@ def safety_veto_v0(game_state, baseline_action):
         if already_invested > pot * 0.3 and _facing_bet(game_state):
             cata_score += 0.10
 
-        if cata_score >= 0.70 and action_type in ("call", "raise"):
+        if cata_score >= 0.80 and action_type in ("call", "raise"):
             # Only block calls/raises in extreme proportion scenarios
-            if owed > 0 and street in ("turn", "river"):
+            if owed > 0 and street in ("turn", "river") and reraise:
                 if can_check and owed == 0:
-                    _VETO_TELEMETRY.append({"veto": "catastrophic_loss", "original": action_type, "fallback": "check", "score": round(cata_score, 2), "street": street, "call_pct": round(call_cost/max(1,stack), 2)})
+                    _log_veto({**_ctx, "veto": "catastrophic_loss", "original": action_type, "fallback": "check", "score": round(cata_score, 2)})
                     return {"action": "check"}, True, f"catastrophic_loss(score={cata_score:.2f}, fallback=check)"
                 if stack > owed * 2:
-                    _VETO_TELEMETRY.append({"veto": "catastrophic_loss", "original": action_type, "fallback": "fold", "score": round(cata_score, 2), "street": street, "call_pct": round(call_cost/max(1,stack), 2)})
+                    _log_veto({**_ctx, "veto": "catastrophic_loss", "original": action_type, "fallback": "fold", "score": round(cata_score, 2)})
                     return {"action": "fold"}, True, f"catastrophic_loss(score={cata_score:.2f}, fallback=fold)"
 
         if cata_score >= 0.80 and action_type == "all_in":
             fb = "check" if can_check else "fold"
-            _VETO_TELEMETRY.append({"veto": "catastrophic_loss", "original": "all_in", "fallback": fb, "score": round(cata_score, 2), "street": street})
+            _log_veto({**_ctx, "veto": "catastrophic_loss", "original": "all_in", "fallback": fb, "score": round(cata_score, 2), "street": street})
             # Block all-in unless we're very short stacked
             if stack > 15 * (_num(game_state, "big_blind") or 10):
                 if can_check:
