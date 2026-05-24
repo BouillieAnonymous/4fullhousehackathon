@@ -126,6 +126,17 @@ showdown_value
 
 评估器必须在回归测试中可独立调用，使 fixture 能报告触发 veto 或允许 override 的风险字段。
 
+#### 4.2.1 风险分数的校准要求
+
+不能直接整段复制 2.2 的决策链。只抽 evaluator 所需逻辑，且必须用真实 loss corpus 校准：
+
+```text
+这个 risk 高，是否真的对应真实大亏？
+这个 risk 低，是否真的不该 veto？
+```
+
+否则会把 2.2 原来的误判也带进 3.0。2.2 的 holdout 失败本身已经证明：bootstrap 上看似有效的 risk score，在 unseen seeds 上并不可靠。3.0 的 veto 必须建立在 Phase 2 回归语料的逐手验证之上，而非信任 2.2 的分数原样。
+
 ### 4.3 Veto 控制器
 
 控制器接收 baseline 动作和安全信号：
@@ -240,7 +251,11 @@ positive_control
 
 - fixture 格式稳定；
 - 至少覆盖已观测到的 raise/fold 损失；
-- 存在正面对照，确保安全系统不能靠 fold 所有牌通过。
+- **必须包含两类 positive controls**：
+  1. **强 private value 面对 aggression**：bot 持有强私牌（顶对+、draw 完成等），面对对手 aggression，veto 不得拦截 call 或 raise；
+  2. **baseline 正常 value raise**：bot 持有中等以上私牌且公共牌风险低，正常 value raise 不得被 shared_board / raise_fold veto 误杀；
+- 正面对控的存在确保安全系统不能靠"fold 所有牌"或"误杀盈利 spot"通过回归；
+- 如果安全系统将 positive control 误判为需要 veto，必须记录为回归失败，阻止进入 Phase 3。
 
 ### Phase 3：Hybrid V3 实现
 
