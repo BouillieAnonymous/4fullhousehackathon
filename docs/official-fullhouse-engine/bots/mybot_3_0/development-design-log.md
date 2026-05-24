@@ -384,11 +384,62 @@ Final holdout 结果不得反复馈入调参。
 | 结果解读 | 拥有最终技术决策权 | 仅汇报指标 |
 | candidate 应用 | 仅在用户授权后 | 禁止 |
 
-## 8. 当前 Next Action
+## 8. Phase 1 执行结果
 
-Claude 当前已授权的下一执行阶段仅为 **Phase 1 baseline revalidation**。
+### 8.1 测试配置
+
+- 候选：10 个 baseline bot
+- Pav 强参考：5 个 skantbot（7, 7_3, 7_4, 7_5, 7_6），全部通过 validator
+- Pools：reference_mix, historical_strong_mix, strong_reference_pool, pav_latest_reference, pav_version_stack
+- Seeds：3601-3605（5 screening seeds）
+- Rounds：2/seed，Hands：100/match，6-max
+- 总场次：500 matches（~8.5 分钟）
+
+### 8.2 选定 Core
+
+| 角色 | Bot | total_delta | loss_2000 | bust | collapse |
+|---|---|---|---|---|---|
+| **Core A** | `mybot_v_final_c` | +117,156 | 10 | 3 | 5 |
+| **Core B** | `mybot_v5_candidate` | +46,818 | 13 | 6 | 12 |
+
+### 8.3 全部排名
+
+| rank | candidate | total_delta | loss_2000 | bust | collapse |
+|---|---:|---:|---:|---:|---:|
+| 1 | mybot_v_final_c | +117,156 | 10 | 3 | 5 |
+| 2 | mybot_value_risk_v3 | +49,417 | 15 | 7 | 9 |
+| 3 | mybot_final_drawdiscipline_v1 | +47,425 | 15 | 6 | 10 |
+| 4 | mybot_v5_candidate | +46,818 | 13 | 6 | 12 |
+| 5 | mybot_v_final | +41,626 | 16 | 6 | 7 |
+| 6 | mybot_v5_anti_balanced | +22,213 | 20 | 9 | 14 |
+| 7 | mybot_v5_low_variance | +21,471 | 15 | 8 | 10 |
+| 8 | mybot_risk_v2 | +17,573 | 22 | 7 | 12 |
+| 9 | mybot_stable_v4 | +1,535 | 15 | 7 | 10 |
+| 10 | mybot_v4_high_ev_guarded | -9,413 | 16 | 8 | 12 |
+
+### 8.4 Pav 池关键发现
+
+**全部候选在 `pav_version_stack` 中均亏损。** 这与 MyBot 2.2 medium holdout 的失败模式一致——strong pool 暴露了 baseline 在强对手面前的系统性弱点。
+
+| Core | vs pav_latest_reference | vs pav_version_stack |
+|---|---|---|
+| Core A (v_final_c) | -19,658 | -23,650 |
+| Core B (v5_candidate) | +24,364 | -28,747 |
+
+Core B 是唯一在 `pav_latest_reference` 中仍保持正收益的候选之一。
+
+### 8.5 意外发现
+
+- `mybot_v_final`（此前预期的 Core A 候选）排名仅第 5
+- `mybot_v4_high_ev_guarded`（代码分析中最激进）是唯一总收益为负的候选
+- Phase 1A（无 Pav pools）时 `mybot_risk_v2` 排名第 1，加入 Pav pools 后跌至第 8
+- Pav pools 的区分度远超 reference_mix / historical_strong_mix
+
+## 9. 当前 Next Action
+
+当前已授权的下一执行阶段为 **Phase 2：真实损失回归语料**（待用户审查 Core A/B 选择后确认）。
 
 不得创建 `mybot_3_0/bot.py`，除非：
 
-1. `Core A` 与 `Core B` 从已记录的 baseline 数据中选出；且
-2. 用户授权实现阶段。
+1. `Core A` 与 `Core B` 从 Phase 1 数据中已选出（已完成）；且
+2. 用户授权实现阶段（待确认）。
