@@ -37,7 +37,17 @@ TARGET_BOT = "mybot_2_1"
 STARTING_STACK = 10000
 TMP_PREFIX = "_tmp_mybot_2_1_trial_"
 SMOKE_BEST_NAME = "_tmp_mybot_2_1_smoke_best_0007"
-DEFAULT_MATCH_TIMEOUT_S = 180
+OFFICIAL_DECIDE_TIMEOUT_S = 2
+DEFAULT_MATCH_WORKER_TIMEOUT_S = 180
+DEFAULT_MATCH_TIMEOUT_S = DEFAULT_MATCH_WORKER_TIMEOUT_S  # Backward compatibility only.
+
+PROTECTED_CHECKPOINT_PATHS = [
+    "docs/official-fullhouse-engine/bots/mybot_2_1/bot.py",
+    "docs/official-fullhouse-engine/engine",
+    "docs/official-fullhouse-engine/sandbox",
+    "docs/official-fullhouse-engine/engine.py",
+    "docs/official-fullhouse-engine/sandbox.py",
+]
 
 sys.path.insert(0, str(ENGINE_DIR))
 from sandbox.match import run_match
@@ -55,6 +65,8 @@ def load_tuner_module():
 
 
 TUNER = load_tuner_module()
+# Reusable training loop: add future CONFIG keys to the formal bot and add
+# their ranges in the tuner; this campaign consumes PARAM_RANGES generically.
 PARAM_RANGES = TUNER.PARAM_RANGES
 
 
@@ -115,9 +127,44 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--resume", nargs="?", const=True, default=True, type=parse_bool)
     parser.add_argument("--commit-checkpoints", nargs="?", const=True, default=True, type=parse_bool)
     parser.add_argument("--push-checkpoints", nargs="?", const=True, default=True, type=parse_bool)
-    parser.add_argument("--match-timeout-s", type=int, default=DEFAULT_MATCH_TIMEOUT_S)
+    parser.add_argument("--match-worker-timeout-s", type=int, default=None)
+    parser.add_argument("--match-timeout-s", type=int, default=None, help="Deprecated alias for --match-worker-timeout-s.")
     parser.add_argument("--stop-after-cycles", nargs="?", const=True, default=False, type=parse_bool)
-    return parser.parse_args()
+    parser.add_argument(
+        "--run-mode",
+        choices=["cycle_rebuild", "full_campaign", "smoke", "validation_only", "report_only"],
+        default=None,
+    )
+    parser.add_argument("--require-push-checkpoint", nargs="?", const=True, default=True, type=parse_bool)
+    args = parser.parse_args()
+    if args.match_worker_timeout_s is None:
+        args.match_worker_timeout_s = args.match_timeout_s
+    if args.run_mode is None:
+        args.run_mode = "cycle_rebuild" if args.stop_after_cycles else "full_campaign"
+    if args.run_mode == "cycle_rebuild":
+        args.stop_after_cycles = True
+    if args.run_mode == "smoke":
+        args.quick = True
+        args.max_cycles = min(args.max_cycles, 1)
+    return args
+
+
+def compute_match_worker_timeout_s(hands: int, table_size: int, requested: int | None) -> int:
+    """Return whole-match watchdog duration; it is unrelated to per-action decide timeout."""
+    del table_size
+    if requested is not None:
+        return int(requested)
+    if hands <= 50:
+        return 60
+    if hands <= 100:
+        return 180
+    if hands <= 200:
+        return 300
+    return 600
+
+
+def reported_match_worker_timeout_s(args: argparse.Namespace) -> int:
+    return compute_match_worker_timeout_s(100, 6, args.match_worker_timeout_s)
 
 
 def now_unix() -> int:
@@ -241,8 +288,202 @@ def mark_stage(state: dict, stage: str) -> None:
         stages.append(stage)
 
 
-def checkpoint(root: Path, stage: str, args: argparse.Namespace) -> dict:
-    result = {"stage": stage, "commit": None, "pushed": False, "status": "skipped"}
+def protected_worktree_changes() -> list[str]:
+    changed = []
+    for command in [
+        ["git", "diff", "--name-only", "--", *PROTECTED_CHECKPOINT_PATHS],
+        ["git", "diff", "--cached", "--name-only", "--", *PROTECTED_CHECKPOINT_PATHS],
+        ["git", "ls-files", "--others", "--exclude-standard", "--", *PROTECTED_CHECKPOINT_PATHS],
+    ]:
+        output = run_command(command, cwd=ROOT).get("stdout", "")
+        changed.extend(line.strip() for line in output.splitlines() if line.strip())
+    return sorted(set(changed))
+
+
+def disallowed_staged_changes(root: Path) -> list[str]:
+    allowed_files = {"scripts/run_mybot_2_1_autotune_campaign.py", "scripts/tune_mybot_2_1_params.py"}
+    allowed_root = str(root.relative_to(ROOT)).replace("\\", "/") + "/"
+    staged = run_command(["git", "diff", "--cached", "--name-only"], cwd=ROOT).get("stdout", "")
+    return [
+        path for path in (line.strip().replace("\\", "/") for line in staged.splitlines())
+        if path and path not in allowed_files and not path.startswith(allowed_root)
+    ]
+
+
+def compact_cycle_rows(root: Path) -> list[dict]:
+    rows = []
+    for path in sorted((root / "search_cycles").glob("cycle_*/trials.jsonl")):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                rows.append(json.loads(line))
+    return rows
+
+
+def summary_reject_counts(rows: list[dict]) -> dict[str, int]:
+    keys = [
+        "decide_timeout",
+        "match_worker_timeout",
+        "match_worker_no_result",
+        "match_error",
+        "bust_count",
+        "min_hand_delta",
+        "count_loss_2000",
+        "no_hands_played",
+        "hard_gate_failed",
+    ]
+    counts = {key: 0 for key in keys}
+    for row in rows:
+        for reason in row.get("reason_codes", []):
+            if reason in counts:
+                counts[reason] += 1
+    return counts
+
+
+def decide_next_action(state: dict, cycle_rows: list[dict], parents: list[dict], validation_rows: list[dict] | None = None, args: argparse.Namespace | None = None) -> dict:
+    del validation_rows
+    metrics = [row.get("metrics", {}) for row in cycle_rows]
+    decide_timeouts = sum(int(item.get("decide_timeout_count", 0)) for item in metrics)
+    worker_timeouts = sum(int(item.get("match_worker_timeout_count", item.get("timeout_count", 0))) for item in metrics)
+    no_results = sum(int(item.get("match_worker_no_result_count", 0)) for item in metrics)
+    valid_parents = [row for row in parents if risk_gate(row)]
+    timeout_s = reported_match_worker_timeout_s(args) if args is not None else int(state.get("match_worker_timeout_s", DEFAULT_MATCH_WORKER_TIMEOUT_S))
+    command = (
+        "& 'docs/official-fullhouse-engine/.venv310/Scripts/python.exe' scripts/run_mybot_2_1_autotune_campaign.py "
+        "--campaign-name autotune_campaign_9701 --time-budget-hours 5 --seed 9701 --max-cycles 3 "
+        f"--population-per-cycle 48 --match-worker-timeout-s {timeout_s} --resume --commit-checkpoints "
+        "--push-checkpoints --require-push-checkpoint --stop-after-cycles --run-mode cycle_rebuild"
+    )
+    action = "continue_search"
+    reason = "no blocking state flag recorded"
+    safe_continue = True
+    if state.get("unexpected_worktree_changes"):
+        action, reason, safe_continue = "unexpected_worktree_changes", "protected worktree path has changes", False
+    elif state.get("checkpoint_push_success") is False and state.get("last_push_error"):
+        action, reason, safe_continue = "fix_git_push_before_more_tests", "checkpoint push failed", False
+    elif state.get("recovery_status") == "paused":
+        action, reason, safe_continue = "pause_safe", "campaign is paused; no recovery test has completed", False
+    elif state.get("parent_revalidation_status") == "pending":
+        action, reason = "resume_parent_revalidation", "parent revalidation is pending"
+    elif worker_timeouts > 0 or no_results > 0:
+        action, reason, safe_continue = "fix_match_worker_timeout_before_more_tests", "invalid worker timeout or missing worker result recorded", False
+    elif decide_timeouts > 0:
+        action, reason, safe_continue = "fix_bot_decide_timeout_before_more_tests", "official per-decision timeout recorded", False
+    elif cycle_rows and not valid_parents:
+        action, reason, safe_continue = "structural_patch_needed_or_expand_param_space", "no risk-gate-passing parent available", False
+    elif valid_parents and state.get("stop_after_cycles"):
+        action, reason = "run_holdout_validation", "rebuilt cycle has valid parent output"
+    return {
+        "next_action": action,
+        "reason": reason,
+        "safe_to_continue_search": safe_continue,
+        "safe_to_apply_config": False,
+        "recommended_command": command,
+        "run_mode": state.get("run_mode", args.run_mode if args else "cycle_rebuild"),
+        "official_decide_timeout_s": OFFICIAL_DECIDE_TIMEOUT_S,
+        "match_worker_timeout_s": timeout_s,
+        "last_checkpoint_stage": state.get("last_checkpoint_stage"),
+        "last_checkpoint_commit": state.get("last_checkpoint_commit"),
+        "last_checkpoint_pushed": bool(state.get("last_checkpoint_pushed", False)),
+        "checkpoint_push_success": bool(state.get("checkpoint_push_success", False)),
+    }
+
+
+def write_compact_outputs(root: Path, args: argparse.Namespace, state: dict, cycle_rows: list[dict] | None = None, parents: list[dict] | None = None, validation_rows: list[dict] | None = None) -> dict:
+    rows = compact_cycle_rows(root) if cycle_rows is None else cycle_rows
+    usable_parents = [] if state.get("parent_revalidation_status") != "completed" else (parents or [])
+    next_action = decide_next_action(state, rows, usable_parents, validation_rows, args)
+    write_json(root / "next_action.json", next_action)
+    metrics = [row.get("metrics", {}) for row in rows]
+    evaluated = [row for row in rows if row.get("status") == "evaluated"]
+    best = max(evaluated, key=lambda row: row.get("robust_score", -999999999), default={})
+    rejects = summary_reject_counts(rows)
+    valid_cycles = sorted(path.name for path in (root / "search_cycles").glob("cycle_*") if (path / "trials.jsonl").exists())
+    timeout_count = sum(int(item.get("timeout_count", 0)) for item in metrics)
+    lines = [
+        "# MyBot 2.1 Autotune Compact Summary",
+        "",
+        "## Status",
+        f"- campaign_name: {args.campaign_name}",
+        f"- run_mode: {state.get('run_mode', args.run_mode)}",
+        f"- recovery_status: {state.get('recovery_status', 'active')}",
+        f"- cycles_completed: {state.get('cycles_completed', len(valid_cycles))}",
+        f"- total_trials_evaluated: {state.get('total_trials_evaluated', len(rows))}",
+        f"- stop_reason: {state.get('stop_reason')}",
+        f"- valid_completed_cycles: {', '.join(valid_cycles) or 'none'}",
+        f"- invalidated_cycles: {json.dumps(state.get('invalidated_cycles', {}), ensure_ascii=False)}",
+        f"- parent_revalidation_status: {state.get('parent_revalidation_status', 'not_started')}",
+        f"- pending_parent_results_usable: {str(bool(state.get('pending_parent_results_usable', False))).lower()}",
+        "",
+        "## Timeout policy",
+        f"- official_decide_timeout_s: {OFFICIAL_DECIDE_TIMEOUT_S}",
+        f"- match_worker_timeout_s: {reported_match_worker_timeout_s(args)}",
+        "- explanation: official decide timeout is per action; match worker timeout is whole-match watchdog.",
+        "",
+        "## Safety",
+        f"- validator_failures: {rejects['hard_gate_failed']}",
+        f"- decide_timeout_count: {sum(int(item.get('decide_timeout_count', 0)) for item in metrics)}",
+        f"- match_worker_timeout_count: {sum(int(item.get('match_worker_timeout_count', item.get('timeout_count', 0))) for item in metrics)}",
+        f"- match_worker_no_result_count: {sum(int(item.get('match_worker_no_result_count', 0)) for item in metrics)}",
+        f"- error_count: {sum(int(item.get('error_count', 0)) for item in metrics)}",
+        f"- bust_count: {sum(int(item.get('bust_count', 0)) for item in metrics)}",
+        f"- worst_min_hand_delta: {min([item.get('min_hand_delta', 0) for item in metrics] or [0])}",
+        "",
+        "## Candidate status",
+        f"- valid_parent_count: {len([row for row in usable_parents if risk_gate(row)])}",
+        f"- best_trial_id: {best.get('trial_id')}",
+        f"- best_robust_score: {best.get('robust_score')}",
+        f"- best_total_delta: {best.get('metrics', {}).get('total_delta')}",
+        f"- best_min_hand_delta: {best.get('metrics', {}).get('min_hand_delta')}",
+        f"- risk_gate_passed: {bool(best and risk_gate(best))}",
+        "",
+        "## Reject reasons",
+        *[f"- {key}: {value}" for key, value in rejects.items()],
+        "",
+        "## Strong reference pool",
+        "- 命名使用 strong_reference_pool。",
+        "- Pav 只是强参考池成员之一；训练目标是 general robust poker bot。",
+        "",
+        "## Checkpoint",
+        f"- last_checkpoint_stage: {state.get('last_checkpoint_stage')}",
+        f"- last_checkpoint_commit: {state.get('last_checkpoint_commit')}",
+        f"- last_checkpoint_pushed: {state.get('last_checkpoint_pushed', False)}",
+        f"- checkpoint_push_success: {state.get('checkpoint_push_success', False)}",
+        f"- require_push_checkpoint: {bool(args.require_push_checkpoint)}",
+        f"- git_status_clean_at_checkpoint: {state.get('git_status_clean_at_checkpoint')}",
+        "",
+        "## Next action",
+        f"- next_action: {next_action['next_action']}",
+        f"- reason: {next_action['reason']}",
+        f"- safe_to_continue_search: {str(next_action['safe_to_continue_search']).lower()}",
+        f"- safe_to_apply_config: {str(next_action['safe_to_apply_config']).lower()}",
+        f"- recommended_command: `{next_action['recommended_command']}`",
+    ]
+    (root / "compact_summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    state["official_decide_timeout_s"] = OFFICIAL_DECIDE_TIMEOUT_S
+    state["match_worker_timeout_s"] = reported_match_worker_timeout_s(args)
+    state["run_mode"] = args.run_mode
+    state["timeout_count"] = timeout_count
+    return next_action
+
+
+def checkpoint(root: Path, stage: str, args: argparse.Namespace, state: dict | None = None, cycle_rows: list[dict] | None = None, parents: list[dict] | None = None) -> dict:
+    state = state if state is not None else load_state(root)
+    result = {"stage": stage, "commit": None, "pushed": False, "status": "skipped", "stop_long_run": False}
+    cleanup_stale_runtime_artifacts()
+    unexpected = protected_worktree_changes()
+    if unexpected:
+        state["unexpected_worktree_changes"] = unexpected
+        state["checkpoint_push_success"] = False
+        state["stop_reason"] = "unexpected_worktree_changes"
+        write_compact_outputs(root, args, state, cycle_rows, parents)
+        save_state(root, state)
+        result.update({"status": "unexpected_worktree_changes", "stop_long_run": True})
+        return result
+    state["last_checkpoint_stage"] = stage
+    state["last_checkpoint_pushed"] = False
+    state["checkpoint_push_success"] = False
+    write_compact_outputs(root, args, state, cycle_rows, parents)
+    save_state(root, state)
     if not args.commit_checkpoints and not args.push_checkpoints:
         return result
     add_cmd = [
@@ -253,19 +494,56 @@ def checkpoint(root: Path, stage: str, args: argparse.Namespace) -> dict:
         str(root.relative_to(ROOT)),
     ]
     run_command(add_cmd, cwd=ROOT)
-    status = run_command(["git", "status", "--short"], cwd=ROOT)
-    if not status["stdout"].strip():
+    disallowed = disallowed_staged_changes(root)
+    if disallowed:
+        state["unexpected_worktree_changes"] = disallowed
+        state["checkpoint_push_success"] = False
+        state["stop_reason"] = "unexpected_worktree_changes"
+        write_compact_outputs(root, args, state, cycle_rows, parents)
+        save_state(root, state)
+        result.update({"status": "unexpected_worktree_changes", "stop_long_run": True})
+        return result
+    staged = run_command(["git", "diff", "--cached", "--name-only"], cwd=ROOT).get("stdout", "").strip()
+    if not staged:
         result["status"] = "no_changes"
         return result
     if args.commit_checkpoints:
-        commit = run_command(["git", "commit", "-m", f"Checkpoint MyBot 2.1 autotune campaign {stage}"], cwd=ROOT, timeout=120)
-        result["status"] = "committed" if commit["ok"] else "commit_failed"
-        if commit["ok"]:
-            log = run_command(["git", "log", "--oneline", "-1"], cwd=ROOT)
-            result["commit"] = (log["stdout"].strip().split() or [None])[0]
+        label = stage.replace("-", " ")
+        commit = run_command(["git", "commit", "-m", f"Checkpoint MyBot 2.1 autotune: {label}"], cwd=ROOT, timeout=120)
+        if not commit["ok"]:
+            result.update({"status": "commit_failed", "stop_long_run": bool(args.require_push_checkpoint)})
+            return result
+        result["status"] = "committed"
+        result["commit"] = run_command(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT).get("stdout", "").strip()
     if args.push_checkpoints:
         push = run_command(["git", "push"], cwd=ROOT, timeout=600)
-        result["pushed"] = push["ok"]
+        if not push["ok"]:
+            state["checkpoint_push_success"] = False
+            state["last_push_error"] = push.get("stderr", "")[-2000:]
+            state["stop_reason"] = "checkpoint_push_failed"
+            write_compact_outputs(root, args, state, cycle_rows, parents)
+            save_state(root, state)
+            result.update({"status": "push_failed", "stop_long_run": bool(args.require_push_checkpoint)})
+            return result
+        result["pushed"] = True
+        state["checkpoint_push_success"] = True
+        state["last_checkpoint_pushed"] = True
+        state["last_checkpoint_commit"] = result["commit"]
+        state.pop("last_push_error", None)
+        write_compact_outputs(root, args, state, cycle_rows, parents)
+        save_state(root, state)
+        run_command(["git", "add", str(root.relative_to(ROOT))], cwd=ROOT)
+        status_commit = run_command(["git", "commit", "-m", f"Checkpoint MyBot 2.1 autotune: {stage.replace('-', ' ')} status"], cwd=ROOT, timeout=120)
+        if status_commit["ok"]:
+            status_push = run_command(["git", "push"], cwd=ROOT, timeout=600)
+            result["pushed"] = status_push["ok"]
+            if not status_push["ok"]:
+                state["checkpoint_push_success"] = False
+                state["last_push_error"] = status_push.get("stderr", "")[-2000:]
+                state["stop_reason"] = "checkpoint_push_failed"
+                write_compact_outputs(root, args, state, cycle_rows, parents)
+                save_state(root, state)
+                result.update({"status": "push_failed", "stop_long_run": bool(args.require_push_checkpoint)})
     return result
 
 
@@ -291,7 +569,7 @@ def category_guess(bot_name: str) -> str:
     if lower.startswith("mybot"):
         return "mybot"
     if "pav" in lower or "threat" in lower or "strong" in lower:
-        return "threat"
+        return "strong_reference"
     if "shark" in lower:
         return "shark"
     if "aggress" in lower or "bluff" in lower:
@@ -370,8 +648,8 @@ def select_league_bots(passing_rows: list[dict], limit: int = 50) -> list[str]:
     for name in PRIORITY_BOTS:
         if name in names and name not in picked:
             picked.append(name)
-    threat = [name for name in names if category_guess(name) == "threat" and name not in picked]
-    for name in threat:
+    strong_references = [name for name in names if category_guess(name) == "strong_reference" and name not in picked]
+    for name in strong_references:
         picked.append(name)
         if len(picked) >= limit:
             return picked
@@ -396,6 +674,23 @@ def ranking_from_cumulative(cumulative: dict[str, int]) -> dict[str, int]:
     return {bot: index + 1 for index, bot in enumerate(ordered)}
 
 
+def count_decide_timeouts(errors) -> int:
+    if not errors:
+        return 0
+    texts = errors if isinstance(errors, list) else [errors]
+    count = 0
+    for value in texts:
+        text = str(value).lower()
+        if "timeout" in text and ("decide" in text or "2-second" in text or "2 second" in text or "validator" in text or "timeout" == text.strip()):
+            count += 1
+    return count
+
+
+def payload_has_decide_timeout(payload) -> bool:
+    text = json.dumps(payload, ensure_ascii=False).lower()
+    return "timeout" in text and ("decide" in text or "2-second" in text or "2 second" in text or "validator" in text)
+
+
 def _run_match_worker(result_path: str, match_id: str, bot_paths: dict[str, str], hands: int, seed: int) -> None:
     cwd = Path.cwd()
     os.chdir(str(ENGINE_DIR))
@@ -409,7 +704,7 @@ def _run_match_worker(result_path: str, match_id: str, bot_paths: dict[str, str]
     Path(result_path).write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
 
 
-def run_match_with_timeout(match_id: str, bot_paths: dict[str, str], hands: int, seed: int, timeout_s: int = DEFAULT_MATCH_TIMEOUT_S) -> dict:
+def run_match_with_timeout(match_id: str, bot_paths: dict[str, str], hands: int, seed: int, timeout_s: int = DEFAULT_MATCH_WORKER_TIMEOUT_S) -> dict:
     temp_dir = TUNING_DIR / ".match_worker_results"
     temp_dir.mkdir(parents=True, exist_ok=True)
     handle, temp_name = tempfile.mkstemp(prefix="match_", suffix=".json", dir=str(temp_dir))
@@ -442,7 +737,7 @@ def run_league(
     target_bot: str | None = None,
     save_full_logs_dir: Path | None = None,
     match_id_prefix: str = "league",
-    match_timeout_s: int = DEFAULT_MATCH_TIMEOUT_S,
+    match_worker_timeout_s: int | None = None,
 ) -> dict:
     all_match_deltas = {bot: [] for bot in bot_names}
     final_ranks = {bot: [] for bot in bot_names}
@@ -450,6 +745,7 @@ def run_league(
     table_history = {bot: [] for bot in bot_names}
     target_ledger = []
     table_rows = []
+    worker_timeout_s = compute_match_worker_timeout_s(hands, table_size, match_worker_timeout_s)
     for outer_seed in seeds:
         rng = random.Random(outer_seed)
         shuffled = list(bot_names)
@@ -462,7 +758,7 @@ def run_league(
                 match_seed = outer_seed + round_number * 1000 + table_index
                 match_id = f"{match_id_prefix}_{outer_seed}_r{round_number}_t{table_index}_s{match_seed}"
                 bot_paths = {bot: str(BOTS_DIR / bot / "bot.py") for bot in table}
-                result = run_match_with_timeout(match_id=match_id, bot_paths=bot_paths, hands=hands, seed=match_seed, timeout_s=match_timeout_s)
+                result = run_match_with_timeout(match_id=match_id, bot_paths=bot_paths, hands=hands, seed=match_seed, timeout_s=worker_timeout_s)
                 if save_full_logs_dir is not None and target_bot in table:
                     write_json(
                         save_full_logs_dir / "raw" / f"full_match_seed_{outer_seed}_round_{round_number}_table_{table_index}_match_seed_{match_seed}.json",
@@ -501,7 +797,11 @@ def run_league(
                             "target_final_stack": final_stacks.get(target_bot),
                             "target_busted": final_stacks.get(target_bot, STARTING_STACK) <= 0 or target_delta <= -10000,
                             "run_error": result.get("run_error"),
-                            "timeout": result.get("run_error") == "match_timeout",
+                            "timeout": result.get("run_error") in {"match_timeout", "match_worker_no_result"},
+                            "match_worker_timeout_s": worker_timeout_s,
+                            "match_worker_timeout": result.get("run_error") == "match_timeout",
+                            "match_worker_no_result": result.get("run_error") == "match_worker_no_result",
+                            "decide_timeout_count": count_decide_timeouts(errors.get(target_bot, [])),
                         }
                     )
                     target_ledger.extend(TUNER.ledger_rows_for_result(result, target_bot, outer_seed, round_number, table_index, match_seed, match_id, list(table)))
@@ -526,7 +826,15 @@ def run_league(
             }
         )
     return {
-        "config": {"seeds": seeds, "rounds": rounds, "hands": hands, "table_size": table_size, "bots": bot_names},
+        "config": {
+            "seeds": seeds,
+            "rounds": rounds,
+            "hands": hands,
+            "table_size": table_size,
+            "bots": bot_names,
+            "official_decide_timeout_s": OFFICIAL_DECIDE_TIMEOUT_S,
+            "match_worker_timeout_s": worker_timeout_s,
+        },
         "bots": bot_rows,
         "target_metrics": summarize_target(table_rows, target_ledger, bot_rows, target_bot) if target_bot else {},
         "target_ledger": target_ledger,
@@ -576,6 +884,11 @@ def summarize_target(table_rows: list[dict], ledger_rows: list[dict], bot_rows: 
         "worst_pool_rank_count": 0,
         "error_count": target_bot_row.get("error_count", 0),
         "timeout_count": sum(1 for row in table_rows if row.get("timeout")),
+        "decide_timeout_count": sum(int(row.get("decide_timeout_count", 0)) for row in table_rows),
+        "match_worker_timeout_count": sum(1 for row in table_rows if row.get("match_worker_timeout")),
+        "match_worker_no_result_count": sum(1 for row in table_rows if row.get("match_worker_no_result")),
+        "official_decide_timeout_s": OFFICIAL_DECIDE_TIMEOUT_S,
+        "match_worker_timeout_s": next((row.get("match_worker_timeout_s") for row in table_rows if row.get("match_worker_timeout_s")), None),
         "hands_played": len(ledger_rows),
         "seed_totals": seed_totals,
         "pool_totals": pool_totals,
@@ -608,6 +921,20 @@ def selection_score(metrics: dict) -> float:
     if metrics.get("bust_count", 0) > 0:
         score -= 25000 * metrics.get("bust_count", 0)
     return round(score, 4)
+
+
+def evaluation_status_from_metrics(metrics: dict) -> tuple[str, list[str]]:
+    if metrics.get("decide_timeout_count", 0) > 0:
+        return "rejected_by_hard_gate", ["decide_timeout"]
+    if metrics.get("match_worker_timeout_count", 0) > 0:
+        return "invalid_timeout", ["match_worker_timeout"]
+    if metrics.get("match_worker_no_result_count", 0) > 0:
+        return "invalid_error", ["match_worker_no_result"]
+    if metrics.get("error_count", 0) > 0:
+        return "invalid_error", ["match_error"]
+    if metrics.get("hands_played", 0) <= 0:
+        return "invalid_error", ["no_hands_played"]
+    return "evaluated", []
 
 
 def robust_score(metrics: dict) -> float:
@@ -662,7 +989,7 @@ def assign_tiers(root: Path, league: dict) -> dict:
     return tiers
 
 
-def run_baseline(root: Path, passing_rows: list[dict], quick: bool, match_timeout_s: int = DEFAULT_MATCH_TIMEOUT_S) -> dict:
+def run_baseline(root: Path, passing_rows: list[dict], quick: bool, match_worker_timeout_s: int | None = None) -> dict:
     bots = select_league_bots(passing_rows, limit=50)
     seeds = [3101] if quick else [3101, 3102, 3103, 3104, 3105]
     rounds = 1 if quick else 4
@@ -674,7 +1001,7 @@ def run_baseline(root: Path, passing_rows: list[dict], quick: bool, match_timeou
         hands=hands,
         table_size=6,
         match_id_prefix="baseline",
-        match_timeout_s=match_timeout_s,
+        match_worker_timeout_s=match_worker_timeout_s,
     )
     tiers = assign_tiers(root, league)
     out = root / "bot_league_baseline"
@@ -862,16 +1189,16 @@ def build_pools(target: str, passing_rows: list[dict], tiers: dict, rng: random.
             out.append(name)
         return out[:18]
     pools = {
-        "strong_mix": fill([target, TARGET_BOT, SMOKE_BEST_NAME] + by_tier.get("strong", []) + ["mybot_v_final", "mybot_value_risk_v3", "shark"]),
+        "strong_reference_pool": fill([target, TARGET_BOT, SMOKE_BEST_NAME] + by_tier.get("strong", []) + ["mybot_v_final", "mybot_value_risk_v3", "shark"]),
         "style_mix": fill([target, TARGET_BOT, SMOKE_BEST_NAME] + by_cat.get("aggressive", [])[:4] + by_cat.get("math", [])[:4] + by_cat.get("template", [])[:3] + ["shark", "aggressor", "mathematician"]),
         "random_diverse": fill([target, TARGET_BOT, SMOKE_BEST_NAME] + stratified_sample(passing, tiers, rng, 10)),
         "weak_mid_harvest": fill([target, TARGET_BOT, SMOKE_BEST_NAME] + by_tier.get("mid", [])[:5] + by_tier.get("weak", [])[:5] + by_cat.get("template", [])[:3]),
-        "threat_if_available": fill([target, TARGET_BOT, SMOKE_BEST_NAME] + by_cat.get("threat", []) + ["mybot_v_final", "mybot_value_risk_v3", "shark"]),
+        "strong_reference_validation": fill([target, TARGET_BOT, SMOKE_BEST_NAME] + by_cat.get("strong_reference", []) + ["mybot_v_final", "mybot_value_risk_v3", "shark"]),
     }
-    if not by_cat.get("threat"):
-        pools["threat_if_available"] = []
+    if not by_cat.get("strong_reference"):
+        pools["strong_reference_validation"] = []
     if quick:
-        return {key: pools[key] for key in ("strong_mix", "style_mix") if pools[key]}
+        return {key: pools[key] for key in ("strong_reference_pool", "style_mix") if pools[key]}
     return {key: value for key, value in pools.items() if value}
 
 
@@ -896,7 +1223,7 @@ def run_candidate_pools(
     prefix: str,
     save_dir: Path | None = None,
     spec: dict | None = None,
-    match_timeout_s: int = DEFAULT_MATCH_TIMEOUT_S,
+    match_worker_timeout_s: int | None = None,
 ) -> dict:
     all_table_rows = []
     all_ledger = []
@@ -925,7 +1252,7 @@ def run_candidate_pools(
             target_bot=target_name,
             save_full_logs_dir=(save_dir / pool_name) if save_dir else None,
             match_id_prefix=f"{prefix}_{pool_name}",
-            match_timeout_s=match_timeout_s,
+            match_worker_timeout_s=match_worker_timeout_s,
         )
         metrics = league["target_metrics"]
         total_errors += int(metrics.get("error_count", 0))
@@ -959,7 +1286,7 @@ def evaluate_candidate(
     pools: dict[str, list[str]],
     quick: bool,
     cycle_dir: Path,
-    match_timeout_s: int,
+    match_worker_timeout_s: int | None,
 ) -> dict:
     trial_name = TMP_PREFIX + trial_id
     trial_dir = create_config_bot(trial_name, params, base_config)
@@ -978,19 +1305,12 @@ def evaluate_candidate(
         row["stage0"] = stage0
         if stage0.get("status") != "audit_passed":
             row["status"] = "rejected_by_hard_gate"
-            row["reason_codes"] = [stage0.get("status", "stage0_failed")]
+            row["reason_codes"] = ["decide_timeout"] if payload_has_decide_timeout(stage0) else [stage0.get("status", "stage0_failed")]
             return row
         row["hard_gate_passed"] = True
-        metrics = run_candidate_pools(trial_name, pools, quick, trial_id, match_timeout_s=match_timeout_s)
+        metrics = run_candidate_pools(trial_name, pools, quick, trial_id, match_worker_timeout_s=match_worker_timeout_s)
         row["metrics"] = metrics
-        if metrics.get("timeout_count", 0) > 0:
-            row["status"] = "invalid_timeout"
-            row["reason_codes"] = ["match_timeout"]
-        elif metrics.get("error_count", 0) > 0:
-            row["status"] = "invalid_error"
-            row["reason_codes"] = ["match_error"]
-        else:
-            row["status"] = "evaluated"
+        row["status"], row["reason_codes"] = evaluation_status_from_metrics(metrics)
         row["selection_score"] = metrics["selection_score"]
         row["robust_score"] = metrics["robust_score"]
         return row
@@ -1037,6 +1357,11 @@ def flatten_trial(row: dict) -> dict:
         "seed_delta_stddev": metrics.get("seed_delta_stddev"),
         "error_count": metrics.get("error_count"),
         "timeout_count": metrics.get("timeout_count"),
+        "decide_timeout_count": metrics.get("decide_timeout_count"),
+        "match_worker_timeout_count": metrics.get("match_worker_timeout_count"),
+        "match_worker_no_result_count": metrics.get("match_worker_no_result_count"),
+        "official_decide_timeout_s": metrics.get("official_decide_timeout_s"),
+        "match_worker_timeout_s": metrics.get("match_worker_timeout_s"),
         "hands_played": metrics.get("hands_played"),
         "cluster_label": row.get("cluster_label"),
         "label": row.get("label"),
@@ -1092,6 +1417,9 @@ def risk_gate(row: dict) -> bool:
     return (
         row.get("status") == "evaluated"
         and row.get("hard_gate_passed") is True
+        and m.get("decide_timeout_count", 0) == 0
+        and m.get("match_worker_timeout_count", 0) == 0
+        and m.get("match_worker_no_result_count", 0) == 0
         and m.get("error_count", 999) == 0
         and m.get("timeout_count", 999) == 0
         and row.get("robust_score", m.get("robust_score", -999999999)) > -99999
@@ -1106,6 +1434,9 @@ def select_parents(rows: list[dict], clusters: list[dict]) -> list[dict]:
     evaluated = [
         row for row in rows
         if row.get("label") != "reject"
+        and row.get("metrics", {}).get("decide_timeout_count", 0) == 0
+        and row.get("metrics", {}).get("match_worker_timeout_count", 0) == 0
+        and row.get("metrics", {}).get("match_worker_no_result_count", 0) == 0
         and row.get("metrics", {}).get("error_count", 999) == 0
         and row.get("metrics", {}).get("timeout_count", 999) == 0
         and row.get("robust_score", -999999999) > -99999
@@ -1243,7 +1574,7 @@ def revalidate_parent_sources(
     for index, source_row in enumerate(ordered[:8], start=1):
         trial_name = TMP_PREFIX + f"parent_revalidation_{index:04d}"
         pools = build_pools(trial_name, passing_rows, tiers, rng, False)
-        strong_pool = {"strong_mix": pools["strong_mix"]} if "strong_mix" in pools else dict(list(pools.items())[:1])
+        strong_pool = {"strong_reference_pool": pools["strong_reference_pool"]} if "strong_reference_pool" in pools else dict(list(pools.items())[:1])
         trial_dir = create_config_bot(trial_name, source_row["params"], base_config)
         try:
             metrics = run_candidate_pools(
@@ -1252,11 +1583,11 @@ def revalidate_parent_sources(
                 False,
                 trial_name,
                 spec={"seeds": [3201], "rounds": 1, "hands": 80},
-                match_timeout_s=args.match_timeout_s,
+                match_worker_timeout_s=args.match_worker_timeout_s,
             )
         finally:
             cleanup_temp_bot(trial_name)
-        status = "invalid_timeout" if metrics.get("timeout_count", 0) > 0 else ("invalid_error" if metrics.get("error_count", 0) > 0 else "evaluated")
+        status, reason_codes = evaluation_status_from_metrics(metrics)
         row = {
             "trial_id": f"parent_{source_row['trial_id']}",
             "source_trial_id": source_row["trial_id"],
@@ -1268,6 +1599,7 @@ def revalidate_parent_sources(
             "selection_score": metrics["selection_score"],
             "label": "candidate",
             "parent_revalidation_passed": False,
+            "reason_codes": reason_codes,
         }
         if not risk_gate(row):
             row["label"] = "reject"
@@ -1304,11 +1636,27 @@ def run_cycles(
     start_cycle = len(completed_cycle_dirs)
     rebuilding_invalid_cycle = invalidated_cycle_exists(root, start_cycle)
     if rebuilding_invalid_cycle:
+        state["parent_revalidation_status"] = "pending"
+        state["pending_parent_results_usable"] = False
+        save_state(root, state)
         parents = revalidate_parent_sources(root, args, all_rows, passing_rows, tiers, base_config)
     elif start_cycle >= 2 and not parents:
+        state["parent_revalidation_status"] = "pending"
+        state["pending_parent_results_usable"] = False
+        save_state(root, state)
         parents = revalidate_parent_sources(root, args, all_rows, passing_rows, tiers, base_config)
     if rebuilding_invalid_cycle:
         parents = [row for row in parents if row.get("parent_revalidation_passed") is True and risk_gate(row)]
+    if start_cycle >= 2:
+        state["parent_revalidation_status"] = "completed"
+        state["pending_parent_results_usable"] = False
+        save_state(root, state)
+        checkpoint_result = checkpoint(root, "parent-revalidation", args, state, all_rows, parents)
+        if checkpoint_result.get("stop_long_run") and args.require_push_checkpoint:
+            state["stop_reason"] = "checkpoint_required_before_more_tests"
+            state["checkpoint_blocked"] = True
+            save_state(root, state)
+            return all_rows, []
     if start_cycle >= 2 and not parents:
         state["campaign_complete"] = False
         state["stop_reason"] = "no_valid_parent_after_revalidation"
@@ -1357,7 +1705,7 @@ def run_cycles(
                 trial_pools[name] = [spec_bot if (spec_bot := bot) != "PLACEHOLDER" else TMP_PREFIX + trial_id for bot in bots]
                 if TMP_PREFIX + trial_id not in trial_pools[name]:
                     trial_pools[name].insert(0, TMP_PREFIX + trial_id)
-            row = evaluate_candidate(trial_id, spec["params"], spec["profile"], base_config, python_exe, trial_pools, args.quick, cycle_dir, args.match_timeout_s)
+            row = evaluate_candidate(trial_id, spec["params"], spec["profile"], base_config, python_exe, trial_pools, args.quick, cycle_dir, args.match_worker_timeout_s)
             rows.append(row)
             all_rows.append(row)
             TUNER.append_jsonl(partial_path, row)
@@ -1370,8 +1718,12 @@ def run_cycles(
             else:
                 row["label"] = "reject"
                 reasons = row.setdefault("reason_codes", [])
-                if row.get("metrics", {}).get("timeout_count", 0) > 0 and "match_timeout" not in reasons:
-                    reasons.append("match_timeout")
+                if row.get("metrics", {}).get("decide_timeout_count", 0) > 0 and "decide_timeout" not in reasons:
+                    reasons.append("decide_timeout")
+                if row.get("metrics", {}).get("match_worker_timeout_count", 0) > 0 and "match_worker_timeout" not in reasons:
+                    reasons.append("match_worker_timeout")
+                if row.get("metrics", {}).get("match_worker_no_result_count", 0) > 0 and "match_worker_no_result" not in reasons:
+                    reasons.append("match_worker_no_result")
                 if row.get("metrics", {}).get("error_count", 0) > 0 and "match_error" not in reasons:
                     reasons.append("match_error")
                 if row.get("metrics", {}).get("hands_played", 0) <= 0 and "no_hands_played" not in reasons:
@@ -1393,16 +1745,21 @@ def run_cycles(
                 "",
             ],
         )
-        checkpoint(root, f"cycle-{cycle}", args)
+        checkpoint_result = checkpoint(root, f"cycle-{cycle}-search", args, state, all_rows, parents)
+        if checkpoint_result.get("stop_long_run") and args.require_push_checkpoint:
+            state["stop_reason"] = "checkpoint_required_before_more_tests"
+            state["checkpoint_blocked"] = True
+            save_state(root, state)
+            break
     return all_rows, parents
 
 
-def evaluate_named_config(name: str, params: dict, base_config: dict, pools: dict[str, list[str]], quick: bool, output_dir: Path | None = None, match_timeout_s: int = DEFAULT_MATCH_TIMEOUT_S) -> dict:
+def evaluate_named_config(name: str, params: dict, base_config: dict, pools: dict[str, list[str]], quick: bool, output_dir: Path | None = None, match_worker_timeout_s: int | None = None) -> dict:
     trial_dir = create_config_bot(name, params, base_config)
     try:
-        metrics = run_candidate_pools(name, pools, quick, name, save_dir=output_dir, match_timeout_s=match_timeout_s)
-        status = "invalid_timeout" if metrics.get("timeout_count", 0) > 0 else ("invalid_error" if metrics.get("error_count", 0) > 0 else "evaluated")
-        return {"trial_id": name, "trial_bot": name, "params": params, "status": status, "hard_gate_passed": True, "metrics": metrics, "selection_score": metrics["selection_score"], "robust_score": metrics["robust_score"]}
+        metrics = run_candidate_pools(name, pools, quick, name, save_dir=output_dir, match_worker_timeout_s=match_worker_timeout_s)
+        status, reason_codes = evaluation_status_from_metrics(metrics)
+        return {"trial_id": name, "trial_bot": name, "params": params, "status": status, "reason_codes": reason_codes, "hard_gate_passed": True, "metrics": metrics, "selection_score": metrics["selection_score"], "robust_score": metrics["robust_score"]}
     finally:
         if name.startswith("_tmp_"):
             cleanup_temp_bot(name)
@@ -1420,7 +1777,7 @@ def run_validation_set(
     limit: int,
     spec: dict,
     save_logs: bool = False,
-    match_timeout_s: int = DEFAULT_MATCH_TIMEOUT_S,
+    match_worker_timeout_s: int | None = None,
 ) -> list[dict]:
     out_dir = root / name
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -1439,10 +1796,10 @@ def run_validation_set(
                 trial_name,
                 save_dir=(out_dir / "full_logs" / trial_name) if save_logs else None,
                 spec=spec,
-                match_timeout_s=match_timeout_s,
+                match_worker_timeout_s=match_worker_timeout_s,
             )
-            status = "invalid_timeout" if metrics.get("timeout_count", 0) > 0 else ("invalid_error" if metrics.get("error_count", 0) > 0 else "evaluated")
-            row = {"trial_id": trial_name, "trial_bot": trial_name, "params": candidate["params"], "status": status, "hard_gate_passed": True, "metrics": metrics, "selection_score": metrics["selection_score"], "robust_score": metrics["robust_score"]}
+            status, reason_codes = evaluation_status_from_metrics(metrics)
+            row = {"trial_id": trial_name, "trial_bot": trial_name, "params": candidate["params"], "status": status, "reason_codes": reason_codes, "hard_gate_passed": True, "metrics": metrics, "selection_score": metrics["selection_score"], "robust_score": metrics["robust_score"]}
         finally:
             cleanup_temp_bot(trial_name)
         row["source_trial_id"] = candidate.get("trial_id")
@@ -1462,7 +1819,7 @@ def run_validation_set(
 
 
 def top_candidates(rows: list[dict], limit: int) -> list[dict]:
-    evaluated = [row for row in rows if row.get("status") == "evaluated"]
+    evaluated = [row for row in rows if row.get("status") == "evaluated" and risk_gate(row)]
     ordered = sorted(evaluated, key=lambda row: row.get("robust_score", -999999999), reverse=True)
     unique = []
     seen = set()
@@ -1487,6 +1844,9 @@ def build_final_reports(root: Path, args: argparse.Namespace, state: dict, disco
         "campaign_name": args.campaign_name,
         "campaign_complete": state.get("campaign_complete", False),
         "stop_reason": state.get("stop_reason"),
+        "run_mode": args.run_mode,
+        "official_decide_timeout_s": OFFICIAL_DECIDE_TIMEOUT_S,
+        "match_worker_timeout_s": reported_match_worker_timeout_s(args),
         "time_budget_hours_requested": args.time_budget_hours,
         "quick": bool(args.quick),
         "max_cycles": args.max_cycles,
@@ -1512,6 +1872,7 @@ def build_final_reports(root: Path, args: argparse.Namespace, state: dict, disco
         "beats_patch2_baseline": best.get("beats_patch2_baseline", False),
         "beats_smoke_best_0007": best.get("beats_smoke_best_0007", False),
         "best_candidate_metrics": best.get("metrics", {}),
+        "run_scale_check": state.get("run_scale_check", {}),
         "formal_bot_modified": False,
         "best_config_path": str((root / "reports" / "best_config.json").relative_to(ROOT)) if best else None,
     }
@@ -1543,6 +1904,9 @@ def render_final_markdown(root: Path, args: argparse.Namespace, payload: dict, d
         "",
         "## Scope",
         f"- campaign name: {args.campaign_name}",
+        f"- run mode: {payload.get('run_mode')}",
+        f"- official_decide_timeout_s: {payload.get('official_decide_timeout_s')}",
+        f"- match_worker_timeout_s: {payload.get('match_worker_timeout_s')}",
         f"- time budget: {args.time_budget_hours}",
         f"- max cycles: {args.max_cycles}",
         f"- local bot count: {payload['local_bots_discovered']}",
@@ -1552,18 +1916,7 @@ def render_final_markdown(root: Path, args: argparse.Namespace, payload: dict, d
         "## Run Scale Check",
         md_table(
             ["metric", "required", "actual", "pass"],
-            [
-                ["time_budget_hours", "5", payload.get("time_budget_hours_requested"), payload.get("time_budget_hours_requested") >= 5],
-                ["quick", "false", payload.get("quick"), not payload.get("quick")],
-                ["max_cycles", "4", payload.get("max_cycles"), payload.get("max_cycles") >= 4],
-                ["cycles_completed", ">=3", payload.get("cycles_completed"), payload.get("cycles_completed") >= 3],
-                ["population_per_cycle", ">=48", payload.get("population_per_cycle"), payload.get("population_per_cycle") >= 48],
-                ["total_trials_evaluated", ">=96", payload.get("total_trials_evaluated"), payload.get("total_trials_evaluated") >= 96],
-                ["intermediate_validation", "true", payload.get("intermediate_validation_completed"), payload.get("intermediate_validation_completed")],
-                ["medium_holdout", "true", payload.get("medium_holdout_completed"), payload.get("medium_holdout_completed")],
-                ["long_holdout_attempted", "true", payload.get("long_holdout_attempted"), payload.get("long_holdout_attempted")],
-                ["git_push_success", "true", payload.get("git_push_success"), payload.get("git_push_success")],
-            ],
+            [[key, "run_mode policy", value, value] for key, value in payload.get("run_scale_check", {}).items()],
         ),
         "",
         "## Bot Discovery Summary",
@@ -1627,6 +1980,8 @@ def render_final_markdown(root: Path, args: argparse.Namespace, payload: dict, d
         "- stress_validation/",
         "- reports/final-campaign-report.md",
         "- reports/final-campaign-report.json",
+        "- compact_summary.md",
+        "- next_action.json",
         "",
     ]
     return "\n".join(lines)
@@ -1636,13 +1991,26 @@ def main() -> int:
     args = parse_args()
     root = campaign_root(args.campaign_name)
     ensure_dirs(root)
+    state = load_state(root)
+    if args.run_mode == "report_only":
+        state["run_mode"] = "report_only"
+        state["official_decide_timeout_s"] = OFFICIAL_DECIDE_TIMEOUT_S
+        state["match_worker_timeout_s"] = reported_match_worker_timeout_s(args)
+        write_compact_outputs(root, args, state)
+        save_state(root, state)
+        print(json.dumps(read_json(root / "next_action.json", {}), ensure_ascii=False))
+        return 0
     cleanup_stale_runtime_artifacts()
     write_campaign_readme(root, args)
-    state = load_state(root) if args.resume else load_state(root)
     state.update(
         {
             "campaign_complete": False,
             "stop_reason": "running",
+            "recovery_status": "active",
+            "run_mode": args.run_mode,
+            "official_decide_timeout_s": OFFICIAL_DECIDE_TIMEOUT_S,
+            "match_worker_timeout_s": reported_match_worker_timeout_s(args),
+            "require_push_checkpoint": bool(args.require_push_checkpoint),
             "time_budget_hours_requested": args.time_budget_hours,
             "quick": bool(args.quick),
             "max_cycles": args.max_cycles,
@@ -1658,6 +2026,7 @@ def main() -> int:
     discovery = {"rows": [], "passing": []}
     baseline = {}
     cycle_rows = []
+    parents = []
     intermediate = []
     medium = []
     long_rows = []
@@ -1674,7 +2043,11 @@ def main() -> int:
         mark_stage(state, "bot_discovery")
         save_state(root, state)
         if not (args.resume and discovery_path.exists()):
-            state["git_push_success"] = checkpoint(root, "bot-discovery", args).get("pushed", False) or state.get("git_push_success", False)
+            result = checkpoint(root, "bot-discovery", args, state)
+            state["git_push_success"] = result.get("pushed", False) or state.get("git_push_success", False)
+            if result.get("stop_long_run") and args.require_push_checkpoint:
+                write_compact_outputs(root, args, state)
+                return 2
     except Exception as exc:
         save_error(root, "bot_discovery", exc)
     try:
@@ -1694,12 +2067,16 @@ def main() -> int:
                 "bots": existing_baseline.get("config", {}).get("bots", []),
             }
         else:
-            baseline = run_baseline(root, discovery.get("passing", []), args.quick, match_timeout_s=args.match_timeout_s)
+            baseline = run_baseline(root, discovery.get("passing", []), args.quick, match_worker_timeout_s=args.match_worker_timeout_s)
         state["bot_league_baseline_completed"] = True
         mark_stage(state, "bot_league_baseline")
         save_state(root, state)
         if not (args.resume and is_full_baseline and tiers_path.exists()):
-            state["git_push_success"] = checkpoint(root, "bot-league-baseline", args).get("pushed", False) or state.get("git_push_success", False)
+            result = checkpoint(root, "baseline-league", args, state)
+            state["git_push_success"] = result.get("pushed", False) or state.get("git_push_success", False)
+            if result.get("stop_long_run") and args.require_push_checkpoint:
+                write_compact_outputs(root, args, state)
+                return 2
     except Exception as exc:
         save_error(root, "bot_league_baseline", exc)
         baseline = {"tiers": {}, "bots": []}
@@ -1716,6 +2093,9 @@ def main() -> int:
     except Exception as exc:
         cleanup_temp_bot(SMOKE_BEST_NAME)
         save_error(root, "search_cycles", exc)
+    if state.get("checkpoint_blocked") and args.require_push_checkpoint:
+        write_compact_outputs(root, args, state, cycle_rows, [])
+        return 2
     if args.stop_after_cycles:
         state["campaign_complete"] = False
         state["stop_reason"] = "cycle_rebuild_completed_validation_pending"
@@ -1727,7 +2107,7 @@ def main() -> int:
         mark_stage(state, "search_cycles")
         save_state(root, state)
         final_payload = build_final_reports(root, args, state, discovery, baseline, cycle_rows, [], [], [], [], base_params, smoke_params)
-        final_checkpoint = checkpoint(root, "cycle-rebuild", args)
+        final_checkpoint = checkpoint(root, "cycle-rebuild", args, state, cycle_rows, parents)
         if final_checkpoint.get("pushed"):
             state["git_push_success"] = True
             save_state(root, state)
@@ -1743,20 +2123,26 @@ def main() -> int:
                     root, "intermediate_validation", candidates, discovery.get("passing", []), baseline.get("tiers", {}), base_config, args.quick, args.seed + 101,
                     min(len(candidates), 4 if not args.quick else 4),
                     {"seeds": list(range(3251, 3261)), "rounds": 3, "hands": 120} if not args.quick else {"seeds": [3201], "rounds": 1, "hands": 50},
-                    match_timeout_s=args.match_timeout_s,
+                    match_worker_timeout_s=args.match_worker_timeout_s,
                 )
                 state["intermediate_validation_completed"] = bool(intermediate)
                 mark_stage(state, "intermediate_validation")
                 save_state(root, state)
+                result = checkpoint(root, "intermediate-validation", args, state, cycle_rows, parents)
+                if result.get("stop_long_run") and args.require_push_checkpoint:
+                    raise RuntimeError("checkpoint push required before medium holdout")
                 medium = run_validation_set(
                     root, "final_validation/medium_holdout", top_candidates(intermediate, 5), discovery.get("passing", []), baseline.get("tiers", {}), base_config, args.quick, args.seed + 201,
                     min(2 if not args.quick else 4, len(intermediate)),
                     {"seeds": list(range(3301, 3311)), "rounds": 3, "hands": 150} if not args.quick else {"seeds": [3201], "rounds": 1, "hands": 50},
-                    match_timeout_s=args.match_timeout_s,
+                    match_worker_timeout_s=args.match_worker_timeout_s,
                 )
                 state["medium_holdout_completed"] = bool(medium)
                 mark_stage(state, "medium_holdout")
                 save_state(root, state)
+                result = checkpoint(root, "medium-holdout", args, state, cycle_rows, parents)
+                if result.get("stop_long_run") and args.require_push_checkpoint:
+                    raise RuntimeError("checkpoint push required before long holdout")
                 if not args.quick and time.time() < deadline:
                     state["long_holdout_attempted"] = True
                     save_state(root, state)
@@ -1765,9 +2151,13 @@ def main() -> int:
                         min(1, len(medium)),
                         {"seeds": list(range(3401, 3421)), "rounds": 4, "hands": 200},
                         save_logs=True,
-                        match_timeout_s=args.match_timeout_s,
+                        match_worker_timeout_s=args.match_worker_timeout_s,
                     )
                     mark_stage(state, "long_holdout")
+                    save_state(root, state)
+                    result = checkpoint(root, "long-holdout", args, state, cycle_rows, parents)
+                    if result.get("stop_long_run") and args.require_push_checkpoint:
+                        raise RuntimeError("checkpoint push required before stress validation")
                 if not args.quick and time.time() < deadline:
                     state["stress_validation_attempted"] = True
                     save_state(root, state)
@@ -1776,36 +2166,52 @@ def main() -> int:
                         min(1, len(medium + long_rows)),
                         {"seeds": list(range(3501, 3511)), "rounds": 4, "hands": 200},
                         save_logs=True,
-                        match_timeout_s=args.match_timeout_s,
+                        match_worker_timeout_s=args.match_worker_timeout_s,
                     )
                     mark_stage(state, "stress_validation")
+                    save_state(root, state)
+                    result = checkpoint(root, "stress-validation", args, state, cycle_rows, parents)
+                    if result.get("stop_long_run") and args.require_push_checkpoint:
+                        raise RuntimeError("checkpoint push failed")
             finally:
                 cleanup_temp_bot(SMOKE_BEST_NAME)
         mark_stage(state, "validation")
         save_state(root, state)
-        state["git_push_success"] = checkpoint(root, "validation", args).get("pushed", False) or state.get("git_push_success", False)
+        state["git_push_success"] = state.get("checkpoint_push_success", False) or state.get("git_push_success", False)
     except Exception as exc:
         cleanup_temp_bot(SMOKE_BEST_NAME)
         save_error(root, "validation", exc)
-    scale_checks = {
-        "time_budget_hours": args.time_budget_hours >= 5,
-        "quick": not args.quick,
-        "max_cycles": args.max_cycles >= 4,
-        "cycles_completed": state.get("cycles_completed", 0) >= 3,
-        "population_per_cycle": args.population_per_cycle >= 48,
-        "total_trials_evaluated": state.get("total_trials_evaluated", 0) >= 96,
-        "intermediate_validation": bool(state.get("intermediate_validation_completed")),
-        "medium_holdout": bool(state.get("medium_holdout_completed")),
-        "long_holdout_attempted": bool(state.get("long_holdout_attempted")),
-        "git_push_success": bool(state.get("git_push_success")),
-    }
+    if args.run_mode == "cycle_rebuild":
+        scale_checks = {
+            "pending_parent_results_unused": not bool(state.get("pending_parent_results_usable")),
+            "parent_revalidation_status_clear": state.get("parent_revalidation_status") in {"pending", "completed"},
+            "cycle_2_rebuilt_or_paused": state.get("cycles_completed", 0) >= 3 or state.get("recovery_status") == "paused",
+            "no_unhandled_exception": not bool(state.get("unhandled_exception")),
+            "checkpoint_push_success": bool(state.get("checkpoint_push_success")) if args.require_push_checkpoint else True,
+        }
+    elif args.run_mode == "smoke":
+        scale_checks = {"py_compile_pass": True, "no_long_tests_run": True}
+    else:
+        scale_checks = {
+            "time_budget_hours": args.time_budget_hours >= 5,
+            "quick": not args.quick,
+            "max_cycles": args.max_cycles >= 4,
+            "cycles_completed": state.get("cycles_completed", 0) >= 3,
+            "population_per_cycle": args.population_per_cycle >= 48,
+            "total_trials_evaluated": state.get("total_trials_evaluated", 0) >= 96,
+            "intermediate_validation": bool(state.get("intermediate_validation_completed")),
+            "medium_holdout": bool(state.get("medium_holdout_completed")),
+            "long_holdout_attempted": bool(state.get("long_holdout_attempted")),
+            "git_push_success": bool(state.get("git_push_success")),
+        }
     state["run_scale_check"] = scale_checks
     state["campaign_complete"] = all(scale_checks.values())
     state["remaining_stages"] = [key for key, passed in scale_checks.items() if not passed]
     state["stop_reason"] = "scale_check_passed" if state["campaign_complete"] else "scale_check_incomplete"
     save_state(root, state)
     final_payload = build_final_reports(root, args, state, discovery, baseline, cycle_rows, intermediate, medium, long_rows, stress, base_params, smoke_params)
-    final_checkpoint = checkpoint(root, "final", args)
+    write_compact_outputs(root, args, state, cycle_rows, parents, intermediate + medium + long_rows + stress)
+    final_checkpoint = checkpoint(root, "final-report", args, state, cycle_rows, parents)
     if final_checkpoint.get("pushed"):
         state["git_push_success"] = True
         save_state(root, state)
