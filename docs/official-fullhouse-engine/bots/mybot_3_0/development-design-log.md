@@ -1,44 +1,40 @@
-# MyBot 3.0 Development Design Log
+# MyBot 3.0 开发设计日志
 
-## 1. Direction
+## 1. 方向
 
-MyBot 3.0 is a hybrid policy architecture:
+MyBot 3.0 是一种混合策略架构：
 
 ```text
-old strong baseline decides ordinary poker action
-v22-derived evaluator identifies demonstrated high-risk action lines
-veto controller replaces only dangerous baseline actions
+旧强 baseline 决定普通扑克动作
+v22 衍生评估器识别已证明的高风险动作线
+veto 控制器仅替换危险的 baseline 动作
 ```
 
-This route replaces the previous assumption that MyBot 2.2 should be tuned
-into the entire playing policy. MyBot 2.2 remains preserved as a completed
-research branch and a source of safety features.
+这条路线替代了之前"将 MyBot 2.2 调参为完整打牌策略"的假设。MyBot 2.2 保持不变，作为已完成的研究分支和安全特性的来源。
 
-## 2. Evidence for the Architecture Change
+## 2. 架构变更的证据
 
 ### 2.1 MyBot 2.2 medium holdout
 
-The safety-first tuning campaign generated 15 valid parents from 48 search
-trials. Its best bootstrap candidate, `c0_0024`, had:
+安全优先调参 campaign 从 48 个搜索 trial 中产生了 15 个 valid parent。其最佳 bootstrap candidate `c0_0024` 表现：
 
-| metric | value |
+| 指标 | 值 |
 |---|---:|
-| search total_delta | 1,998 |
-| search min_hand_delta | -200 |
-| search count_loss_2000 | 0 |
-| search bust_count | 0 |
+| 搜索 total_delta | 1,998 |
+| 搜索 min_hand_delta | -200 |
+| 搜索 count_loss_2000 | 0 |
+| 搜索 bust_count | 0 |
 
-On medium holdout seeds, the two selected candidates produced:
+在 medium holdout seeds 上，两个入选 candidate 产出：
 
 | candidate | total_delta | min_hand_delta | count_loss_2000 | raise_fold_big_loss_count | all_in_loss |
 |---|---:|---:|---:|---:|---:|
 | `c0_0024` | -81,306 | -5,869 | 5 | 6 | 0 |
 | `c1_0001` | -85,507 | -4,392 | 6 | 6 | 0 |
 
-### 2.2 Failure localization
+### 2.2 失败定位
 
-The full-log extraction contains 18,000 hands. Severe losses were concentrated
-in the strong reference pool:
+全量手牌提取包含 18,000 手。严重损失集中在强参考池：
 
 | candidate | pool | hands | loss_2000 | raise_fold_big_loss | total_delta | min_hand_delta |
 |---|---|---:|---:|---:|---:|---:|
@@ -47,7 +43,7 @@ in the strong reference pool:
 | `c1_0001` | `strong_reference_pool` | 4,500 | 6 | 6 | -61,370 | -4,392 |
 | `c1_0001` | `style_mix` | 4,500 | 0 | 0 | -24,137 | -1,448 |
 
-Observed high-loss lines include:
+观测到的高损失动作线包括：
 
 ```text
 flop raise -> re-raise -> call -> turn call -> river fold: -5869
@@ -56,53 +52,45 @@ river raise -> re-raise -> fold:                        -4392
 multi-street calls -> river fold:                       -4699
 ```
 
-In this dataset `all_in_loss = 0`. The first MyBot 3.0 implementation should
-therefore prioritize high-cost non-all-in commitment and raise/fold control;
-the all-in veto remains included as a regression boundary, not the primary
-observed failure.
+该数据集中 `all_in_loss = 0`。因此 MyBot 3.0 初版应优先处理高代价非 all-in commitment 和 raise/fold 控制；all-in veto 作为回归边界保留，而非已观测到的主要失败。
 
-### 2.3 Pav comparison
+### 2.3 Pav 对比
 
-Pav's public `skantbot7.6` route provides a useful engineering reference:
+Pav 公开的 `skantbot7.6` 路线提供了有用的工程参考：
 
-- explicit preflop ranges and action-specific branches come before tuning;
-- the public sweep exposes a small set of high-leverage parameters;
-- each candidate is measured on train mean, worst-opponent performance and
-  unseen validation performance;
-- a tuned candidate was rejected when a concrete catastrophic-hand regression
-  appeared;
-- the next change repaired action-line/range structure and determinism before
-  accepting further tuning results.
+- 显式翻前范围表和动作特定分支先于调参存在；
+- 公开的 sweep 暴露了少量高杠杆参数；
+- 每个 candidate 按 train mean、最差对手表现和 unseen validation 三项指标评估；
+- 当一个具体的灾难手回归出现时，已调参 candidate 被判定不可发布；
+- 下一步修改修复了动作线/范围结构和确定性，此后才接受进一步的调参结果。
 
-MyBot 3.0 follows the same principle: tune only after a specific architecture
-can represent the failure to be prevented.
+MyBot 3.0 遵循相同原则：只在特定架构能表示待预防的失败之后，才对此架构进行调参。
 
-## 3. Non-Goals
+## 3. 非目标
 
-This version does not:
+此版本不：
 
-- tune MyBot 2.2 into a main playing policy;
-- rewrite any existing baseline bot;
-- change `engine/` or `sandbox/`;
-- optimize against Pav as a single target;
-- apply a selected config automatically;
-- use Swiss standings as the tuning inner loop.
+- 将 MyBot 2.2 调参为主打牌策略；
+- 重写任何现有 baseline bot；
+- 修改 `engine/` 或 `sandbox/`；
+- 将 Pav 作为单一优化目标；
+- 自动应用选定的配置；
+- 将 Swiss 排名用作调参内环。
 
-Pav-derived bots are optional members of `strong_reference_pool`, alongside
-local strong historical bots.
+Pav 衍生 bot 可选成为 `strong_reference_pool` 成员，与本地强历史 bot 并列。
 
-## 4. Component Design
+## 4. 组件设计
 
 ### 4.1 Baseline Core
 
-Two baseline roles must be selected before the Hybrid V3 bot is implemented:
+实现 Hybrid V3 bot 之前必须选定两个 baseline 角色：
 
-| role | definition |
+| 角色 | 定义 |
 |---|---|
-| `Core A` | highest profit baseline that remains within explicit tail-risk limits |
-| `Core B` | lowest tail-risk baseline that still preserves useful positive performance |
+| `Core A` | 在显式 tail-risk 限制内收益最高的 baseline |
+| `Core B` | 仍保留可用正收益的前提下 tail-risk 最低的 baseline |
 
-Initial candidates:
+初始候选：
 
 ```text
 mybot_value_risk_v3
@@ -117,14 +105,11 @@ mybot_v5_anti_balanced
 mybot_v5_low_variance
 ```
 
-Baseline files are immutable inputs. After selection, MyBot 3.0 may copy an
-approved baseline policy into its independent submission file; it must never
-import another bot at runtime or edit the original file.
+Baseline 文件是不可变输入。选定后，MyBot 3.0 可以将批准的 baseline 策略复制到其独立的提交文件中；绝不能运行时 import 其他 bot，也不能编辑原始文件。
 
-### 4.2 Safety Evaluator
+### 4.2 安全评估器
 
-The safety evaluator is derived from MyBot 2.2's risk feature work, but it
-does not choose normal actions. It returns observables such as:
+安全评估器源自 MyBot 2.2 的风险特性工作，但它不选择正常动作。它返回如下可观测量：
 
 ```text
 catastrophic_loss_risk
@@ -139,12 +124,11 @@ equity_margin
 showdown_value
 ```
 
-The evaluator must be callable independently in regression tests so that a
-fixture can report the risk fields that caused a veto or allowed an override.
+评估器必须在回归测试中可独立调用，使 fixture 能报告触发 veto 或允许 override 的风险字段。
 
-### 4.3 Veto Controller
+### 4.3 Veto 控制器
 
-The controller receives the baseline action and safety signals:
+控制器接收 baseline 动作和安全信号：
 
 ```python
 baseline_action = baseline_decide(state)
@@ -156,34 +140,32 @@ if safety_veto_blocks(baseline_action, risk, state):
 return baseline_action
 ```
 
-Initial behavior limits:
+初始行为限制：
 
-- never turn a baseline fold into aggression;
-- never introduce a raise where baseline did not raise;
-- only alter `call`, `raise`, or `all_in` actions identified by a narrow veto;
-- return a legal action in every fallback branch;
-- allow a clearly documented strong-value override only where private value and
-  nut/commitment evidence are high.
+- 绝不将 baseline fold 转为攻击；
+- 绝不引入 baseline 未产生的 raise；
+- 仅修改被窄 veto 识别的 `call`、`raise` 或 `all_in` 动作；
+- 每个 fallback 分支都返回合法动作；
+- 仅当 private value 和 nut/commitment 证据充足时，允许明确记录的 strong-value override。
 
-### 4.4 Initial Veto Set
+### 4.4 初始 Veto 集
 
-| veto | applies when baseline proposes | first implementation target |
+| veto | baseline 提议动作 | 初版实现目标 |
 |---|---|---|
-| `all_in_call_veto` | call against all-in | insufficient equity margin/private made value |
-| `river_polarized_call_veto` | call on river | large polarized river bet with weak private/showdown value |
-| `shared_board_raise_veto` | raise | board strength is public while private contribution is weak |
-| `raise_fold_disaster_veto` | raise/re-raise | proposed investment creates high escape/commitment risk |
+| `all_in_call_veto` | call 面对 all-in | equity margin / private made value 不足 |
+| `river_polarized_call_veto` | river 上的 call | river 大极化注且 private/showdown value 弱 |
+| `shared_board_raise_veto` | raise | 牌力在公共牌而私牌贡献弱 |
+| `raise_fold_disaster_veto` | raise/re-raise | 提议投入造成高 escape/commitment 风险 |
 
-The first patch should not veto ordinary value raises or small calls merely
-because a global safety score is non-zero.
+第一个 patch 不应仅因全局安全分数非零就否决普通 value raise 或小额 call。
 
-## 5. Phase Plan
+## 5. 阶段计划
 
-### Phase 1: Baseline Revalidation
+### Phase 1：Baseline 重验
 
-Purpose: select `Core A` and `Core B`; no hybrid bot exists yet.
+目的：选择 `Core A` 和 `Core B`；hybrid bot 尚不存在。
 
-Metrics:
+指标：
 
 ```text
 total_delta
@@ -202,7 +184,7 @@ error_count
 timeout_count
 ```
 
-Outputs:
+产出：
 
 ```text
 mybot_3_0/experiments/baseline_selection/
@@ -213,40 +195,40 @@ mybot_3_0/experiments/baseline_selection/
   selected_cores.json
 ```
 
-Gate to Phase 2:
+进入 Phase 2 的门控：
 
-- all evaluated candidates have stable and complete results;
-- selected core decisions cite the measured metrics;
-- no core is selected solely by `total_delta`.
+- 所有被评估 candidate 均有稳定且完整的结果；
+- 选定的 core 决策引用实测指标；
+- 不单独依赖 `total_delta` 选定任何 core。
 
-### Phase 2: Real-Loss Regression Corpus
+### Phase 2：真实损失回归语料
 
-Purpose: create fixed hand-level tests before implementing veto behavior.
+目的：在实现 veto 行为前创建固定的手牌级测试。
 
-Inputs:
+输入：
 
-- MyBot 2.2 Stage A full-log `big_loss_hands.json`;
-- MyBot 2.2 Stage A `raise_fold_loss_hands.json`;
-- prior MyBot 2.1 known loss fixtures where action states can be reconstructed;
-- positive control hands with strong private value.
+- MyBot 2.2 Stage A 全量日志 `big_loss_hands.json`；
+- MyBot 2.2 Stage A `raise_fold_loss_hands.json`；
+- 可重建动作状态的 MyBot 2.1 先验已知损失 fixtures；
+- 具有强 private value 的正面对照手牌。
 
-Fixture categories:
+Fixture 类别：
 
 ```text
 raise_fold_big_loss
 large_non_showdown_loss
 river_large_bet_call_loss
-all_in_call_loss_if_available
+all_in_call_loss（如有可用）
 shared_board_overplay
 strong_private_value_allow
 ```
 
-Each fixture must record:
+每个 fixture 须记录：
 
 ```text
 source_match_id
 source_hand_id
-state_or_state_reconstruction_status
+state 或 state 重建状态
 baseline_action
 risk_fields
 expected_veto_class
@@ -254,34 +236,34 @@ expected_action_constraint
 positive_control
 ```
 
-Gate to Phase 3:
+进入 Phase 3 的门控：
 
-- fixture format is stable;
-- at least the observed raise/fold losses are represented;
-- positive controls exist so safety cannot pass by folding everything.
+- fixture 格式稳定；
+- 至少覆盖已观测到的 raise/fold 损失；
+- 存在正面对照，确保安全系统不能靠 fold 所有牌通过。
 
-### Phase 3: Hybrid V3 Implementation
+### Phase 3：Hybrid V3 实现
 
-Purpose: create `mybot_3_0/bot.py` as an independent bot.
+目的：创建 `mybot_3_0/bot.py` 作为独立 bot。
 
-Allowed implementation:
+允许的实现：
 
-- embed the selected baseline core;
-- implement safety evaluator and four narrow vetoes;
-- add a dedicated audit/regression runner;
-- preserve source baselines and MyBot 2.2 unchanged.
+- 嵌入选定的 baseline core；
+- 实现安全评估器与四个窄 veto；
+- 添加专用 audit/regression runner；
+- 保持源 baseline 和 MyBot 2.2 不变。
 
-Gate to Phase 4:
+进入 Phase 4 的门控：
 
-- compilation and official validator pass;
-- regression suite passes for harmful and positive-control hands;
-- no long experiment is run before this gate.
+- 编译和正式 validator 通过；
+- 对有害手牌和正面对照手牌均通过回归套件；
+- 此门控之前不运行长时间实验。
 
-### Phase 4: Veto Threshold Search
+### Phase 4：Veto 阈值搜索
 
-Purpose: tune only the narrow safety layer.
+目的：仅调窄安全层。
 
-Maximum initial tunable set:
+最大初始可调集合：
 
 ```text
 all_in_call_risk_threshold
@@ -294,24 +276,22 @@ min_private_contribution_raise
 min_strong_hand_protection_override
 ```
 
-Do not tune baseline scoring, baseline raise sizing or broad action
-probabilities in this phase.
+本阶段不调 baseline 评分、baseline raise sizing 或宽泛动作概率。
 
-### Phase 5: CRN A/B Validation
+### Phase 5：CRN A/B 验证
 
-Purpose: compare each hybrid directly against its unchanged core with low
-variance.
+目的：以低方差将每个 hybrid 与其未修改的 core 直接对比。
 
-Protocol requirements:
+协议要求：
 
-- identical seed list for baseline and hybrid;
-- identical opponent/table composition;
-- stable target seat alias where the runner supports it;
-- normal and seat-swapped arrangements;
-- full hand ledger for finalists only;
-- direct paired differences, not only independent tournament ranks.
+- baseline 和 hybrid 使用相同 seed 列表；
+- 相同对手/桌型组成；
+- runner 支持时使用稳定的 target seat alias；
+- normal 和 seat-swapped 安排；
+- 仅对 finalist 保存全手牌 ledger；
+- 直接配对差异，而非仅独立锦标赛排名。
 
-Metrics:
+指标：
 
 ```text
 paired_diff_mean
@@ -325,81 +305,75 @@ all_in_loss_diff
 positive_pair_rate
 ```
 
-Candidate gate:
+Candidate 门控：
 
-- no validator/runtime failures;
-- regression remains passing;
-- no material profit degradation against its own baseline;
-- catastrophic loss metrics improve or stay no worse under fixed limits.
+- 无 validator/runtime 失败；
+- 回归保持通过；
+- 相对于自身 baseline 无实质收益退化；
+- 灾难损失指标在固定限度内改善或不变差。
 
-### Phase 6: Final Holdout
+### Phase 6：最终 Holdout
 
-Only finalists enter larger Swiss or mixed-format evaluation.
+仅 finalist 进入较大 Swiss 或混合格式评估。
 
-Compare:
+对比：
 
 ```text
 Core A
 Core B
 Hybrid V3 Core A
 Hybrid V3 Core B
-formal MyBot 2.2
+正式 MyBot 2.2
 strong_reference_pool
-other top local baselines
+其他 top local baseline
 ```
 
-Final output is an acceptance report. No configuration is automatically applied.
+最终产出为验收报告。不自动应用任何配置。
 
-## 6. Experimental Rules
+## 6. 实验规则
 
-### 6.1 Do Not Use Swiss as the Search Inner Loop
+### 6.1 不用 Swiss 作为搜索内环
 
-Swiss is retained for final acceptance because it resembles the event. It is
-not an efficient low-noise signal for selecting veto thresholds. Threshold
-search uses CRN A/B direct comparisons first.
+Swiss 保留用于最终验收，因为它近似赛事。它对于选择 veto 阈值不是高效低噪声信号。阈值搜索优先使用 CRN A/B 直接对比。
 
-### 6.2 Seed Discipline
+### 6.2 Seed 纪律
 
-Keep non-overlapping splits:
+保持不重叠切分：
 
-| split | purpose |
+| 切分 | 用途 |
 |---|---|
-| baseline selection | select unchanged cores only |
-| regression fixtures | fixed hand-level behavior tests |
-| threshold training | choose veto thresholds |
-| threshold validation | remove overfit candidates |
-| final holdout | single final evaluation only |
+| baseline selection | 仅选不变的 core |
+| regression fixtures | 固定手牌级行为测试 |
+| threshold training | 选择 veto 阈值 |
+| threshold validation | 移除去过拟合 candidate |
+| final holdout | 仅单次最终评估 |
 
-No final-holdout result should be fed back into repeated tuning.
+Final holdout 结果不得反复馈入调参。
 
-### 6.3 Opponent Pools
+### 6.3 对手池
 
-Use a diverse pool. `strong_reference_pool` may include Pav-derived bots that
-pass validation, but no experiment is framed as an anti-Pav optimization.
+使用多样化池。`strong_reference_pool` 可包含通过验证的 Pav 衍生 bot，但不以 anti-Pav 优化框架设计任何实验。
 
-### 6.4 Checkpoint Boundaries
+### 6.4 Checkpoint 边界
 
-Each completed execution phase may produce one commit and one push. Experiment
-outputs must be committed separately from future strategy code changes.
+每个完成的执行阶段最多产生一次 commit 和一次 push。实验产出必须与未来策略代码变更分开提交。
 
-## 7. Responsibilities
+## 7. 职责
 
-| responsibility | Codex | Claude Code |
+| 职责 | Codex | Claude Code |
 |---|---|---|
-| architecture and gates | owns | reads and follows |
-| strategy code changes | owns unless explicitly delegated | must not make autonomously |
-| Phase 1 baseline runner/results | reviews protocol | implements/runs under prompt |
-| long experiment execution | reviews output | runs approved command |
-| result interpretation | owns final technical decision | reports metrics only |
-| application of candidate | only after user authorization | prohibited |
+| 架构与门控 | 主导 | 阅读并遵循 |
+| 策略代码变更 | 主导（除非显式委托） | 不得自主进行 |
+| Phase 1 baseline runner/results | 审查协议 | 按 prompt 实现/运行 |
+| 长时间实验执行 | 审查输出 | 运行已批准的指令 |
+| 结果解读 | 拥有最终技术决策权 | 仅汇报指标 |
+| candidate 应用 | 仅在用户授权后 | 禁止 |
 
-## 8. Current Next Action
+## 8. 当前 Next Action
 
-Current authorized next execution stage for Claude is **Phase 1 baseline
-revalidation only**.
+Claude 当前已授权的下一执行阶段仅为 **Phase 1 baseline revalidation**。
 
-Do not create `mybot_3_0/bot.py` until:
+不得创建 `mybot_3_0/bot.py`，除非：
 
-1. `Core A` and `Core B` are selected from recorded baseline data; and
-2. the user authorizes the implementation phase.
-
+1. `Core A` 与 `Core B` 从已记录的 baseline 数据中选出；且
+2. 用户授权实现阶段。

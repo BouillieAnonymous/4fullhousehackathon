@@ -1,6 +1,6 @@
-# Claude Code Prompt: MyBot 3.0 Phase 1 Baseline Revalidation
+# Claude Code 执行指令：MyBot 3.0 Phase 1 Baseline 重验
 
-Copy the text below into Claude Code.
+将此文本复制到 Claude Code。
 
 ```text
 你正在修改仓库：
@@ -314,4 +314,3 @@ push 成功后停止。
 - engine/sandbox modified: must be false
 - best_config applied: must be false
 ```
-

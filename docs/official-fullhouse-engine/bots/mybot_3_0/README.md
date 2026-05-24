@@ -1,40 +1,37 @@
 # MyBot 3.0
 
-## Status
+## 状态
 
-MyBot 3.0 is currently in the design and baseline-selection phase. No `bot.py`
-has been created for this version yet.
+MyBot 3.0 当前处于设计与 baseline 选择阶段。该版本尚未创建 `bot.py`。
 
-MyBot 3.0 is a new hybrid route. It does not continue the attempt to tune
-MyBot 2.2 as a complete policy.
+MyBot 3.0 是一条新的混合路线。它不再继续尝试将 MyBot 2.2 调参为完整策略。
 
-## Architecture
+## 架构
 
 ```text
-selected profitable baseline action
+选定的盈利 baseline 动作
         +
-v22-derived safety risk evaluator
+v22 衍生安全风险评估器
         |
         v
-narrow veto controller for dangerous actions only
+窄 veto 控制器（仅拦截危险动作）
         |
         v
-legal final action
+合法最终动作
 ```
 
-The operating model is:
+运作模型：
 
 ```text
-baseline core = profit-producing policy
-safety veto   = narrow protection against demonstrated catastrophic lines
+baseline core = 负责赚钱的策略
+safety veto   = 窄范围保护，仅拦截已证明的灾难动作线
 ```
 
-## Why This Version Exists
+## 为何存在此版本
 
-MyBot 2.2 bootstrap tuning produced risk-gate-passing parents on its search
-seeds, but its medium holdout failed:
+MyBot 2.2 bootstrap 调参在其搜索 seeds 上产出了通过 risk gate 的 parent，但 medium holdout 失败：
 
-| metric | `c0_0024` medium holdout | `c1_0001` medium holdout |
+| 指标 | `c0_0024` medium holdout | `c1_0001` medium holdout |
 |---|---:|---:|
 | total_delta | -81,306 | -85,507 |
 | min_hand_delta | -5,869 | -4,392 |
@@ -42,60 +39,54 @@ seeds, but its medium holdout failed:
 | raise_fold_big_loss_count | 6 | 6 |
 | all_in_loss | 0 | 0 |
 
-The failure forensics localized severe losses to `strong_reference_pool`,
-especially large non-all-in losses and raise/fold lines. MyBot 3.0 therefore
-keeps safety logic as a selective guard instead of making it responsible for
-all normal profitable action selection.
+失败取证将严重损失定位到 `strong_reference_pool`，尤其是大额非 all-in 损失和 raise/fold 动作线。因此 MyBot 3.0 将安全逻辑保留为选择性守护，而非让其负责所有正常盈利动作选择。
 
-## Initial Veto Scope
+## 初始 Veto 范围
 
-The first implementation is limited to four veto classes:
+初版仅实现四类 veto：
 
-1. all-in call veto;
-2. river polarized call veto;
-3. shared-board raise veto;
-4. raise-fold disaster veto.
+1. all-in call veto
+2. river polarized call veto
+3. shared-board raise veto
+4. raise-fold disaster veto
 
-Ordinary opens, ordinary value bets, and ordinary calls remain controlled by
-the selected baseline unless a documented veto condition fires.
+普通 open、普通 value bet、普通 call 由选定的 baseline 控制——除非已记录的 veto 条件触发。
 
-## Development Order
+## 开发顺序
 
-| phase | work item | output |
+| 阶段 | 工作项 | 产出 |
 |---|---|---|
-| 1 | Revalidate old baseline bots | `Core A` and `Core B` selection report |
-| 2 | Build fixed real-loss regression corpus | hand fixtures and expected safety labels |
-| 3 | Implement independent `mybot_3_0/bot.py` | baseline plus safety veto |
-| 4 | Tune only veto thresholds | small candidate set |
-| 5 | Run CRN A/B comparisons | paired safety/profit report |
-| 6 | Run final Swiss holdout | acceptance report only |
+| 1 | 重新验证旧 baseline bot | `Core A` 与 `Core B` 选择报告 |
+| 2 | 构建固定真实损失回归语料 | 手牌 fixtures 与预期安全标签 |
+| 3 | 实现独立的 `mybot_3_0/bot.py` | baseline + safety veto |
+| 4 | 仅调 veto 阈值 | 小候选集 |
+| 5 | 运行 CRN A/B 对比 | 配对安全/收益报告 |
+| 6 | 运行最终 Swiss holdout | 仅验收报告 |
 
-## Protected Files
+## 受保护文件
 
-MyBot 3.0 work must not overwrite:
+MyBot 3.0 工作不可覆盖：
 
 - `bots/mybot_2_1/bot.py`
 - `bots/mybot_2_2/bot.py`
-- any historical baseline bot used as a candidate core
+- 任何被用作候选 core 的历史 baseline bot
 - `engine/`
 - `sandbox/`
 
-No best configuration is applied automatically.
+不自动应用任何 best configuration。
 
-## Primary Documents
+## 主要文档
 
-- `development-design-log.md`: architecture, experimental protocol and stage gates.
-- `CLAUDE_PHASE1_BASELINE_REVALIDATION_PROMPT.md`: first controlled execution
-  instruction for Claude Code.
+- `development-design-log.md`：架构、实验协议与阶段门控。
+- `CLAUDE_PHASE1_BASELINE_REVALIDATION_PROMPT.md`：给 Claude Code 的首个受控执行指令。
 
-## Evidence Sources
+## 证据来源
 
-- MyBot 2.2 medium holdout:
+- MyBot 2.2 medium holdout：
   `../mybot_2_2/tuning/autotune_campaign_2201/medium-holdout-report.md`
-- MyBot 2.2 failure forensics:
+- MyBot 2.2 失败取证：
   `../mybot_2_2/tuning/autotune_campaign_2201/forensics/stage-a-failure-forensics-report.md`
-- Pav `skantbot7.6` findings:
+- Pav `skantbot7.6` 发现：
   <https://github.com/Pav1602/fullhouse-engine/blob/main/STAGE_EF_FINDINGS.md>
-- Pav parameter sweep design:
+- Pav 参数扫描设计：
   <https://github.com/Pav1602/fullhouse-engine/blob/main/harness/sweep.py>
-
