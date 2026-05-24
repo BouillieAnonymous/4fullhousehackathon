@@ -1,0 +1,42 @@
+{
+  "total_fixtures": 60,
+  "negative_fixtures": 40,
+  "positive_controls": 20,
+  "lines_covered": [
+    "A",
+    "B",
+    "C"
+  ],
+  "pools_covered": [
+    "pav_latest",
+    "pav_version_stack",
+    "strong_reference"
+  ],
+  "pattern_coverage": {
+    "large_pot_loss": 37,
+    "large_pot_showdown_loss": 35,
+    "late_street_overcommit": 20,
+    "multi_street_commitment": 15,
+    "flop_raise_war": 15,
+    "river_raise_overcommit": 13,
+    "turn_raise_war": 12,
+    "non_showdown_large_loss": 5,
+    "all_in_overcommit": 4,
+    "raise_fold_disaster": 3,
+    "passive_call_down": 2,
+    "river_fold_after_large_investment": 2
+  },
+  "line_coverage": {
+    "A": 10,
+    "B": 10,
+    "C": 20
+  },
+  "pool_coverage": {
+    "strong_reference": 11,
+    "pav_latest": 15,
+    "pav_version_stack": 14
+  },
+  "positive_controls_note": "Extracted from non-showdown big wins with aggressive actions. Board/cards not logged.",
+  "data_level": "ledger-level",
+  "state_level_replayable": false
+}

@@ -1,0 +1,1905 @@
+[
+  {
+    "fixture_id": "neg_phase4_3_C_baseline_001",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "candidate": "mybot_v5_candidate",
+    "baseline_or_hybrid": "baseline",
+    "pool": "pav_version_stack",
+    "seed": 3907,
+    "round": 3,
+    "hand_num": 0,
+    "match_id": "p43_baseline_pav_version_stack_3907_r3_t1",
+    "hand_delta": -10000,
+    "pot": 30050,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [],
+    "action_chain": "",
+    "tags": [
+      "large_pot_showdown_loss",
+      "large_pot_loss"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "large_pot_showdown_loss, large_pot_loss — late-street overcommit pattern on pav_version_stack pool",
+    "expected_guard_behavior": "insufficient_data",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_3_C_baseline_002",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "candidate": "mybot_v5_candidate",
+    "baseline_or_hybrid": "baseline",
+    "pool": "pav_latest",
+    "seed": 3906,
+    "round": 1,
+    "hand_num": 8,
+    "match_id": "p43_baseline_pav_latest_3906_r1_t1",
+    "hand_delta": -9746,
+    "pot": 21519,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [],
+    "action_chain": "",
+    "tags": [
+      "large_pot_showdown_loss",
+      "large_pot_loss"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "large_pot_showdown_loss, large_pot_loss — late-street overcommit pattern on pav_latest pool",
+    "expected_guard_behavior": "insufficient_data",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_3_C_baseline_003",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "candidate": "mybot_v5_candidate",
+    "baseline_or_hybrid": "baseline",
+    "pool": "strong_reference",
+    "seed": 3906,
+    "round": 1,
+    "hand_num": 8,
+    "match_id": "p43_baseline_strong_reference_3906_r1_t1",
+    "hand_delta": -9549,
+    "pot": 19989,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [],
+    "action_chain": "",
+    "tags": [
+      "large_pot_showdown_loss",
+      "large_pot_loss"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "large_pot_showdown_loss, large_pot_loss — late-street overcommit pattern on strong_reference pool",
+    "expected_guard_behavior": "insufficient_data",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_3_C_baseline_004",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "candidate": "mybot_v5_candidate",
+    "baseline_or_hybrid": "baseline",
+    "pool": "pav_version_stack",
+    "seed": 3907,
+    "round": 1,
+    "hand_num": 88,
+    "match_id": "p43_baseline_pav_version_stack_3907_r1_t1",
+    "hand_delta": -9142,
+    "pot": 19996,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [],
+    "action_chain": "",
+    "tags": [
+      "large_pot_showdown_loss",
+      "large_pot_loss"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "large_pot_showdown_loss, large_pot_loss — late-street overcommit pattern on pav_version_stack pool",
+    "expected_guard_behavior": "insufficient_data",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_3_C_baseline_005",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "candidate": "mybot_v5_candidate",
+    "baseline_or_hybrid": "baseline",
+    "pool": "pav_version_stack",
+    "seed": 3907,
+    "round": 2,
+    "hand_num": 28,
+    "match_id": "p43_baseline_pav_version_stack_3907_r2_t1",
+    "hand_delta": -6866,
+    "pot": 21000,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [],
+    "action_chain": "",
+    "tags": [
+      "large_pot_showdown_loss",
+      "large_pot_loss"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "large_pot_showdown_loss, large_pot_loss — late-street overcommit pattern on pav_version_stack pool",
+    "expected_guard_behavior": "insufficient_data",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_3_C_baseline_006",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "candidate": "mybot_v5_candidate",
+    "baseline_or_hybrid": "baseline",
+    "pool": "pav_latest",
+    "seed": 3908,
+    "round": 2,
+    "hand_num": 4,
+    "match_id": "p43_baseline_pav_latest_3908_r2_t1",
+    "hand_delta": -5535,
+    "pot": 11321,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [],
+    "action_chain": "",
+    "tags": [
+      "large_pot_showdown_loss",
+      "large_pot_loss"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "large_pot_showdown_loss, large_pot_loss — late-street overcommit pattern on pav_latest pool",
+    "expected_guard_behavior": "insufficient_data",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_3_C_baseline_007",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "candidate": "mybot_v5_candidate",
+    "baseline_or_hybrid": "baseline",
+    "pool": "strong_reference",
+    "seed": 3908,
+    "round": 1,
+    "hand_num": 48,
+    "match_id": "p43_baseline_strong_reference_3908_r1_t1",
+    "hand_delta": -5251,
+    "pot": 10652,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [],
+    "action_chain": "",
+    "tags": [
+      "large_pot_showdown_loss",
+      "large_pot_loss"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "large_pot_showdown_loss, large_pot_loss — late-street overcommit pattern on strong_reference pool",
+    "expected_guard_behavior": "insufficient_data",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_3_C_baseline_008",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "candidate": "mybot_v5_candidate",
+    "baseline_or_hybrid": "baseline",
+    "pool": "pav_latest",
+    "seed": 3907,
+    "round": 2,
+    "hand_num": 64,
+    "match_id": "p43_baseline_pav_latest_3907_r2_t1",
+    "hand_delta": -4222,
+    "pot": 13787,
+    "showdown": false,
+    "street_ended": "river",
+    "hero_actions": [],
+    "action_chain": "",
+    "tags": [
+      "passive_call_down",
+      "non_showdown_large_loss",
+      "large_pot_loss"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "passive_call_down, non_showdown_large_loss, large_pot_loss — late-street overcommit pattern on pav_latest pool",
+    "expected_guard_behavior": "insufficient_data",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_3_C_baseline_009",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "candidate": "mybot_v5_candidate",
+    "baseline_or_hybrid": "baseline",
+    "pool": "pav_latest",
+    "seed": 3908,
+    "round": 2,
+    "hand_num": 58,
+    "match_id": "p43_baseline_pav_latest_3908_r2_t1",
+    "hand_delta": -3816,
+    "pot": 7883,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [],
+    "action_chain": "",
+    "tags": [
+      "large_pot_showdown_loss",
+      "large_pot_loss"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "large_pot_showdown_loss, large_pot_loss — late-street overcommit pattern on pav_latest pool",
+    "expected_guard_behavior": "insufficient_data",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_3_C_baseline_010",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "candidate": "mybot_v5_candidate",
+    "baseline_or_hybrid": "baseline",
+    "pool": "pav_latest",
+    "seed": 3906,
+    "round": 2,
+    "hand_num": 50,
+    "match_id": "p43_baseline_pav_latest_3906_r2_t1",
+    "hand_delta": -2841,
+    "pot": 6680,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [],
+    "action_chain": "",
+    "tags": [
+      "large_pot_showdown_loss",
+      "large_pot_loss"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "large_pot_showdown_loss, large_pot_loss — late-street overcommit pattern on pav_latest pool",
+    "expected_guard_behavior": "insufficient_data",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_3_C_hybrid_011",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "candidate": "mybot_v5_candidate",
+    "baseline_or_hybrid": "hybrid",
+    "pool": "pav_version_stack",
+    "seed": 3907,
+    "round": 3,
+    "hand_num": 0,
+    "match_id": "p43_baseline_pav_version_stack_3907_r3_t1",
+    "hand_delta": -10000,
+    "pot": 30050,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [],
+    "action_chain": "",
+    "tags": [
+      "large_pot_showdown_loss",
+      "large_pot_loss"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "large_pot_showdown_loss, large_pot_loss — late-street overcommit pattern on pav_version_stack pool",
+    "expected_guard_behavior": "insufficient_data",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_3_C_hybrid_012",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "candidate": "mybot_v5_candidate",
+    "baseline_or_hybrid": "hybrid",
+    "pool": "pav_latest",
+    "seed": 3906,
+    "round": 1,
+    "hand_num": 8,
+    "match_id": "p43_baseline_pav_latest_3906_r1_t1",
+    "hand_delta": -9746,
+    "pot": 21519,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [],
+    "action_chain": "",
+    "tags": [
+      "large_pot_showdown_loss",
+      "large_pot_loss"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "large_pot_showdown_loss, large_pot_loss — late-street overcommit pattern on pav_latest pool",
+    "expected_guard_behavior": "insufficient_data",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_3_C_hybrid_013",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "candidate": "mybot_v5_candidate",
+    "baseline_or_hybrid": "hybrid",
+    "pool": "strong_reference",
+    "seed": 3906,
+    "round": 1,
+    "hand_num": 8,
+    "match_id": "p43_baseline_strong_reference_3906_r1_t1",
+    "hand_delta": -9549,
+    "pot": 19989,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [],
+    "action_chain": "",
+    "tags": [
+      "large_pot_showdown_loss",
+      "large_pot_loss"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "large_pot_showdown_loss, large_pot_loss — late-street overcommit pattern on strong_reference pool",
+    "expected_guard_behavior": "insufficient_data",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_3_C_hybrid_014",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "candidate": "mybot_v5_candidate",
+    "baseline_or_hybrid": "hybrid",
+    "pool": "pav_version_stack",
+    "seed": 3907,
+    "round": 1,
+    "hand_num": 88,
+    "match_id": "p43_baseline_pav_version_stack_3907_r1_t1",
+    "hand_delta": -9142,
+    "pot": 19996,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [],
+    "action_chain": "",
+    "tags": [
+      "large_pot_showdown_loss",
+      "large_pot_loss"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "large_pot_showdown_loss, large_pot_loss — late-street overcommit pattern on pav_version_stack pool",
+    "expected_guard_behavior": "insufficient_data",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_3_C_hybrid_015",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "candidate": "mybot_v5_candidate",
+    "baseline_or_hybrid": "hybrid",
+    "pool": "pav_version_stack",
+    "seed": 3907,
+    "round": 2,
+    "hand_num": 28,
+    "match_id": "p43_baseline_pav_version_stack_3907_r2_t1",
+    "hand_delta": -6866,
+    "pot": 21000,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [],
+    "action_chain": "",
+    "tags": [
+      "large_pot_showdown_loss",
+      "large_pot_loss"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "large_pot_showdown_loss, large_pot_loss — late-street overcommit pattern on pav_version_stack pool",
+    "expected_guard_behavior": "insufficient_data",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_3_C_hybrid_016",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "candidate": "mybot_v5_candidate",
+    "baseline_or_hybrid": "hybrid",
+    "pool": "pav_latest",
+    "seed": 3908,
+    "round": 2,
+    "hand_num": 4,
+    "match_id": "p43_baseline_pav_latest_3908_r2_t1",
+    "hand_delta": -5535,
+    "pot": 11321,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [],
+    "action_chain": "",
+    "tags": [
+      "large_pot_showdown_loss",
+      "large_pot_loss"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "large_pot_showdown_loss, large_pot_loss — late-street overcommit pattern on pav_latest pool",
+    "expected_guard_behavior": "insufficient_data",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_3_C_hybrid_017",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "candidate": "mybot_v5_candidate",
+    "baseline_or_hybrid": "hybrid",
+    "pool": "strong_reference",
+    "seed": 3908,
+    "round": 1,
+    "hand_num": 48,
+    "match_id": "p43_baseline_strong_reference_3908_r1_t1",
+    "hand_delta": -5251,
+    "pot": 10652,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [],
+    "action_chain": "",
+    "tags": [
+      "large_pot_showdown_loss",
+      "large_pot_loss"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "large_pot_showdown_loss, large_pot_loss — late-street overcommit pattern on strong_reference pool",
+    "expected_guard_behavior": "insufficient_data",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_3_C_hybrid_018",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "candidate": "mybot_v5_candidate",
+    "baseline_or_hybrid": "hybrid",
+    "pool": "pav_latest",
+    "seed": 3907,
+    "round": 2,
+    "hand_num": 64,
+    "match_id": "p43_baseline_pav_latest_3907_r2_t1",
+    "hand_delta": -4222,
+    "pot": 13787,
+    "showdown": false,
+    "street_ended": "river",
+    "hero_actions": [],
+    "action_chain": "",
+    "tags": [
+      "passive_call_down",
+      "non_showdown_large_loss",
+      "large_pot_loss"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "passive_call_down, non_showdown_large_loss, large_pot_loss — late-street overcommit pattern on pav_latest pool",
+    "expected_guard_behavior": "insufficient_data",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_3_C_hybrid_019",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "candidate": "mybot_v5_candidate",
+    "baseline_or_hybrid": "hybrid",
+    "pool": "pav_latest",
+    "seed": 3908,
+    "round": 2,
+    "hand_num": 58,
+    "match_id": "p43_baseline_pav_latest_3908_r2_t1",
+    "hand_delta": -3816,
+    "pot": 7883,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [],
+    "action_chain": "",
+    "tags": [
+      "large_pot_showdown_loss",
+      "large_pot_loss"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "large_pot_showdown_loss, large_pot_loss — late-street overcommit pattern on pav_latest pool",
+    "expected_guard_behavior": "insufficient_data",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_3_C_hybrid_020",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "candidate": "mybot_v5_candidate",
+    "baseline_or_hybrid": "hybrid",
+    "pool": "pav_latest",
+    "seed": 3906,
+    "round": 2,
+    "hand_num": 50,
+    "match_id": "p43_baseline_pav_latest_3906_r2_t1",
+    "hand_delta": -2841,
+    "pot": 6680,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [],
+    "action_chain": "",
+    "tags": [
+      "large_pot_showdown_loss",
+      "large_pot_loss"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "large_pot_showdown_loss, large_pot_loss — late-street overcommit pattern on pav_latest pool",
+    "expected_guard_behavior": "insufficient_data",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_4_A_hybrid_021",
+    "source_phase": "phase4_4",
+    "line": "A",
+    "candidate": "mybot_3_0_hybrid_a",
+    "baseline_or_hybrid": "hybrid",
+    "pool": "pav_version_stack",
+    "seed": 3907,
+    "round": 1,
+    "hand_num": 88,
+    "match_id": "p44_A_hybrid_pav_version_stack_3907_r1_t1",
+    "hand_delta": -10668,
+    "pot": 28273,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 101
+      },
+      {
+        "street": "flop",
+        "action": "check",
+        "amount": 0
+      },
+      {
+        "street": "flop",
+        "action": "call",
+        "amount": 902
+      },
+      {
+        "street": "turn",
+        "action": "raise",
+        "amount": 2412
+      },
+      {
+        "street": "turn",
+        "action": "call",
+        "amount": 7153
+      }
+    ],
+    "action_chain": "preflop:call(101) → flop:check → flop:call(902) → turn:raise(2412) → turn:call(7153)",
+    "tags": [
+      "large_pot_showdown_loss",
+      "large_pot_loss",
+      "late_street_overcommit"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "large_pot_showdown_loss, large_pot_loss, late_street_overcommit — late-street overcommit pattern on pav_version_stack pool",
+    "expected_guard_behavior": "insufficient_data",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_4_A_hybrid_022",
+    "source_phase": "phase4_4",
+    "line": "A",
+    "candidate": "mybot_3_0_hybrid_a",
+    "baseline_or_hybrid": "hybrid",
+    "pool": "pav_latest",
+    "seed": 3906,
+    "round": 1,
+    "hand_num": 8,
+    "match_id": "p44_A_hybrid_pav_latest_3906_r1_t1",
+    "hand_delta": -9715,
+    "pot": 19681,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 101
+      },
+      {
+        "street": "flop",
+        "action": "raise",
+        "amount": 365
+      },
+      {
+        "street": "turn",
+        "action": "raise",
+        "amount": 1023
+      },
+      {
+        "street": "turn",
+        "action": "call",
+        "amount": 3080
+      },
+      {
+        "street": "river",
+        "action": "all_in",
+        "amount": 5046
+      }
+    ],
+    "action_chain": "preflop:call(101) → flop:raise(365) → turn:raise(1023) → turn:call(3080) → river:all_in(5046)",
+    "tags": [
+      "all_in_overcommit",
+      "large_pot_showdown_loss",
+      "multi_street_commitment",
+      "large_pot_loss",
+      "turn_raise_war",
+      "river_raise_overcommit",
+      "flop_raise_war",
+      "late_street_overcommit"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "all_in_overcommit, large_pot_showdown_loss, multi_street_commitment, large_pot_loss, turn_raise_war, river_raise_overcommit, flop_raise_war, late_street_overcommit — late-street overcommit pattern on pav_latest pool",
+    "expected_guard_behavior": "block_river_all_in",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_4_A_hybrid_023",
+    "source_phase": "phase4_4",
+    "line": "A",
+    "candidate": "mybot_3_0_hybrid_a",
+    "baseline_or_hybrid": "hybrid",
+    "pool": "strong_reference",
+    "seed": 3906,
+    "round": 1,
+    "hand_num": 8,
+    "match_id": "p44_A_hybrid_strong_reference_3906_r1_t1",
+    "hand_delta": -9149,
+    "pot": 19969,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "check",
+        "amount": 0
+      },
+      {
+        "street": "flop",
+        "action": "check",
+        "amount": 0
+      },
+      {
+        "street": "flop",
+        "action": "raise",
+        "amount": 1089
+      },
+      {
+        "street": "flop",
+        "action": "raise",
+        "amount": 5726
+      },
+      {
+        "street": "flop",
+        "action": "call",
+        "amount": 3323
+      }
+    ],
+    "action_chain": "preflop:check → flop:check → flop:raise(1089) → flop:raise(5726) → flop:call(3323)",
+    "tags": [
+      "large_pot_showdown_loss",
+      "multi_street_commitment",
+      "large_pot_loss",
+      "flop_raise_war",
+      "late_street_overcommit"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "large_pot_showdown_loss, multi_street_commitment, large_pot_loss, flop_raise_war, late_street_overcommit — late-street overcommit pattern on strong_reference pool",
+    "expected_guard_behavior": "block_second_large_raise",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_4_A_hybrid_024",
+    "source_phase": "phase4_4",
+    "line": "A",
+    "candidate": "mybot_3_0_hybrid_a",
+    "baseline_or_hybrid": "hybrid",
+    "pool": "pav_version_stack",
+    "seed": 3906,
+    "round": 1,
+    "hand_num": 8,
+    "match_id": "p44_A_hybrid_pav_version_stack_3906_r1_t1",
+    "hand_delta": -8668,
+    "pot": 24586,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 101
+      },
+      {
+        "street": "flop",
+        "action": "check",
+        "amount": 0
+      },
+      {
+        "street": "turn",
+        "action": "raise",
+        "amount": 743
+      },
+      {
+        "street": "turn",
+        "action": "all_in",
+        "amount": 8467
+      }
+    ],
+    "action_chain": "preflop:call(101) → flop:check → turn:raise(743) → turn:all_in(8467)",
+    "tags": [
+      "all_in_overcommit",
+      "large_pot_showdown_loss",
+      "large_pot_loss",
+      "late_street_overcommit"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "all_in_overcommit, large_pot_showdown_loss, large_pot_loss, late_street_overcommit — late-street overcommit pattern on pav_version_stack pool",
+    "expected_guard_behavior": "block_river_all_in",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_4_A_hybrid_025",
+    "source_phase": "phase4_4",
+    "line": "A",
+    "candidate": "mybot_3_0_hybrid_a",
+    "baseline_or_hybrid": "hybrid",
+    "pool": "pav_latest",
+    "seed": 3907,
+    "round": 3,
+    "hand_num": 15,
+    "match_id": "p44_A_hybrid_pav_latest_3907_r3_t1",
+    "hand_delta": -6118,
+    "pot": 12386,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 100
+      },
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 201
+      },
+      {
+        "street": "flop",
+        "action": "raise",
+        "amount": 556
+      },
+      {
+        "street": "turn",
+        "action": "raise",
+        "amount": 1379
+      },
+      {
+        "street": "river",
+        "action": "raise",
+        "amount": 3882
+      }
+    ],
+    "action_chain": "preflop:call(100) → preflop:call(201) → flop:raise(556) → turn:raise(1379) → river:raise(3882)",
+    "tags": [
+      "large_pot_showdown_loss",
+      "multi_street_commitment",
+      "large_pot_loss",
+      "turn_raise_war",
+      "river_raise_overcommit",
+      "flop_raise_war",
+      "late_street_overcommit"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "large_pot_showdown_loss, multi_street_commitment, large_pot_loss, turn_raise_war, river_raise_overcommit, flop_raise_war, late_street_overcommit — late-street overcommit pattern on pav_latest pool",
+    "expected_guard_behavior": "block_second_large_raise",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_4_A_hybrid_026",
+    "source_phase": "phase4_4",
+    "line": "A",
+    "candidate": "mybot_3_0_hybrid_a",
+    "baseline_or_hybrid": "hybrid",
+    "pool": "strong_reference",
+    "seed": 3908,
+    "round": 1,
+    "hand_num": 48,
+    "match_id": "p44_A_hybrid_strong_reference_3908_r1_t1",
+    "hand_delta": -5251,
+    "pot": 10652,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 100
+      },
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 300
+      },
+      {
+        "street": "flop",
+        "action": "raise",
+        "amount": 532
+      },
+      {
+        "street": "turn",
+        "action": "raise",
+        "amount": 1309
+      },
+      {
+        "street": "river",
+        "action": "raise",
+        "amount": 3010
+      }
+    ],
+    "action_chain": "preflop:call(100) → preflop:call(300) → flop:raise(532) → turn:raise(1309) → river:raise(3010)",
+    "tags": [
+      "large_pot_showdown_loss",
+      "multi_street_commitment",
+      "large_pot_loss",
+      "turn_raise_war",
+      "river_raise_overcommit",
+      "flop_raise_war",
+      "late_street_overcommit"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "large_pot_showdown_loss, multi_street_commitment, large_pot_loss, turn_raise_war, river_raise_overcommit, flop_raise_war, late_street_overcommit — late-street overcommit pattern on strong_reference pool",
+    "expected_guard_behavior": "block_second_large_raise",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_4_A_hybrid_027",
+    "source_phase": "phase4_4",
+    "line": "A",
+    "candidate": "mybot_3_0_hybrid_a",
+    "baseline_or_hybrid": "hybrid",
+    "pool": "pav_version_stack",
+    "seed": 3908,
+    "round": 2,
+    "hand_num": 60,
+    "match_id": "p44_A_hybrid_pav_version_stack_3908_r2_t1",
+    "hand_delta": -5204,
+    "pot": 10558,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 100
+      },
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 201
+      },
+      {
+        "street": "flop",
+        "action": "raise",
+        "amount": 421
+      },
+      {
+        "street": "turn",
+        "action": "raise",
+        "amount": 1036
+      },
+      {
+        "street": "river",
+        "action": "raise",
+        "amount": 3446
+      }
+    ],
+    "action_chain": "preflop:call(100) → preflop:call(201) → flop:raise(421) → turn:raise(1036) → river:raise(3446)",
+    "tags": [
+      "large_pot_showdown_loss",
+      "multi_street_commitment",
+      "large_pot_loss",
+      "turn_raise_war",
+      "river_raise_overcommit",
+      "flop_raise_war",
+      "late_street_overcommit"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "large_pot_showdown_loss, multi_street_commitment, large_pot_loss, turn_raise_war, river_raise_overcommit, flop_raise_war, late_street_overcommit — late-street overcommit pattern on pav_version_stack pool",
+    "expected_guard_behavior": "block_second_large_raise",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_4_A_hybrid_028",
+    "source_phase": "phase4_4",
+    "line": "A",
+    "candidate": "mybot_3_0_hybrid_a",
+    "baseline_or_hybrid": "hybrid",
+    "pool": "strong_reference",
+    "seed": 3908,
+    "round": 3,
+    "hand_num": 73,
+    "match_id": "p44_A_hybrid_strong_reference_3908_r3_t1",
+    "hand_delta": -3840,
+    "pot": 8030,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "check",
+        "amount": 0
+      },
+      {
+        "street": "flop",
+        "action": "check",
+        "amount": 0
+      },
+      {
+        "street": "turn",
+        "action": "check",
+        "amount": 0
+      },
+      {
+        "street": "turn",
+        "action": "call",
+        "amount": 363
+      },
+      {
+        "street": "river",
+        "action": "raise",
+        "amount": 1199
+      },
+      {
+        "street": "river",
+        "action": "call",
+        "amount": 2178
+      }
+    ],
+    "action_chain": "preflop:check → flop:check → turn:check → turn:call(363) → river:raise(1199) → river:call(2178)",
+    "tags": [
+      "large_pot_showdown_loss",
+      "large_pot_loss",
+      "river_raise_overcommit",
+      "late_street_overcommit"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "large_pot_showdown_loss, large_pot_loss, river_raise_overcommit, late_street_overcommit — late-street overcommit pattern on strong_reference pool",
+    "expected_guard_behavior": "cap_raise_size",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_4_A_hybrid_029",
+    "source_phase": "phase4_4",
+    "line": "A",
+    "candidate": "mybot_3_0_hybrid_a",
+    "baseline_or_hybrid": "hybrid",
+    "pool": "pav_latest",
+    "seed": 3908,
+    "round": 1,
+    "hand_num": 62,
+    "match_id": "p44_A_hybrid_pav_latest_3908_r1_t1",
+    "hand_delta": -2192,
+    "pot": 4679,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 50
+      },
+      {
+        "street": "flop",
+        "action": "raise",
+        "amount": 195
+      },
+      {
+        "street": "turn",
+        "action": "raise",
+        "amount": 575
+      },
+      {
+        "street": "river",
+        "action": "raise",
+        "amount": 1322
+      }
+    ],
+    "action_chain": "preflop:call(50) → flop:raise(195) → turn:raise(575) → river:raise(1322)",
+    "tags": [
+      "large_pot_showdown_loss",
+      "multi_street_commitment",
+      "turn_raise_war",
+      "river_raise_overcommit",
+      "flop_raise_war",
+      "late_street_overcommit"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "large_pot_showdown_loss, multi_street_commitment, turn_raise_war, river_raise_overcommit, flop_raise_war, late_street_overcommit — late-street overcommit pattern on pav_latest pool",
+    "expected_guard_behavior": "block_second_large_raise",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_4_A_hybrid_030",
+    "source_phase": "phase4_4",
+    "line": "A",
+    "candidate": "mybot_3_0_hybrid_a",
+    "baseline_or_hybrid": "hybrid",
+    "pool": "pav_version_stack",
+    "seed": 3907,
+    "round": 3,
+    "hand_num": 56,
+    "match_id": "p44_A_hybrid_pav_version_stack_3907_r3_t1",
+    "hand_delta": -1927,
+    "pot": 7314,
+    "showdown": false,
+    "street_ended": "river",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 100
+      },
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 201
+      },
+      {
+        "street": "flop",
+        "action": "raise",
+        "amount": 582
+      },
+      {
+        "street": "turn",
+        "action": "raise",
+        "amount": 1044
+      },
+      {
+        "street": "river",
+        "action": "fold",
+        "amount": 0
+      }
+    ],
+    "action_chain": "preflop:call(100) → preflop:call(201) → flop:raise(582) → turn:raise(1044) → river:fold",
+    "tags": [
+      "raise_fold_disaster",
+      "non_showdown_large_loss",
+      "river_fold_after_large_investment",
+      "multi_street_commitment",
+      "flop_raise_war",
+      "late_street_overcommit"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "raise_fold_disaster, non_showdown_large_loss, river_fold_after_large_investment, multi_street_commitment, flop_raise_war, late_street_overcommit — late-street overcommit pattern on pav_version_stack pool",
+    "expected_guard_behavior": "block_second_large_raise",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_4_B_hybrid_031",
+    "source_phase": "phase4_4",
+    "line": "B",
+    "candidate": "mybot_3_0_hybrid_b",
+    "baseline_or_hybrid": "hybrid",
+    "pool": "pav_latest",
+    "seed": 3906,
+    "round": 1,
+    "hand_num": 8,
+    "match_id": "p44_B_hybrid_pav_latest_3906_r1_t1",
+    "hand_delta": -9790,
+    "pot": 19831,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 101
+      },
+      {
+        "street": "flop",
+        "action": "raise",
+        "amount": 365
+      },
+      {
+        "street": "turn",
+        "action": "raise",
+        "amount": 1023
+      },
+      {
+        "street": "turn",
+        "action": "call",
+        "amount": 3080
+      },
+      {
+        "street": "river",
+        "action": "all_in",
+        "amount": 5121
+      }
+    ],
+    "action_chain": "preflop:call(101) → flop:raise(365) → turn:raise(1023) → turn:call(3080) → river:all_in(5121)",
+    "tags": [
+      "all_in_overcommit",
+      "large_pot_showdown_loss",
+      "multi_street_commitment",
+      "large_pot_loss",
+      "turn_raise_war",
+      "river_raise_overcommit",
+      "flop_raise_war",
+      "late_street_overcommit"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "all_in_overcommit, large_pot_showdown_loss, multi_street_commitment, large_pot_loss, turn_raise_war, river_raise_overcommit, flop_raise_war, late_street_overcommit — late-street overcommit pattern on pav_latest pool",
+    "expected_guard_behavior": "block_river_all_in",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_4_B_hybrid_032",
+    "source_phase": "phase4_4",
+    "line": "B",
+    "candidate": "mybot_3_0_hybrid_b",
+    "baseline_or_hybrid": "hybrid",
+    "pool": "strong_reference",
+    "seed": 3906,
+    "round": 1,
+    "hand_num": 8,
+    "match_id": "p44_B_hybrid_strong_reference_3906_r1_t1",
+    "hand_delta": -9440,
+    "pot": 19940,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "check",
+        "amount": 0
+      },
+      {
+        "street": "flop",
+        "action": "check",
+        "amount": 0
+      },
+      {
+        "street": "flop",
+        "action": "raise",
+        "amount": 874
+      },
+      {
+        "street": "flop",
+        "action": "raise",
+        "amount": 4326
+      },
+      {
+        "street": "flop",
+        "action": "call",
+        "amount": 5014
+      }
+    ],
+    "action_chain": "preflop:check → flop:check → flop:raise(874) → flop:raise(4326) → flop:call(5014)",
+    "tags": [
+      "large_pot_showdown_loss",
+      "multi_street_commitment",
+      "large_pot_loss",
+      "flop_raise_war",
+      "late_street_overcommit"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "large_pot_showdown_loss, multi_street_commitment, large_pot_loss, flop_raise_war, late_street_overcommit — late-street overcommit pattern on strong_reference pool",
+    "expected_guard_behavior": "block_second_large_raise",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_4_B_hybrid_033",
+    "source_phase": "phase4_4",
+    "line": "B",
+    "candidate": "mybot_3_0_hybrid_b",
+    "baseline_or_hybrid": "hybrid",
+    "pool": "pav_version_stack",
+    "seed": 3906,
+    "round": 2,
+    "hand_num": 81,
+    "match_id": "p44_B_hybrid_pav_version_stack_3906_r2_t1",
+    "hand_delta": -8915,
+    "pot": 18282,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 101
+      },
+      {
+        "street": "flop",
+        "action": "check",
+        "amount": 0
+      },
+      {
+        "street": "turn",
+        "action": "raise",
+        "amount": 708
+      },
+      {
+        "street": "turn",
+        "action": "call",
+        "amount": 2039
+      },
+      {
+        "street": "river",
+        "action": "raise",
+        "amount": 5967
+      }
+    ],
+    "action_chain": "preflop:call(101) → flop:check → turn:raise(708) → turn:call(2039) → river:raise(5967)",
+    "tags": [
+      "large_pot_showdown_loss",
+      "multi_street_commitment",
+      "large_pot_loss",
+      "turn_raise_war",
+      "river_raise_overcommit",
+      "flop_raise_war",
+      "late_street_overcommit"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "large_pot_showdown_loss, multi_street_commitment, large_pot_loss, turn_raise_war, river_raise_overcommit, flop_raise_war, late_street_overcommit — late-street overcommit pattern on pav_version_stack pool",
+    "expected_guard_behavior": "block_second_large_raise",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_4_B_hybrid_034",
+    "source_phase": "phase4_4",
+    "line": "B",
+    "candidate": "mybot_3_0_hybrid_b",
+    "baseline_or_hybrid": "hybrid",
+    "pool": "pav_version_stack",
+    "seed": 3907,
+    "round": 1,
+    "hand_num": 29,
+    "match_id": "p44_B_hybrid_pav_version_stack_3907_r1_t1",
+    "hand_delta": -6148,
+    "pot": 13534,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 151
+      },
+      {
+        "street": "flop",
+        "action": "raise",
+        "amount": 418
+      },
+      {
+        "street": "turn",
+        "action": "raise",
+        "amount": 1287
+      },
+      {
+        "street": "river",
+        "action": "raise",
+        "amount": 4242
+      }
+    ],
+    "action_chain": "preflop:call(151) → flop:raise(418) → turn:raise(1287) → river:raise(4242)",
+    "tags": [
+      "large_pot_showdown_loss",
+      "multi_street_commitment",
+      "large_pot_loss",
+      "turn_raise_war",
+      "river_raise_overcommit",
+      "flop_raise_war",
+      "late_street_overcommit"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "large_pot_showdown_loss, multi_street_commitment, large_pot_loss, turn_raise_war, river_raise_overcommit, flop_raise_war, late_street_overcommit — late-street overcommit pattern on pav_version_stack pool",
+    "expected_guard_behavior": "block_second_large_raise",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_4_B_hybrid_035",
+    "source_phase": "phase4_4",
+    "line": "B",
+    "candidate": "mybot_3_0_hybrid_b",
+    "baseline_or_hybrid": "hybrid",
+    "pool": "strong_reference",
+    "seed": 3908,
+    "round": 1,
+    "hand_num": 48,
+    "match_id": "p44_B_hybrid_strong_reference_3908_r1_t1",
+    "hand_delta": -5251,
+    "pot": 10652,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 100
+      },
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 300
+      },
+      {
+        "street": "flop",
+        "action": "raise",
+        "amount": 532
+      },
+      {
+        "street": "turn",
+        "action": "raise",
+        "amount": 1309
+      },
+      {
+        "street": "river",
+        "action": "raise",
+        "amount": 3010
+      }
+    ],
+    "action_chain": "preflop:call(100) → preflop:call(300) → flop:raise(532) → turn:raise(1309) → river:raise(3010)",
+    "tags": [
+      "large_pot_showdown_loss",
+      "multi_street_commitment",
+      "large_pot_loss",
+      "turn_raise_war",
+      "river_raise_overcommit",
+      "flop_raise_war",
+      "late_street_overcommit"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "large_pot_showdown_loss, multi_street_commitment, large_pot_loss, turn_raise_war, river_raise_overcommit, flop_raise_war, late_street_overcommit — late-street overcommit pattern on strong_reference pool",
+    "expected_guard_behavior": "block_second_large_raise",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_4_B_hybrid_036",
+    "source_phase": "phase4_4",
+    "line": "B",
+    "candidate": "mybot_3_0_hybrid_b",
+    "baseline_or_hybrid": "hybrid",
+    "pool": "strong_reference",
+    "seed": 3908,
+    "round": 3,
+    "hand_num": 73,
+    "match_id": "p44_B_hybrid_strong_reference_3908_r3_t1",
+    "hand_delta": -4800,
+    "pot": 10313,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "check",
+        "amount": 0
+      },
+      {
+        "street": "flop",
+        "action": "check",
+        "amount": 0
+      },
+      {
+        "street": "turn",
+        "action": "check",
+        "amount": 0
+      },
+      {
+        "street": "turn",
+        "action": "call",
+        "amount": 363
+      },
+      {
+        "street": "river",
+        "action": "raise",
+        "amount": 1540
+      },
+      {
+        "street": "river",
+        "action": "call",
+        "amount": 2797
+      }
+    ],
+    "action_chain": "preflop:check → flop:check → turn:check → turn:call(363) → river:raise(1540) → river:call(2797)",
+    "tags": [
+      "large_pot_showdown_loss",
+      "large_pot_loss",
+      "river_raise_overcommit",
+      "late_street_overcommit"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "large_pot_showdown_loss, large_pot_loss, river_raise_overcommit, late_street_overcommit — late-street overcommit pattern on strong_reference pool",
+    "expected_guard_behavior": "cap_raise_size",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_4_B_hybrid_037",
+    "source_phase": "phase4_4",
+    "line": "B",
+    "candidate": "mybot_3_0_hybrid_b",
+    "baseline_or_hybrid": "hybrid",
+    "pool": "strong_reference",
+    "seed": 3906,
+    "round": 3,
+    "hand_num": 3,
+    "match_id": "p44_B_hybrid_strong_reference_3906_r3_t1",
+    "hand_delta": -3799,
+    "pot": 11397,
+    "showdown": false,
+    "street_ended": "turn",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "raise",
+        "amount": 400
+      },
+      {
+        "street": "flop",
+        "action": "raise",
+        "amount": 780
+      },
+      {
+        "street": "turn",
+        "action": "raise",
+        "amount": 2619
+      },
+      {
+        "street": "turn",
+        "action": "fold",
+        "amount": 0
+      }
+    ],
+    "action_chain": "preflop:raise(400) → flop:raise(780) → turn:raise(2619) → turn:fold",
+    "tags": [
+      "raise_fold_disaster",
+      "non_showdown_large_loss",
+      "multi_street_commitment",
+      "large_pot_loss",
+      "turn_raise_war",
+      "flop_raise_war",
+      "late_street_overcommit"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "raise_fold_disaster, non_showdown_large_loss, multi_street_commitment, large_pot_loss, turn_raise_war, flop_raise_war, late_street_overcommit — late-street overcommit pattern on strong_reference pool",
+    "expected_guard_behavior": "block_second_large_raise",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_4_B_hybrid_038",
+    "source_phase": "phase4_4",
+    "line": "B",
+    "candidate": "mybot_3_0_hybrid_b",
+    "baseline_or_hybrid": "hybrid",
+    "pool": "pav_version_stack",
+    "seed": 3906,
+    "round": 2,
+    "hand_num": 92,
+    "match_id": "p44_B_hybrid_pav_version_stack_3906_r2_t1",
+    "hand_delta": -3024,
+    "pot": 14261,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 151
+      },
+      {
+        "street": "flop",
+        "action": "check",
+        "amount": 0
+      },
+      {
+        "street": "flop",
+        "action": "raise",
+        "amount": 1259
+      },
+      {
+        "street": "turn",
+        "action": "all_in",
+        "amount": 1564
+      }
+    ],
+    "action_chain": "preflop:call(151) → flop:check → flop:raise(1259) → turn:all_in(1564)",
+    "tags": [
+      "all_in_overcommit",
+      "large_pot_showdown_loss",
+      "large_pot_loss",
+      "late_street_overcommit"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "all_in_overcommit, large_pot_showdown_loss, large_pot_loss, late_street_overcommit — late-street overcommit pattern on pav_version_stack pool",
+    "expected_guard_behavior": "block_river_all_in",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_4_B_hybrid_039",
+    "source_phase": "phase4_4",
+    "line": "B",
+    "candidate": "mybot_3_0_hybrid_b",
+    "baseline_or_hybrid": "hybrid",
+    "pool": "pav_version_stack",
+    "seed": 3907,
+    "round": 3,
+    "hand_num": 56,
+    "match_id": "p44_B_hybrid_pav_version_stack_3907_r3_t1",
+    "hand_delta": -2825,
+    "pot": 10637,
+    "showdown": false,
+    "street_ended": "river",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 100
+      },
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 201
+      },
+      {
+        "street": "flop",
+        "action": "raise",
+        "amount": 730
+      },
+      {
+        "street": "turn",
+        "action": "raise",
+        "amount": 1794
+      },
+      {
+        "street": "river",
+        "action": "fold",
+        "amount": 0
+      }
+    ],
+    "action_chain": "preflop:call(100) → preflop:call(201) → flop:raise(730) → turn:raise(1794) → river:fold",
+    "tags": [
+      "raise_fold_disaster",
+      "non_showdown_large_loss",
+      "river_fold_after_large_investment",
+      "multi_street_commitment",
+      "large_pot_loss",
+      "turn_raise_war",
+      "river_raise_overcommit",
+      "flop_raise_war",
+      "late_street_overcommit"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "raise_fold_disaster, non_showdown_large_loss, river_fold_after_large_investment, multi_street_commitment, large_pot_loss, turn_raise_war, river_raise_overcommit, flop_raise_war, late_street_overcommit — late-street overcommit pattern on pav_version_stack pool",
+    "expected_guard_behavior": "block_second_large_raise",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "neg_phase4_4_B_hybrid_040",
+    "source_phase": "phase4_4",
+    "line": "B",
+    "candidate": "mybot_3_0_hybrid_b",
+    "baseline_or_hybrid": "hybrid",
+    "pool": "pav_latest",
+    "seed": 3908,
+    "round": 1,
+    "hand_num": 62,
+    "match_id": "p44_B_hybrid_pav_latest_3908_r1_t1",
+    "hand_delta": -2192,
+    "pot": 4679,
+    "showdown": true,
+    "street_ended": "river",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call",
+        "amount": 50
+      },
+      {
+        "street": "flop",
+        "action": "raise",
+        "amount": 195
+      },
+      {
+        "street": "turn",
+        "action": "raise",
+        "amount": 575
+      },
+      {
+        "street": "river",
+        "action": "raise",
+        "amount": 1322
+      }
+    ],
+    "action_chain": "preflop:call(50) → flop:raise(195) → turn:raise(575) → river:raise(1322)",
+    "tags": [
+      "large_pot_showdown_loss",
+      "multi_street_commitment",
+      "turn_raise_war",
+      "river_raise_overcommit",
+      "flop_raise_war",
+      "late_street_overcommit"
+    ],
+    "responsibility": "baseline_core_issue",
+    "diagnosis": "large_pot_showdown_loss, multi_street_commitment, turn_raise_war, river_raise_overcommit, flop_raise_war, late_street_overcommit — late-street overcommit pattern on pav_latest pool",
+    "expected_guard_behavior": "block_second_large_raise",
+    "must_not_regress": true,
+    "negative": true,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  }
+]

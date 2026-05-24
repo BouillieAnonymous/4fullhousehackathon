@@ -1,0 +1,826 @@
+[
+  {
+    "fixture_id": "pos_phase4_3_C_001",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "source": "phase4_3_C",
+    "pool": "baseline",
+    "hand_delta": 2732,
+    "pot": 7496,
+    "showdown": false,
+    "street_ended": "preflop",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "raise(600)"
+      },
+      {
+        "street": "preflop",
+        "action": "raise(4764)"
+      }
+    ],
+    "action_chain": "preflop:raise(600) → preflop:raise(4764)",
+    "tags": [
+      "positive_value_raise",
+      "positive_pressure_raise"
+    ],
+    "responsibility": "positive_control",
+    "expected_guard_behavior": "allow_positive_value_raise",
+    "must_not_regress": true,
+    "negative": false,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "pos_phase4_3_C_002",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "source": "phase4_3_C",
+    "pool": "baseline",
+    "hand_delta": 1541,
+    "pot": 4240,
+    "showdown": false,
+    "street_ended": "turn",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call(101)"
+      },
+      {
+        "street": "flop",
+        "action": "raise(444)"
+      },
+      {
+        "street": "turn",
+        "action": "raise(2054)"
+      }
+    ],
+    "action_chain": "preflop:call(101) → flop:raise(444) → turn:raise(2054)",
+    "tags": [
+      "positive_value_raise",
+      "positive_pressure_raise"
+    ],
+    "responsibility": "positive_control",
+    "expected_guard_behavior": "allow_positive_value_raise",
+    "must_not_regress": true,
+    "negative": false,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "pos_phase4_3_C_003",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "source": "phase4_3_C",
+    "pool": "baseline",
+    "hand_delta": 1550,
+    "pot": 4611,
+    "showdown": false,
+    "street_ended": "turn",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call(300)"
+      },
+      {
+        "street": "flop",
+        "action": "raise(700)"
+      },
+      {
+        "street": "turn",
+        "action": "raise(1961)"
+      }
+    ],
+    "action_chain": "preflop:call(300) → flop:raise(700) → turn:raise(1961)",
+    "tags": [
+      "positive_value_raise",
+      "positive_pressure_raise"
+    ],
+    "responsibility": "positive_control",
+    "expected_guard_behavior": "allow_positive_value_raise",
+    "must_not_regress": true,
+    "negative": false,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "pos_phase4_3_C_004",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "source": "phase4_3_C",
+    "pool": "baseline",
+    "hand_delta": 3330,
+    "pot": 11330,
+    "showdown": false,
+    "street_ended": "turn",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call(800)"
+      },
+      {
+        "street": "flop",
+        "action": "check"
+      },
+      {
+        "street": "flop",
+        "action": "call(1978)"
+      },
+      {
+        "street": "turn",
+        "action": "raise(5172)"
+      }
+    ],
+    "action_chain": "preflop:call(800) → flop:check → flop:call(1978) → turn:raise(5172)",
+    "tags": [
+      "positive_value_raise",
+      "positive_pressure_raise"
+    ],
+    "responsibility": "positive_control",
+    "expected_guard_behavior": "allow_positive_value_raise",
+    "must_not_regress": true,
+    "negative": false,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "pos_phase4_3_C_005",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "source": "phase4_3_C",
+    "pool": "baseline",
+    "hand_delta": 1745,
+    "pot": 5505,
+    "showdown": false,
+    "street_ended": "turn",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call(100)"
+      },
+      {
+        "street": "flop",
+        "action": "raise(644)"
+      },
+      {
+        "street": "turn",
+        "action": "raise(3016)"
+      }
+    ],
+    "action_chain": "preflop:call(100) → flop:raise(644) → turn:raise(3016)",
+    "tags": [
+      "positive_value_raise",
+      "positive_pressure_raise"
+    ],
+    "responsibility": "positive_control",
+    "expected_guard_behavior": "allow_positive_value_raise",
+    "must_not_regress": true,
+    "negative": false,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "pos_phase4_3_C_006",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "source": "phase4_3_C",
+    "pool": "original",
+    "hand_delta": 2960,
+    "pot": 11402,
+    "showdown": false,
+    "street_ended": "river",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call(101)"
+      },
+      {
+        "street": "flop",
+        "action": "raise(627)"
+      },
+      {
+        "street": "turn",
+        "action": "raise(1931)"
+      },
+      {
+        "street": "river",
+        "action": "all_in(5683)"
+      }
+    ],
+    "action_chain": "preflop:call(101) → flop:raise(627) → turn:raise(1931) → river:all_in(5683)",
+    "tags": [
+      "positive_value_raise",
+      "positive_pressure_raise"
+    ],
+    "responsibility": "positive_control",
+    "expected_guard_behavior": "allow_positive_value_raise",
+    "must_not_regress": true,
+    "negative": false,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "pos_phase4_3_C_007",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "source": "phase4_3_C",
+    "pool": "original",
+    "hand_delta": 1541,
+    "pot": 4240,
+    "showdown": false,
+    "street_ended": "turn",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call(101)"
+      },
+      {
+        "street": "flop",
+        "action": "raise(444)"
+      },
+      {
+        "street": "turn",
+        "action": "raise(2054)"
+      }
+    ],
+    "action_chain": "preflop:call(101) → flop:raise(444) → turn:raise(2054)",
+    "tags": [
+      "positive_value_raise",
+      "positive_pressure_raise"
+    ],
+    "responsibility": "positive_control",
+    "expected_guard_behavior": "allow_positive_value_raise",
+    "must_not_regress": true,
+    "negative": false,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "pos_phase4_3_C_008",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "source": "phase4_3_C",
+    "pool": "original",
+    "hand_delta": 1955,
+    "pot": 4190,
+    "showdown": false,
+    "street_ended": "turn",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call(201)"
+      },
+      {
+        "street": "flop",
+        "action": "check"
+      },
+      {
+        "street": "flop",
+        "action": "call(501)"
+      },
+      {
+        "street": "turn",
+        "action": "raise(1433)"
+      }
+    ],
+    "action_chain": "preflop:call(201) → flop:check → flop:call(501) → turn:raise(1433)",
+    "tags": [
+      "positive_value_raise",
+      "positive_pressure_raise"
+    ],
+    "responsibility": "positive_control",
+    "expected_guard_behavior": "allow_positive_value_raise",
+    "must_not_regress": true,
+    "negative": false,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "pos_phase4_3_C_009",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "source": "phase4_3_C",
+    "pool": "original",
+    "hand_delta": 1775,
+    "pot": 5394,
+    "showdown": false,
+    "street_ended": "turn",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call(300)"
+      },
+      {
+        "street": "flop",
+        "action": "raise(925)"
+      },
+      {
+        "street": "turn",
+        "action": "raise(2294)"
+      }
+    ],
+    "action_chain": "preflop:call(300) → flop:raise(925) → turn:raise(2294)",
+    "tags": [
+      "positive_value_raise",
+      "positive_pressure_raise"
+    ],
+    "responsibility": "positive_control",
+    "expected_guard_behavior": "allow_positive_value_raise",
+    "must_not_regress": true,
+    "negative": false,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "pos_phase4_3_C_010",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "source": "phase4_3_C",
+    "pool": "original",
+    "hand_delta": 1719,
+    "pot": 4959,
+    "showdown": false,
+    "street_ended": "turn",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call(100)"
+      },
+      {
+        "street": "preflop",
+        "action": "call(201)"
+      },
+      {
+        "street": "flop",
+        "action": "call(381)"
+      },
+      {
+        "street": "turn",
+        "action": "raise(2558)"
+      }
+    ],
+    "action_chain": "preflop:call(100) → preflop:call(201) → flop:call(381) → turn:raise(2558)",
+    "tags": [
+      "positive_value_raise",
+      "positive_pressure_raise"
+    ],
+    "responsibility": "positive_control",
+    "expected_guard_behavior": "allow_positive_value_raise",
+    "must_not_regress": true,
+    "negative": false,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "pos_phase4_3_C_011",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "source": "phase4_3_C",
+    "pool": "original",
+    "hand_delta": 2831,
+    "pot": 10497,
+    "showdown": false,
+    "street_ended": "river",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call(101)"
+      },
+      {
+        "street": "flop",
+        "action": "raise(613)"
+      },
+      {
+        "street": "turn",
+        "action": "raise(1766)"
+      },
+      {
+        "street": "river",
+        "action": "raise(5086)"
+      }
+    ],
+    "action_chain": "preflop:call(101) → flop:raise(613) → turn:raise(1766) → river:raise(5086)",
+    "tags": [
+      "positive_value_raise",
+      "positive_pressure_raise"
+    ],
+    "responsibility": "positive_control",
+    "expected_guard_behavior": "allow_positive_value_raise",
+    "must_not_regress": true,
+    "negative": false,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "pos_phase4_3_C_012",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "source": "phase4_3_C",
+    "pool": "original",
+    "hand_delta": 3330,
+    "pot": 11330,
+    "showdown": false,
+    "street_ended": "turn",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call(800)"
+      },
+      {
+        "street": "flop",
+        "action": "check"
+      },
+      {
+        "street": "flop",
+        "action": "call(1978)"
+      },
+      {
+        "street": "turn",
+        "action": "raise(5172)"
+      }
+    ],
+    "action_chain": "preflop:call(800) → flop:check → flop:call(1978) → turn:raise(5172)",
+    "tags": [
+      "positive_value_raise",
+      "positive_pressure_raise"
+    ],
+    "responsibility": "positive_control",
+    "expected_guard_behavior": "allow_positive_value_raise",
+    "must_not_regress": true,
+    "negative": false,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "pos_phase4_3_C_013",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "source": "phase4_3_C",
+    "pool": "original",
+    "hand_delta": 1745,
+    "pot": 5505,
+    "showdown": false,
+    "street_ended": "turn",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call(100)"
+      },
+      {
+        "street": "flop",
+        "action": "raise(644)"
+      },
+      {
+        "street": "turn",
+        "action": "raise(3016)"
+      }
+    ],
+    "action_chain": "preflop:call(100) → flop:raise(644) → turn:raise(3016)",
+    "tags": [
+      "positive_value_raise",
+      "positive_pressure_raise"
+    ],
+    "responsibility": "positive_control",
+    "expected_guard_behavior": "allow_positive_value_raise",
+    "must_not_regress": true,
+    "negative": false,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "pos_phase4_3_C_014",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "source": "phase4_3_C",
+    "pool": "original",
+    "hand_delta": 1874,
+    "pot": 7578,
+    "showdown": false,
+    "street_ended": "river",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call(100)"
+      },
+      {
+        "street": "flop",
+        "action": "raise(376)"
+      },
+      {
+        "street": "turn",
+        "action": "raise(1198)"
+      },
+      {
+        "street": "river",
+        "action": "raise(3930)"
+      }
+    ],
+    "action_chain": "preflop:call(100) → flop:raise(376) → turn:raise(1198) → river:raise(3930)",
+    "tags": [
+      "positive_value_raise",
+      "positive_pressure_raise"
+    ],
+    "responsibility": "positive_control",
+    "expected_guard_behavior": "allow_positive_value_raise",
+    "must_not_regress": true,
+    "negative": false,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "pos_phase4_3_C_015",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "source": "phase4_3_C",
+    "pool": "original",
+    "hand_delta": 2590,
+    "pot": 7439,
+    "showdown": false,
+    "street_ended": "turn",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "raise(400)"
+      },
+      {
+        "street": "flop",
+        "action": "raise(845)"
+      },
+      {
+        "street": "turn",
+        "action": "raise(3604)"
+      }
+    ],
+    "action_chain": "preflop:raise(400) → flop:raise(845) → turn:raise(3604)",
+    "tags": [
+      "positive_value_raise",
+      "positive_pressure_raise"
+    ],
+    "responsibility": "positive_control",
+    "expected_guard_behavior": "allow_positive_value_raise",
+    "must_not_regress": true,
+    "negative": false,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "pos_phase4_3_C_016",
+    "source_phase": "phase4_3",
+    "line": "C",
+    "source": "phase4_3_C",
+    "pool": "original",
+    "hand_delta": 3511,
+    "pot": 11343,
+    "showdown": false,
+    "street_ended": "river",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call(300)"
+      },
+      {
+        "street": "flop",
+        "action": "raise(700)"
+      },
+      {
+        "street": "turn",
+        "action": "raise(1961)"
+      },
+      {
+        "street": "river",
+        "action": "all_in(4771)"
+      }
+    ],
+    "action_chain": "preflop:call(300) → flop:raise(700) → turn:raise(1961) → river:all_in(4771)",
+    "tags": [
+      "positive_value_raise",
+      "positive_pressure_raise"
+    ],
+    "responsibility": "positive_control",
+    "expected_guard_behavior": "allow_positive_value_raise",
+    "must_not_regress": true,
+    "negative": false,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "pos_phase4_4_A_017",
+    "source_phase": "phase4_4",
+    "line": "A",
+    "source": "phase4_4_A",
+    "pool": "A_baseline",
+    "hand_delta": 2732,
+    "pot": 7496,
+    "showdown": false,
+    "street_ended": "preflop",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "raise(600)"
+      },
+      {
+        "street": "preflop",
+        "action": "raise(4764)"
+      }
+    ],
+    "action_chain": "preflop:raise(600) → preflop:raise(4764)",
+    "tags": [
+      "positive_value_raise",
+      "positive_pressure_raise"
+    ],
+    "responsibility": "positive_control",
+    "expected_guard_behavior": "allow_positive_value_raise",
+    "must_not_regress": true,
+    "negative": false,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "pos_phase4_4_A_018",
+    "source_phase": "phase4_4",
+    "line": "A",
+    "source": "phase4_4_A",
+    "pool": "A_baseline",
+    "hand_delta": 2069,
+    "pot": 7429,
+    "showdown": false,
+    "street_ended": "turn",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call(100)"
+      },
+      {
+        "street": "preflop",
+        "action": "call(201)"
+      },
+      {
+        "street": "flop",
+        "action": "raise(1668)"
+      },
+      {
+        "street": "turn",
+        "action": "raise(3391)"
+      }
+    ],
+    "action_chain": "preflop:call(100) → preflop:call(201) → flop:raise(1668) → turn:raise(3391)",
+    "tags": [
+      "positive_value_raise",
+      "positive_pressure_raise"
+    ],
+    "responsibility": "positive_control",
+    "expected_guard_behavior": "allow_positive_value_raise",
+    "must_not_regress": true,
+    "negative": false,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "pos_phase4_4_A_019",
+    "source_phase": "phase4_4",
+    "line": "A",
+    "source": "phase4_4_A",
+    "pool": "A_baseline",
+    "hand_delta": 4039,
+    "pot": 13056,
+    "showdown": false,
+    "street_ended": "turn",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "call(201)"
+      },
+      {
+        "street": "flop",
+        "action": "raise(1574)"
+      },
+      {
+        "street": "turn",
+        "action": "raise(7242)"
+      }
+    ],
+    "action_chain": "preflop:call(201) → flop:raise(1574) → turn:raise(7242)",
+    "tags": [
+      "positive_value_raise",
+      "positive_pressure_raise"
+    ],
+    "responsibility": "positive_control",
+    "expected_guard_behavior": "allow_positive_value_raise",
+    "must_not_regress": true,
+    "negative": false,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  },
+  {
+    "fixture_id": "pos_phase4_4_A_020",
+    "source_phase": "phase4_4",
+    "line": "A",
+    "source": "phase4_4_A",
+    "pool": "A_baseline",
+    "hand_delta": 4200,
+    "pot": 11394,
+    "showdown": false,
+    "street_ended": "preflop",
+    "hero_actions": [
+      {
+        "street": "preflop",
+        "action": "raise(906)"
+      },
+      {
+        "street": "preflop",
+        "action": "raise(7194)"
+      }
+    ],
+    "action_chain": "preflop:raise(906) → preflop:raise(7194)",
+    "tags": [
+      "positive_value_raise",
+      "positive_pressure_raise"
+    ],
+    "responsibility": "positive_control",
+    "expected_guard_behavior": "allow_positive_value_raise",
+    "must_not_regress": true,
+    "negative": false,
+    "data_quality": {
+      "has_action_chain": true,
+      "has_cards": false,
+      "has_board": false,
+      "state_level_replayable": false
+    }
+  }
+]
