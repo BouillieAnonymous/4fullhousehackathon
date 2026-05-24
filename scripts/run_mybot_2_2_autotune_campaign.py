@@ -114,6 +114,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--require-push-checkpoint", nargs="?", const=True, default=True, type=parse_bool)
     parser.add_argument("--validation-stage", choices=["medium_holdout"], default=None)
+    parser.add_argument("--save-full-logs", nargs="?", const=True, default=False, type=parse_bool)
     args = parser.parse_args()
     if args.match_worker_timeout_s is None:
         args.match_worker_timeout_s = args.match_timeout_s
@@ -198,6 +199,9 @@ def ensure_dirs(root: Path) -> None:
 
 
 def write_json(path: Path, payload) -> None:
+    path_str = str(path)
+    if not path_str.startswith("\\\\?\\") and len(path_str) > 240:
+        path = Path("\\\\?\\" + path_str)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -1831,6 +1835,7 @@ def run_validation_set(
     limit: int,
     spec: dict,
     save_logs: bool = False,
+    logs_base_dir: Path | None = None,
     match_worker_timeout_s: int | None = None,
 ) -> list[dict]:
     out_dir = root / name
@@ -1840,6 +1845,7 @@ def run_validation_set(
     rows = []
     for index, candidate in enumerate(selected, start=1):
         trial_name = TMP_PREFIX + f"{name.replace('/', '_')}_{index:04d}"
+        short_trial = f"f_{index:04d}"
         pools = build_pools(trial_name, passing_rows, tiers, rng, quick)
         trial_dir = create_config_bot(trial_name, candidate["params"], base_config)
         try:
@@ -1848,7 +1854,7 @@ def run_validation_set(
                 pools,
                 quick,
                 trial_name,
-                save_dir=(out_dir / "full_logs" / trial_name) if save_logs else None,
+                save_dir=(logs_base_dir / short_trial) if (save_logs and logs_base_dir) else ((out_dir / "full_logs" / trial_name) if save_logs else None),
                 spec=spec,
                 match_worker_timeout_s=match_worker_timeout_s,
             )
@@ -2209,12 +2215,15 @@ def main() -> int:
         if not top:
             print(json.dumps({"error": "no valid candidates for medium holdout"}))
             return 1
+        logs_base = root / "holdout_full_logs" if args.save_full_logs else None
         medium = run_validation_set(
             root, "final_validation/medium_holdout", top,
             discovery.get("passing", []), baseline.get("tiers", {}),
             base_config, args.quick, args.seed + 201,
             min(2 if not args.quick else 4, len(top)),
             {"seeds": list(range(2251, 2261)), "rounds": 3, "hands": 150},
+            save_logs=args.save_full_logs,
+            logs_base_dir=logs_base,
             match_worker_timeout_s=args.match_worker_timeout_s,
         )
         state["medium_holdout_completed"] = bool(medium)
