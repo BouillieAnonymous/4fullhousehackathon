@@ -1,0 +1,28 @@
+{
+  "total_fixtures": 37,
+  "by_category": {
+    "big_loss": 15,
+    "raise_fold_big_loss": 9,
+    "strong_private_value_allow": 13
+  },
+  "positive_controls": 13,
+  "negative_fixtures": 24,
+  "sources": {
+    "mybot_2_2_holdout": 16,
+    "core_a_replay": 5,
+    "core_b_replay": 8,
+    "core_c_replay": 8
+  },
+  "covered_categories": [
+    "big_loss",
+    "raise_fold_big_loss",
+    "strong_private_value_allow"
+  ],
+  "missing_categories": [
+    "large_non_showdown_loss",
+    "river_large_bet_call_loss",
+    "all_in_call_loss",
+    "shared_board_overplay",
+    "baseline_value_raise_allow"
+  ]
+}
