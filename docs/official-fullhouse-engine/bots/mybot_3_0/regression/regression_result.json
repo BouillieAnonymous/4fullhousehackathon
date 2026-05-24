@@ -1,0 +1,45 @@
+{
+  "baseline_bot": "mybot_v5_candidate",
+  "hybrid_bot": "mybot_3_0_hybrid_c",
+  "results": {
+    "total_hands_baseline": 1440,
+    "total_hands_hybrid": 1440,
+    "hand_comparisons": [],
+    "summary": {
+      "baseline_total_delta": 6003,
+      "hybrid_total_delta": 13263,
+      "delta_change": 7260,
+      "baseline_loss_2000": 4,
+      "hybrid_loss_2000": 3,
+      "loss_2000_change": -1,
+      "baseline_rf_big_loss": 5,
+      "hybrid_rf_big_loss": 4,
+      "rf_big_loss_change": -1
+    }
+  },
+  "gates": [
+    {
+      "gate": "runtime",
+      "passed": true,
+      "detail": "baseline=1440 hands, hybrid=1440 hands"
+    },
+    {
+      "gate": "loss_2000_not_worse",
+      "passed": true,
+      "detail": "change=-1"
+    },
+    {
+      "gate": "rf_big_loss_improved",
+      "passed": true,
+      "detail": "change=-1"
+    },
+    {
+      "gate": "profit_not_collapsed",
+      "passed": true,
+      "detail": "+120.9%"
+    }
+  ],
+  "all_gates_passed": true,
+  "corpus_level": "ledger",
+  "note": "This is ledger-level regression using match replay on same seeds/pools. Not state-level deterministic replay."
+}

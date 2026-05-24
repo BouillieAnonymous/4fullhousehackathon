@@ -130,8 +130,10 @@ def gate_check(results, fixtures):
     s = results["summary"]
 
     # Gate 1: No runtime errors
-    if s.get("baseline_total_hands", 0) > 0 and s.get("hybrid_total_hands", 0) > 0:
-        gates.append({"gate": "runtime", "passed": True, "detail": "both candidates completed"})
+    bl_hands = s.get("total_hands_baseline", results.get("total_hands_baseline", 0))
+    hy_hands = s.get("total_hands_hybrid", results.get("total_hands_hybrid", 0))
+    if bl_hands > 0 and hy_hands > 0:
+        gates.append({"gate": "runtime", "passed": True, "detail": f"baseline={bl_hands} hands, hybrid={hy_hands} hands"})
     else:
         gates.append({"gate": "runtime", "passed": False, "detail": "missing hand data"})
 
