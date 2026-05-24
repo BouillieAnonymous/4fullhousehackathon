@@ -11,7 +11,8 @@ OUT_DIR = ROOT / "docs" / "official-fullhouse-engine" / "bots" / "mybot_3_0" / "
 def pot_escalation_guard(state, action):
     street = state.get("street", "preflop")
     action_type = action.get("action", "fold")
-    if action_type in ("check", "fold"):
+    # v0 scope: only intercept raise / all-in (NOT calls)
+    if action_type in ("check", "fold", "call"):
         return action
 
     bb = max(1, state.get("big_blind", 50))
