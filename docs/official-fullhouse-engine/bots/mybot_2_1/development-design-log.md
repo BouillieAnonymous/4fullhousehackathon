@@ -245,3 +245,9 @@ Patch 1 后 validator 通过，HU smoke 通过，6-max smoke 无错误；短 Swi
 - Patch 2 adds hard safety gates for disallowed raise paths in `hard_safety_filter_v21()`.
 - Patch 2 updates `sizing_engine()` to read raise commitment fields before emitting raise actions.
 - Patch 2 adds targeted audit fields for real-hand inspired spots in `behavior-audit-v21-patch2.json` and `behavior-audit-v21-patch2.md`.
+
+## Campaign Stop and MyBot 2.2 Path
+
+- MyBot 2.1 autotune campaign 的重建 `cycle_2` 记录为 `valid_parent_count = 0`，下一动作状态为 `structural_patch_needed_or_expand_param_space`。
+- MyBot 2.2 作为结构性安全 patch 路径独立创建，用于新增灾难亏损、raise-fold、共享公共牌、river / all-in 等风险变量。
+- MyBot 2.1 的 `bot.py` 与既有 tuning 数据继续保留，不由 MyBot 2.2 覆盖。
