@@ -653,6 +653,17 @@ Only two veto types: raise_fold_disaster + catastrophic_loss.
 Uses only raw game_state dict — no dependency on baseline-specific features.
 """
 
+_VETO_TELEMETRY = []
+
+
+def reset_telemetry():
+    global _VETO_TELEMETRY
+    _VETO_TELEMETRY = []
+
+
+def get_telemetry():
+    return list(_VETO_TELEMETRY)
+
 
 def _gs(state, key, default=0):
     """Safe getter for game_state values."""
@@ -768,6 +779,7 @@ def safety_veto_v0(game_state, baseline_action):
 
     Returns: (action, veto_triggered, veto_reason)
     """
+    global _VETO_TELEMETRY
     action_type = baseline_action.get("action", "fold")
 
     # Only intercept raise / all_in / call — never modify fold/check
@@ -824,9 +836,12 @@ def safety_veto_v0(game_state, baseline_action):
         if disaster_score >= 0.70:
             # Demote raise to call only in extreme conditions
             if owed > 0 and owed <= pot * 0.8 and stack >= owed * 2:
+                _VETO_TELEMETRY.append({"veto": "raise_fold_disaster", "original": action_type, "fallback": "call", "score": round(disaster_score, 2), "street": street, "reraise": reraise, "stack_risk": round(stack_risk, 2)})
                 return {"action": "call"}, True, f"raise_fold_disaster(score={disaster_score:.2f})"
             # Only fold as last resort when stack risk is enormous
             if stack_risk > 0.60 and street == "river":
+                fb = "check" if can_check else "fold"
+                _VETO_TELEMETRY.append({"veto": "raise_fold_disaster", "original": action_type, "fallback": fb, "score": round(disaster_score, 2), "street": street, "reraise": reraise, "stack_risk": round(stack_risk, 2)})
                 if can_check:
                     return {"action": "check"}, True, f"raise_fold_disaster(score={disaster_score:.2f}, fallback=check)"
                 return {"action": "fold"}, True, f"raise_fold_disaster(score={disaster_score:.2f}, fallback=fold)"
@@ -872,11 +887,15 @@ def safety_veto_v0(game_state, baseline_action):
             # Only block calls/raises in extreme proportion scenarios
             if owed > 0 and street in ("turn", "river"):
                 if can_check and owed == 0:
+                    _VETO_TELEMETRY.append({"veto": "catastrophic_loss", "original": action_type, "fallback": "check", "score": round(cata_score, 2), "street": street, "call_pct": round(call_cost/max(1,stack), 2)})
                     return {"action": "check"}, True, f"catastrophic_loss(score={cata_score:.2f}, fallback=check)"
                 if stack > owed * 2:
+                    _VETO_TELEMETRY.append({"veto": "catastrophic_loss", "original": action_type, "fallback": "fold", "score": round(cata_score, 2), "street": street, "call_pct": round(call_cost/max(1,stack), 2)})
                     return {"action": "fold"}, True, f"catastrophic_loss(score={cata_score:.2f}, fallback=fold)"
 
         if cata_score >= 0.80 and action_type == "all_in":
+            fb = "check" if can_check else "fold"
+            _VETO_TELEMETRY.append({"veto": "catastrophic_loss", "original": "all_in", "fallback": fb, "score": round(cata_score, 2), "street": street})
             # Block all-in unless we're very short stacked
             if stack > 15 * (_num(game_state, "big_blind") or 10):
                 if can_check:
