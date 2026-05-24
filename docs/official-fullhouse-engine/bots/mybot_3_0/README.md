@@ -77,6 +77,35 @@ MyBot 2.2 bootstrap 调参在其搜索 seeds 上产出了通过 risk gate 的 pa
 | Core A (v_final_c) | -19,658 | -23,650 |
 | Core B (v5_candidate) | **+24,364** | -28,747 |
 
+### Per-Pool 明细（10 candidates × 5 pools）
+
+| candidate | reference_mix | historical_strong | strong_reference | pav_latest | pav_version_stack | **total** |
+|---|---:|---:|---:|---:|---:|---:|
+| mybot_v_final_c | +93,949 | +26,169 | +40,346 | -19,658 | -23,650 | **+117,156** |
+| mybot_value_risk_v3 | +45,186 | +35,576 | +11,619 | -2,164 | -40,800 | +49,417 |
+| mybot_final_drawdisc | +46,049 | +32,537 | +2,775 | +7,586 | -41,522 | +47,425 |
+| mybot_v5_candidate | +22,352 | +9,722 | +19,127 | +24,364 | -28,747 | +46,818 |
+| mybot_v_final | +22,782 | +25,962 | +6,246 | -12,636 | -728 | +41,626 |
+| mybot_v5_anti_balanced | +45,780 | +26,381 | -2,955 | -3,021 | -43,972 | +22,213 |
+| mybot_v5_low_variance | +48,400 | -3,394 | +17,576 | -19,744 | -21,367 | +21,471 |
+| mybot_risk_v2 | +57,263 | +5,920 | -19,234 | +30,622 | -56,998 | +17,573 |
+| mybot_stable_v4 | +40,385 | +16,337 | +1,784 | -15,829 | -41,142 | +1,535 |
+| mybot_v4_high_ev_guarded | +7,036 | +12,415 | +4,419 | +76 | -33,359 | **-9,413** |
+
+### Phase 1A → 1B 排名变化（Pav pools 的区分效应）
+
+加入 Pav pools 后：
+
+| candidate | Phase 1A rank | Phase 1B rank | 变化 |
+|---|---|---|---|
+| mybot_risk_v2 | #1 | #8 | **-7** |
+| mybot_v_final_c | #5 | #1 | **+4** |
+| mybot_v4_high_ev_guarded | #4 | #10 | **-6** |
+| mybot_v5_anti_balanced | #2 | #6 | -4 |
+| mybot_v_final | #10 | #5 | +5 |
+
+Pav pools 的加入彻底改变了排名——`mybot_risk_v2` 从第 1 跌至第 8，`mybot_v_final_c` 从第 5 跃升至第 1。这证明 **Pav 强参考池是区分 baseline 真实强度的必要组成部分**。
+
 ### Phase 1 产生的文件
 
 ```

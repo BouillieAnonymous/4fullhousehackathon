@@ -417,7 +417,22 @@ Final holdout 结果不得反复馈入调参。
 | 9 | mybot_stable_v4 | +1,535 | 15 | 7 | 10 |
 | 10 | mybot_v4_high_ev_guarded | -9,413 | 16 | 8 | 12 |
 
-### 8.4 Pav 池关键发现
+### 8.4 Per-Pool 明细
+
+| candidate | reference_mix | historical_strong | strong_reference | pav_latest | pav_version_stack | **total** |
+|---|---:|---:|---:|---:|---:|---:|
+| mybot_v_final_c | +93,949 | +26,169 | +40,346 | -19,658 | -23,650 | **+117,156** |
+| mybot_value_risk_v3 | +45,186 | +35,576 | +11,619 | -2,164 | -40,800 | +49,417 |
+| mybot_final_drawdisc | +46,049 | +32,537 | +2,775 | +7,586 | -41,522 | +47,425 |
+| mybot_v5_candidate | +22,352 | +9,722 | +19,127 | +24,364 | -28,747 | +46,818 |
+| mybot_v_final | +22,782 | +25,962 | +6,246 | -12,636 | -728 | +41,626 |
+| mybot_v5_anti_balanced | +45,780 | +26,381 | -2,955 | -3,021 | -43,972 | +22,213 |
+| mybot_v5_low_variance | +48,400 | -3,394 | +17,576 | -19,744 | -21,367 | +21,471 |
+| mybot_risk_v2 | +57,263 | +5,920 | -19,234 | +30,622 | -56,998 | +17,573 |
+| mybot_stable_v4 | +40,385 | +16,337 | +1,784 | -15,829 | -41,142 | +1,535 |
+| mybot_v4_high_ev_guarded | +7,036 | +12,415 | +4,419 | +76 | -33,359 | **-9,413** |
+
+### 8.5 Pav 池关键发现
 
 **全部候选在 `pav_version_stack` 中均亏损。** 这与 MyBot 2.2 medium holdout 的失败模式一致——strong pool 暴露了 baseline 在强对手面前的系统性弱点。
 
@@ -428,12 +443,26 @@ Final holdout 结果不得反复馈入调参。
 
 Core B 是唯一在 `pav_latest_reference` 中仍保持正收益的候选之一。
 
-### 8.5 意外发现
+### 8.6 Phase 1A → 1B 排名变化
 
-- `mybot_v_final`（此前预期的 Core A 候选）排名仅第 5
+加入 Pav pools 后排名变化：
+
+| candidate | Phase 1A rank | Phase 1B rank | 变化 |
+|---|---|---|---|
+| mybot_risk_v2 | #1 | #8 | **-7** |
+| mybot_v_final_c | #5 | #1 | **+4** |
+| mybot_v4_high_ev_guarded | #4 | #10 | **-6** |
+| mybot_v5_anti_balanced | #2 | #6 | -4 |
+| mybot_v_final | #10 | #5 | +5 |
+
+Pav pools 的加入彻底改变了排名。`mybot_risk_v2` 从 Phase 1A 的 #1 跌至 #8，`mybot_v_final_c` 从 #5 跃升至 #1。这证明 Pav 强参考池是区分 baseline 真实强度的必要组成部分——没有 Pav pools 的 Phase 1A 会错选 Core A。
+
+### 8.7 其他发现
+
+- `mybot_v_final`（此前代码分析预期的 Core A 候选）排名仅第 5
 - `mybot_v4_high_ev_guarded`（代码分析中最激进）是唯一总收益为负的候选
-- Phase 1A（无 Pav pools）时 `mybot_risk_v2` 排名第 1，加入 Pav pools 后跌至第 8
 - Pav pools 的区分度远超 reference_mix / historical_strong_mix
+- `strong_reference_pool`（含 Pav 7_6, 7, 7_5）已经提供了主要区分度；`pav_version_stack` 进一步放大
 
 ## 9. 当前 Next Action
 
