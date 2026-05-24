@@ -271,15 +271,27 @@ def main():
     active = [m["bot_name"] for m in manifest if m["validated"]]
     print(f"Active candidates: {len(active)}")
 
-    # Build strong reference pool (Pav bots if validator-passing)
-    strong_extra = []
-    for pav_bot in ["external_pav_skantbot7_6", "external_pav_skantbot7_7", "external_pav_skantbot6_phase6_baseline"]:
+    # Build strong reference pool with Pav bots
+    PAV_CANDIDATES = [
+        "external_pav_skantbot7_6",
+        "external_pav_skantbot7",
+        "external_pav_skantbot7_5",
+        "external_pav_skantbot7_4",
+        "external_pav_skantbot7_3",
+    ]
+    pav_valid = []
+    for pav_bot in PAV_CANDIDATES:
         ok, msg = validate_bot(pav_bot)
         if ok:
-            strong_extra.append(pav_bot)
-            break
-    strong_extra.append("mybot_2_1")
-    strong_pool_template = ["mybot_value_risk_v3", "mybot_v_final", "mybot_stable_v4"] + strong_extra
+            pav_valid.append(pav_bot)
+            print(f"  PAV OK {pav_bot}")
+        else:
+            print(f"  PAV SKIP {pav_bot}: {msg}")
+    print(f"Pav bots available: {len(pav_valid)}")
+
+    strong_pool_template = ["mybot_value_risk_v3", "mybot_v_final", "mybot_stable_v4", "mybot_risk_v2", "mybot_2_1"] + pav_valid[:3]
+    pav_latest_pool = ["external_pav_skantbot7_6", "external_pav_skantbot7", "mybot_risk_v2", "mybot_value_risk_v3", "shark"]
+    pav_version_pool = ["external_pav_skantbot7_6", "external_pav_skantbot7_5", "external_pav_skantbot7_4", "external_pav_skantbot7_3", "mybot_v_final"]
 
     all_results = []
     total_candidates = len(active)
@@ -295,7 +307,10 @@ def main():
         # Pool C: strong_reference_pool
         pool_c = build_pool_members(candidate, strong_pool_template)
 
-        for pool_name, pool_members in [("reference_mix", pool_a), ("historical_strong_mix", pool_b), ("strong_reference_pool", pool_c)]:
+        pool_pav_latest = build_pool_members(candidate, pav_latest_pool)
+        pool_pav_versions = build_pool_members(candidate, pav_version_pool)
+
+        for pool_name, pool_members in [("reference_mix", pool_a), ("historical_strong_mix", pool_b), ("strong_reference_pool", pool_c), ("pav_latest_reference", pool_pav_latest), ("pav_version_stack", pool_pav_versions)]:
             t0 = time.time()
             result = evaluate_candidate(candidate, pool_name, pool_members, SCREENING_SEEDS, ROUNDS, HANDS)
             elapsed = time.time() - t0
@@ -383,12 +398,14 @@ def main():
         core_a = row
         break
 
-    # Select Core B: lowest tail risk with usable profit
+    # Select Core B: lowest tail risk with usable profit (must differ from Core A)
     core_b = None
     for row in safety_sorted:
         if row["error_count"] > 0 or row["timeout_count"] > 0:
             continue
         if row["total_delta"] <= -50000:
+            continue
+        if core_a and row["candidate"] == core_a["candidate"]:
             continue
         core_b = row
         break

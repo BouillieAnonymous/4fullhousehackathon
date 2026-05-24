@@ -209,7 +209,7 @@ def check_static(path: str) -> list:
     Returns list of warning dicts.
     """
     warnings = []
-    source = Path(path).read_text()
+    source = Path(path).read_text(encoding="utf-8")
 
     try:
         tree = ast.parse(source)
