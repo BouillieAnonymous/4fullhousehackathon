@@ -167,6 +167,25 @@ def reported_match_worker_timeout_s(args: argparse.Namespace) -> int:
     return compute_match_worker_timeout_s(100, 6, args.match_worker_timeout_s)
 
 
+def checkpoint_pushes_ok(args: argparse.Namespace, checkpoint_history: list[dict]) -> bool:
+    """Evaluate push outcomes in memory without writing a self-referential commit status."""
+    if not args.push_checkpoints:
+        return True
+    failed = [
+        item
+        for item in checkpoint_history
+        if item.get("status") == "push_failed" or item.get("stop_long_run")
+    ]
+    if failed:
+        return False
+    pushed_or_no_changes = [
+        item
+        for item in checkpoint_history
+        if item.get("pushed") or item.get("status") in {"no_changes", "skipped"}
+    ]
+    return bool(pushed_or_no_changes)
+
+
 def now_unix() -> int:
     return int(time.time())
 
@@ -349,9 +368,10 @@ def decide_next_action(state: dict, cycle_rows: list[dict], parents: list[dict],
     timeout_s = reported_match_worker_timeout_s(args) if args is not None else int(state.get("match_worker_timeout_s", DEFAULT_MATCH_WORKER_TIMEOUT_S))
     command = (
         "& 'docs/official-fullhouse-engine/.venv310/Scripts/python.exe' scripts/run_mybot_2_1_autotune_campaign.py "
-        "--campaign-name autotune_campaign_9701 --time-budget-hours 5 --seed 9701 --max-cycles 3 "
+        f"--campaign-name {state.get('campaign_name', args.campaign_name if args else DEFAULT_CAMPAIGN_NAME)} "
+        "--time-budget-hours 8 --seed 9701 --max-cycles 5 "
         f"--population-per-cycle 48 --match-worker-timeout-s {timeout_s} --resume --commit-checkpoints "
-        "--push-checkpoints --require-push-checkpoint --stop-after-cycles --run-mode cycle_rebuild"
+        "--push-checkpoints --require-push-checkpoint --run-mode full_campaign"
     )
     action = "continue_search"
     reason = "no blocking state flag recorded"
@@ -360,14 +380,17 @@ def decide_next_action(state: dict, cycle_rows: list[dict], parents: list[dict],
         action, reason, safe_continue = "unexpected_worktree_changes", "protected worktree path has changes", False
     elif state.get("checkpoint_push_success") is False and state.get("last_push_error"):
         action, reason, safe_continue = "fix_git_push_before_more_tests", "checkpoint push failed", False
-    elif state.get("recovery_status") == "paused":
-        action, reason, safe_continue = "pause_safe", "campaign is paused; no recovery test has completed", False
     elif state.get("parent_revalidation_status") == "pending":
-        action, reason = "resume_parent_revalidation", "parent revalidation is pending"
+        action, reason = (
+            "resume_parent_revalidation",
+            "parent revalidation is pending; resume command should revalidate parents before rebuilding cycle_2",
+        )
     elif worker_timeouts > 0 or no_results > 0:
         action, reason, safe_continue = "fix_match_worker_timeout_before_more_tests", "invalid worker timeout or missing worker result recorded", False
     elif decide_timeouts > 0:
         action, reason, safe_continue = "fix_bot_decide_timeout_before_more_tests", "official per-decision timeout recorded", False
+    elif state.get("recovery_status") == "paused":
+        action, reason, safe_continue = "pause_safe", "campaign is paused; no recovery test has completed", False
     elif cycle_rows and not valid_parents:
         action, reason, safe_continue = "structural_patch_needed_or_expand_param_space", "no risk-gate-passing parent available", False
     elif valid_parents and state.get("stop_after_cycles"):
@@ -467,17 +490,29 @@ def write_compact_outputs(root: Path, args: argparse.Namespace, state: dict, cyc
     return next_action
 
 
-def checkpoint(root: Path, stage: str, args: argparse.Namespace, state: dict | None = None, cycle_rows: list[dict] | None = None, parents: list[dict] | None = None) -> dict:
+def checkpoint(
+    root: Path,
+    stage: str,
+    args: argparse.Namespace,
+    state: dict | None = None,
+    cycle_rows: list[dict] | None = None,
+    parents: list[dict] | None = None,
+    *,
+    persist_state: bool = True,
+    cleanup_runtime: bool = True,
+) -> dict:
     state = state if state is not None else load_state(root)
     result = {"stage": stage, "commit": None, "pushed": False, "status": "skipped", "stop_long_run": False}
-    cleanup_stale_runtime_artifacts()
+    if cleanup_runtime:
+        cleanup_stale_runtime_artifacts(preserve_names={SMOKE_BEST_NAME})
     unexpected = protected_worktree_changes()
     if unexpected:
         state["unexpected_worktree_changes"] = unexpected
         state["checkpoint_push_success"] = False
         state["stop_reason"] = "unexpected_worktree_changes"
         write_compact_outputs(root, args, state, cycle_rows, parents)
-        save_state(root, state)
+        if persist_state:
+            save_state(root, state)
         result.update({"status": "unexpected_worktree_changes", "stop_long_run": True})
         return result
     previous_commit = run_command(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT).get("stdout", "").strip() or None
@@ -492,7 +527,8 @@ def checkpoint(root: Path, stage: str, args: argparse.Namespace, state: dict | N
     state["checkpoint_push_success"] = False
     state["git_status_clean_at_checkpoint"] = False
     write_compact_outputs(root, args, state, cycle_rows, parents)
-    save_state(root, state)
+    if persist_state:
+        save_state(root, state)
     if not args.commit_checkpoints and not args.push_checkpoints:
         return result
     add_cmd = [
@@ -509,7 +545,8 @@ def checkpoint(root: Path, stage: str, args: argparse.Namespace, state: dict | N
         state["checkpoint_push_success"] = False
         state["stop_reason"] = "unexpected_worktree_changes"
         write_compact_outputs(root, args, state, cycle_rows, parents)
-        save_state(root, state)
+        if persist_state:
+            save_state(root, state)
         result.update({"status": "unexpected_worktree_changes", "stop_long_run": True})
         return result
     staged = run_command(["git", "diff", "--cached", "--name-only"], cwd=ROOT).get("stdout", "").strip()
@@ -1080,9 +1117,10 @@ def cleanup_temp_bot(name: str) -> None:
         TUNER.remove_tree(path)
 
 
-def cleanup_stale_runtime_artifacts() -> None:
+def cleanup_stale_runtime_artifacts(preserve_names: set[str] | None = None) -> None:
+    preserve_names = preserve_names or set()
     for path in BOTS_DIR.glob("_tmp_mybot_2_1_*"):
-        if path.is_dir():
+        if path.is_dir() and path.name not in preserve_names:
             TUNER.remove_tree(path)
     worker_results = TUNING_DIR / ".match_worker_results"
     if worker_results.is_dir():
@@ -1622,6 +1660,7 @@ def run_cycles(
     smoke_params: dict,
     deadline: float,
     state: dict,
+    checkpoint_history: list[dict],
 ) -> tuple[list[dict], list[dict]]:
     python_exe = default_python()
     rng = random.Random(args.seed)
@@ -1648,6 +1687,7 @@ def run_cycles(
         state["pending_parent_results_usable"] = False
         save_state(root, state)
         checkpoint_result = checkpoint(root, "parent-revalidation", args, state, all_rows, parents)
+        checkpoint_history.append(checkpoint_result)
         if checkpoint_result.get("stop_long_run") and args.require_push_checkpoint:
             state["stop_reason"] = "checkpoint_required_before_more_tests"
             state["checkpoint_blocked"] = True
@@ -1742,6 +1782,7 @@ def run_cycles(
             ],
         )
         checkpoint_result = checkpoint(root, f"cycle-{cycle}-search", args, state, all_rows, parents)
+        checkpoint_history.append(checkpoint_result)
         if checkpoint_result.get("stop_long_run") and args.require_push_checkpoint:
             state["stop_reason"] = "checkpoint_required_before_more_tests"
             state["checkpoint_blocked"] = True
@@ -1988,15 +2029,23 @@ def main() -> int:
     root = campaign_root(args.campaign_name)
     ensure_dirs(root)
     state = load_state(root)
+    checkpoint_history: list[dict] = []
     if args.run_mode == "report_only":
-        state["run_mode"] = "report_only"
-        state["official_decide_timeout_s"] = OFFICIAL_DECIDE_TIMEOUT_S
-        state["match_worker_timeout_s"] = reported_match_worker_timeout_s(args)
-        write_compact_outputs(root, args, state)
-        save_state(root, state)
+        report_state = dict(state)
+        report_state["run_mode"] = "report_only"
+        report_state["official_decide_timeout_s"] = OFFICIAL_DECIDE_TIMEOUT_S
+        report_state["match_worker_timeout_s"] = reported_match_worker_timeout_s(args)
+        write_compact_outputs(root, args, report_state)
         checkpoint_result = None
         if args.commit_checkpoints or args.push_checkpoints:
-            checkpoint_result = checkpoint(root, "compact-summary", args, state)
+            checkpoint_result = checkpoint(
+                root,
+                "compact-summary",
+                args,
+                report_state,
+                persist_state=False,
+                cleanup_runtime=False,
+            )
         print(json.dumps({"next_action": read_json(root / "next_action.json", {}), "checkpoint": checkpoint_result}, ensure_ascii=False))
         return 0
     cleanup_stale_runtime_artifacts()
@@ -2043,6 +2092,7 @@ def main() -> int:
         save_state(root, state)
         if not (args.resume and discovery_path.exists()):
             result = checkpoint(root, "bot-discovery", args, state)
+            checkpoint_history.append(result)
             if result.get("stop_long_run") and args.require_push_checkpoint:
                 return 2
     except Exception as exc:
@@ -2070,6 +2120,7 @@ def main() -> int:
         save_state(root, state)
         if not (args.resume and is_full_baseline and tiers_path.exists()):
             result = checkpoint(root, "baseline-league", args, state)
+            checkpoint_history.append(result)
             if result.get("stop_long_run") and args.require_push_checkpoint:
                 return 2
     except Exception as exc:
@@ -2078,7 +2129,18 @@ def main() -> int:
     try:
         smoke_dir = create_config_bot(SMOKE_BEST_NAME, smoke_params, base_config)
         try:
-            cycle_rows, parents = run_cycles(root, args, discovery.get("passing", []), baseline.get("tiers", {}), base_config, base_params, smoke_params, deadline, state)
+            cycle_rows, parents = run_cycles(
+                root,
+                args,
+                discovery.get("passing", []),
+                baseline.get("tiers", {}),
+                base_config,
+                base_params,
+                smoke_params,
+                deadline,
+                state,
+                checkpoint_history,
+            )
         finally:
             cleanup_temp_bot(SMOKE_BEST_NAME)
         state["cycles_completed"] = len([path for path in (root / "search_cycles").glob("cycle_*") if (path / "trials.jsonl").exists()])
@@ -2102,6 +2164,7 @@ def main() -> int:
         save_state(root, state)
         final_payload = build_final_reports(root, args, state, discovery, baseline, cycle_rows, [], [], [], [], base_params, smoke_params)
         final_checkpoint = checkpoint(root, "cycle-rebuild", args, state, cycle_rows, parents)
+        checkpoint_history.append(final_checkpoint)
         print(json.dumps(final_payload, ensure_ascii=False))
         return 0
     try:
@@ -2120,6 +2183,7 @@ def main() -> int:
                 mark_stage(state, "intermediate_validation")
                 save_state(root, state)
                 result = checkpoint(root, "intermediate-validation", args, state, cycle_rows, parents)
+                checkpoint_history.append(result)
                 if result.get("stop_long_run") and args.require_push_checkpoint:
                     raise RuntimeError("checkpoint push required before medium holdout")
                 medium = run_validation_set(
@@ -2132,6 +2196,7 @@ def main() -> int:
                 mark_stage(state, "medium_holdout")
                 save_state(root, state)
                 result = checkpoint(root, "medium-holdout", args, state, cycle_rows, parents)
+                checkpoint_history.append(result)
                 if result.get("stop_long_run") and args.require_push_checkpoint:
                     raise RuntimeError("checkpoint push required before long holdout")
                 if not args.quick and time.time() < deadline:
@@ -2147,6 +2212,7 @@ def main() -> int:
                     mark_stage(state, "long_holdout")
                     save_state(root, state)
                     result = checkpoint(root, "long-holdout", args, state, cycle_rows, parents)
+                    checkpoint_history.append(result)
                     if result.get("stop_long_run") and args.require_push_checkpoint:
                         raise RuntimeError("checkpoint push required before stress validation")
                 if not args.quick and time.time() < deadline:
@@ -2162,6 +2228,7 @@ def main() -> int:
                     mark_stage(state, "stress_validation")
                     save_state(root, state)
                     result = checkpoint(root, "stress-validation", args, state, cycle_rows, parents)
+                    checkpoint_history.append(result)
                     if result.get("stop_long_run") and args.require_push_checkpoint:
                         raise RuntimeError("checkpoint push failed")
             finally:
@@ -2177,7 +2244,7 @@ def main() -> int:
             "parent_revalidation_status_clear": state.get("parent_revalidation_status") in {"pending", "completed"},
             "cycle_2_rebuilt_or_paused": state.get("cycles_completed", 0) >= 3 or state.get("recovery_status") == "paused",
             "no_unhandled_exception": not bool(state.get("unhandled_exception")),
-            "checkpoint_push_success": bool(state.get("checkpoint_push_success")) if args.require_push_checkpoint else True,
+            "checkpoint_push_success": checkpoint_pushes_ok(args, checkpoint_history),
         }
     elif args.run_mode == "smoke":
         scale_checks = {"py_compile_pass": True, "no_long_tests_run": True}
@@ -2192,7 +2259,7 @@ def main() -> int:
             "intermediate_validation": bool(state.get("intermediate_validation_completed")),
             "medium_holdout": bool(state.get("medium_holdout_completed")),
             "long_holdout_attempted": bool(state.get("long_holdout_attempted")),
-            "git_push_success": bool(state.get("git_push_success")),
+            "git_push_success": checkpoint_pushes_ok(args, checkpoint_history),
         }
     state["run_scale_check"] = scale_checks
     state["campaign_complete"] = all(scale_checks.values())
@@ -2202,6 +2269,7 @@ def main() -> int:
     final_payload = build_final_reports(root, args, state, discovery, baseline, cycle_rows, intermediate, medium, long_rows, stress, base_params, smoke_params)
     write_compact_outputs(root, args, state, cycle_rows, parents, intermediate + medium + long_rows + stress)
     final_checkpoint = checkpoint(root, "final-report", args, state, cycle_rows, parents)
+    checkpoint_history.append(final_checkpoint)
     print(json.dumps({"report": final_payload, "checkpoint": final_checkpoint}, ensure_ascii=False))
     return 0
 
