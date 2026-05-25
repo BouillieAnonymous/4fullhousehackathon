@@ -2,7 +2,7 @@
 
 import eval7
 
-BOT_NAME = "ATLAS_C"
+BOT_NAME = "ATLAS_C_V1"
 
 RANK_VALUE = {
     "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8,
@@ -643,15 +643,14 @@ def _num(state, key):
         return int(state.get(key, 0) or 0)
     except Exception:
         return 0
-
-# ===== Strategy Atlas Guard v0 =====
+# ===== Strategy Atlas Guard v1 =====
 import os as _os, json as _json
 
 _ATLAS_DIR = _os.environ.get("BOT_DATA_DIR", _os.path.join(_os.path.dirname(__file__), "data"))
 with open(_os.path.join(_ATLAS_DIR, "strategy_atlas.json"), encoding="utf-8") as _f:
     _ATLAS = _json.load(_f)
-_RULES = _ATLAS["rules"]
-_NON_ALLOW = [r for r in _RULES if r["decision"] != "allow"]
+_NON_ALLOW = [r for r in _ATLAS["rules"] if r["decision"] != "allow"]
+_ATLAS_TELEMETRY = []
 
 def _wbp_bucket(would_be_pct):
     if would_be_pct < 0.10: return 0
@@ -664,35 +663,58 @@ def _atlas_guard(state, action):
     action_type = action.get("action", "fold")
     if action_type not in ("raise", "all_in"):
         return action
+
     street = state.get("street", "preflop")
     stack = state.get("your_stack", 10000)
-    # Estimate invested: 10000 starting - remaining stack
-    total_invested = max(0, 10000 - stack)
-    # Current street bet estimate from current_bet (highest bet this street)
     cur_bet = state.get("current_bet", 0)
-    inc = max(0, action.get("amount", 0) - cur_bet) if action_type == "raise" else stack
-    wbp = (total_invested + inc) / 10000
+    amount = action.get("amount", 0) or 0
+
+    # Fix 3: better wbp — parse action_log for hero contributions
+    total_invested = 0
+    action_log = state.get("action_log", []) or []
+    for entry in action_log:
+        if isinstance(entry, dict) and entry.get("player") == "hero":
+            amt = entry.get("amount", 0) or 0
+            act = entry.get("action", "")
+            if act in ("call", "raise", "bet", "all_in", "post", "small_blind", "big_blind"):
+                total_invested += amt
+    if total_invested == 0:
+        total_invested = max(0, 10000 - stack - cur_bet)
+
+    inc = max(0, amount - cur_bet) if action_type == "raise" else (stack if action_type == "all_in" else 0)
+    wbp = (total_invested + inc) / max(1, total_invested + inc + stack)
     wb = _wbp_bucket(wbp)
     opp_count = max(1, state.get("opponents_at_table", 6) - 1)
     opp = "multi" if opp_count >= 3 else ("hu" if opp_count <= 1 else "3way")
+
     for rule in _NON_ALLOW:
         if (rule["street"] == street and rule["action"] == action_type and
             rule["wbp_bucket"] == wb and rule["opp"] == opp):
-            if rule["decision"] == "block":
+            decision = rule["decision"]
+            # Fix 4: telemetry
+            _ATLAS_TELEMETRY.append({
+                "hand_id": state.get("hand_id", ""),
+                "street": street, "action_type": action_type, "amount": amount,
+                "wbp": round(wbp, 3), "wbp_bucket": wb, "rule_key": rule["key"],
+                "original": action_type, "decision": decision,
+                "total_invested": total_invested, "inc": inc, "stack": stack,
+            })
+            if decision == "block":
                 if state.get("amount_owed", 0) > 0:
                     return {"action": "call"}
                 if state.get("can_check", False):
                     return {"action": "check"}
                 return {"action": "fold"}
-            elif rule["decision"] == "downgrade_to_call":
+            elif decision == "downgrade_to_call":
                 if state.get("amount_owed", 0) > 0:
                     return {"action": "call"}
                 return {"action": "check"} if state.get("can_check", False) else {"action": "fold"}
-            elif rule["decision"] == "cap_raise":
-                cap = int(your_bet + max(0, starting * 0.25 - your_total - your_bet))
-                min_r = state.get("min_raise_to", cap)
-                if cap >= min_r:
-                    return {"action": "raise", "amount": cap}
+            elif decision == "cap_raise":
+                # Fix 2: use local vars cur_bet, total_invested
+                capped = cur_bet + max(0, int(total_invested * 0.4))
+                min_r = state.get("min_raise_to", capped)
+                if capped >= min_r:
+                    return {"action": "raise", "amount": capped}
                 return {"action": "call"}
     return action
 

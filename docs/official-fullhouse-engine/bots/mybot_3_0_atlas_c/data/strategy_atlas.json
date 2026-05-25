@@ -1,5 +1,6 @@
 {
-  "version": "atlas_v0",
+  "version": "atlas_v1",
+  "min_count": 15,
   "num_events": 1299,
   "rules": [
     {
@@ -27,42 +28,6 @@
       "decision": "allow"
     },
     {
-      "key": "flop|raise|wbp_2|multi",
-      "street": "flop",
-      "action": "raise",
-      "wbp_bucket": 2,
-      "opp": "multi",
-      "count": 5,
-      "avg_delta": 735.6,
-      "neg_rate": 0.2,
-      "pos_rate": 0.8,
-      "decision": "allow"
-    },
-    {
-      "key": "flop|raise|wbp_3|multi",
-      "street": "flop",
-      "action": "raise",
-      "wbp_bucket": 3,
-      "opp": "multi",
-      "count": 5,
-      "avg_delta": -3305.2,
-      "neg_rate": 0.4,
-      "pos_rate": 0.6,
-      "decision": "downgrade_to_call"
-    },
-    {
-      "key": "flop|raise|wbp_4|multi",
-      "street": "flop",
-      "action": "raise",
-      "wbp_bucket": 4,
-      "opp": "multi",
-      "count": 5,
-      "avg_delta": 2653.8,
-      "neg_rate": 0.0,
-      "pos_rate": 1.0,
-      "decision": "allow"
-    },
-    {
       "key": "preflop|raise|wbp_0|multi",
       "street": "preflop",
       "action": "raise",
@@ -72,66 +37,6 @@
       "avg_delta": 177.1,
       "neg_rate": 0.17,
       "pos_rate": 0.83,
-      "decision": "allow"
-    },
-    {
-      "key": "preflop|raise|wbp_1|multi",
-      "street": "preflop",
-      "action": "raise",
-      "wbp_bucket": 1,
-      "opp": "multi",
-      "count": 13,
-      "avg_delta": 20.6,
-      "neg_rate": 0.23,
-      "pos_rate": 0.77,
-      "decision": "allow"
-    },
-    {
-      "key": "preflop|raise|wbp_2|multi",
-      "street": "preflop",
-      "action": "raise",
-      "wbp_bucket": 2,
-      "opp": "multi",
-      "count": 6,
-      "avg_delta": 441.7,
-      "neg_rate": 0.17,
-      "pos_rate": 0.83,
-      "decision": "allow"
-    },
-    {
-      "key": "preflop|raise|wbp_3|multi",
-      "street": "preflop",
-      "action": "raise",
-      "wbp_bucket": 3,
-      "opp": "multi",
-      "count": 5,
-      "avg_delta": 2114.8,
-      "neg_rate": 0.2,
-      "pos_rate": 0.8,
-      "decision": "allow"
-    },
-    {
-      "key": "preflop|raise|wbp_4|multi",
-      "street": "preflop",
-      "action": "raise",
-      "wbp_bucket": 4,
-      "opp": "multi",
-      "count": 5,
-      "avg_delta": 3536.4,
-      "neg_rate": 0.0,
-      "pos_rate": 1.0,
-      "decision": "allow"
-    },
-    {
-      "key": "river|all_in|wbp_4|multi",
-      "street": "river",
-      "action": "all_in",
-      "wbp_bucket": 4,
-      "opp": "multi",
-      "count": 9,
-      "avg_delta": 440.1,
-      "neg_rate": 0.44,
-      "pos_rate": 0.56,
       "decision": "allow"
     },
     {
@@ -159,30 +64,6 @@
       "decision": "allow"
     },
     {
-      "key": "river|raise|wbp_2|multi",
-      "street": "river",
-      "action": "raise",
-      "wbp_bucket": 2,
-      "opp": "multi",
-      "count": 5,
-      "avg_delta": 511.2,
-      "neg_rate": 0.4,
-      "pos_rate": 0.6,
-      "decision": "allow"
-    },
-    {
-      "key": "river|raise|wbp_3|multi",
-      "street": "river",
-      "action": "raise",
-      "wbp_bucket": 3,
-      "opp": "multi",
-      "count": 9,
-      "avg_delta": -1020.1,
-      "neg_rate": 0.44,
-      "pos_rate": 0.56,
-      "decision": "block"
-    },
-    {
       "key": "river|raise|wbp_4|multi",
       "street": "river",
       "action": "raise",
@@ -193,18 +74,6 @@
       "neg_rate": 0.53,
       "pos_rate": 0.47,
       "decision": "downgrade_to_call"
-    },
-    {
-      "key": "turn|all_in|wbp_4|multi",
-      "street": "turn",
-      "action": "all_in",
-      "wbp_bucket": 4,
-      "opp": "multi",
-      "count": 9,
-      "avg_delta": 916.9,
-      "neg_rate": 0.33,
-      "pos_rate": 0.67,
-      "decision": "allow"
     },
     {
       "key": "turn|raise|wbp_0|multi",
@@ -241,30 +110,6 @@
       "neg_rate": 0.45,
       "pos_rate": 0.55,
       "decision": "downgrade_to_call"
-    },
-    {
-      "key": "turn|raise|wbp_3|multi",
-      "street": "turn",
-      "action": "raise",
-      "wbp_bucket": 3,
-      "opp": "multi",
-      "count": 11,
-      "avg_delta": 2450.3,
-      "neg_rate": 0.27,
-      "pos_rate": 0.73,
-      "decision": "allow"
-    },
-    {
-      "key": "turn|raise|wbp_4|multi",
-      "street": "turn",
-      "action": "raise",
-      "wbp_bucket": 4,
-      "opp": "multi",
-      "count": 7,
-      "avg_delta": 1462.0,
-      "neg_rate": 0.29,
-      "pos_rate": 0.71,
-      "decision": "allow"
     }
   ],
   "wbp_bucket_names": [
