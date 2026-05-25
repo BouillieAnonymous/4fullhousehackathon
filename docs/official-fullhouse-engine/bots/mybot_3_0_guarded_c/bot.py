@@ -703,7 +703,10 @@ def _pot_escalation_guard(state, action):
         if action_type == "raise":
             max_add = int(starting * threshold - already_invested)
             if max_add > 0:
-                return {"action": "raise", "amount": your_bet_street + max_add}
+                capped = your_bet_street + max_add
+                min_raise = state.get("min_raise_to", capped)
+                if capped >= min_raise:
+                    return {"action": "raise", "amount": capped}
             return {"action": "call"}
 
     # Same-street second raise cap
