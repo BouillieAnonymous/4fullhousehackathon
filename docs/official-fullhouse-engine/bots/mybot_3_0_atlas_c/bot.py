@@ -688,9 +688,21 @@ def _atlas_guard(state, action):
     opp_count = max(1, state.get("opponents_at_table", 6) - 1)
     opp = "multi" if opp_count >= 3 else ("hu" if opp_count <= 1 else "3way")
 
+    # Phase 5.7: detect aggressive environment
+    opp_raises = 0; opp_all_ins = 0
+    for entry in action_log:
+        if isinstance(entry, dict) and entry.get("player") != "hero":
+            act = entry.get("action", "")
+            if act == "raise": opp_raises += 1
+            if act == "all_in": opp_all_ins += 1
+    table_is_aggressive = (opp_raises >= 2 or opp_all_ins >= 1)
+
     for rule in _NON_ALLOW:
         if (rule["street"] == street and rule["action"] == action_type and
             rule["wbp_bucket"] == wb and rule["opp"] == opp):
+            # Phase 5.7: turn rule exempt in aggressive environments
+            if "turn" in rule.get("key", "") and table_is_aggressive:
+                continue
             decision = rule["decision"]
             # Fix 4: telemetry
             _ATLAS_TELEMETRY.append({
