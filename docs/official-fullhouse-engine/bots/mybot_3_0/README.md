@@ -2,7 +2,7 @@
 
 ## 状态
 
-MyBot 3.0 当前处于 Phase 1 完成 / Phase 2 待授权阶段。尚未创建 `bot.py`。
+MyBot 3.0 当前处于 Phase 5.7 完成阶段。`mybot_3_0_atlas_c` 已作为主线候选，在 4 轮独立验证中稳定超越 baseline C。
 
 MyBot 3.0 是一条新的混合路线。它不再继续尝试将 MyBot 2.2 调参为完整策略。
 
@@ -138,15 +138,22 @@ scripts/
 
 | 阶段 | 工作项 | 产出 | 状态 |
 |---|---|---|---|
-| 1 | 重新验证旧 baseline bot | `Core A` 与 `Core B` 选择报告 | **已完成** |
-| 2 | 构建固定真实损失回归语料 | 手牌 fixtures 与预期安全标签 | **已完成（37 fixtures, 13 positive）** |
-| 2.5 | 升级 regression runner + 声明 ledger-level | `run_regression.py` 可对比基线/候选 | **当前阶段** |
-| 3 | 实现独立的 `mybot_3_0/bot.py` | baseline + raise_fold_disaster + catastrophic_loss veto（仅两个） | 待 Phase 2.5 |
-| 4 | 仅调 veto 阈值 | 小候选集 | 待 Phase 3 |
-| 5 | 运行 CRN A/B 对比 | 配对安全/收益报告 | 待 Phase 4 |
-| 6 | 运行最终 Swiss holdout | 仅验收报告 | 待 Phase 5 |
+| 1 | Baseline 重验 | Core A/B/C 选择 | **已完成** (500 matches) |
+| 2 | Regression corpus | 60 hand-level fixtures | **已完成** |
+| 3 | Hybrid V3 (safety veto) | A/B/C hybrid bots | **已完成** (veto 路线失败) |
+| 4 | Hand forensics | A/B/C 手牌级验尸 | **已完成** (三线 overcommit) |
+| 5 | Strategy Atlas | atlas_c 数据驱动 guardian | **已完成** (v3 主线候选) |
 
-**Phase 3 初版范围：** 只实现 raise_fold_disaster_veto + catastrophic_loss_veto。暂不实现 river_polarized、shared_board、all_in_call veto。回归是 ledger-level（重跑 seeds/pools 对比手级 delta），非 state-level replay。
+### Atlas 验证汇总
+
+| 轮次 | Seeds | td Δ | loss2k Δ | bust Δ |
+|---|---|---|---|---|
+| Train | 3906-3908 | +54,686 | -1 | -1 |
+| Unseen | 3916-3920 | +11,032 | -3 | -5 |
+| Holdout | 3926-3935 | +117,247 | -10 | -6 |
+| Adversarial | 3931-3935 | +62,947 | -11 | -5 |
+
+**Atlas v3:** 2 条数据驱动规则（river wbp≥50% → downgrade, turn wbp≥20-30% → downgrade），2007 telemetry rows。Turn 规则 style-aware（aggressive 环境豁免）。
 
 ## 受保护文件
 

@@ -482,11 +482,60 @@ Pav pools 的加入彻底改变了排名。`mybot_risk_v2` 从 Phase 1A 的 #1 �
 - Pav pools 的区分度远超 reference_mix / historical_strong_mix
 - `strong_reference_pool`（含 Pav 7_6, 7, 7_5）已经提供了主要区分度；`pav_version_stack` 进一步放大
 
-## 9. 当前 Next Action
+## 9. Phase 3-4 执行记录（Safety Veto → Hand Forensics）
 
-当前已授权的下一执行阶段为 **Phase 2：真实损失回归语料**（待用户审查 Core A/B/C 选择后确认）。
+### Phase 3 v0: Hybrid V3 (Safety Veto Route)
 
-不得创建 `mybot_3_0/bot.py`，除非：
+创建了 A/B/C 三条 hybrid bot（baseline + safety veto）。Regression 初步 PASS，但 unseen confirmation 失败：
+- A/B 线 FAIL（收益塌或尾部恶化）
+- C 线勉强通过，但整体不稳定
+- Veto telemetry 发现 15/15 次触发均在无 reraise 时，误杀 first-raise
 
-1. `Core A`、`Core B`、`Core C` 从 Phase 1 数据中已选出（已完成）；且
-2. 用户授权实现阶段（待确认）。
+**结论：safety veto 路线不可靠。转向 hand forensics。**
+
+### Phase 4.3: C 线 Hand Forensics
+
+5,400 hands 分析。全部 16 手大亏为 `baseline_core_issue` — late-street overcommit（被动进→turn/river raise war→摊牌大亏）。Veto 不是主问题。
+
+### Phase 4.4: A/B 线 Hand Forensics
+
+10,800 hands 分析。A/B/C 三线同源：全部是 late-street overcommit。B 线 hybrid 比 baseline 更差（veto 误杀）。A 保留为 profit reference，B 降级。
+
+### Phase 4.5: Hand-Level Regression Fixtures
+
+60 fixtures (40 negative + 20 positive)，覆盖 A/B/C 三线 + 三大 pool。Ledger-level，非 state-level。
+
+### Phase 4.6-4.9: Pot-Escalation Guard
+
+设计了 4 条 guard 规则，dry-run 62% hit，但 live 过激（td -88%）。收窄后无效果。**手写 guard 路线失败。**
+
+## 10. Phase 5: Strategy Atlas（数据驱动路线）
+
+### Phase 5.0-5.3: Atlas v0-v2
+
+从 Swiss telemetry 收集 2,007 rows，bucket 化为规则表：
+- River raise wbp≥50% multi → downgrade_to_call
+- Turn raise wbp≥20-30% multi → downgrade_to_call
+
+### Phase 5.4: Pure Holdout Confirmation
+
+10 unseen seeds (3926-3935)：td +117k, loss2k -10, bust -6。**三战全胜**（train/unseen/holdout）。
+
+### Phase 5.5: Adversarial Pool Generalization
+
+Extreme/strong/Pav/mixed 四池：总体 +63k，但 extreme_mix -66k（turn 规则误杀）。
+
+### Phase 5.6: Trigger Forensics
+
+12 次触发，9 次来自 turn 规则。Extreme_mix: 4 次 turn, 0 river。**根因定位：turn rule 在 aggressive 环境中误杀。**
+
+### Phase 5.7: Style-Aware Turn Rule
+
+Turn 规则加 aggressive-environment 豁免（opp_raises≥2 或 opp_all_in≥1）。
+- extreme_mix: -66k → **+44k**（翻盘）
+- rf 首次中性（不再 +6）
+- mixed_swiss 保持正收益
+
+## 11. 当前 Next Action
+
+Atlas v3 为当前主线候选（`mybot_3_0_atlas_c`）。下一步可考虑 Atlas-A transfer 或扩大 telemetry。
