@@ -651,6 +651,7 @@ with open(_os.path.join(_ATLAS_DIR, "strategy_atlas.json"), encoding="utf-8") as
     _ATLAS = _json.load(_f)
 _NON_ALLOW = [r for r in _ATLAS["rules"] if r["decision"] != "allow"]
 _ATLAS_TELEMETRY = []
+_ATLAS_TELEMETRY_FILE = _os.environ.get("ATLAS_TELEMETRY_LOG", "")
 
 def _wbp_bucket(would_be_pct):
     if would_be_pct < 0.10: return 0
@@ -699,6 +700,12 @@ def _atlas_guard(state, action):
                 "original": action_type, "decision": decision,
                 "total_invested": total_invested, "inc": inc, "stack": stack,
             })
+            if _ATLAS_TELEMETRY_FILE:
+                try:
+                    with open(_ATLAS_TELEMETRY_FILE, "a", encoding="utf-8") as _tf:
+                        _tf.write(_json.dumps(_ATLAS_TELEMETRY[-1], ensure_ascii=False, default=str) + "\n")
+                except Exception:
+                    pass
             if decision == "block":
                 if state.get("amount_owed", 0) > 0:
                     return {"action": "call"}
