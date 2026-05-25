@@ -692,29 +692,23 @@ def _pot_escalation_guard(state, action):
     if pot < 10 * bb:
         return action
 
-    # Cumulative investment cap on turn/river
-    if street in ("turn", "river") and would_be_pct > threshold:
-        if would_be_pct > 0.55 and action_type == "all_in":
-            if owed > 0:
-                return {"action": "call"}
-            if state.get("can_check", False):
-                return {"action": "check"}
-            return {"action": "fold"}
-        if action_type == "raise":
-            max_add = int(starting * threshold - already_invested)
-            if max_add > 0:
-                capped = your_bet_street + max_add
-                min_raise = state.get("min_raise_to", capped)
-                if capped >= min_raise:
-                    return {"action": "raise", "amount": capped}
-            return {"action": "call"}
+    # v0.2: Only intercept SECOND+ raise on same street, not first raise.
+    # First raises are baseline's profitable aggression — never block them.
 
-    # Same-street second raise cap
+    # Same-street second raise → cap or downgrade
     if n_raises >= 1 and facing_re_raise and action_type == "raise":
-        if would_be_pct > 0.25:
+        if would_be_pct > 0.30:
             return {"action": "call"}
 
-    # River all-in block
+    # Extreme cumulative cap (0.55+) — only for all_in, not raises
+    if would_be_pct > 0.55 and action_type == "all_in" and street in ("turn", "river"):
+        if owed > 0:
+            return {"action": "call"}
+        if state.get("can_check", False):
+            return {"action": "check"}
+        return {"action": "fold"}
+
+    # River all-in after investment → downgrade
     if street == "river" and action_type == "all_in" and already_invested > 0 and stack >= 15 * bb:
         if owed > 0:
             return {"action": "call"}

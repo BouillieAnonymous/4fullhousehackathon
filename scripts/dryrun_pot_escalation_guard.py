@@ -56,32 +56,19 @@ def pot_escalation_guard(state, action):
 
     facing_re_raise = owed > your_bet_street and your_bet_street > 0
 
-    # Guard: cumulative investment cap on turn/river
-    if street in ("turn", "river") and would_be_pct > threshold:
-        if would_be_pct > 0.55:
-            if action_type == "all_in":
-                return {"action": "call"} if owed > 0 else ({"action": "check"} if can_check else {"action": "fold"})
-            return {"action": "fold"}
-        if action_type == "raise":
-            max_add = int(starting * threshold - already_invested)
-            if max_add > 0:
-                return {"action": "raise", "amount": your_bet_street + max_add}
-            return {"action": "call"}
-        if action_type == "call" and inc > starting * 0.12:
-            return {"action": "fold"}
-        # allow small calls, fold large ones
+    # v0.2: Only intercept SECOND+ raise on same street, not first raise.
 
-    # Same-street second raise cap
+    # Same-street second raise → cap or downgrade
     if hero_raised_this_street and facing_re_raise and action_type == "raise":
-        if would_be_pct > 0.25:
+        if would_be_pct > 0.30:
             return {"action": "call"}
 
-    # River all-in block
-    if street == "river" and action_type == "all_in" and already_invested > 0 and stack >= 15 * bb:
+    # Extreme cumulative cap (0.55+) — only for all_in
+    if would_be_pct > 0.55 and action_type == "all_in" and street in ("turn", "river"):
         return {"action": "call"} if owed > 0 else ({"action": "check"} if can_check else {"action": "fold"})
 
-    # Flop third-raise block
-    if street == "flop" and hero_raise_count_street >= 2 and facing_re_raise:
+    # River all-in after investment → downgrade
+    if street == "river" and action_type == "all_in" and already_invested > 0 and stack >= 15 * bb:
         return {"action": "call"} if owed > 0 else ({"action": "check"} if can_check else {"action": "fold"})
 
     return action
