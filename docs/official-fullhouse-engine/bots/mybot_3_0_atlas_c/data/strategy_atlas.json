@@ -1,7 +1,8 @@
 {
-  "version": "atlas_v1",
+  "version": "atlas_v2",
+  "train_seeds": "3906-3925",
   "min_count": 15,
-  "num_events": 1299,
+  "num_train_rows": 2007,
   "rules": [
     {
       "key": "flop|raise|wbp_0|multi",
@@ -9,10 +10,9 @@
       "action": "raise",
       "wbp_bucket": 0,
       "opp": "multi",
-      "count": 471,
-      "avg_delta": 119.8,
-      "neg_rate": 0.14,
-      "pos_rate": 0.86,
+      "count": 700,
+      "avg_delta": 80.6,
+      "neg_rate": 0.09,
       "decision": "allow"
     },
     {
@@ -21,10 +21,9 @@
       "action": "raise",
       "wbp_bucket": 1,
       "opp": "multi",
-      "count": 27,
-      "avg_delta": 2565.1,
-      "neg_rate": 0.07,
-      "pos_rate": 0.93,
+      "count": 41,
+      "avg_delta": 1689.2,
+      "neg_rate": 0.05,
       "decision": "allow"
     },
     {
@@ -33,10 +32,31 @@
       "action": "raise",
       "wbp_bucket": 0,
       "opp": "multi",
-      "count": 303,
-      "avg_delta": 177.1,
-      "neg_rate": 0.17,
-      "pos_rate": 0.83,
+      "count": 476,
+      "avg_delta": 112.7,
+      "neg_rate": 0.11,
+      "decision": "allow"
+    },
+    {
+      "key": "preflop|raise|wbp_1|multi",
+      "street": "preflop",
+      "action": "raise",
+      "wbp_bucket": 1,
+      "opp": "multi",
+      "count": 20,
+      "avg_delta": 13.4,
+      "neg_rate": 0.15,
+      "decision": "allow"
+    },
+    {
+      "key": "river|all_in|wbp_4|multi",
+      "street": "river",
+      "action": "all_in",
+      "wbp_bucket": 4,
+      "opp": "multi",
+      "count": 17,
+      "avg_delta": 233.0,
+      "neg_rate": 0.24,
       "decision": "allow"
     },
     {
@@ -45,10 +65,9 @@
       "action": "raise",
       "wbp_bucket": 0,
       "opp": "multi",
-      "count": 66,
-      "avg_delta": 113.5,
-      "neg_rate": 0.03,
-      "pos_rate": 0.97,
+      "count": 120,
+      "avg_delta": 62.4,
+      "neg_rate": 0.02,
       "decision": "allow"
     },
     {
@@ -57,10 +76,9 @@
       "action": "raise",
       "wbp_bucket": 1,
       "opp": "multi",
-      "count": 26,
-      "avg_delta": 1133.7,
-      "neg_rate": 0.04,
-      "pos_rate": 0.96,
+      "count": 32,
+      "avg_delta": 921.1,
+      "neg_rate": 0.03,
       "decision": "allow"
     },
     {
@@ -69,10 +87,9 @@
       "action": "raise",
       "wbp_bucket": 4,
       "opp": "multi",
-      "count": 15,
-      "avg_delta": -745.1,
-      "neg_rate": 0.53,
-      "pos_rate": 0.47,
+      "count": 21,
+      "avg_delta": -532.2,
+      "neg_rate": 0.38,
       "decision": "downgrade_to_call"
     },
     {
@@ -81,10 +98,9 @@
       "action": "raise",
       "wbp_bucket": 0,
       "opp": "multi",
-      "count": 210,
-      "avg_delta": 218.8,
-      "neg_rate": 0.1,
-      "pos_rate": 0.9,
+      "count": 319,
+      "avg_delta": 144.1,
+      "neg_rate": 0.07,
       "decision": "allow"
     },
     {
@@ -93,10 +109,9 @@
       "action": "raise",
       "wbp_bucket": 1,
       "opp": "multi",
-      "count": 58,
-      "avg_delta": 52.3,
-      "neg_rate": 0.22,
-      "pos_rate": 0.78,
+      "count": 86,
+      "avg_delta": 35.3,
+      "neg_rate": 0.15,
       "decision": "allow"
     },
     {
@@ -105,18 +120,32 @@
       "action": "raise",
       "wbp_bucket": 2,
       "opp": "multi",
-      "count": 22,
-      "avg_delta": -680.7,
-      "neg_rate": 0.45,
-      "pos_rate": 0.55,
+      "count": 35,
+      "avg_delta": -427.9,
+      "neg_rate": 0.29,
       "decision": "downgrade_to_call"
+    },
+    {
+      "key": "turn|raise|wbp_3|multi",
+      "street": "turn",
+      "action": "raise",
+      "wbp_bucket": 3,
+      "opp": "multi",
+      "count": 20,
+      "avg_delta": 1347.7,
+      "neg_rate": 0.15,
+      "decision": "allow"
+    },
+    {
+      "key": "turn|raise|wbp_4|multi",
+      "street": "turn",
+      "action": "raise",
+      "wbp_bucket": 4,
+      "opp": "multi",
+      "count": 15,
+      "avg_delta": 682.3,
+      "neg_rate": 0.13,
+      "decision": "allow"
     }
-  ],
-  "wbp_bucket_names": [
-    "0-10%",
-    "10-20%",
-    "20-30%",
-    "30-50%",
-    "50%+"
   ]
 }
