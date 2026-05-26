@@ -24,9 +24,9 @@ BOT_PATHS = {
     "The Aggressor":    "bots/aggressor/bot.py",
     "The Mathematician":"bots/mathematician/bot.py",
     "The Shark":        "bots/shark/bot.py",
-    "Template Bot A":   "bots/template/bot.py",
-    "Pot-Odds Bot B":   "bots/ref_bot_2/bot.py",
-    "Template Bot C":   "bots/template/bot.py",
+    "external_pav_skantbot7_6":   "bots/template/bot.py",
+    "Yunfei":   "bots/my_bot_atals_c/bot.py",
+    "SunGe":   "bots/sunzhengkaibot/bot.py",
 }
 
 state = {
