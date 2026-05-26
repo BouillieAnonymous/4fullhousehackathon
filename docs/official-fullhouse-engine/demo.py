@@ -24,7 +24,7 @@ BOT_PATHS = {
     "The Aggressor":    "bots/aggressor/bot.py",
     "The Mathematician":"bots/mathematician/bot.py",
     "The Shark":        "bots/shark/bot.py",
-    "external_pav_skantbot7_6": "bots/external_pav_skantbot7_6/bot.py",
+    "external_pav_skantbot7_9": "bots/external_pav_skantbot7_9/bot.py",
     "Yunfei":            "bots/mybot_3_0_atlas_c",
     "SunGe":             "bots/sunzhengkaibot/bot.py",
 }
