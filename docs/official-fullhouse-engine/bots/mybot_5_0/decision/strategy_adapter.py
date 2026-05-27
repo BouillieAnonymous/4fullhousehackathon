@@ -76,33 +76,14 @@ class StrategyAdapter:
             self._vs_maniac(ev, reasons, ctx)
 
     def _vs_station(self, ev, amount, reasons, ctx):
-        """Vs calling station: value bet bigger, bluff less."""
+        """Vs calling station: value bet bigger, bluff less.
+
+        Sizing change only. bot.py will call EV_ENGINE.recompute_ev()
+        after the adapter to update fold_prob and chip_ev consistently.
+        """
         if ev.action_type == "raise" and amount > 0:
-            if ev.equity > 0.55:  # Value-oriented
-                new_amount = int(amount * self.cfg.k_value_size_vs_station)
-                ev.amount = new_amount
-                # P2 fix: recompute fold probability matching EV engine model
-                pot_pct = new_amount / max(1, ctx.pot)
-                if ctx.owed > 0:
-                    multiplier = min(3.0, new_amount / max(1, ctx.current_bet))
-                    new_fold = 0.25 + 0.05 * multiplier
-                else:
-                    if pot_pct < 0.4:
-                        new_fold = 0.20
-                    elif pot_pct < 0.7:
-                        new_fold = 0.30
-                    else:
-                        new_fold = 0.38
-                ev.fold_probability = min(0.65, new_fold)
-                # P1 fix: recompute EV with the new sizing
-                maximum = ctx.stack + ctx.bet_this_street
-                raise_to = min(new_amount, maximum)
-                hero_cost = max(0, raise_to - ctx.bet_this_street)
-                villain_add = max(0, raise_to - ctx.current_bet)
-                call_prob = 1.0 - ev.fold_probability
-                ev.chip_ev = ev.fold_probability * ctx.pot + call_prob * (
-                    ev.equity * (ctx.pot + villain_add) - (1.0 - ev.equity) * hero_cost
-                )
+            if ev.equity > 0.55:
+                ev.amount = int(amount * self.cfg.k_value_size_vs_station)
                 ev.strategy_adjustment = 0.05
                 reasons.append("station_value_sizing_up")
             elif ev.equity < 0.35:  # Bluff
@@ -113,17 +94,7 @@ class StrategyAdapter:
     def _vs_nit(self, ev, signals, reasons, ctx):
         """Vs nit: bluff more, steal more with small bets."""
         if ev.action_type == "raise" and ev.equity < 0.35:
-            # Bluff more vs nit
             ev.fold_probability = min(0.65, ev.fold_probability * self.cfg.k_bluff_freq_vs_nit)
-            # Recompute chip_ev with increased fold equity
-            call_prob = 1.0 - ev.fold_probability
-            maximum = ctx.stack + ctx.bet_this_street
-            raise_to = min(ev.amount, maximum) if ev.amount > 0 else maximum
-            hero_cost = max(0, raise_to - ctx.bet_this_street)
-            villain_add = max(0, raise_to - ctx.current_bet)
-            ev.chip_ev = ev.fold_probability * ctx.pot + call_prob * (
-                ev.equity * (ctx.pot + villain_add) - (1.0 - ev.equity) * hero_cost
-            )
             ev.strategy_adjustment = 0.03
             reasons.append("nit_bluff_freq_up")
 
@@ -136,34 +107,13 @@ class StrategyAdapter:
             reasons.append("aggressive_reduce_bluff")
 
     def _vs_maniac(self, ev, reasons, ctx):
-        """Vs maniac: value bet bigger, call down lighter."""
+        """Vs maniac: value bet bigger, call down lighter.
+
+        Sizing change only. EV recompute happens in bot.py.
+        """
         if ev.action_type == "raise" and ev.equity > 0.50:
             if ev.amount > 0:
-                old_amount = ev.amount
-                new_amount = int(old_amount * 1.20)
-                ev.amount = new_amount
-                # P2 fix: recompute fold probability matching EV engine model
-                pot_pct = new_amount / max(1, ctx.pot)
-                if ctx.owed > 0:
-                    multiplier = min(3.0, new_amount / max(1, ctx.current_bet))
-                    new_fold = 0.25 + 0.05 * multiplier
-                else:
-                    if pot_pct < 0.4:
-                        new_fold = 0.20
-                    elif pot_pct < 0.7:
-                        new_fold = 0.30
-                    else:
-                        new_fold = 0.38
-                ev.fold_probability = min(0.65, new_fold)
-                # P1 fix: recompute EV with new sizing
-                maximum = ctx.stack + ctx.bet_this_street
-                raise_to = min(new_amount, maximum)
-                hero_cost = max(0, raise_to - ctx.bet_this_street)
-                villain_add = max(0, raise_to - ctx.current_bet)
-                call_prob = 1.0 - ev.fold_probability
-                ev.chip_ev = ev.fold_probability * ctx.pot + call_prob * (
-                    ev.equity * (ctx.pot + villain_add) - (1.0 - ev.equity) * hero_cost
-                )
+                ev.amount = int(ev.amount * 1.20)
             ev.strategy_adjustment = 0.04
             reasons.append("maniac_value_sizing_up")
         if ev.action_type == "call":

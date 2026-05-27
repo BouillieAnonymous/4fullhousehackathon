@@ -40,6 +40,26 @@ class ActionEVEngine:
         results.sort(key=lambda x: x.risk_adjusted_ev if x.risk_adjusted_ev != 0 else x.chip_ev, reverse=True)
         return results
 
+    def recompute_ev(self, ctx, ev: ActionEvaluation, equity: float,
+                     signals: dict, hero_features=None):
+        """Recompute fold_prob and chip_ev for an already-evaluated action.
+
+        Used after strategy_adapter changes sizing (or when raise is
+        normalized to all_in) to keep EV consistent with the final amount.
+        """
+        if ev.action_type in ("raise", "all_in"):
+            ev.fold_probability = self._estimate_fold_probability(
+                ctx, ev.action_type, ev.amount, signals, hero_features
+            )
+            if ev.action_type == "all_in":
+                maximum = ctx.stack + ctx.bet_this_street
+                ev.chip_ev = self._ev_bet_or_raise(ctx, maximum, equity, ev.fold_probability, signals)
+            else:
+                ev.chip_ev = self._ev_bet_or_raise(ctx, ev.amount, equity, ev.fold_probability, signals)
+        elif ev.action_type == "call":
+            cost = ctx.effective_owed
+            ev.chip_ev = equity * ctx.pot - (1.0 - equity) * cost
+
     def _compute_ev(self, ctx, cand: CandidateAction, equity: float,
                     villain_range, signals: dict, hero_features=None) -> ActionEvaluation:
         action_type = cand.action_type

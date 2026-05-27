@@ -143,6 +143,11 @@ def decide(game_state: dict) -> dict:
             if ev.action_type == "raise" and ev.amount >= maximum:
                 ev.action_type = "all_in"
 
+        # Recompute fold_prob and chip_ev for all evaluations after adapter
+        # and normalization, using the EV engine's consistent model
+        for ev in evaluations:
+            EV_ENGINE.recompute_ev(ctx, ev, equity, opponent_signals, hero_features)
+
         # Phase 7: Risk assessment and action selection
         # Pass hero_features for blocker-aware risk audit
         evaluations = RISK_ASSESSOR.assess(evaluations, situation, opponent_signals,

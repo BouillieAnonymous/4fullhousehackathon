@@ -1572,6 +1572,9 @@ class CurrentHandRangeUpdater:
             self._normalize(r)
             self._last_board_len[opponent_id] = current_board_len
 
+        # P1 fix: build street boundaries from betting-round reconstruction
+        street_map = _build_street_map(ctx.action_log, ctx.players, pf_end)
+
         # --- Collect new actions ---
         new_actions = []
         for i in range(cursor, len(ctx.action_log)):
@@ -1584,16 +1587,10 @@ class CurrentHandRangeUpdater:
             if action in ("small_blind", "big_blind", "fold"):
                 continue
 
-            # P1 fix: use ctx.street for all postflop actions.
-            # The engine's flat action_log has no street markers, and
-            # assuming all pending actions are from the previous street
-            # fails when opponent acts first on the new street.
-            # Action multipliers don't vary by street (only by type),
-            # so the main impact is on event strength tracking.
             if i < pf_end:
                 street = "preflop"
             else:
-                street = ctx.street
+                street = street_map.get(i, ctx.street)
 
             new_actions.append((street, action, i))
 
@@ -1729,6 +1726,62 @@ class CurrentHandRangeUpdater:
 # ---------------------------------------------------------------------------
 # Combo expansion & filtering
 # ---------------------------------------------------------------------------
+
+def _build_street_map(action_log, players, pf_end):
+    """Reconstruct postflop betting-round boundaries.
+
+    The engine's flat action_log has no street markers. This function
+    rebuilds boundaries by tracking which players must still act after
+    each raise. A round ends when all active players have responded.
+
+    Returns dict mapping action_log index → street name.
+    """
+    active_seats = {int(p["seat"]) for p in players if not p.get("is_folded", False)}
+    folded = set()
+    all_in = set()
+
+    # Apply preflop folds/all_ins
+    for j in range(pf_end):
+        entry = action_log[j]
+        seat = int(entry.get("seat", -1))
+        action = entry.get("action", "")
+        if action == "fold":
+            folded.add(seat)
+        elif action == "all_in":
+            all_in.add(seat)
+
+    participating = active_seats - folded - all_in
+    pending = set(participating)
+    street_names = ["flop", "turn", "river"]
+    street_idx = 0
+    result = {}
+
+    for j in range(pf_end, len(action_log)):
+        entry = action_log[j]
+        seat = int(entry.get("seat", -1))
+        action = entry.get("action", "")
+
+        if seat not in participating:
+            continue
+
+        result[j] = street_names[min(street_idx, 2)]
+
+        if action == "fold":
+            folded.add(seat)
+            pending.discard(seat)
+        elif action in ("check", "call"):
+            pending.discard(seat)
+        elif action in ("raise", "all_in"):
+            pending = set(participating - folded - all_in - {seat})
+            if action == "all_in":
+                all_in.add(seat)
+
+        if not pending:
+            street_idx += 1
+            pending = set(participating - folded - all_in)
+
+    return result
+
 
 def _expand_to_combos(class_range: Dict[str, float],
                        unavailable: Set[str]) -> Dict[str, float]:
@@ -2532,6 +2585,26 @@ class ActionEVEngine:
         results.sort(key=lambda x: x.risk_adjusted_ev if x.risk_adjusted_ev != 0 else x.chip_ev, reverse=True)
         return results
 
+    def recompute_ev(self, ctx, ev: ActionEvaluation, equity: float,
+                     signals: dict, hero_features=None):
+        """Recompute fold_prob and chip_ev for an already-evaluated action.
+
+        Used after strategy_adapter changes sizing (or when raise is
+        normalized to all_in) to keep EV consistent with the final amount.
+        """
+        if ev.action_type in ("raise", "all_in"):
+            ev.fold_probability = self._estimate_fold_probability(
+                ctx, ev.action_type, ev.amount, signals, hero_features
+            )
+            if ev.action_type == "all_in":
+                maximum = ctx.stack + ctx.bet_this_street
+                ev.chip_ev = self._ev_bet_or_raise(ctx, maximum, equity, ev.fold_probability, signals)
+            else:
+                ev.chip_ev = self._ev_bet_or_raise(ctx, ev.amount, equity, ev.fold_probability, signals)
+        elif ev.action_type == "call":
+            cost = ctx.effective_owed
+            ev.chip_ev = equity * ctx.pot - (1.0 - equity) * cost
+
     def _compute_ev(self, ctx, cand: CandidateAction, equity: float,
                     villain_range, signals: dict, hero_features=None) -> ActionEvaluation:
         action_type = cand.action_type
@@ -2757,33 +2830,14 @@ class StrategyAdapter:
             self._vs_maniac(ev, reasons, ctx)
 
     def _vs_station(self, ev, amount, reasons, ctx):
-        """Vs calling station: value bet bigger, bluff less."""
+        """Vs calling station: value bet bigger, bluff less.
+
+        Sizing change only. bot.py will call EV_ENGINE.recompute_ev()
+        after the adapter to update fold_prob and chip_ev consistently.
+        """
         if ev.action_type == "raise" and amount > 0:
-            if ev.equity > 0.55:  # Value-oriented
-                new_amount = int(amount * self.cfg.k_value_size_vs_station)
-                ev.amount = new_amount
-                # P2 fix: recompute fold probability matching EV engine model
-                pot_pct = new_amount / max(1, ctx.pot)
-                if ctx.owed > 0:
-                    multiplier = min(3.0, new_amount / max(1, ctx.current_bet))
-                    new_fold = 0.25 + 0.05 * multiplier
-                else:
-                    if pot_pct < 0.4:
-                        new_fold = 0.20
-                    elif pot_pct < 0.7:
-                        new_fold = 0.30
-                    else:
-                        new_fold = 0.38
-                ev.fold_probability = min(0.65, new_fold)
-                # P1 fix: recompute EV with the new sizing
-                maximum = ctx.stack + ctx.bet_this_street
-                raise_to = min(new_amount, maximum)
-                hero_cost = max(0, raise_to - ctx.bet_this_street)
-                villain_add = max(0, raise_to - ctx.current_bet)
-                call_prob = 1.0 - ev.fold_probability
-                ev.chip_ev = ev.fold_probability * ctx.pot + call_prob * (
-                    ev.equity * (ctx.pot + villain_add) - (1.0 - ev.equity) * hero_cost
-                )
+            if ev.equity > 0.55:
+                ev.amount = int(amount * self.cfg.k_value_size_vs_station)
                 ev.strategy_adjustment = 0.05
                 reasons.append("station_value_sizing_up")
             elif ev.equity < 0.35:  # Bluff
@@ -2794,17 +2848,7 @@ class StrategyAdapter:
     def _vs_nit(self, ev, signals, reasons, ctx):
         """Vs nit: bluff more, steal more with small bets."""
         if ev.action_type == "raise" and ev.equity < 0.35:
-            # Bluff more vs nit
             ev.fold_probability = min(0.65, ev.fold_probability * self.cfg.k_bluff_freq_vs_nit)
-            # Recompute chip_ev with increased fold equity
-            call_prob = 1.0 - ev.fold_probability
-            maximum = ctx.stack + ctx.bet_this_street
-            raise_to = min(ev.amount, maximum) if ev.amount > 0 else maximum
-            hero_cost = max(0, raise_to - ctx.bet_this_street)
-            villain_add = max(0, raise_to - ctx.current_bet)
-            ev.chip_ev = ev.fold_probability * ctx.pot + call_prob * (
-                ev.equity * (ctx.pot + villain_add) - (1.0 - ev.equity) * hero_cost
-            )
             ev.strategy_adjustment = 0.03
             reasons.append("nit_bluff_freq_up")
 
@@ -2817,34 +2861,13 @@ class StrategyAdapter:
             reasons.append("aggressive_reduce_bluff")
 
     def _vs_maniac(self, ev, reasons, ctx):
-        """Vs maniac: value bet bigger, call down lighter."""
+        """Vs maniac: value bet bigger, call down lighter.
+
+        Sizing change only. EV recompute happens in bot.py.
+        """
         if ev.action_type == "raise" and ev.equity > 0.50:
             if ev.amount > 0:
-                old_amount = ev.amount
-                new_amount = int(old_amount * 1.20)
-                ev.amount = new_amount
-                # P2 fix: recompute fold probability matching EV engine model
-                pot_pct = new_amount / max(1, ctx.pot)
-                if ctx.owed > 0:
-                    multiplier = min(3.0, new_amount / max(1, ctx.current_bet))
-                    new_fold = 0.25 + 0.05 * multiplier
-                else:
-                    if pot_pct < 0.4:
-                        new_fold = 0.20
-                    elif pot_pct < 0.7:
-                        new_fold = 0.30
-                    else:
-                        new_fold = 0.38
-                ev.fold_probability = min(0.65, new_fold)
-                # P1 fix: recompute EV with new sizing
-                maximum = ctx.stack + ctx.bet_this_street
-                raise_to = min(new_amount, maximum)
-                hero_cost = max(0, raise_to - ctx.bet_this_street)
-                villain_add = max(0, raise_to - ctx.current_bet)
-                call_prob = 1.0 - ev.fold_probability
-                ev.chip_ev = ev.fold_probability * ctx.pot + call_prob * (
-                    ev.equity * (ctx.pot + villain_add) - (1.0 - ev.equity) * hero_cost
-                )
+                ev.amount = int(ev.amount * 1.20)
             ev.strategy_adjustment = 0.04
             reasons.append("maniac_value_sizing_up")
         if ev.action_type == "call":
@@ -3517,6 +3540,11 @@ def decide(game_state: dict) -> dict:
         for ev in evaluations:
             if ev.action_type == "raise" and ev.amount >= maximum:
                 ev.action_type = "all_in"
+
+        # Recompute fold_prob and chip_ev for all evaluations after adapter
+        # and normalization, using the EV engine's consistent model
+        for ev in evaluations:
+            EV_ENGINE.recompute_ev(ctx, ev, equity, opponent_signals, hero_features)
 
         # Phase 7: Risk assessment and action selection
         # Pass hero_features for blocker-aware risk audit

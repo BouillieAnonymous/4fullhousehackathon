@@ -112,6 +112,9 @@ class CurrentHandRangeUpdater:
             self._normalize(r)
             self._last_board_len[opponent_id] = current_board_len
 
+        # P1 fix: build street boundaries from betting-round reconstruction
+        street_map = _build_street_map(ctx.action_log, ctx.players, pf_end)
+
         # --- Collect new actions ---
         new_actions = []
         for i in range(cursor, len(ctx.action_log)):
@@ -124,16 +127,10 @@ class CurrentHandRangeUpdater:
             if action in ("small_blind", "big_blind", "fold"):
                 continue
 
-            # P1 fix: use ctx.street for all postflop actions.
-            # The engine's flat action_log has no street markers, and
-            # assuming all pending actions are from the previous street
-            # fails when opponent acts first on the new street.
-            # Action multipliers don't vary by street (only by type),
-            # so the main impact is on event strength tracking.
             if i < pf_end:
                 street = "preflop"
             else:
-                street = ctx.street
+                street = street_map.get(i, ctx.street)
 
             new_actions.append((street, action, i))
 
@@ -269,6 +266,62 @@ class CurrentHandRangeUpdater:
 # ---------------------------------------------------------------------------
 # Combo expansion & filtering
 # ---------------------------------------------------------------------------
+
+def _build_street_map(action_log, players, pf_end):
+    """Reconstruct postflop betting-round boundaries.
+
+    The engine's flat action_log has no street markers. This function
+    rebuilds boundaries by tracking which players must still act after
+    each raise. A round ends when all active players have responded.
+
+    Returns dict mapping action_log index → street name.
+    """
+    active_seats = {int(p["seat"]) for p in players if not p.get("is_folded", False)}
+    folded = set()
+    all_in = set()
+
+    # Apply preflop folds/all_ins
+    for j in range(pf_end):
+        entry = action_log[j]
+        seat = int(entry.get("seat", -1))
+        action = entry.get("action", "")
+        if action == "fold":
+            folded.add(seat)
+        elif action == "all_in":
+            all_in.add(seat)
+
+    participating = active_seats - folded - all_in
+    pending = set(participating)
+    street_names = ["flop", "turn", "river"]
+    street_idx = 0
+    result = {}
+
+    for j in range(pf_end, len(action_log)):
+        entry = action_log[j]
+        seat = int(entry.get("seat", -1))
+        action = entry.get("action", "")
+
+        if seat not in participating:
+            continue
+
+        result[j] = street_names[min(street_idx, 2)]
+
+        if action == "fold":
+            folded.add(seat)
+            pending.discard(seat)
+        elif action in ("check", "call"):
+            pending.discard(seat)
+        elif action in ("raise", "all_in"):
+            pending = set(participating - folded - all_in - {seat})
+            if action == "all_in":
+                all_in.add(seat)
+
+        if not pending:
+            street_idx += 1
+            pending = set(participating - folded - all_in)
+
+    return result
+
 
 def _expand_to_combos(class_range: Dict[str, float],
                        unavailable: Set[str]) -> Dict[str, float]:
