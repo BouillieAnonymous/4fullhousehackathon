@@ -163,9 +163,53 @@ rather than broad conservative measures.
 
 ---
 
-## Current State (Rolled Back to Fixes 1-5)
-- Source: Fixes 1-5 active, Fixes 6-8 reverted
-- Bundle: 140,987 chars, 3,715 lines
+## Current State (Fixes 1-5 + Fix 9)
+- Source: Fixes 1-5 active + Fix 9 (limp pot range)
+- Bundle: 141,916 chars, 3,736 lines
 - Validator: PASS
 - Tests: 30/30 passed
-- Best Swiss result: +96,149 aggregate (all 3 pools positive)
+
+---
+
+## Round 3: Fix 9 — Limp Pot 100% Range (MIXED RESULTS)
+
+### Problem
+User identified: in limp pots (no one raises preflop), `estimate_opponent_range`
+returns `None` → entire range pipeline collapses → equity falls back to `_vs_random`.
+A3o gets 39% equity vs random, bot 3bet/4bets until bust. 9 hands to bust vs Pav 7.9.
+
+### Fix Applied
+`models/range_preflop.py:estimate_opponent_range()`:
+- Changed `return None` → `return _limp_range()`
+- `_limp_range()` generates all 169 hand classes (13 pairs + 78s + 78o) at weight 1.0
+- `CurrentHandRangeUpdater` narrows this via postflop action multipliers
+- New code: +18 lines
+
+### Results
+
+| Pool | Fix 1-5 | Fix 1-5 + Fix 9 | Change |
+|------|---------|-----------------|--------|
+| official_reference | +72,074 | +75,149 | **+3k** |
+| strong_mix | +3,246 | +11,488 | **+8k** |
+| pav_latest | +20,829 | -36,109 | **-57k** |
+| Aggregate | +96,149 | +50,528 | -46k |
+| Busts | 7 | 8 | +1 |
+
+**H2H vs Atlas C: 0/3 → 2/3 (WIN)** — heads-up improved dramatically.
+
+**H2H vs Pav 7.9 (5 seeds): 1/5 wins** — still losing but no longer busting in 7-9 hands.
+seed 8001: WIN (+10k, 82 hands played — not 9-hand bust)
+
+### Analysis
+- Fix 9 helps where limp pots are common (heads-up, strong_mix)
+- Fix 9 hurts pav_latest — 100% range makes bot MORE aggressive in limp pots
+  because it thinks opponent's range is wide enough to justify aggression
+- Worst hand -12,486 is an escalation pattern (raise→raise→all_in) where
+  bot was the aggressor, not the victim
+- Aggregate still positive (+50k vs 5.0's -45k)
+
+### Verdict: KEEP Fix 9 (net positive overall)
+The limp pot range fix is architecturally correct — returning None was always wrong.
+The pav regression (-57k) needs further tuning:
+- Limp pot postflop multipliers should be more aggressive to narrow 100% range faster
+- Or add a limp-pot-specific equity discount

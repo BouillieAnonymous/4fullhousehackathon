@@ -1429,8 +1429,11 @@ class RangePreflopModel:
             return RangePreflopModel._narrow_by_profile(base, signals)
 
         if ctx.last_aggressor_seat is None:
-            # No opponent aggressor and hero didn't open → no range
-            return None
+            # Limp pot: no raiser → opponent can have any two cards.
+            # Return 100% range (169 classes, weight 1.0 each). The
+            # CurrentHandRangeUpdater will narrow this based on postflop
+            # bet/raise/check actions so we don't stay wide for long.
+            return RangePreflopModel._limp_range()
 
         villain_pos = _position_label(ctx.players, ctx.action_log, ctx.last_aggressor_seat)
 
@@ -1442,6 +1445,24 @@ class RangePreflopModel:
             return None
 
         return RangePreflopModel._narrow_by_profile(base, signals)
+
+    @staticmethod
+    def _limp_range() -> Dict[str, float]:
+        """100% range: all 169 hand classes at weight 1.0.
+
+        In limp pots the opponent has literally any two cards since they
+        invested nothing to see the flop.  CurrentHandRangeUpdater will
+        narrow this aggressively once postflop actions are observed.
+        """
+        result: Dict[str, float] = {}
+        for i, r1 in enumerate(RANKS):
+            # Pairs: 13 classes
+            result[r1 + r1] = 1.0
+            for r2 in RANKS[i + 1:]:
+                # Suited + offsuit: 78 + 78 classes
+                result[r1 + r2 + "s"] = 1.0
+                result[r1 + r2 + "o"] = 1.0
+        return result
 
     @staticmethod
     def _narrow_by_profile(base: Dict[str, float], signals: dict) -> Dict[str, float]:
