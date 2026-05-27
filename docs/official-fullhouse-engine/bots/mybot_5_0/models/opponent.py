@@ -157,18 +157,14 @@ class OpponentModel:
     def _consume_completed_hand(self, entries, hero_id):
         """Process one completed hand: record vpip, pfr, threebet, fold_to_X.
 
-        5.0: Every opponent records a vpip observation and a pfr observation
-        per hand. Fold = negative. Call/Raise/All-in = vpip positive.
-        Raise/All-in = pfr positive.
-
-        P1-8 Fix: fold_to_open and fold_to_3bet use separate opportunity gates.
-        - fold_to_open: facing >= 1 prior raise
-        - threebet / fold_to_3bet: facing >= 2 prior raises (a 3bet situation)
+        P1 fix: tracks ALL opponent actions (not just first) so that
+        responses to 3bets are observed even when the opponent was the
+        original opener. Each action is recorded with the raise_count
+        at the time, enabling correct opportunity detection.
         """
-        first_action: Dict[str, dict] = {}
+        from collections import defaultdict
+        opponent_actions: Dict[str, list] = defaultdict(list)
         raise_count = 0
-        faced_open: Dict[str, bool] = {}   # P1-8: >= 1 raise
-        faced_3bet: Dict[str, bool] = {}   # P1-8: >= 2 raises
 
         for entry in entries:
             bot_id = entry.get("bot_id")
@@ -178,42 +174,32 @@ class OpponentModel:
                     raise_count += 1
                 continue
 
-            if bot_id not in first_action:
-                first_action[bot_id] = entry
-                faced_open[bot_id] = raise_count >= 1
-                faced_3bet[bot_id] = raise_count >= 2
+            # Record action with current raise context
+            opponent_actions[bot_id].append((action, raise_count))
 
             if action in ("raise", "all_in"):
                 raise_count += 1
 
-        for bot_id, entry in first_action.items():
+        for bot_id, actions in opponent_actions.items():
+            if not actions:
+                continue
             profile = self.profiles[bot_id]
-            action = entry.get("action")
             profile.hands_observed += 1
 
-            # vpip: positive for voluntary money in pot
-            profile.observe("vpip", action in ("call", "raise", "all_in"))
+            # First action: vpip, pfr, fold_to_open, threebet
+            first_action, first_rc = actions[0]
+            profile.observe("vpip", first_action in ("call", "raise", "all_in"))
+            profile.observe("pfr", first_action in ("raise", "all_in"))
 
-            # pfr: positive for raise/all_in as first action
-            profile.observe("pfr", action in ("raise", "all_in"))
+            if first_rc >= 1:
+                # Facing at least an open → fold_to_open and threebet opportunity
+                profile.observe("fold_to_open", first_action == "fold")
+                profile.observe("threebet", first_action in ("raise", "all_in"))
 
-            # P1-8 Fix: fold_to_open — only when facing >= 1 raise
-            if faced_open.get(bot_id, False):
-                if action == "fold":
-                    profile.observe("fold_to_open", True)
-                else:
-                    profile.observe("fold_to_open", False)
-
-            # P1 fix: threebet — opponent reraises when facing an open (>=1 raise)
-            # Record BOTH positive and negative observations
-            if faced_open.get(bot_id, False):
-                was_threebet = action in ("raise", "all_in")
-                profile.observe("threebet", was_threebet)
-
-            # fold_to_3bet — opponent folds when facing a 3bet (>=2 raises)
-            if faced_3bet.get(bot_id, False):
-                was_fold = action == "fold"
-                profile.observe("fold_to_3bet", was_fold)
+            # ALL actions (first + responses): fold_to_3bet when facing >= 2 raises
+            for action, rc in actions:
+                if rc >= 2:
+                    profile.observe("fold_to_3bet", action == "fold")
 
     def profile(self, bot_id) -> Optional[OpponentProfile]:
         return self.profiles.get(bot_id) if bot_id else None

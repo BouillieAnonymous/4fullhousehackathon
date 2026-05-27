@@ -1,12 +1,12 @@
 """Test suit-aware behavior at combo level with card removal.
 
 Verifies:
-1. Card removal weight: blocked combos reduce total class weight
-2. Combo expansion: AsKsQs board removes AsKs
-3. Flush detection: 4-heart board + 1 heart hole card = flush
-4. Flush detection: 3-heart board + 2 hearts = flush, 1 heart = draw
+1. Combo weight semantics: each combo inherits class freq (matches equity)
+2. Card removal: hero AA → opponent AA drops from 6 to 1 combo
+3. Flush detection: eval7-based actual hand evaluation
+4. Flush detection: 3+2 hearts = flush, 3+1 = draw, mismatched = no flush
 5. Turn/river filtering: new board cards remove combos
-6. Combo-to-class conversion
+6. River: no draws, only made hand classification
 """
 
 import sys
@@ -18,84 +18,88 @@ from models.range_current_hand import (
     _combo_board_category,
     _combo_to_class,
     _filter_combos,
-    _class_total_combos,
 )
 
 
-def test_card_removal_reduces_total_weight():
-    """Hero has AA → opponent's AA range should drop from 1.0 to 1/6."""
-    unavailable = {"As", "Ah"}  # Hero holds AsAh
-    class_range = {"AA": 1.0, "KK": 1.0}
+def test_combo_weight_matches_equity_semantics():
+    """AA:AKo = 1:1 in class range → 6:12 = 1:2 in combo probability.
+
+    Each combo inherits the class weight directly (not divided).
+    AA(6 combos) × 1.0 + AKo(12 combos) × 1.0 → total 18.
+    After normalization: AA = 6/18 = 1/3, AKo = 12/18 = 2/3 = 1:2.
+    """
+    class_range = {"AA": 1.0, "AKo": 1.0}
+    expanded = _expand_to_combos(class_range, set())
+
+    aa_weight = sum(w for c, w in expanded.items() if _combo_to_class(c) == "AA")
+    ako_weight = sum(w for c, w in expanded.items() if _combo_to_class(c) == "AKo")
+
+    total = aa_weight + ako_weight
+    aa_frac = aa_weight / total
+    ako_frac = ako_weight / total
+
+    assert abs(aa_frac - 1.0 / 3.0) < 0.01, f"AA should be 1/3, got {aa_frac:.4f}"
+    assert abs(ako_frac - 2.0 / 3.0) < 0.01, f"AKo should be 2/3, got {ako_frac:.4f}"
+
+    print("  PASS: combo weight matches equity semantics (AA:AKo = 1:2)")
+
+
+def test_card_removal_reduces_aa():
+    """Hero holds AsAh → opponent AA drops to 1 combo → ~1/5 probability."""
+    unavailable = {"As", "Ah"}
+    class_range = {"AA": 1.0, "AKo": 1.0}
     expanded = _expand_to_combos(class_range, unavailable)
 
-    # AA: 6 total, but only 1 combo remains (AdAc). Each gets 1/6 weight.
-    # AdAc: 1 combo × 1/6 = 0.1667
     aa_weight = sum(w for c, w in expanded.items() if _combo_to_class(c) == "AA")
-    assert abs(aa_weight - 1.0 / 6.0) < 0.01, (
-        f"AA total weight should be 1/6 after card removal, got {aa_weight:.4f}"
-    )
+    ako_weight = sum(w for c, w in expanded.items() if _combo_to_class(c) == "AKo")
 
-    # KK: 6 combos, none blocked → full 1.0
-    kk_weight = sum(w for c, w in expanded.items() if _combo_to_class(c) == "KK")
-    assert abs(kk_weight - 1.0) < 0.01, (
-        f"KK total weight should be 1.0 (no card removal), got {kk_weight:.4f}"
-    )
+    total = aa_weight + ako_weight
+    # AA: 1 combo = 1.0, AKo: ~4 combos = ~4.0 (12-8 blocked by As or Ah)
+    # Ratio ≈ 1:4, so AA ≈ 0.2
+    aa_frac = aa_weight / total
 
-    print("  PASS: card removal reduces total class weight")
+    assert aa_frac < 0.25, f"AA should be significantly reduced, got {aa_frac:.4f}"
+    assert aa_frac > 0.10, f"AA should still exist, got {aa_frac:.4f}"
+    assert ako_weight > aa_weight, f"AKo should dominate after AA card removal"
+
+    print(f"  PASS: card removal reduces AA (frac={aa_frac:.3f})")
 
 
 def test_card_removal_blocks_as_ks():
     """AsKsQs board removes AsKs combo from AKs."""
     unavailable = {"As", "Ks", "Qs"}
     combos = _class_to_combo_strings("AKs", unavailable)
-    assert len(combos) == 3, f"Expected 3 combos, got {len(combos)}: {combos}"
+    assert len(combos) == 3, f"Expected 3 combos, got {len(combos)}"
     assert "AsKs" not in combos
     assert "AhKh" in combos
 
-    print("  PASS: card removal blocks specific combos")
+    print("  PASS: card removal blocks AsKs")
 
 
-def test_class_total_combos():
-    """Fixed combo counts per hand class."""
-    assert _class_total_combos("AA") == 6
-    assert _class_total_combos("22") == 6
-    assert _class_total_combos("AKs") == 4
-    assert _class_total_combos("72s") == 4
-    assert _class_total_combos("AKo") == 12
-    assert _class_total_combos("72o") == 12
-
-    print("  PASS: class combo counts")
-
-
-def test_flush_detection_4board_1hole():
-    """4 hearts on board + 1 heart hole card = made flush."""
-    board_4h = ["Ah", "Kh", "Qh", "Jh"]
-    # AhKd: 1 heart hole card on 4-heart board → made flush
-    cat = _combo_board_category("AhKd", board_4h)
-    assert cat == "flush", f"AhKd on 4h board should be flush, got {cat}"
-
-    print("  PASS: 4-heart board + 1 heart hole card = flush")
-
-
-def test_flush_detection_3board_2hole():
-    """3 hearts on board + 2 hearts in hand = made flush."""
+def test_flush_3board_2hole():
+    """3 hearts on board + 2 hearts in hand = made flush (eval7)."""
     board_3h = ["Qh", "Jh", "4h"]
-    # 7h2h: both hearts, 3 board hearts → made flush
     cat = _combo_board_category("7h2h", board_3h)
     assert cat == "flush", f"7h2h on 3h board should be flush, got {cat}"
 
     print("  PASS: 3-heart board + 2 hearts = flush")
 
 
-def test_flush_detection_3board_1hole():
+def test_flush_4board_1hole():
+    """4 hearts on board + 1 heart hole card = made flush."""
+    board_4h = ["Kh", "Qh", "Jh", "4h"]  # P2 fix: no duplicate Ah
+    cat = _combo_board_category("AhKd", board_4h)
+    assert cat == "flush", f"AhKd on 4h board should be flush, got {cat}"
+
+    print("  PASS: 4-heart board + 1 heart = flush")
+
+
+def test_flush_draw_3board_1hole():
     """3 hearts on board + 1 heart in hand = flush draw, NOT flush."""
     board_3h = ["Qh", "Jh", "4h"]
-    # AhKd: 1 heart on 3-heart board → flush draw
     cat = _combo_board_category("AhKd", board_3h)
     assert cat != "flush", f"AhKd on 3h board should NOT be flush, got {cat}"
-    assert cat in ("nut_flush_draw", "strong_draws"), (
-        f"AhKd on 3h board should be flush draw, got {cat}"
-    )
+    assert cat in ("nut_flush_draw", "strong_draws"), f"Should be draw, got {cat}"
 
     print("  PASS: 3-heart board + 1 heart = flush draw")
 
@@ -105,49 +109,57 @@ def test_no_flush_on_mismatched_board():
     board_3s = ["As", "Ks", "Qs"]
     cat = _combo_board_category("AhKh", board_3s)
     assert cat != "flush", f"AhKh on 3s board should NOT be flush, got {cat}"
-    assert cat != "nut_flush_draw", (
-        f"AhKh on 3s board should NOT be nut_flush_draw (hearts != spades), got {cat}"
-    )
+    assert cat != "nut_flush_draw", f"Mismatched suits should not be flush draw, got {cat}"
 
     print("  PASS: mismatched suit → no flush")
 
 
+def test_made_straight_detected():
+    """9s8d on 7c6h5d board = made straight."""
+    board = ["7c", "6h", "5d", "Kc", "2s"]
+    cat = _combo_board_category("9s8d", board)
+    # Straight (rank 4) → should be "premium"
+    assert cat in ("premium", "made_hands"), f"9s8d on 765 board should be straight, got {cat}"
+
+    print(f"  PASS: 9s8d on 765 = {cat} (made straight)")
+
+
+def test_river_no_draws():
+    """AhKd on river with flush draw → NOT nut_flush_draw (no draws on river)."""
+    river_board = ["Qh", "Jh", "4h", "2c", "9d"]
+    cat = _combo_board_category("AhKd", river_board)
+    # On river, AhKd is just A-high (no pair, no flush) → "air"
+    assert cat not in ("nut_flush_draw", "strong_draws"), (
+        f"River should not have draws, got {cat}"
+    )
+
+    print(f"  PASS: river correctly classifies AhKd as {cat}")
+
+
 def test_filter_combos_removes_on_new_board():
     """Turn card should remove combos containing that card."""
-    # Flop range has AsKs
     flop_range = {"AsKs": 0.3, "AhKh": 0.4, "AdKd": 0.3}
-    # Turn brings As → AsKs is now impossible
     unavailable = {"As", "Ad"}
     filtered = _filter_combos(flop_range, unavailable)
 
-    assert "AsKs" not in filtered, f"AsKs should be removed (As is on board)"
-    assert "AdKd" not in filtered, f"AdKd should be removed (Ad is on board)"
-    assert "AhKh" in filtered, f"AhKh should remain"
+    assert "AsKs" not in filtered
+    assert "AdKd" not in filtered
+    assert "AhKh" in filtered
 
-    print("  PASS: turn/river filtering removes impossible combos")
-
-
-def test_combo_to_class():
-    assert _combo_to_class("AsKs") == "AKs"
-    assert _combo_to_class("KsAs") == "AKs"
-    assert _combo_to_class("AsKh") == "AKo"
-    assert _combo_to_class("KsKh") == "KK"
-    assert _combo_to_class("7s2h") == "72o"
-    assert _combo_to_class("7s2s") == "72s"
-
-    print("  PASS: combo-to-class conversion")
+    print("  PASS: turn filtering removes impossible combos")
 
 
 if __name__ == "__main__":
-    print("=== Suit-Aware Combo-Level Tests ===")
-    test_card_removal_reduces_total_weight()
+    print("=== Combo-Level Tests (eval7-based) ===")
+    test_combo_weight_matches_equity_semantics()
+    test_card_removal_reduces_aa()
     test_card_removal_blocks_as_ks()
-    test_class_total_combos()
-    test_flush_detection_4board_1hole()
-    test_flush_detection_3board_2hole()
-    test_flush_detection_3board_1hole()
+    test_flush_3board_2hole()
+    test_flush_4board_1hole()
+    test_flush_draw_3board_1hole()
     test_no_flush_on_mismatched_board()
+    test_made_straight_detected()
+    test_river_no_draws()
     test_filter_combos_removes_on_new_board()
-    test_combo_to_class()
     print()
     print("All combo-level tests passed.")

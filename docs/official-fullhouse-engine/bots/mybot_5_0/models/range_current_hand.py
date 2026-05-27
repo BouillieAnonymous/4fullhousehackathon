@@ -132,11 +132,11 @@ class CurrentHandRangeUpdater:
             if action in ("small_blind", "big_blind", "fold"):
                 continue
 
-            # P1-5 fix: street labeling with transition awareness
+            # P2 fix: if street changed, ALL pending postflop actions are
+            # from the previous street (they happened before new cards).
             if i < pf_end:
                 street = "preflop"
-            elif street_changed and i == cursor:
-                # First new postflop action after street change → previous street
+            elif street_changed:
                 street = _prev_street(ctx.street)
             else:
                 street = ctx.street
@@ -268,34 +268,31 @@ class CurrentHandRangeUpdater:
 
 def _expand_to_combos(class_range: Dict[str, float],
                        unavailable: Set[str]) -> Dict[str, float]:
-    """Expand hand classes to specific combos with CORRECT card removal.
+    """Expand hand classes to specific combos preserving equity model semantics.
 
-    P0 fix: per_combo = weight / TOTAL_COMBOS_IN_CLASS (not remaining).
-    Blocked combos get zero weight → class total weight decreases.
-    Example: AA has 6 total combos. Hero holds AA → only 1 combo remains.
-    Each combo gets weight = 1.0 / 6 (not 1.0 / 1).
-    Total AA weight = 1/6 ≈ 0.167 (correctly reduced).
+    Each legal combo inherits the class frequency directly (not divided).
+    This matches EquityModel._vs_range behavior where each combo in a class
+    gets the full class weight. Blocked combos are silently removed,
+    reducing the class's total probability mass — card removal works
+    because blocked combos simply don't exist.
+
+    Example: {"AA": 1.0, "AKo": 1.0} with no card removal →
+      AA: 6 combos × 1.0, AKo: 12 combos × 1.0.
+      After normalization: AA = 6/18 = 1/3, AKo = 12/18 = 2/3.
+      Ratio AA:AKo = 1:2 (same as equity model).
+
+    With hero holding AsAh (card removal):
+      AA: 1 combo × 1.0, AKo: ~4 combos × 1.0.
+      After normalization: AA = 1/5 = 0.2, AKo = 4/5 = 0.8.
+      Ratio AA:AKo = 1:4 (card removal correctly de-emphasizes AA).
     """
     result: Dict[str, float] = {}
     for hand_class, weight in class_range.items():
-        total_combos = _class_total_combos(hand_class)
-        if total_combos == 0:
-            continue
-        per_combo_weight = weight / total_combos
-
         combos = _class_to_combo_strings(hand_class, unavailable)
         for c in combos:
-            result[c] = result.get(c, 0.0) + per_combo_weight
+            result[c] = result.get(c, 0.0) + weight
     return result
 
-
-def _class_total_combos(hand_class: str) -> int:
-    """Total possible combos for a hand class before card removal."""
-    if len(hand_class) == 2:
-        return 6  # pocket pair
-    if len(hand_class) == 3:
-        return 4 if hand_class[2] == "s" else 12
-    return 0
 
 
 def _filter_combos(combos: Dict[str, float],
@@ -383,12 +380,13 @@ def _class_board_aware_category(hand: str, board: List[str]) -> Tuple[str, float
 
 
 def _combo_board_category(combo: str, board: List[str]) -> str:
-    """Evaluate a specific combo against the board.
+    """Evaluate a specific combo against the board using eval7.
 
-    P1 fix: uses correct flush detection logic.
-    - 4+ board cards of suit X + 1 matching hole card = flush
-    - 3 board cards of suit X + 2 matching hole cards = flush
-    - 3 board cards of suit X + 1 matching hole card = flush draw
+    P1 fix: uses actual 7-card hand evaluation (eval7.evaluate), not
+    heuristic suit counting. Correctly identifies two pair, straight,
+    flush, full house, etc. on ALL streets.
+    Draw classification only applied on flop/turn (board < 5 cards).
+    On river, classification is purely based on made hand strength.
     """
     from models.range_preflop import PREFLOP_HAND_STRENGTH
 
@@ -396,57 +394,71 @@ def _combo_board_category(combo: str, board: List[str]) -> str:
     base_strength = PREFLOP_HAND_STRENGTH.get(combo_class, 0.35)
 
     if len(board) < 3:
-        if base_strength >= 0.75:
+        return _base_category(base_strength)
+
+    is_river = len(board) >= 5
+
+    # Evaluate actual made hand via eval7
+    try:
+        import eval7
+        combo_cards = [eval7.Card(combo[0:2]), eval7.Card(combo[2:4])]
+        board_cards = [eval7.Card(c) for c in board]
+        score = eval7.evaluate(combo_cards + board_cards)
+        hand_type_str = str(eval7.handtype(score))
+    except Exception:
+        return _base_category(base_strength)
+
+    HAND_VALUE = {
+        "High Card": 0, "Pair": 1, "Two Pair": 2, "Trips": 3,
+        "Straight": 4, "Flush": 5, "Full House": 6, "Quads": 7,
+        "Straight Flush": 8,
+    }
+    made_rank = HAND_VALUE.get(hand_type_str, 0)
+
+    # River: no draws, classify purely on made hand
+    if is_river:
+        if made_rank >= 6:
+            return "flush"
+        elif made_rank >= 4:
             return "premium"
-        elif base_strength >= 0.60:
+        elif made_rank >= 2:
             return "made_hands"
-        elif base_strength >= 0.45:
-            return "strong_draws"
-        elif base_strength >= 0.30:
-            return "weak_draws"
+        elif made_rank >= 1:
+            return "strong_draws" if base_strength >= 0.50 else "weak_draws"
         return "air"
 
+    # Flop/turn: classify based on made hand + draw potential
+    if made_rank >= 5:
+        return "flush"
+    elif made_rank >= 4:
+        return "premium"
+    elif made_rank >= 2:
+        return "made_hands"
+
+    # Made hand is pair or high card → check for draws
     s1, s2 = combo[1], combo[3]
     board_suits = [c[1] for c in board]
     suit_counts = Counter(board_suits)
     dominant_suit, dominant_count = suit_counts.most_common(1)[0]
     hero_matches = (1 if s1 == dominant_suit else 0) + (1 if s2 == dominant_suit else 0)
 
-    # P1 fix: correct flush detection
-    made_flush = False
-    flush_draw = False
-    nut_flush_blocker = (s1 == dominant_suit and combo[0] == "A") or \
-                        (s2 == dominant_suit and combo[2] == "A")
+    has_flush_draw = (dominant_count >= 3 and hero_matches == 1) or \
+                     (dominant_count >= 2 and hero_matches == 2)
+    nut_blocker = (s1 == dominant_suit and combo[0] == "A") or \
+                  (s2 == dominant_suit and combo[2] == "A")
 
-    if dominant_count >= 4:
-        # 4+ board cards of same suit: 1 matching hole card = flush
-        made_flush = hero_matches >= 1
-    elif dominant_count >= 3:
-        # 3 board cards: 2 matching hole cards = flush, 1 = draw
-        made_flush = hero_matches >= 2
-        flush_draw = hero_matches == 1
+    if has_flush_draw:
+        return "nut_flush_draw" if (nut_blocker or base_strength >= 0.55) else "strong_draws"
 
-    if made_flush:
-        return "flush"
-
-    if flush_draw:
-        if nut_flush_blocker or (base_strength >= 0.55):
-            return "nut_flush_draw"
-        return "strong_draws"
-
-    # 2-flush board: both hole cards matching = flush draw
-    if dominant_count == 2 and hero_matches == 2:
-        if base_strength >= 0.45:
-            return "nut_flush_draw"
-        return "strong_draws"
-
-    # Straight potential
     if _combo_straight_potential(combo, board):
-        if base_strength >= 0.50:
-            return "strong_draws"
-        return "weak_draws"
+        return "strong_draws" if base_strength >= 0.50 else "weak_draws"
 
-    # Default
+    if made_rank >= 1:
+        return "strong_draws" if base_strength >= 0.50 else "weak_draws"
+    return _base_category(base_strength)
+
+
+def _base_category(base_strength: float) -> str:
     if base_strength >= 0.75:
         return "premium"
     elif base_strength >= 0.60:
@@ -475,7 +487,6 @@ def _combo_straight_potential(combo: str, board: List[str]) -> bool:
 
 
 def _prev_street(street: str) -> str:
-    """Map: turn → flop, river → turn, flop/preflop → preflop."""
     if street == "river":
         return "turn"
     if street == "turn":
