@@ -135,7 +135,7 @@ class CandidateActionGenerator:
     def __init__(self, cfg):
         self.cfg = cfg
 
-    def generate(self, ctx) -> List[CandidateAction]:
+    def generate(self, ctx, situation=None) -> List[CandidateAction]:
         candidates = []
 
         # Always: fold (or check if free)
@@ -150,37 +150,59 @@ class CandidateActionGenerator:
 
         # Bet/raise candidates
         if ctx.street == "preflop":
-            candidates.extend(self._preflop_raises(ctx))
+            candidates.extend(self._preflop_raises(ctx, situation))
         else:
-            candidates.extend(self._postflop_raises(ctx))
+            candidates.extend(self._postflop_raises(ctx, situation))
 
         return candidates
 
-    def _preflop_raises(self, ctx) -> List[CandidateAction]:
+    def _preflop_raises(self, ctx, situation=None) -> List[CandidateAction]:
         cands = []
+        is_short = (situation is not None
+                    and situation.risk_mode is not None
+                    and situation.risk_mode.value == "short_stack")
+
         if ctx.scenario == "open":
-            target = int(self.cfg.big_blind * self.cfg.open_size_bb)
-            cands.append(CandidateAction("raise", target, "open_standard"))
+            if is_short and ctx.stack_bb < 15:
+                cands.append(CandidateAction("all_in", 0, "short_open_jam"))
+            else:
+                target = int(self.cfg.big_blind * self.cfg.open_size_bb)
+                cands.append(CandidateAction("raise", target, "open_standard"))
         elif ctx.scenario == "face_open":
-            mult = self.cfg.threebet_size_ip if ctx.in_position else self.cfg.threebet_size_oop
-            target = int(ctx.current_bet * mult)
-            cands.append(CandidateAction("raise", target, "threebet"))
+            if is_short and ctx.stack_bb < 15:
+                cands.append(CandidateAction("all_in", 0, "short_rejam"))
+            else:
+                mult = self.cfg.threebet_size_ip if ctx.in_position else self.cfg.threebet_size_oop
+                target = int(ctx.current_bet * mult)
+                cands.append(CandidateAction("raise", target, "threebet"))
         elif ctx.scenario in ("face_3bet", "face_4bet_plus"):
             target = int(ctx.current_bet * self.cfg.fourbet_size)
             cands.append(CandidateAction("raise", target, "fourbet"))
             cands.append(CandidateAction("all_in", 0, "all_in"))
         return cands
 
-    def _postflop_raises(self, ctx) -> List[CandidateAction]:
+    def _postflop_raises(self, ctx, situation=None) -> List[CandidateAction]:
         cands = []
+        is_short = (situation is not None
+                    and situation.risk_mode is not None
+                    and situation.risk_mode.value == "short_stack")
+
         if ctx.owed > 0:
             # Facing a bet: raise candidates
-            cands.append(CandidateAction("raise",
-                          int(ctx.current_bet * 2.5), "raise_2.5x"))
-            cands.append(CandidateAction("all_in", 0, "all_in"))
+            if is_short and ctx.stack_bb < 12:
+                cands.append(CandidateAction("all_in", 0, "short_rejam"))
+            else:
+                cands.append(CandidateAction("raise",
+                              int(ctx.current_bet * 2.5), "raise_2.5x"))
+                cands.append(CandidateAction("all_in", 0, "all_in"))
         else:
             # Initiating: bet candidates
-            if ctx.street == "flop":
+            # P1-7 Fix: short-stack shove candidate
+            if is_short and ctx.stack_bb < 12:
+                cands.append(CandidateAction("all_in", 0, "short_shove"))
+                cands.append(CandidateAction("raise",
+                              int(ctx.pot * 0.5), "short_half_pot"))
+            elif ctx.street == "flop":
                 for frac in self.cfg.flop_bet_sizes:
                     target = int(ctx.pot * frac)
                     cands.append(CandidateAction("raise", target, f"bet_{int(frac*100)}pct"))
@@ -188,11 +210,10 @@ class CandidateActionGenerator:
                 for frac in self.cfg.turn_bet_sizes:
                     target = int(ctx.pot * frac)
                     cands.append(CandidateAction("raise", target, f"bet_{int(frac*100)}pct"))
-            else:  # river
+            else:
                 for frac in self.cfg.river_bet_sizes:
                     target = int(ctx.pot * frac)
                     cands.append(CandidateAction("raise", target, f"bet_{int(frac*100)}pct"))
-                # All-in as a river option at reasonable SPR
                 if ctx.spr < 3.0:
                     cands.append(CandidateAction("all_in", 0, "all_in"))
         return cands

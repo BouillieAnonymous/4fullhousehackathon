@@ -159,12 +159,16 @@ class OpponentModel:
 
         5.0: Every opponent records a vpip observation and a pfr observation
         per hand. Fold = negative. Call/Raise/All-in = vpip positive.
-        Raise/All-in = pfr positive. threebet/fold_to_3bet only when
-        the opportunity (facing a prior raise) exists.
+        Raise/All-in = pfr positive.
+
+        P1-8 Fix: fold_to_open and fold_to_3bet use separate opportunity gates.
+        - fold_to_open: facing >= 1 prior raise
+        - threebet / fold_to_3bet: facing >= 2 prior raises (a 3bet situation)
         """
         first_action: Dict[str, dict] = {}
         raise_count = 0
-        faced_raise: Dict[str, bool] = {}
+        faced_open: Dict[str, bool] = {}   # P1-8: >= 1 raise
+        faced_3bet: Dict[str, bool] = {}   # P1-8: >= 2 raises
 
         for entry in entries:
             bot_id = entry.get("bot_id")
@@ -176,7 +180,8 @@ class OpponentModel:
 
             if bot_id not in first_action:
                 first_action[bot_id] = entry
-                faced_raise[bot_id] = raise_count > 0
+                faced_open[bot_id] = raise_count >= 1
+                faced_3bet[bot_id] = raise_count >= 2
 
             if action in ("raise", "all_in"):
                 raise_count += 1
@@ -192,21 +197,20 @@ class OpponentModel:
             # pfr: positive for raise/all_in as first action
             profile.observe("pfr", action in ("raise", "all_in"))
 
-            # fold_to_open: first action is fold when facing an open
-            if faced_raise.get(bot_id, False):
+            # P1-8 Fix: fold_to_open — only when facing >= 1 raise
+            if faced_open.get(bot_id, False):
                 if action == "fold":
                     profile.observe("fold_to_open", True)
                 else:
                     profile.observe("fold_to_open", False)
 
-            # threebet / fold_to_3bet: only when facing prior raise
-            if faced_raise.get(bot_id, False):
+            # P1-8 Fix: threebet / fold_to_3bet — only when facing >= 2 raises
+            if faced_3bet.get(bot_id, False):
                 if action in ("raise", "all_in"):
                     profile.observe("threebet", True)
                 elif action == "fold":
                     profile.observe("fold_to_3bet", True)
                 else:
-                    # Called the open — not a 3bet, not a fold_to_3bet
                     profile.observe("threebet", False)
 
     def profile(self, bot_id) -> Optional[OpponentProfile]:

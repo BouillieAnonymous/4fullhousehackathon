@@ -63,6 +63,10 @@ class CurrentHandRangeUpdater:
     def __init__(self):
         self._ranges: Dict[str, OpponentRange] = {}
 
+    def reset_all(self):
+        """P0-2: Clear all ranges at the start of a new hand."""
+        self._ranges.clear()
+
     def init_range(self, opponent_id: str, base_range: Dict[str, float]) -> OpponentRange:
         """Initialize a new range for an opponent from preflop base."""
         r = OpponentRange(
@@ -75,6 +79,48 @@ class CurrentHandRangeUpdater:
 
     def get_range(self, opponent_id: str) -> Optional[OpponentRange]:
         return self._ranges.get(opponent_id)
+
+    def apply_action_log(self, opponent_id: str, ctx, profile_confidence: str):
+        """P0-2: Process all current-hand opponent actions to narrow their range.
+
+        Iterates through ctx.action_log and calls update_from_action() for
+        each opponent action. Preflop actions set the base range; postflop
+        actions narrow it based on street and action type.
+        """
+        r = self._ranges.get(opponent_id)
+        if not r or r.is_empty:
+            return
+
+        pf_end = len(ctx.preflop_log)
+
+        for i, entry in enumerate(ctx.action_log):
+            seat = int(entry.get("seat", -1))
+            action = entry.get("action", "")
+
+            # Skip hero actions and non-actions
+            if seat == ctx.hero_seat:
+                continue
+            if action in ("small_blind", "big_blind"):
+                continue
+
+            # Determine street for this action
+            if i < pf_end:
+                street = "preflop"
+            else:
+                # Postflop: use current street as approximation
+                # A more precise implementation would track street transitions
+                street = ctx.street
+
+            # Map engine action names to range update categories
+            mapped_action = action
+            if action == "bet":
+                mapped_action = "bet"
+
+            if action in ("fold",):
+                continue  # folds don't narrow range further
+
+            self.update_from_action(opponent_id, street, mapped_action,
+                                     ctx.board_texture, profile_confidence, ctx)
 
     def update_from_action(self, opponent_id: str, street: str, action: str,
                            board_texture: dict, profile_confidence: str,

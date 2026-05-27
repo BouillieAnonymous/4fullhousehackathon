@@ -14,8 +14,6 @@ Architecture:
   5. No postflop stats from engine (they're not reliable)
 """
 
-import traceback
-
 from config import Config
 
 from core.context import DecisionContext
@@ -64,6 +62,9 @@ ACTION_SELECTOR = ActionSelector(CFG)
 # Diagnostics
 TRACER = DecisionTracer()
 
+# Track hand transitions for range reset
+_LAST_HAND_ID = None
+
 
 # ---------------------------------------------------------------------------
 # Main entry point
@@ -77,6 +78,8 @@ def decide(game_state: dict) -> dict:
       → candidates → chip EV → strategy adjustment
       → risk assessment → selection → legal action
     """
+    global _LAST_HAND_ID
+
     try:
         # Warmup: do nothing
         if game_state.get("type") == "warmup":
@@ -85,7 +88,16 @@ def decide(game_state: dict) -> dict:
         # Phase 1: Parse state and compute situation
         ctx = DecisionContext.from_state(game_state, CFG)
         OPPONENT_MODEL.refresh(ctx)
-        situation = SITUATION_MODEL.evaluate(ctx)
+
+        # P1-6 Fix: extract opponent stacks and pass to situation model
+        opponent_stacks = _extract_opponent_stacks(ctx)
+        situation = SITUATION_MODEL.evaluate(ctx, opponent_stacks)
+
+        # P0-2 Fix: reset ranges when a new hand starts
+        hand_id = game_state.get("hand_id", "")
+        if hand_id != _LAST_HAND_ID:
+            RANGE_UPDATER.reset_all()
+            _LAST_HAND_ID = hand_id
 
         # Phase 2: Identify target opponent and build profiles
         target = TARGET_RESOLVER.primary(ctx)
@@ -105,7 +117,11 @@ def decide(game_state: dict) -> dict:
             existing = RANGE_UPDATER.get_range(oid)
             if existing is None:
                 existing = RANGE_UPDATER.init_range(oid, base_range)
-            opponent_range = existing.weighted_combos if existing else base_range
+
+            # P0-2 Fix: apply all current-hand opponent actions to narrow range
+            RANGE_UPDATER.apply_action_log(oid, ctx, profile_confidence)
+
+            opponent_range = existing.weighted_combos if existing.weighted_combos else base_range
             range_confidence = existing.confidence if existing else "low"
 
         # Phase 4: Hand analysis and equity
@@ -113,15 +129,18 @@ def decide(game_state: dict) -> dict:
         equity = EQUITY_MODEL.estimate(ctx, opponent_range)
 
         # Phase 5: Generate candidates and compute ChipEV
-        candidates = CANDIDATE_GENERATOR.generate(ctx)
-        evaluations = EV_ENGINE.evaluate(ctx, candidates, equity, opponent_range, opponent_signals)
+        candidates = CANDIDATE_GENERATOR.generate(ctx, situation)
+        # P2-10 Fix: pass hero_features for blocker-aware fold equity
+        evaluations = EV_ENGINE.evaluate(ctx, candidates, equity, opponent_range,
+                                          opponent_signals, hero_features)
 
         # Phase 6: Strategy adaptation (limited, confidence-gated)
         evaluations = STRATEGY_ADAPTER.adapt(evaluations, opponent_signals, ctx)
 
         # Phase 7: Risk assessment and action selection
+        # P2-10 Fix: pass profile_confidence for uncertainty-aware risk
         evaluations = RISK_ASSESSOR.assess(evaluations, situation, opponent_signals,
-                                            range_confidence, ctx)
+                                            range_confidence, profile_confidence, ctx)
         selected = ACTION_SELECTOR.select(evaluations, ctx)
 
         # Trace the decision (diagnostics)
@@ -145,3 +164,18 @@ def decide(game_state: dict) -> dict:
         if owed <= int(game_state.get("pot", 0) or 0) * 0.08:
             return {"action": "call"}
         return {"action": "fold"}
+
+
+def _extract_opponent_stacks(ctx) -> list:
+    """Extract opponent stack sizes from the decision context."""
+    stacks = []
+    for p in ctx.players:
+        seat = int(p.get("seat", -1))
+        if seat == ctx.hero_seat:
+            continue
+        if p.get("is_folded", False):
+            continue
+        stack = int(p.get("stack", 0) or 0)
+        if stack > 0:
+            stacks.append(stack)
+    return stacks

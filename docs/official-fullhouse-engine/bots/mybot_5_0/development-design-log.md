@@ -142,3 +142,23 @@ The following components are validated and carried forward with adaptation:
 4. Calibrate risk_assessor parameters
 5. Add more sophisticated board-aware range narrowing
 6. Profile and optimize Monte Carlo performance
+
+## Post-Review Fixes (2026-05-27)
+
+Ten issues identified in code review, all resolved:
+
+### P0 - Critical (pipeline disconnected)
+1. **Bundle script**: Added `bundle.py` to generate single-file `bot.py` for validator compliance
+2. **CurrentHandRangeUpdater wired**: Added `apply_action_log()` method and call it from `bot.py`; added `reset_all()` for hand transitions
+3. **Hero-open/caller range fixed**: Moved `scenario == "open" and is_preflop_aggressor` check BEFORE the `last_aggressor_seat is None` early return in `estimate_opponent_range()`
+
+### P1 - Logic errors
+4. **EV(call) formula corrected**: Changed from `equity * (pot + cost) - (1-equity) * cost` to `equity * pot - (1-equity) * cost` (incremental EV at decision point). Same fix applied to `_ev_bet_or_raise`.
+5. **Risk/EV unit unification**: All risk penalty methods now multiply by `BIG_BLIND` to convert BB to chips, matching `chip_ev` units
+6. **Opponent stacks wired**: `bot.py` extracts opponent stacks from `ctx.players` and passes to `SITUATION_MODEL.evaluate()`, enabling `leader/trailing` classification
+7. **Short-stack shove candidates**: `CandidateActionGenerator` now accepts optional `situation` parameter and generates `all_in` candidates when `risk_mode == short_stack`
+8. **fold_to_3bet opportunity fixed**: Split `faced_raise` into `faced_open` (>=1 raise) and `faced_3bet` (>=2 raises) so fold-to-open doesn't incorrectly count as fold-to-3bet
+
+### P2 - Edge cases
+9. **All-in intercept bypass fixed**: Intercept 3 now checks `action_type == "all_in"` directly (not just `amount > pot * 0.5`). Short-stack unblock moved BEFORE hard intercepts so blocked actions can be unblocked.
+10. **Hero features and profile confidence wired**: `hero_features` passed to `EV_ENGINE.evaluate()`; `profile_confidence` passed to `RISK_ASSESSOR.assess()` for uncertainty penalty gating

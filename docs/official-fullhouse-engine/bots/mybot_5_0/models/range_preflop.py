@@ -173,45 +173,59 @@ class RangePreflopModel:
         likely holding distribution. This is the base range — it will
         be further narrowed by CurrentHandRangeUpdater.
         """
-        if ctx.last_aggressor_seat is None:
-            return None
-
         from core.context import _position_label
-        villain_pos = _position_label(ctx.players, ctx.action_log, ctx.last_aggressor_seat)
 
         scenario = ctx.scenario
-        if scenario in ("face_3bet", "face_cold_3bet", "face_4bet_plus"):
-            base = dict(FOURBET_VALUE)
-        elif scenario == "face_open":
-            base = dict(RFI_FREQS.get(villain_pos, {}))
-        elif scenario == "open" and ctx.is_preflop_aggressor:
+
+        # P0 Fix: handle hero-open/caller BEFORE checking last_aggressor_seat.
+        # When hero opens and opponent calls, last_aggressor_seat is None
+        # because hero was the last raiser, not the opponent.
+        if scenario == "open" and ctx.is_preflop_aggressor:
             # Hero opened, opponent called — use call-vs-open range
-            opp_pos = ctx.position  # approximate with hero position
-            # Find the caller
+            opp_pos = ctx.position
             for entry in ctx.preflop_log:
                 seat = int(entry.get("seat", -1))
                 if seat != ctx.hero_seat and entry.get("action") == "call":
                     opp_pos = _position_label(ctx.players, ctx.action_log, seat)
                     break
             base = dict(CALL_VS_OPEN.get((opp_pos, ctx.position), {}))
+            if not base:
+                # Fallback: wide defending range from BB
+                base = dict(CALL_VS_OPEN.get(("BB", ctx.position), {}))
+            return RangePreflopModel._narrow_by_profile(base, signals)
+
+        if ctx.last_aggressor_seat is None:
+            # No opponent aggressor and hero didn't open → no range
+            return None
+
+        villain_pos = _position_label(ctx.players, ctx.action_log, ctx.last_aggressor_seat)
+
+        if scenario in ("face_3bet", "face_cold_3bet", "face_4bet_plus"):
+            base = dict(FOURBET_VALUE)
+        elif scenario == "face_open":
+            base = dict(RFI_FREQS.get(villain_pos, {}))
         else:
             return None
 
-        # Narrow by opponent profile PFR (5.0: edge adjustment, not structural override)
-        if signals.get("hands", 0) >= 6 and base:
-            pfr = signals.get("pfr", 0.20)
-            sorted_hands = sorted(base.keys(),
-                                  key=lambda h: PREFLOP_HAND_STRENGTH.get(h, 0.3),
-                                  reverse=True)
-            if pfr < 0.12:  # nit
-                keep = max(5, int(len(sorted_hands) * 0.25))
-            elif pfr < 0.25:  # tight
-                keep = max(8, int(len(sorted_hands) * 0.55))
-            elif pfr > 0.40:  # aggressive
-                keep = len(sorted_hands)
-            else:
-                keep = max(10, int(len(sorted_hands) * 0.80))
-            narrowed = {h: 1.0 for h in sorted_hands[:keep]}
-            return narrowed
+        return RangePreflopModel._narrow_by_profile(base, signals)
 
-        return base
+    @staticmethod
+    def _narrow_by_profile(base: Dict[str, float], signals: dict) -> Dict[str, float]:
+        """Narrow range by opponent PFR profile (edge adjustment, not structural)."""
+        if not base:
+            return base
+        if signals.get("hands", 0) < 6:
+            return base
+        pfr = signals.get("pfr", 0.20)
+        sorted_hands = sorted(base.keys(),
+                              key=lambda h: PREFLOP_HAND_STRENGTH.get(h, 0.3),
+                              reverse=True)
+        if pfr < 0.12:  # nit
+            keep = max(5, int(len(sorted_hands) * 0.25))
+        elif pfr < 0.25:  # tight
+            keep = max(8, int(len(sorted_hands) * 0.55))
+        elif pfr > 0.40:  # aggressive
+            keep = len(sorted_hands)
+        else:
+            keep = max(10, int(len(sorted_hands) * 0.80))
+        return {h: 1.0 for h in sorted_hands[:keep]}
