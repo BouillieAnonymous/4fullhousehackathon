@@ -264,7 +264,32 @@ def test_board_only_trips_is_air():
     cat = _combo_board_category("7h6h", board)
     assert cat == "air", f"7h6h on AAA should be air (board-only trips), got {cat}"
 
-    print("  PASS: board-only trips is air")
+    # Flop board trips: 7h6h on AcAdAh → also air
+    board_flop = ["Ac", "Ad", "Ah"]
+    cat_flop = _combo_board_category("7h6h", board_flop)
+    assert cat_flop == "air", f"7h6h on AAA flop should be air, got {cat_flop}"
+
+    print("  PASS: board-only trips is air (river + flop)")
+
+
+def test_nut_flush_draw_not_downgraded():
+    """AhKd on QhJh4h → nut_flush_draw (NOT weak_draws)."""
+    board = ["Qh", "Jh", "4h"]
+    cat = _combo_board_category("AhKd", board)
+    assert cat == "nut_flush_draw", f"AhKd on QhJh4h should be nut_flush_draw, got {cat}"
+
+    print("  PASS: nut flush draw preserved")
+
+
+def test_kicker_improvement_on_river():
+    """KsKd on AcAd2s2hJh: KK improves two pair → NOT air."""
+    board = ["Ac", "Ad", "2s", "2h", "Jh"]
+    cat = _combo_board_category("KsKd", board)
+    # KsKd gives AAKKJ vs board-only AA22J → genuine improvement
+    assert cat != "air", f"KsKd on AA22J should improve two pair, got {cat}"
+    assert cat in ("strong_made", "premium", "made_hands"), f"KK should be strong, got {cat}"
+
+    print(f"  PASS: KK on AA22J improves to {cat}")
 
 
 if __name__ == "__main__":
@@ -287,6 +312,8 @@ if __name__ == "__main__":
     test_board_only_pair_is_air()
     test_board_only_two_pair_is_air()
     test_board_only_trips_is_air()
+    test_nut_flush_draw_not_downgraded()
+    test_kicker_improvement_on_river()
     test_filter_combos_removes_on_new_board()
     print()
     print("All combo-level tests passed.")

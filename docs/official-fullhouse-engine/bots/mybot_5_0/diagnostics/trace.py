@@ -10,19 +10,15 @@ This module provides structured trace output for debugging and
 evaluation without affecting the decision pipeline.
 """
 
-import json
 from typing import Dict, List, Optional
 
 
 class DecisionTracer:
     """Records structured decision traces for diagnostics.
 
-    Traces can be:
-    - Printed to stdout (for local debugging)
-    - Written to a file
-    - Aggregated for post-match analysis
-
-    The tracer is a no-op by default. Enable with trace_output_path.
+    Traces are retained in memory for post-match analysis. The tracer is a
+    no-op by default and deliberately exposes no file-write path so bundled
+    submissions comply with the official sandbox restrictions.
     """
 
     def __init__(self, enabled: bool = False):
@@ -120,15 +116,6 @@ class DecisionTracer:
         if vpip >= 0.48 and pfr <= 0.20:
             return "station"
         return "regular"
-
-    def flush(self, path: str = ""):
-        """Write all traces to a file."""
-        if not self.traces:
-            return
-        output_path = path or "trace_5_0.json"
-        with open(output_path, "w") as f:
-            json.dump(self.traces, f, indent=2, default=str)
-        self.traces = []
 
     def summary(self) -> dict:
         """Return summary stats for all traced decisions."""
