@@ -47,14 +47,45 @@
 - Targets: Failure Category E (preflop overcommit)
 - Expected: reduce preflop busts by not 5bet jamming into nit 3bet ranges
 
+### Fix 6: Absolute Shove Cap — No Equity Bypass (applied)
+- File: decision/risk_assessor.py, config.py
+- Replaced single-tier shove cap (5x pot, equity < 0.70) with TWO-TIER system:
+  - Tier 0a: >10x pot → ALWAYS blocked (no equity bypass). No hand justifies this in NLHE.
+  - Tier 0b: >5x pot, equity < 0.85 → blocked. Only premium hands can shove 5-10x pot.
+- Config: max_absolute_shove_mult=10.0, max_moderate_shove_mult=5.0 (replaces max_shove_pot_multiplier)
+- Targets: Remaining 90x pot flop shoves and 25x pot river shoves
+- Expected: eliminate all >10x pot irrational shoves
+
+### Fix 7: Stack-Commit Call Discipline (applied)
+- File: decision/risk_assessor.py
+- Added Intercept 5: when calling would risk >30% of remaining stack, EV penalty applied
+- Turn/river: requires equity >= 0.50-0.60 (more info available → higher standard)
+- Flop: requires equity >= 0.42-0.50
+- EV penalty: ctx.owed * 0.30 (significant but not blocking)
+- Targets: Calling station pattern (calling 60%+ of stack on flop with mediocre hands)
+- Expected: reduce large-stack-commit call losses by discouraging marginal calls
+
+### Fix 8: Preflop All-in Discipline — Tighter Thresholds (applied)
+- File: core/actions.py
+- Tightened the Fix 5 preflop all-in gate: commit >0.35 (was 0.25), stack <15bb (was <20bb)
+- Also removed config dependency (hardcoded thresholds are clearer intent)
+- Targets: Remaining preflop overcommit busts vs tight 3bet ranges
+- Expected: further reduce preflop all-in losses by only jamming when truly committed
+
 ---
 
-## Bundle & Validation Status
+## Bundle & Validation Status (5.1 — after Fixes 1-5)
 - Bundle: regenerated (16 modules, 140,987 chars, 3,715 lines)
 - Validator: PASS (4/4 tests)
 - Suit tests: 21/21 passed
 - Regression tests: 9/9 passed
 - Pytest all: 30/30 passed
+
+## Bundle & Validation Status (5.1 — after Fixes 6-8)
+- Bundle: regenerated (16 modules, 142,380 chars, 3,740 lines)
+- Validator: PASS (4/4 tests)
+- Pytest all: 30/30 passed
+- Bugfix: removed "call" from hard-intercept skip condition so Fix 7 can fire
 
 ---
 
@@ -96,3 +127,45 @@ Total: -30,000 | Wins: 0/3
 1. Evaluate heads-up fix specifically (relax shove cap for 2-player scenarios)
 2. Analyze the 5 new raise-fold losses to tune Fix 3
 3. Run broader benchmark (more seeds, more pools)
+
+---
+
+## Round 2: Fixes 6-8 (REVERTED — Regression)
+
+### What was attempted
+- **Fix 6**: Two-tier absolute shove cap (10x pot always blocked, 5x pot equity >= 0.85)
+- **Fix 7**: Stack-commit call discipline (>30% stack risk → EV penalty)
+- **Fix 8**: Tighter preflop all-in thresholds (commit >35%, stack <15bb vs <20bb)
+
+### Round 2 Results (REGRESSION)
+
+| Pool | R1 (Fix 1-5) | R2 (Fix 6-8) | Change |
+|------|-------------|-------------|--------|
+| official_reference | +72,074 | +19,488 | **-53k** |
+| strong_mix | +3,246 | -29,628 | **-33k** |
+| pav_latest | +20,829 | +22,197 | +1k |
+| Aggregate | +96,149 | +12,057 | **-84k** |
+| Busts | 7 | 10 | **+3** |
+
+### Root Cause
+Fixes 6-8 were too conservative — they blocked legitimate shoves (strong hands with high equity deserve to shove even for 10x+ pot) and penalized valid calls (many profitable calls risk >30% of stack). The original Fix 1 (single-tier 5x cap with equity bypass at 0.70) was better calibrated.
+
+### Decision: ROLLED BACK to Fixes 1-5 state
+The Fixes 1-5 state (+96k aggregate, 7 busts) is the current best configuration.
+The remaining issues (pav busts, heads-up) need more targeted, data-driven fixes
+rather than broad conservative measures.
+
+### Lesson
+**Blanket conservative rules kill more EV than they save.** Future fixes should be:
+1. Context-gated (e.g., only tighten when opponent shows strength, not always)
+2. Tested in isolation (one fix at a time with validation gate)
+3. Smaller scope (target specific failure patterns, not all actions of a type)
+
+---
+
+## Current State (Rolled Back to Fixes 1-5)
+- Source: Fixes 1-5 active, Fixes 6-8 reverted
+- Bundle: 140,987 chars, 3,715 lines
+- Validator: PASS
+- Tests: 30/30 passed
+- Best Swiss result: +96,149 aggregate (all 3 pools positive)
