@@ -424,7 +424,8 @@ def _combo_board_category(combo: str, board: List[str]) -> str:
         elif made_rank >= 2:
             return "made_hands"
         elif made_rank >= 1:
-            return "strong_draws" if base_strength >= 0.50 else "weak_draws"
+            # P1 fix: pair is a made hand, not a draw
+            return "made_hands"
         return "air"
 
     # Flop/turn: classify based on made hand + draw potential
@@ -434,8 +435,11 @@ def _combo_board_category(combo: str, board: List[str]) -> str:
         return "premium"
     elif made_rank >= 2:
         return "made_hands"
+    elif made_rank >= 1:
+        # P1 fix: any pair is a made hand, not a draw
+        return "made_hands"
 
-    # Made hand is pair or high card → check for draws
+    # High card only → check for draws
     s1, s2 = combo[1], combo[3]
     board_suits = [c[1] for c in board]
     suit_counts = Counter(board_suits)

@@ -157,13 +157,18 @@ class OpponentModel:
     def _consume_completed_hand(self, entries, hero_id):
         """Process one completed hand: record vpip, pfr, threebet, fold_to_X.
 
-        P1 fix: tracks ALL opponent actions (not just first) so that
-        responses to 3bets are observed even when the opponent was the
-        original opener. Each action is recorded with the raise_count
-        at the time, enabling correct opportunity detection.
+        ONLY the first voluntary action per opponent is used. The
+        match_action_log has no street markers, so postflop actions
+        cannot be distinguished from preflop responses. Using later
+        actions would contaminate preflop stats (e.g., a flop fold
+        after preflop raises would be misattributed as fold_to_3bet).
+
+        Opportunity gates:
+        - first_rc == 0: opponent acted first (open/limp) → vpip/pfr only
+        - first_rc == 1: facing an open → fold_to_open, threebet
+        - first_rc >= 2: facing a 3bet+ → fold_to_3bet
         """
-        from collections import defaultdict
-        opponent_actions: Dict[str, list] = defaultdict(list)
+        first_action: Dict[str, tuple] = {}  # bot_id -> (action, raise_count)
         raise_count = 0
 
         for entry in entries:
@@ -174,32 +179,32 @@ class OpponentModel:
                     raise_count += 1
                 continue
 
-            # Record action with current raise context
-            opponent_actions[bot_id].append((action, raise_count))
+            if bot_id not in first_action:
+                first_action[bot_id] = (action, raise_count)
 
             if action in ("raise", "all_in"):
                 raise_count += 1
 
-        for bot_id, actions in opponent_actions.items():
-            if not actions:
-                continue
+        for bot_id, (action, rc) in first_action.items():
             profile = self.profiles[bot_id]
             profile.hands_observed += 1
 
-            # First action: vpip, pfr, fold_to_open, threebet
-            first_action, first_rc = actions[0]
-            profile.observe("vpip", first_action in ("call", "raise", "all_in"))
-            profile.observe("pfr", first_action in ("raise", "all_in"))
+            # vpip / pfr: every first action counts
+            profile.observe("vpip", action in ("call", "raise", "all_in"))
+            profile.observe("pfr", action in ("raise", "all_in"))
 
-            if first_rc >= 1:
-                # Facing at least an open → fold_to_open and threebet opportunity
-                profile.observe("fold_to_open", first_action == "fold")
-                profile.observe("threebet", first_action in ("raise", "all_in"))
+            # P1 fix: fold_to_open only when facing exact one open (rc == 1)
+            # Cold 3bet (rc >= 2) is a different situation, not fold_to_open
+            if rc == 1:
+                profile.observe("fold_to_open", action == "fold")
+                profile.observe("threebet", action in ("raise", "all_in"))
 
-            # ALL actions (first + responses): fold_to_3bet when facing >= 2 raises
-            for action, rc in actions:
-                if rc >= 2:
-                    profile.observe("fold_to_3bet", action == "fold")
+            # P1 fix: fold_to_3bet only when first action faces >= 2 raises
+            # This captures cold-3bet situations. Opener's response to a
+            # 3bet is NOT captured (would need second action, but without
+            # street markers we can't distinguish from postflop).
+            if rc >= 2:
+                profile.observe("fold_to_3bet", action == "fold")
 
     def profile(self, bot_id) -> Optional[OpponentProfile]:
         return self.profiles.get(bot_id) if bot_id else None

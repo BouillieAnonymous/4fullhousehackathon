@@ -9,8 +9,12 @@ Verifies:
 6. River: no draws, only made hand classification
 """
 
+import os
 import sys
-sys.path.insert(0, '.')
+# Support running from repo root or from the bot directory
+_bot_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _bot_dir not in sys.path:
+    sys.path.insert(0, _bot_dir)
 
 from models.range_current_hand import (
     _expand_to_combos,
@@ -149,6 +153,21 @@ def test_filter_combos_removes_on_new_board():
     print("  PASS: turn filtering removes impossible combos")
 
 
+def test_pair_is_made_hand_not_draw():
+    """AsKd on A72 rainbow should be 'made_hands' (top pair), not a draw."""
+    board = ["Ac", "7d", "2s", "4c", "Jh"]
+    cat = _combo_board_category("AsKd", board)
+    # River: top pair top kicker → made_hands (not strong_draws/weak_draws)
+    assert cat == "made_hands", f"AsKd on A72 should be made_hands (top pair), got {cat}"
+
+    # Flop only: also a made hand
+    board_flop = ["Ac", "7d", "2s"]
+    cat_flop = _combo_board_category("AsKd", board_flop)
+    assert cat_flop == "made_hands", f"AsKd on A72 flop should be made_hands, got {cat_flop}"
+
+    print("  PASS: top pair is made_hands, not a draw")
+
+
 if __name__ == "__main__":
     print("=== Combo-Level Tests (eval7-based) ===")
     test_combo_weight_matches_equity_semantics()
@@ -160,6 +179,7 @@ if __name__ == "__main__":
     test_no_flush_on_mismatched_board()
     test_made_straight_detected()
     test_river_no_draws()
+    test_pair_is_made_hand_not_draw()
     test_filter_combos_removes_on_new_board()
     print()
     print("All combo-level tests passed.")
