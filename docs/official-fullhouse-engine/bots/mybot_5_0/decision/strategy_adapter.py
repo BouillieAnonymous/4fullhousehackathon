@@ -96,7 +96,8 @@ class StrategyAdapter:
             ev.fold_probability = min(0.65, ev.fold_probability * self.cfg.k_bluff_freq_vs_nit)
             # Recompute chip_ev with increased fold equity
             call_prob = 1.0 - ev.fold_probability
-            raise_to = min(ev.amount, ctx.stack) if ev.amount > 0 else ctx.stack
+            maximum = ctx.stack + ctx.bet_this_street
+            raise_to = min(ev.amount, maximum) if ev.amount > 0 else maximum
             hero_cost = max(0, raise_to - ctx.bet_this_street)
             villain_add = max(0, raise_to - ctx.current_bet)
             ev.chip_ev = ev.fold_probability * ctx.pot + call_prob * (

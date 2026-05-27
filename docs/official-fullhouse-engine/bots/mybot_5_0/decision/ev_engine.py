@@ -59,7 +59,8 @@ class ActionEVEngine:
         elif action_type == "raise":
             chip_ev = self._ev_bet_or_raise(ctx, amount, equity, fold_prob, signals)
         elif action_type == "all_in":
-            chip_ev = self._ev_bet_or_raise(ctx, ctx.stack, equity, fold_prob, signals)
+            maximum = ctx.stack + ctx.bet_this_street
+            chip_ev = self._ev_bet_or_raise(ctx, maximum, equity, fold_prob, signals)
         else:
             chip_ev = 0.0
 
@@ -82,7 +83,8 @@ class ActionEVEngine:
         EV = fold_pct * pot + call_pct * EV_when_called
         EV_when_called = equity * (pot + villain_call) - (1-equity) * hero_cost
         """
-        raise_to = min(bet_amount, ctx.stack)
+        maximum = ctx.stack + ctx.bet_this_street  # P1 fix: legal raise-to ceiling
+        raise_to = min(bet_amount, maximum)
         hero_cost = max(0, raise_to - ctx.bet_this_street)
         villain_add = max(0, raise_to - ctx.current_bet)
         call_prob = 1.0 - fold_prob
@@ -160,6 +162,15 @@ class ActionEVEngine:
                 base *= 0.80
             elif pfr < 0.12:
                 base *= 1.30
+
+        # P2 fix: fold_to_3bet in preflop 3bet decisions
+        if ctx.street == "preflop" and action_type == "raise":
+            fold_to_3bet = signals.get("fold_to_3bet", 0.60)
+            if signals.get("hands", 0) >= 8:
+                if fold_to_3bet > 0.70:
+                    base += 0.08  # opponent folds to 3bets a lot
+                elif fold_to_3bet < 0.35:
+                    base -= 0.05  # opponent rarely folds to 3bets
 
         # Multiway: much lower fold equity
         if ctx.active_opponents > 1:

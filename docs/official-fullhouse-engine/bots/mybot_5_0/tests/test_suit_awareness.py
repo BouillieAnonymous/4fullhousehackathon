@@ -212,7 +212,41 @@ def test_wheel_draw():
     result = _combo_straight_draw("As2h", board)
     assert result is True, f"A2 on 345 should be wheel draw"
 
-    print("  PASS: wheel draw A2 on 345 detected")
+    # P1 fix: A2 on 34K → gutshot wheel draw (A234)
+    board_gut = ["3s", "4h", "Kd"]
+    result_gut = _combo_straight_draw("As2h", board_gut)
+    assert result_gut is True, f"A2 on 34K should be gutshot wheel draw"
+
+    print("  PASS: wheel draw A2 detected")
+
+
+def test_straight_draw_no_false_positive():
+    """Paired cards should not fake a straight draw."""
+    # 8s8d on 6c5hKd: pocket pair, no straight draw
+    board = ["6c", "5h", "Kd"]
+    result = _combo_straight_draw("8s8d", board)
+    assert result is False, f"8s8d on 65K should NOT be a straight draw (duplicate rank)"
+
+    # 8s7d on 6c6hKd: paired board, no straight draw
+    board_paired = ["6c", "6h", "Kd"]
+    result2 = _combo_straight_draw("8s7d", board_paired)
+    assert result2 is False, f"8s7d on paired 66K should NOT be a straight draw"
+
+    print("  PASS: no false positives from duplicate ranks")
+
+
+def test_board_only_pair_is_air():
+    """7h6h on AcAd2s: pair comes entirely from board → air, not one_pair."""
+    board = ["Ac", "Ad", "2s"]
+    cat = _combo_board_category("7h6h", board)
+    assert cat == "air", f"7h6h on AA2 should be air (board-only pair), got {cat}"
+
+    # Same on river
+    board_river = ["Ac", "Ad", "2s", "4c", "Jh"]
+    cat_river = _combo_board_category("7h6h", board_river)
+    assert cat_river == "air", f"7h6h on AA2 river should be air, got {cat_river}"
+
+    print("  PASS: board-only pair is air")
 
 
 if __name__ == "__main__":
@@ -231,6 +265,8 @@ if __name__ == "__main__":
     test_pair_plus_flush_draw()
     test_straight_draw_oesd()
     test_wheel_draw()
+    test_straight_draw_no_false_positive()
+    test_board_only_pair_is_air()
     test_filter_combos_removes_on_new_board()
     print()
     print("All combo-level tests passed.")

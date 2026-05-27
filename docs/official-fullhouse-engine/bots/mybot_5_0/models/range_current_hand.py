@@ -462,7 +462,12 @@ def _combo_board_category(combo: str, board: List[str]) -> str:
         elif made_rank >= 2:
             return "made_hands"
         elif made_rank >= 1:
-            return "one_pair"
+            # P1 fix: board-only pair is weak even on river
+            board_ranks = set(c[0] for c in board)
+            hole_makes_pair = (combo[0] == combo[2] or
+                               combo[0] in board_ranks or
+                               combo[2] in board_ranks)
+            return "one_pair" if hole_makes_pair else "air"
         return "air"
 
     # Flop/turn: made hand + possible draw
@@ -477,11 +482,18 @@ def _combo_board_category(combo: str, board: List[str]) -> str:
         return "made_hands"
 
     if made_rank >= 1:       # One pair
+        # P1 fix: distinguish hole-card pair from board-only pair
+        board_ranks = set(c[0] for c in board)
+        hole_makes_pair = (combo[0] == combo[2] or  # pocket pair
+                           combo[0] in board_ranks or
+                           combo[2] in board_ranks)
         # P2 fix: pair + draw should not lose draw information
         if has_flush_draw:
-            return flush_draw_cat  # e.g., pair + nut flush draw
+            return flush_draw_cat
         if has_straight_draw:
             return straight_draw_cat
+        if not hole_makes_pair:
+            return "air"  # board-only pair: hole cards contribute nothing
         return "one_pair"
 
     # High card only → check for draws
@@ -505,62 +517,51 @@ def _base_category(base_strength: float) -> str:
 
 
 def _combo_straight_draw(combo: str, board: List[str]) -> bool:
-    """P2 fix: detect straight DRAWS, not just made straights.
+    """P1 fix: detect straight DRAWS using unique ranks.
 
-    Checks all 5-card straight windows. A straight draw exists when:
-    - 4 cards from hand+board fall within a 5-rank window, AND
-    - at least one hand card is among those 4 (hand contributes to the draw).
-    This detects open-ended, gutshot, and double-gutter draws.
+    Checks all 5-rank straight windows. A draw exists when 4+ unique
+    ranks from hand+board fall within a 5-consecutive-rank window, with
+    at least one hand card contributing. Uses unique ranks to avoid
+    false positives from paired cards (e.g., 8s8d on 65K).
     """
     r1_idx = RANK_INDEX.get(combo[0], -1)
     r2_idx = RANK_INDEX.get(combo[2], -1)
-    board_indices = [RANK_INDEX.get(c[0], -1) for c in board if c[0] in RANK_INDEX]
-    if r1_idx < 0 or r2_idx < 0 or len(board_indices) < 2:
+    if r1_idx < 0 or r2_idx < 0:
         return False
 
-    all_indices = board_indices + [r1_idx, r2_idx]
+    # Collect unique rank indices from hand and board
+    hand_ranks = {r1_idx, r2_idx}
+    board_ranks = set()
+    for c in board:
+        idx = RANK_INDEX.get(c[0], -1)
+        if idx >= 0:
+            board_ranks.add(idx)
 
-    # Check every 5-rank straight window: A-5, 2-6, ..., T-A
-    for window_start in range(9):  # 0=A, 1=2, ..., 9=T
-        window = set(range(window_start, window_start + 5))
-        # Handle Ace-low: window A-5 is indices {12,0,1,2,3}...
-        # Actually ACE = 12 in our RANK_INDEX. Let me handle this properly.
-        # Standard straight windows in RANK_INDEX values (0-12):
-        # A-5: {12, 0, 1, 2, 3}, 2-6: {1,2,3,4,5}, ..., T-A: {8,9,10,11,12}
-        pass
+    if len(board_ranks) < 2:
+        return False
 
-    # Better approach: check all 5-card straight sequences
-    # Straight = 5 consecutive ranks
-    def _in_straight_window(window_low, r1, r2, board_inds):
-        """Check if there are >= 4 cards in [window_low, window_low+4]."""
-        cards_in = 0
-        hand_in = 0
-        for idx in [r1, r2]:
-            if window_low <= idx <= window_low + 4:
-                cards_in += 1
-                hand_in += 1
-        for idx in board_inds:
-            if window_low <= idx <= window_low + 4:
-                cards_in += 1
-        # Also check Ace-low: Ace (12) + 2,3,4,5 (1,2,3,4)
-        return cards_in >= 4 and hand_in >= 1
+    all_unique = hand_ranks | board_ranks
 
-    for low in range(0, 9):  # 2,3,4,5,6,7,8,9,T (rank indices 1-8)
-        if _in_straight_window(low, r1_idx, r2_idx, board_indices):
+    # Standard windows: 2-6..9-K (rank indices 1-5 .. 8-12)
+    for low in range(8):  # window starts at rank index low+1
+        window = set(range(low + 1, low + 6))  # e.g., {1,2,3,4,5}
+        in_window = all_unique & window
+        hand_in = hand_ranks & window
+        if len(in_window) >= 4 and len(hand_in) >= 1:
             return True
 
-    # Ace-low wheel: A(12)-2(1)-3(2)-4(3)-5(4)
-    wheel_set = {12, 1, 2, 3, 4}
-    wheel_cards = 0
-    wheel_hand = 0
-    for idx in [r1_idx, r2_idx]:
-        if idx in wheel_set:
-            wheel_cards += 1
-            wheel_hand += 1
-    for idx in board_indices:
-        if idx in wheel_set:
-            wheel_cards += 1
-    if wheel_cards >= 4 and wheel_hand >= 1:
+    # High straight: T-J-Q-K-A (indices 8,9,10,11,12)
+    high_window = {8, 9, 10, 11, 12}
+    in_high = all_unique & high_window
+    hand_in_high = hand_ranks & high_window
+    if len(in_high) >= 4 and len(hand_in_high) >= 1:
+        return True
+
+    # P1 fix: wheel A-2-3-4-5 (rank indices 12, 0, 1, 2, 3)
+    wheel_window = {12, 0, 1, 2, 3}
+    in_wheel = all_unique & wheel_window
+    hand_in_wheel = hand_ranks & wheel_window
+    if len(in_wheel) >= 4 and len(hand_in_wheel) >= 1:
         return True
 
     return False
