@@ -153,9 +153,17 @@ def decide(game_state: dict) -> dict:
             fm = getattr(ev, '_fold_mult', 1.0)
             if fm != 1.0:
                 ev.fold_probability = min(0.65, ev.fold_probability * fm)
-                # P2 fix: recompute chip_ev with the new fold probability
+                # P2 fix: recompute chip_ev with modified fold probability
+                # (don't call recompute_ev — it would overwrite fold_prob)
                 if ev.action_type in ("raise", "all_in"):
-                    EV_ENGINE.recompute_ev(ctx, ev, equity, opponent_signals, hero_features)
+                    maximum = ctx.stack + ctx.bet_this_street
+                    raise_to = min(ev.amount, maximum) if ev.amount > 0 else maximum
+                    hero_cost = max(0, raise_to - ctx.bet_this_street)
+                    villain_add = max(0, raise_to - ctx.current_bet)
+                    call_prob = 1.0 - ev.fold_probability
+                    ev.chip_ev = ev.fold_probability * ctx.pot + call_prob * (
+                        ev.equity * (ctx.pot + villain_add) - (1.0 - ev.equity) * hero_cost
+                    )
             cm = getattr(ev, '_chip_mult', 1.0)
             if cm != 1.0:
                 ev.chip_ev *= cm

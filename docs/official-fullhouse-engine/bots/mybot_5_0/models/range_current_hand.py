@@ -341,9 +341,9 @@ def _build_street_map(action_log, players, pf_end):
             if amount > current_bet:
                 actual_raise = amount - current_bet
                 if actual_raise >= last_full_raise:
-                    # Full raise: reopens action for everyone still in
+                    # Full raise: reopens action for non-folded, non-all-in players
                     last_full_raise = actual_raise
-                    pending = set(participating - folded - {seat})
+                    pending = set(participating - folded - all_in - {seat})
                 current_bet = amount
         elif action == "all_in":
             if amount > current_bet:
@@ -351,7 +351,7 @@ def _build_street_map(action_log, players, pf_end):
                 if actual_raise >= last_full_raise:
                     # Full all-in: reopens action
                     last_full_raise = actual_raise
-                    pending = set(participating - folded - {seat})
+                    pending = set(participating - folded - all_in - {seat})
                 # Short all-in: does NOT reopen.
                 # all_in player is removed from pending below.
                 current_bet = amount
