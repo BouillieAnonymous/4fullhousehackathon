@@ -134,16 +134,22 @@ class CurrentHandRangeUpdater:
 
             new_actions.append((street, action, i))
 
+        # Fix 5.1-10a: Detect limp pot (no preflop raiser).
+        # In limp pots, postflop aggression is more informative because
+        # no one showed strength preflop — range must narrow faster.
+        is_limp = getattr(ctx, 'last_aggressor_seat', None) is None
+
         # --- Process new actions ---
         for street, action, idx in new_actions:
             self.update_from_action(opponent_id, street, action,
-                                     ctx.board_texture, profile_confidence, ctx)
+                                     ctx.board_texture, profile_confidence, ctx,
+                                     is_limp=is_limp)
 
         self._cursor[opponent_id] = len(ctx.action_log)
 
     def update_from_action(self, opponent_id: str, street: str, action: str,
                            board_texture: dict, profile_confidence: str,
-                           ctx) -> Optional[OpponentRange]:
+                           ctx, is_limp: bool = False) -> Optional[OpponentRange]:
         r = self._ranges.get(opponent_id)
         if not r or r.is_empty:
             return None
@@ -151,7 +157,8 @@ class CurrentHandRangeUpdater:
         event = self._build_event(street, action, board_texture)
         r.update_events.append(event)
 
-        multiplier_map = self._action_multipliers(street, action, board_texture)
+        multiplier_map = self._action_multipliers(street, action, board_texture,
+                                                    is_limp=is_limp)
         if multiplier_map:
             if r._is_combo_level:
                 r.weighted_combos = self._apply_combo_multipliers(
@@ -196,24 +203,44 @@ class CurrentHandRangeUpdater:
                                 description=f"{street} {action}",
                                 strength_impact=impact)
 
-    def _action_multipliers(self, street, action, board_texture) -> Dict[str, float]:
+    def _action_multipliers(self, street, action, board_texture,
+                            is_limp: bool = False) -> Dict[str, float]:
         # Multipliers ordered by hand strength. Higher = more likely to take this action.
         # Categories: nuts, flush, premium, strong_made, made_hands, one_pair,
         #             nut_flush_draw, strong_draws, weak_draws, air
+        #
+        # Fix 5.1-10a: In limp pots (no preflop raiser), postflop aggression is
+        # much more informative — opponent's range must narrow faster. Use
+        # tighter multipliers for bet/raise actions.
         if action == "check":
             return {"nuts": 0.5, "premium": 0.7, "flush": 0.8,
                     "strong_made": 0.75, "made_hands": 0.85, "one_pair": 0.9}
         elif action == "bet":
+            if is_limp:
+                return {"air": 0.25, "weak_draws": 0.5, "one_pair": 1.0,
+                        "made_hands": 1.15, "strong_draws": 1.2,
+                        "nut_flush_draw": 1.25, "strong_made": 1.3,
+                        "premium": 1.1, "flush": 1.05, "nuts": 0.9}
             return {"air": 0.5, "weak_draws": 0.8, "one_pair": 1.0,
                     "made_hands": 1.1, "strong_draws": 1.15,
                     "nut_flush_draw": 1.2, "strong_made": 1.2,
                     "premium": 1.05, "flush": 1.0, "nuts": 0.9}
         elif action == "raise":
+            if is_limp:
+                return {"air": 0.08, "weak_draws": 0.2, "one_pair": 0.5,
+                        "made_hands": 1.3, "strong_draws": 1.4,
+                        "nut_flush_draw": 1.45, "strong_made": 1.5,
+                        "premium": 1.6, "flush": 1.7, "nuts": 1.8}
             return {"air": 0.2, "weak_draws": 0.4, "one_pair": 0.8,
                     "made_hands": 1.2, "strong_draws": 1.3,
                     "nut_flush_draw": 1.35, "strong_made": 1.35,
                     "premium": 1.4, "flush": 1.5, "nuts": 1.6}
         elif action == "all_in":
+            if is_limp:
+                return {"air": 0.01, "weak_draws": 0.05, "one_pair": 0.3,
+                        "made_hands": 1.5, "strong_draws": 1.5,
+                        "nut_flush_draw": 1.6, "strong_made": 1.6,
+                        "premium": 1.8, "flush": 2.0, "nuts": 2.2}
             if street == "turn":
                 return {"air": 0.05, "weak_draws": 0.15, "one_pair": 0.5,
                         "made_hands": 1.3, "strong_draws": 1.4,

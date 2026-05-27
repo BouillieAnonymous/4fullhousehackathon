@@ -191,6 +191,16 @@ class ActionEVEngine:
             elif pfr < 0.12:
                 base *= 1.30
 
+        # Fix 5.1-10b: Low-PFR opponent fold-equity discount.
+        # Opponents with very low PFR (<0.10) rarely bluff. When they bet,
+        # they usually have a real hand and won't fold to our raise.
+        # Applies when we are facing a bet (ctx.owed > 0) — the opponent
+        # has already shown strength by putting chips in first.
+        if signals.get("hands", 0) >= 6:
+            pfr = signals.get("pfr", 0.20)
+            if pfr < 0.10 and ctx.owed > 0 and action_type in ("raise", "all_in"):
+                base *= 0.55  # opponent's bet is value-heavy, won't fold
+
         # P1 fix: fold_to_3bet only for actual 3bet scenarios
         if ctx.street == "preflop" and ctx.scenario == "face_open" and action_type == "raise":
             fold_to_3bet = signals.get("fold_to_3bet", 0.60)

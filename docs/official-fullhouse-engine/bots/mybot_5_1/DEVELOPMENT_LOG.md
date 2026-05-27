@@ -213,3 +213,53 @@ The limp pot range fix is architecturally correct — returning None was always 
 The pav regression (-57k) needs further tuning:
 - Limp pot postflop multipliers should be more aggressive to narrow 100% range faster
 - Or add a limp-pot-specific equity discount
+
+---
+
+## Round 4: Fix 10a+10b — Limp Pot Multipliers + Low-PFR Fold Discount
+
+### Problem
+Fix 9 (100% limp range) helped overall but left two issues:
+1. Limp pot range narrows too slowly → bot overplays weak hands vs value-heavy opponents
+2. Low-PFR opponents (<0.10) almost never bluff, but bot gives them normal fold equity,
+   so it raises their bets thinking they'll fold (they won't — they have real hands)
+
+### Fix 10a: Aggressive Limp-Pot Multipliers
+`models/range_current_hand.py`:
+- Detected limp pot via `ctx.last_aggressor_seat is None`
+- New multipliers for limp-pot bet/raise/all_in actions:
+  - bet: air×0.25 (was 0.5), weak_draws×0.5 (was 0.8)
+  - raise: air×0.08 (was 0.2), weak_draws×0.2 (was 0.4)
+  - all_in: air×0.01 (was 0.02), weak_draws×0.05 (was 0.1)
+- In limp pots, aggression is much more informative — range must narrow fast
+
+### Fix 10b: Low-PFR Fold-Equity Discount
+`decision/ev_engine.py`:
+- When opponent PFR < 0.10 AND opponent is the aggressor (ctx.owed > 0),
+  reduce our fold equity by ×0.55 for raises/all_in
+- These opponents' bets are value-heavy → they won't fold to our raise
+
+### Results
+
+| Pool | Fix 1-5+9 | +Fix 10a+10b | Change |
+|------|-----------|-------------|--------|
+| official_reference | +75,149 | +78,026 | **+3k** |
+| strong_mix | +11,488 | +7,067 | -4k |
+| pav_latest | -36,109 | -36,109 | 0 |
+| Aggregate | +50,528 | +48,984 | -2k |
+| Busts | 8 | 8 | 0 |
+| Big losses | 29 | **24** | **-17%** |
+
+H2H vs Atlas C: 2/3 → 1/3
+
+### Analysis
+- official_reference at new peak (+78k) — Fix 10a helps vs predictable bots
+- Big losses down to 24 (best ever) — less catastrophic individual hands
+- pav_latest still -36k — the 100% range in limp pots makes bot more aggressive,
+  and Pav's value-heavy profile exploits this. Fix 10a/10b aren't enough for Pav.
+- Fix 10b may be too aggressive (×0.55 fold penalty) — could be tuned
+
+### Verdict: KEEP Fix 10a+10b
+- Big losses improved 17% (29→24)
+- Official pool at all-time high
+- Pav is the remaining hard problem — needs deeper work (multiway equity, opponent-specific range models)
