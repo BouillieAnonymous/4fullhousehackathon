@@ -270,28 +270,44 @@ class CurrentHandRangeUpdater:
 def _build_street_map(action_log, players, pf_end):
     """Reconstruct postflop betting-round boundaries.
 
-    The engine's flat action_log has no street markers. This function
-    rebuilds boundaries by tracking which players must still act after
-    each raise. A round ends when all active players have responded.
+    Handles short all-in (doesn't reopen action) and players who folded
+    in earlier rounds. A round ends when all participating players have
+    responded to the last full raise/bet.
 
     Returns dict mapping action_log index → street name.
     """
-    active_seats = {int(p["seat"]) for p in players if not p.get("is_folded", False)}
+    # Use ALL original players (including currently folded ones) so
+    # their earlier actions still count toward round structure.
+    all_seats = {int(p["seat"]) for p in players}
     folded = set()
     all_in = set()
+    current_bet = 0
+    last_full_raise = 100  # BB = minimum raise size
 
-    # Apply preflop folds/all_ins
+    # Process preflop
     for j in range(pf_end):
         entry = action_log[j]
         seat = int(entry.get("seat", -1))
         action = entry.get("action", "")
+        amount = entry.get("amount", 0) or 0
         if action == "fold":
             folded.add(seat)
         elif action == "all_in":
             all_in.add(seat)
+            if amount > current_bet:
+                actual_raise = amount - current_bet
+                if actual_raise >= last_full_raise:
+                    last_full_raise = actual_raise
+                current_bet = amount
+        elif action in ("raise", "bet"):
+            if amount > current_bet:
+                actual_raise = amount - current_bet
+                if actual_raise >= last_full_raise:
+                    last_full_raise = max(last_full_raise, actual_raise)
+                current_bet = amount
 
-    participating = active_seats - folded - all_in
-    pending = set(participating)
+    participating = all_seats - all_in
+    pending = set(participating - folded)
     street_names = ["flop", "turn", "river"]
     street_idx = 0
     result = {}
@@ -300,25 +316,52 @@ def _build_street_map(action_log, players, pf_end):
         entry = action_log[j]
         seat = int(entry.get("seat", -1))
         action = entry.get("action", "")
+        amount = entry.get("amount", 0) or 0
 
-        if seat not in participating:
+        # Players not in original hand: skip
+        if seat not in all_seats:
+            continue
+        # Players who already folded: skip (their seat remains in
+        # 'participating' for round structure but they don't act)
+        if seat in folded:
             continue
 
         result[j] = street_names[min(street_idx, 2)]
 
         if action == "fold":
             folded.add(seat)
-            pending.discard(seat)
+            # Remove from pending, but their future absences don't block
         elif action in ("check", "call"):
-            pending.discard(seat)
-        elif action in ("raise", "all_in"):
-            pending = set(participating - folded - all_in - {seat})
-            if action == "all_in":
-                all_in.add(seat)
+            # Consume their obligation in this round
+            pass
+        elif action in ("raise", "bet"):
+            if amount > current_bet:
+                actual_raise = amount - current_bet
+                if actual_raise >= last_full_raise:
+                    # Full raise: reopens action for everyone still in
+                    last_full_raise = actual_raise
+                    pending = set(participating - folded - {seat})
+                current_bet = amount
+        elif action == "all_in":
+            if amount > current_bet:
+                actual_raise = amount - current_bet
+                if actual_raise >= last_full_raise:
+                    # Full all-in: reopens action
+                    last_full_raise = actual_raise
+                    pending = set(participating - folded - {seat})
+                # Short all-in: does NOT reopen.
+                # all_in player is removed from pending below.
+                current_bet = amount
+            all_in.add(seat)
+
+        # Remove this player from pending (they've acted)
+        pending.discard(seat)
 
         if not pending:
             street_idx += 1
             pending = set(participating - folded - all_in)
+            current_bet = 0
+            last_full_raise = 100
 
     return result
 

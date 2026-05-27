@@ -148,6 +148,15 @@ def decide(game_state: dict) -> dict:
         for ev in evaluations:
             EV_ENGINE.recompute_ev(ctx, ev, equity, opponent_signals, hero_features)
 
+        # Re-apply adapter's strategy markers on top of recomputed base values
+        for ev in evaluations:
+            fm = getattr(ev, '_fold_mult', 1.0)
+            if fm != 1.0:
+                ev.fold_probability = min(0.65, ev.fold_probability * fm)
+            cm = getattr(ev, '_chip_mult', 1.0)
+            if cm != 1.0:
+                ev.chip_ev *= cm
+
         # Phase 7: Risk assessment and action selection
         # Pass hero_features for blocker-aware risk audit
         evaluations = RISK_ASSESSOR.assess(evaluations, situation, opponent_signals,

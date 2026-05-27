@@ -78,31 +78,30 @@ class StrategyAdapter:
     def _vs_station(self, ev, amount, reasons, ctx):
         """Vs calling station: value bet bigger, bluff less.
 
-        Sizing change only. bot.py will call EV_ENGINE.recompute_ev()
-        after the adapter to update fold_prob and chip_ev consistently.
+        Uses _chip_mult marker so bot.py can re-apply after EV recompute.
+        Sizing change is preserved through recompute_ev naturally.
         """
         if ev.action_type == "raise" and amount > 0:
             if ev.equity > 0.55:
                 ev.amount = int(amount * self.cfg.k_value_size_vs_station)
                 ev.strategy_adjustment = 0.05
                 reasons.append("station_value_sizing_up")
-            elif ev.equity < 0.35:  # Bluff
-                ev.chip_ev *= 0.60
+            elif ev.equity < 0.35:
+                ev._chip_mult = getattr(ev, '_chip_mult', 1.0) * 0.60
                 ev.strategy_adjustment = -0.05
                 reasons.append("station_reduce_bluff")
 
     def _vs_nit(self, ev, signals, reasons, ctx):
         """Vs nit: bluff more, steal more with small bets."""
         if ev.action_type == "raise" and ev.equity < 0.35:
-            ev.fold_probability = min(0.65, ev.fold_probability * self.cfg.k_bluff_freq_vs_nit)
+            ev._fold_mult = getattr(ev, '_fold_mult', 1.0) * self.cfg.k_bluff_freq_vs_nit
             ev.strategy_adjustment = 0.03
             reasons.append("nit_bluff_freq_up")
 
     def _vs_aggressive(self, ev, reasons, ctx):
         """Vs aggressive: reduce bluffing, tighten calling."""
         if ev.action_type in ("raise", "all_in") and ev.equity < 0.40:
-            # Downgrade marginal aggression
-            ev.chip_ev *= self.cfg.k_fold_to_aggression
+            ev._chip_mult = getattr(ev, '_chip_mult', 1.0) * self.cfg.k_fold_to_aggression
             ev.strategy_adjustment = -0.04
             reasons.append("aggressive_reduce_bluff")
 
