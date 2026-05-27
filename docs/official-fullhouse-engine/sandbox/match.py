@@ -301,6 +301,7 @@ def _play_hand(engine, procs, active_bots, match_action_log, hand_num, verbose):
             "bot_id":   bot_id,
             "action":   action.get("action"),
             "amount":   action.get("amount"),
+            "street":   state.get("street", "preflop"),
         })
 
         state = _inject_match_log(engine.apply_action(seat, action), match_action_log)

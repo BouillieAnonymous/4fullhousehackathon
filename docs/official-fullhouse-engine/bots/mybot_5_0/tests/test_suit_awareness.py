@@ -22,6 +22,7 @@ from models.range_current_hand import (
     _combo_board_category,
     _combo_to_class,
     _filter_combos,
+    _combo_straight_draw,
 )
 
 
@@ -153,19 +154,65 @@ def test_filter_combos_removes_on_new_board():
     print("  PASS: turn filtering removes impossible combos")
 
 
-def test_pair_is_made_hand_not_draw():
-    """AsKd on A72 rainbow should be 'made_hands' (top pair), not a draw."""
+def test_pair_is_one_pair_not_draw():
+    """AsKd on A72 rainbow should be 'one_pair' (granular category), not a draw."""
     board = ["Ac", "7d", "2s", "4c", "Jh"]
     cat = _combo_board_category("AsKd", board)
-    # River: top pair top kicker → made_hands (not strong_draws/weak_draws)
-    assert cat == "made_hands", f"AsKd on A72 should be made_hands (top pair), got {cat}"
+    assert cat == "one_pair", f"AsKd on A72 river should be one_pair, got {cat}"
 
-    # Flop only: also a made hand
     board_flop = ["Ac", "7d", "2s"]
     cat_flop = _combo_board_category("AsKd", board_flop)
-    assert cat_flop == "made_hands", f"AsKd on A72 flop should be made_hands, got {cat_flop}"
+    assert cat_flop == "one_pair", f"AsKd on A72 flop should be one_pair, got {cat_flop}"
 
-    print("  PASS: top pair is made_hands, not a draw")
+    print("  PASS: top pair is one_pair, not a draw")
+
+
+def test_trips_vs_pair_on_paired_board():
+    """On AcAd2s: AsKd (trips) vs 7h6h (pair) → different categories."""
+    board = ["Ac", "Ad", "2s"]
+    cat_trips = _combo_board_category("AsKd", board)
+    cat_pair = _combo_board_category("7h6h", board)
+
+    # Trips should be ranked stronger than one pair
+    assert cat_trips == "strong_made", f"AsKd on paired board should be strong_made (trips), got {cat_trips}"
+    assert cat_pair == "one_pair", f"7h6h on paired board should be one_pair, got {cat_pair}"
+    assert cat_trips != cat_pair, f"Trips and pair should have different categories"
+
+    print(f"  PASS: trips={cat_trips}, pair={cat_pair} on paired board")
+
+
+def test_pair_plus_flush_draw():
+    """Ah7h on 7c Qh 2h: pair + nut flush draw → nut_flush_draw (not just one_pair)."""
+    board = ["7c", "Qh", "2h"]
+    cat = _combo_board_category("Ah7h", board)
+    # pair of 7s + nut flush draw → should preserve draw info
+    assert cat in ("nut_flush_draw", "strong_draws"), (
+        f"Ah7h on 7cQh2h should have flush draw, got {cat}"
+    )
+
+    print(f"  PASS: pair + flush draw = {cat}")
+
+
+def test_straight_draw_oesd():
+    """8s7d on 6c5hKd: open-ended straight draw → detected."""
+    board = ["6c", "5h", "Kd"]
+    result = _combo_straight_draw("8s7d", board)
+    assert result is True, f"8s7d on 65K should be OESD"
+
+    # Same board, no draw
+    result_no = _combo_straight_draw("8s2d", board)
+    assert result_no is False, f"8s2d on 65K should NOT be a straight draw"
+
+    print("  PASS: OESD detected, non-draw not detected")
+
+
+def test_wheel_draw():
+    """A2 on 345 board → wheel draw detected."""
+    board = ["3s", "4h", "5d"]
+    result = _combo_straight_draw("As2h", board)
+    assert result is True, f"A2 on 345 should be wheel draw"
+
+    print("  PASS: wheel draw A2 on 345 detected")
 
 
 if __name__ == "__main__":
@@ -179,7 +226,11 @@ if __name__ == "__main__":
     test_no_flush_on_mismatched_board()
     test_made_straight_detected()
     test_river_no_draws()
-    test_pair_is_made_hand_not_draw()
+    test_pair_is_one_pair_not_draw()
+    test_trips_vs_pair_on_paired_board()
+    test_pair_plus_flush_draw()
+    test_straight_draw_oesd()
+    test_wheel_draw()
     test_filter_combos_removes_on_new_board()
     print()
     print("All combo-level tests passed.")

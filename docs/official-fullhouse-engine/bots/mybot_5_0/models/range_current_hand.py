@@ -192,23 +192,33 @@ class CurrentHandRangeUpdater:
                                 strength_impact=impact)
 
     def _action_multipliers(self, street, action, board_texture) -> Dict[str, float]:
+        # Multipliers ordered by hand strength. Higher = more likely to take this action.
+        # Categories: nuts, flush, premium, strong_made, made_hands, one_pair,
+        #             nut_flush_draw, strong_draws, weak_draws, air
         if action == "check":
-            return {"premium": 0.7, "flush": 0.8, "made_hands": 0.85}
+            return {"nuts": 0.5, "premium": 0.7, "flush": 0.8,
+                    "strong_made": 0.75, "made_hands": 0.85, "one_pair": 0.9}
         elif action == "bet":
-            return {"air": 0.5, "weak_draws": 0.8, "made_hands": 1.1,
-                    "strong_draws": 1.15, "nut_flush_draw": 1.2, "flush": 1.0}
+            return {"air": 0.5, "weak_draws": 0.8, "one_pair": 1.0,
+                    "made_hands": 1.1, "strong_draws": 1.15,
+                    "nut_flush_draw": 1.2, "strong_made": 1.2,
+                    "premium": 1.05, "flush": 1.0, "nuts": 0.9}
         elif action == "raise":
-            return {"air": 0.2, "weak_draws": 0.4, "made_hands": 1.2,
-                    "strong_draws": 1.3, "nut_flush_draw": 1.35,
-                    "premium": 1.4, "flush": 1.5}
+            return {"air": 0.2, "weak_draws": 0.4, "one_pair": 0.8,
+                    "made_hands": 1.2, "strong_draws": 1.3,
+                    "nut_flush_draw": 1.35, "strong_made": 1.35,
+                    "premium": 1.4, "flush": 1.5, "nuts": 1.6}
         elif action == "all_in":
             if street == "turn":
-                return {"air": 0.05, "weak_draws": 0.15, "made_hands": 1.3,
-                        "strong_draws": 1.4, "nut_flush_draw": 1.45,
-                        "premium": 1.5, "flush": 1.6}
+                return {"air": 0.05, "weak_draws": 0.15, "one_pair": 0.5,
+                        "made_hands": 1.3, "strong_draws": 1.4,
+                        "nut_flush_draw": 1.45, "strong_made": 1.4,
+                        "premium": 1.5, "flush": 1.6, "nuts": 1.7}
             else:
-                return {"air": 0.02, "weak_draws": 0.1, "made_hands": 1.3,
-                        "nut_flush_draw": 1.35, "premium": 1.5, "flush": 1.6}
+                return {"air": 0.02, "weak_draws": 0.1, "one_pair": 0.4,
+                        "made_hands": 1.3, "nut_flush_draw": 1.35,
+                        "strong_made": 1.4, "premium": 1.5,
+                        "flush": 1.6, "nuts": 1.7}
         return {}
 
     def _apply_class_multipliers(self, combos, multipliers, board):
@@ -415,34 +425,22 @@ def _combo_board_category(combo: str, board: List[str]) -> str:
     }
     made_rank = HAND_VALUE.get(hand_type_str, 0)
 
-    # River: no draws, classify purely on made hand
-    if is_river:
-        if made_rank >= 6:
-            return "flush"
-        elif made_rank >= 4:
-            return "premium"
-        elif made_rank >= 2:
-            return "made_hands"
-        elif made_rank >= 1:
-            # P1 fix: pair is a made hand, not a draw
-            return "made_hands"
-        return "air"
+    # ---- Granular made-hand classification ----
+    # Categories (strongest to weakest):
+    #   nuts (full house+), flush (flush/straight flush), premium (straight+),
+    #   strong_made (trips), made_hands (two pair), one_pair (pair)
+    # Draws: nut_flush_draw, strong_draws (open-ended, combo draw), weak_draws
+    # Air: high card with no draw
 
-    # Flop/turn: classify based on made hand + draw potential
-    if made_rank >= 5:
+    if made_rank >= 6:       # Full House+
+        return "nuts"
+    if made_rank >= 5:       # Flush
         return "flush"
-    elif made_rank >= 4:
-        return "premium"
-    elif made_rank >= 2:
-        return "made_hands"
-    elif made_rank >= 1:
-        # P1 fix: any pair is a made hand, not a draw
-        return "made_hands"
 
-    # High card only → check for draws
+    # Compute draw potential (used for pair+draw and high-card draws)
     s1, s2 = combo[1], combo[3]
-    board_suits = [c[1] for c in board]
-    suit_counts = Counter(board_suits)
+    board_suits_list = [c[1] for c in board]
+    suit_counts = Counter(board_suits_list)
     dominant_suit, dominant_count = suit_counts.most_common(1)[0]
     hero_matches = (1 if s1 == dominant_suit else 0) + (1 if s2 == dominant_suit else 0)
 
@@ -450,15 +448,47 @@ def _combo_board_category(combo: str, board: List[str]) -> str:
                      (dominant_count >= 2 and hero_matches == 2)
     nut_blocker = (s1 == dominant_suit and combo[0] == "A") or \
                   (s2 == dominant_suit and combo[2] == "A")
+    flush_draw_cat = "nut_flush_draw" if (nut_blocker or base_strength >= 0.55) else "strong_draws"
 
+    has_straight_draw = _combo_straight_draw(combo, board)
+    straight_draw_cat = "strong_draws" if base_strength >= 0.50 else "weak_draws"
+
+    # River: no draws; made hand only
+    if is_river:
+        if made_rank >= 4:
+            return "premium"
+        elif made_rank >= 3:
+            return "strong_made"
+        elif made_rank >= 2:
+            return "made_hands"
+        elif made_rank >= 1:
+            return "one_pair"
+        return "air"
+
+    # Flop/turn: made hand + possible draw
+    if made_rank >= 4:       # Straight+
+        return "premium"
+    if made_rank >= 3:       # Trips
+        return "strong_made"
+
+    if made_rank >= 2:       # Two pair
+        if has_flush_draw or has_straight_draw:
+            return "strong_made"  # two pair + draw is very strong
+        return "made_hands"
+
+    if made_rank >= 1:       # One pair
+        # P2 fix: pair + draw should not lose draw information
+        if has_flush_draw:
+            return flush_draw_cat  # e.g., pair + nut flush draw
+        if has_straight_draw:
+            return straight_draw_cat
+        return "one_pair"
+
+    # High card only → check for draws
     if has_flush_draw:
-        return "nut_flush_draw" if (nut_blocker or base_strength >= 0.55) else "strong_draws"
-
-    if _combo_straight_potential(combo, board):
-        return "strong_draws" if base_strength >= 0.50 else "weak_draws"
-
-    if made_rank >= 1:
-        return "strong_draws" if base_strength >= 0.50 else "weak_draws"
+        return flush_draw_cat
+    if has_straight_draw:
+        return straight_draw_cat
     return _base_category(base_strength)
 
 
@@ -474,19 +504,65 @@ def _base_category(base_strength: float) -> str:
     return "air"
 
 
-def _combo_straight_potential(combo: str, board: List[str]) -> bool:
+def _combo_straight_draw(combo: str, board: List[str]) -> bool:
+    """P2 fix: detect straight DRAWS, not just made straights.
+
+    Checks all 5-card straight windows. A straight draw exists when:
+    - 4 cards from hand+board fall within a 5-rank window, AND
+    - at least one hand card is among those 4 (hand contributes to the draw).
+    This detects open-ended, gutshot, and double-gutter draws.
+    """
     r1_idx = RANK_INDEX.get(combo[0], -1)
     r2_idx = RANK_INDEX.get(combo[2], -1)
     board_indices = [RANK_INDEX.get(c[0], -1) for c in board if c[0] in RANK_INDEX]
-    if r1_idx < 0 or r2_idx < 0 or len(board_indices) < 3:
+    if r1_idx < 0 or r2_idx < 0 or len(board_indices) < 2:
         return False
-    all_ranks = sorted(set(board_indices + [r1_idx, r2_idx]))
-    for i in range(len(all_ranks) - 4):
-        if all_ranks[i + 4] - all_ranks[i] <= 4:
-            hand_in = sum(1 for r in (r1_idx, r2_idx)
-                         if all_ranks[i] <= r <= all_ranks[i + 4])
-            if hand_in >= 1:
-                return True
+
+    all_indices = board_indices + [r1_idx, r2_idx]
+
+    # Check every 5-rank straight window: A-5, 2-6, ..., T-A
+    for window_start in range(9):  # 0=A, 1=2, ..., 9=T
+        window = set(range(window_start, window_start + 5))
+        # Handle Ace-low: window A-5 is indices {12,0,1,2,3}...
+        # Actually ACE = 12 in our RANK_INDEX. Let me handle this properly.
+        # Standard straight windows in RANK_INDEX values (0-12):
+        # A-5: {12, 0, 1, 2, 3}, 2-6: {1,2,3,4,5}, ..., T-A: {8,9,10,11,12}
+        pass
+
+    # Better approach: check all 5-card straight sequences
+    # Straight = 5 consecutive ranks
+    def _in_straight_window(window_low, r1, r2, board_inds):
+        """Check if there are >= 4 cards in [window_low, window_low+4]."""
+        cards_in = 0
+        hand_in = 0
+        for idx in [r1, r2]:
+            if window_low <= idx <= window_low + 4:
+                cards_in += 1
+                hand_in += 1
+        for idx in board_inds:
+            if window_low <= idx <= window_low + 4:
+                cards_in += 1
+        # Also check Ace-low: Ace (12) + 2,3,4,5 (1,2,3,4)
+        return cards_in >= 4 and hand_in >= 1
+
+    for low in range(0, 9):  # 2,3,4,5,6,7,8,9,T (rank indices 1-8)
+        if _in_straight_window(low, r1_idx, r2_idx, board_indices):
+            return True
+
+    # Ace-low wheel: A(12)-2(1)-3(2)-4(3)-5(4)
+    wheel_set = {12, 1, 2, 3, 4}
+    wheel_cards = 0
+    wheel_hand = 0
+    for idx in [r1_idx, r2_idx]:
+        if idx in wheel_set:
+            wheel_cards += 1
+            wheel_hand += 1
+    for idx in board_indices:
+        if idx in wheel_set:
+            wheel_cards += 1
+    if wheel_cards >= 4 and wheel_hand >= 1:
+        return True
+
     return False
 
 
