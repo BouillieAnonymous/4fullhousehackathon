@@ -53,13 +53,11 @@ class CurrentHandRangeUpdater:
         self._ranges: Dict[str, OpponentRange] = {}
         self._cursor: Dict[str, int] = {}
         self._last_board_len: Dict[str, int] = {}   # P1 fix: track board growth
-        self._last_street: Dict[str, str] = {}       # P1 fix: track street transitions
 
     def reset_all(self):
         self._ranges.clear()
         self._cursor.clear()
         self._last_board_len.clear()
-        self._last_street.clear()
 
     def init_range(self, opponent_id: str, base_range: Dict[str, float]) -> OpponentRange:
         r = OpponentRange(
@@ -70,7 +68,6 @@ class CurrentHandRangeUpdater:
         self._ranges[opponent_id] = r
         self._cursor[opponent_id] = 0
         self._last_board_len[opponent_id] = 0
-        self._last_street[opponent_id] = "preflop"
         return r
 
     def get_range(self, opponent_id: str) -> Optional[OpponentRange]:
@@ -115,11 +112,6 @@ class CurrentHandRangeUpdater:
             self._normalize(r)
             self._last_board_len[opponent_id] = current_board_len
 
-        # --- P1 fix: detect street transition ---
-        prev_street = self._last_street.get(opponent_id, "preflop")
-        street_changed = ctx.street != prev_street
-        self._last_street[opponent_id] = ctx.street
-
         # --- Collect new actions ---
         new_actions = []
         for i in range(cursor, len(ctx.action_log)):
@@ -132,12 +124,14 @@ class CurrentHandRangeUpdater:
             if action in ("small_blind", "big_blind", "fold"):
                 continue
 
-            # P2 fix: if street changed, ALL pending postflop actions are
-            # from the previous street (they happened before new cards).
+            # P1 fix: use ctx.street for all postflop actions.
+            # The engine's flat action_log has no street markers, and
+            # assuming all pending actions are from the previous street
+            # fails when opponent acts first on the new street.
+            # Action multipliers don't vary by street (only by type),
+            # so the main impact is on event strength tracking.
             if i < pf_end:
                 street = "preflop"
-            elif street_changed:
-                street = _prev_street(ctx.street)
             else:
                 street = ctx.street
 
@@ -486,9 +480,24 @@ def _combo_board_category(combo: str, board: List[str]) -> str:
         if made_rank == board_only_rank:
             # Same rank: check if hole cards improve within the category
             board_ranks = set(c[0] for c in board)
-            hole_contributes = (combo[0] == combo[2] or
-                                combo[0] in board_ranks or
-                                combo[2] in board_ranks)
+            if combo[0] == combo[2]:
+                # P1 fix: pocket pair only helps if its rank improves the board
+                pair_idx = RANK_INDEX.get(combo[0], -1)
+                if made_rank >= 3:
+                    hole_contributes = False  # trips+: pocket pair can't help
+                elif made_rank == 2:
+                    # Two pair: pocket pair improves if > board's lower pair
+                    board_pairs = sorted(
+                        [RANK_INDEX.get(r, -1) for r, c in board_rank_counts.items() if c >= 2],
+                        reverse=True
+                    )
+                    lower_pair = min(board_pairs) if len(board_pairs) >= 2 else max(board_pairs) if board_pairs else -1
+                    hole_contributes = pair_idx > lower_pair
+                else:
+                    hole_contributes = True  # pair: pocket pair always contributes
+            else:
+                hole_contributes = (combo[0] in board_ranks or
+                                    combo[2] in board_ranks)
             if not hole_contributes:
                 # P1 fix: return actual draw category, not hardcoded weak_draws
                 if has_flush_draw:
@@ -607,11 +616,3 @@ def _combo_straight_draw(combo: str, board: List[str]) -> bool:
         return True
 
     return False
-
-
-def _prev_street(street: str) -> str:
-    if street == "river":
-        return "turn"
-    if street == "turn":
-        return "flop"
-    return "preflop"

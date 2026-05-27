@@ -57,7 +57,15 @@ class ActionEVEngine:
             cost = ctx.effective_owed
             chip_ev = equity * ctx.pot - (1.0 - equity) * cost
         elif action_type == "raise":
-            chip_ev = self._ev_bet_or_raise(ctx, amount, equity, fold_prob, signals)
+            # P1 fix: if raise amount hits the ceiling, it becomes all_in.
+            # Normalize now so EV/risk use all_in assumptions.
+            maximum = ctx.stack + ctx.bet_this_street
+            if amount >= maximum:
+                action_type = "all_in"
+                fold_prob = self._estimate_fold_probability(ctx, "all_in", maximum, signals, hero_features)
+                chip_ev = self._ev_bet_or_raise(ctx, maximum, equity, fold_prob, signals)
+            else:
+                chip_ev = self._ev_bet_or_raise(ctx, amount, equity, fold_prob, signals)
         elif action_type == "all_in":
             maximum = ctx.stack + ctx.bet_this_street
             chip_ev = self._ev_bet_or_raise(ctx, maximum, equity, fold_prob, signals)
