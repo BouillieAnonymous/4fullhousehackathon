@@ -1513,13 +1513,11 @@ class CurrentHandRangeUpdater:
         self._ranges: Dict[str, OpponentRange] = {}
         self._cursor: Dict[str, int] = {}
         self._last_board_len: Dict[str, int] = {}   # P1 fix: track board growth
-        self._last_street: Dict[str, str] = {}       # P1 fix: track street transitions
 
     def reset_all(self):
         self._ranges.clear()
         self._cursor.clear()
         self._last_board_len.clear()
-        self._last_street.clear()
 
     def init_range(self, opponent_id: str, base_range: Dict[str, float]) -> OpponentRange:
         r = OpponentRange(
@@ -1530,7 +1528,6 @@ class CurrentHandRangeUpdater:
         self._ranges[opponent_id] = r
         self._cursor[opponent_id] = 0
         self._last_board_len[opponent_id] = 0
-        self._last_street[opponent_id] = "preflop"
         return r
 
     def get_range(self, opponent_id: str) -> Optional[OpponentRange]:
@@ -1575,11 +1572,6 @@ class CurrentHandRangeUpdater:
             self._normalize(r)
             self._last_board_len[opponent_id] = current_board_len
 
-        # --- P1 fix: detect street transition ---
-        prev_street = self._last_street.get(opponent_id, "preflop")
-        street_changed = ctx.street != prev_street
-        self._last_street[opponent_id] = ctx.street
-
         # --- Collect new actions ---
         new_actions = []
         for i in range(cursor, len(ctx.action_log)):
@@ -1592,12 +1584,14 @@ class CurrentHandRangeUpdater:
             if action in ("small_blind", "big_blind", "fold"):
                 continue
 
-            # P2 fix: if street changed, ALL pending postflop actions are
-            # from the previous street (they happened before new cards).
+            # P1 fix: use ctx.street for all postflop actions.
+            # The engine's flat action_log has no street markers, and
+            # assuming all pending actions are from the previous street
+            # fails when opponent acts first on the new street.
+            # Action multipliers don't vary by street (only by type),
+            # so the main impact is on event strength tracking.
             if i < pf_end:
                 street = "preflop"
-            elif street_changed:
-                street = _prev_street(ctx.street)
             else:
                 street = ctx.street
 
@@ -1944,9 +1938,24 @@ def _combo_board_category(combo: str, board: List[str]) -> str:
         if made_rank == board_only_rank:
             # Same rank: check if hole cards improve within the category
             board_ranks = set(c[0] for c in board)
-            hole_contributes = (combo[0] == combo[2] or
-                                combo[0] in board_ranks or
-                                combo[2] in board_ranks)
+            if combo[0] == combo[2]:
+                # P1 fix: pocket pair only helps if its rank improves the board
+                pair_idx = RANK_INDEX.get(combo[0], -1)
+                if made_rank >= 3:
+                    hole_contributes = False  # trips+: pocket pair can't help
+                elif made_rank == 2:
+                    # Two pair: pocket pair improves if > board's lower pair
+                    board_pairs = sorted(
+                        [RANK_INDEX.get(r, -1) for r, c in board_rank_counts.items() if c >= 2],
+                        reverse=True
+                    )
+                    lower_pair = min(board_pairs) if len(board_pairs) >= 2 else max(board_pairs) if board_pairs else -1
+                    hole_contributes = pair_idx > lower_pair
+                else:
+                    hole_contributes = True  # pair: pocket pair always contributes
+            else:
+                hole_contributes = (combo[0] in board_ranks or
+                                    combo[2] in board_ranks)
             if not hole_contributes:
                 # P1 fix: return actual draw category, not hardcoded weak_draws
                 if has_flush_draw:
@@ -2065,14 +2074,6 @@ def _combo_straight_draw(combo: str, board: List[str]) -> bool:
         return True
 
     return False
-
-
-def _prev_street(street: str) -> str:
-    if street == "river":
-        return "turn"
-    if street == "turn":
-        return "flop"
-    return "preflop"
 
 
 # ==== models.hero_hand ====
@@ -2548,7 +2549,15 @@ class ActionEVEngine:
             cost = ctx.effective_owed
             chip_ev = equity * ctx.pot - (1.0 - equity) * cost
         elif action_type == "raise":
-            chip_ev = self._ev_bet_or_raise(ctx, amount, equity, fold_prob, signals)
+            # P1 fix: if raise amount hits the ceiling, it becomes all_in.
+            # Normalize now so EV/risk use all_in assumptions.
+            maximum = ctx.stack + ctx.bet_this_street
+            if amount >= maximum:
+                action_type = "all_in"
+                fold_prob = self._estimate_fold_probability(ctx, "all_in", maximum, signals, hero_features)
+                chip_ev = self._ev_bet_or_raise(ctx, maximum, equity, fold_prob, signals)
+            else:
+                chip_ev = self._ev_bet_or_raise(ctx, amount, equity, fold_prob, signals)
         elif action_type == "all_in":
             maximum = ctx.stack + ctx.bet_this_street
             chip_ev = self._ev_bet_or_raise(ctx, maximum, equity, fold_prob, signals)
@@ -2753,6 +2762,19 @@ class StrategyAdapter:
             if ev.equity > 0.55:  # Value-oriented
                 new_amount = int(amount * self.cfg.k_value_size_vs_station)
                 ev.amount = new_amount
+                # P2 fix: recompute fold probability matching EV engine model
+                pot_pct = new_amount / max(1, ctx.pot)
+                if ctx.owed > 0:
+                    multiplier = min(3.0, new_amount / max(1, ctx.current_bet))
+                    new_fold = 0.25 + 0.05 * multiplier
+                else:
+                    if pot_pct < 0.4:
+                        new_fold = 0.20
+                    elif pot_pct < 0.7:
+                        new_fold = 0.30
+                    else:
+                        new_fold = 0.38
+                ev.fold_probability = min(0.65, new_fold)
                 # P1 fix: recompute EV with the new sizing
                 maximum = ctx.stack + ctx.bet_this_street
                 raise_to = min(new_amount, maximum)
@@ -2798,8 +2820,22 @@ class StrategyAdapter:
         """Vs maniac: value bet bigger, call down lighter."""
         if ev.action_type == "raise" and ev.equity > 0.50:
             if ev.amount > 0:
-                new_amount = int(ev.amount * 1.20)
+                old_amount = ev.amount
+                new_amount = int(old_amount * 1.20)
                 ev.amount = new_amount
+                # P2 fix: recompute fold probability matching EV engine model
+                pot_pct = new_amount / max(1, ctx.pot)
+                if ctx.owed > 0:
+                    multiplier = min(3.0, new_amount / max(1, ctx.current_bet))
+                    new_fold = 0.25 + 0.05 * multiplier
+                else:
+                    if pot_pct < 0.4:
+                        new_fold = 0.20
+                    elif pot_pct < 0.7:
+                        new_fold = 0.30
+                    else:
+                        new_fold = 0.38
+                ev.fold_probability = min(0.65, new_fold)
                 # P1 fix: recompute EV with new sizing
                 maximum = ctx.stack + ctx.bet_this_street
                 raise_to = min(new_amount, maximum)
@@ -3475,6 +3511,12 @@ def decide(game_state: dict) -> dict:
 
         # Phase 6: Strategy adaptation (limited, confidence-gated)
         evaluations = STRATEGY_ADAPTER.adapt(evaluations, opponent_signals, ctx)
+
+        # P1 fix: normalize raises that hit the all-in ceiling after sizing changes
+        maximum = ctx.stack + ctx.bet_this_street
+        for ev in evaluations:
+            if ev.action_type == "raise" and ev.amount >= maximum:
+                ev.action_type = "all_in"
 
         # Phase 7: Risk assessment and action selection
         # Pass hero_features for blocker-aware risk audit

@@ -137,6 +137,12 @@ def decide(game_state: dict) -> dict:
         # Phase 6: Strategy adaptation (limited, confidence-gated)
         evaluations = STRATEGY_ADAPTER.adapt(evaluations, opponent_signals, ctx)
 
+        # P1 fix: normalize raises that hit the all-in ceiling after sizing changes
+        maximum = ctx.stack + ctx.bet_this_street
+        for ev in evaluations:
+            if ev.action_type == "raise" and ev.amount >= maximum:
+                ev.action_type = "all_in"
+
         # Phase 7: Risk assessment and action selection
         # Pass hero_features for blocker-aware risk audit
         evaluations = RISK_ASSESSOR.assess(evaluations, situation, opponent_signals,

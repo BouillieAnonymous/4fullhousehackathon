@@ -81,10 +81,19 @@ class StrategyAdapter:
             if ev.equity > 0.55:  # Value-oriented
                 new_amount = int(amount * self.cfg.k_value_size_vs_station)
                 ev.amount = new_amount
-                # P2 fix: recompute fold probability for new sizing
-                if amount > 0:
-                    size_ratio = new_amount / amount
-                    ev.fold_probability = min(0.65, ev.fold_probability * (size_ratio ** 0.6))
+                # P2 fix: recompute fold probability matching EV engine model
+                pot_pct = new_amount / max(1, ctx.pot)
+                if ctx.owed > 0:
+                    multiplier = min(3.0, new_amount / max(1, ctx.current_bet))
+                    new_fold = 0.25 + 0.05 * multiplier
+                else:
+                    if pot_pct < 0.4:
+                        new_fold = 0.20
+                    elif pot_pct < 0.7:
+                        new_fold = 0.30
+                    else:
+                        new_fold = 0.38
+                ev.fold_probability = min(0.65, new_fold)
                 # P1 fix: recompute EV with the new sizing
                 maximum = ctx.stack + ctx.bet_this_street
                 raise_to = min(new_amount, maximum)
@@ -133,9 +142,19 @@ class StrategyAdapter:
                 old_amount = ev.amount
                 new_amount = int(old_amount * 1.20)
                 ev.amount = new_amount
-                # P2 fix: recompute fold probability for new sizing
-                size_ratio = new_amount / old_amount
-                ev.fold_probability = min(0.65, ev.fold_probability * (size_ratio ** 0.6))
+                # P2 fix: recompute fold probability matching EV engine model
+                pot_pct = new_amount / max(1, ctx.pot)
+                if ctx.owed > 0:
+                    multiplier = min(3.0, new_amount / max(1, ctx.current_bet))
+                    new_fold = 0.25 + 0.05 * multiplier
+                else:
+                    if pot_pct < 0.4:
+                        new_fold = 0.20
+                    elif pot_pct < 0.7:
+                        new_fold = 0.30
+                    else:
+                        new_fold = 0.38
+                ev.fold_probability = min(0.65, new_fold)
                 # P1 fix: recompute EV with new sizing
                 maximum = ctx.stack + ctx.bet_this_street
                 raise_to = min(new_amount, maximum)
