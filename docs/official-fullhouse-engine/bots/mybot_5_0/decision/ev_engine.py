@@ -163,14 +163,14 @@ class ActionEVEngine:
             elif pfr < 0.12:
                 base *= 1.30
 
-        # P2 fix: fold_to_3bet in preflop 3bet decisions
-        if ctx.street == "preflop" and action_type == "raise":
+        # P1 fix: fold_to_3bet only for actual 3bet scenarios
+        if ctx.street == "preflop" and ctx.scenario == "face_open" and action_type == "raise":
             fold_to_3bet = signals.get("fold_to_3bet", 0.60)
             if signals.get("hands", 0) >= 8:
                 if fold_to_3bet > 0.70:
-                    base += 0.08  # opponent folds to 3bets a lot
+                    base += 0.08
                 elif fold_to_3bet < 0.35:
-                    base -= 0.05  # opponent rarely folds to 3bets
+                    base -= 0.05
 
         # Multiway: much lower fold equity
         if ctx.active_opponents > 1:

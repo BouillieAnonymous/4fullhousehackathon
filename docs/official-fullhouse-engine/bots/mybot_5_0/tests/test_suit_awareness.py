@@ -168,17 +168,18 @@ def test_pair_is_one_pair_not_draw():
 
 
 def test_trips_vs_pair_on_paired_board():
-    """On AcAd2s: AsKd (trips) vs 7h6h (pair) → different categories."""
+    """On AcAd2s: AsKd (trips, hole contributes) vs 7h6h (board-only pair → air)."""
     board = ["Ac", "Ad", "2s"]
     cat_trips = _combo_board_category("AsKd", board)
-    cat_pair = _combo_board_category("7h6h", board)
+    cat_air = _combo_board_category("7h6h", board)
 
-    # Trips should be ranked stronger than one pair
-    assert cat_trips == "strong_made", f"AsKd on paired board should be strong_made (trips), got {cat_trips}"
-    assert cat_pair == "one_pair", f"7h6h on paired board should be one_pair, got {cat_pair}"
-    assert cat_trips != cat_pair, f"Trips and pair should have different categories"
+    # AsKd makes trips (hole card Ace contributes)
+    assert cat_trips == "strong_made", f"AsKd on paired board should be strong_made, got {cat_trips}"
+    # 7h6h: pair is from board only, hole cards contribute nothing → air
+    assert cat_air == "air", f"7h6h on AA2 should be air (board-only pair), got {cat_air}"
+    assert cat_trips != cat_air, f"Trips and board-only air should differ"
 
-    print(f"  PASS: trips={cat_trips}, pair={cat_pair} on paired board")
+    print(f"  PASS: trips={cat_trips}, board-only air={cat_air} on paired board")
 
 
 def test_pair_plus_flush_draw():
@@ -241,12 +242,29 @@ def test_board_only_pair_is_air():
     cat = _combo_board_category("7h6h", board)
     assert cat == "air", f"7h6h on AA2 should be air (board-only pair), got {cat}"
 
-    # Same on river
     board_river = ["Ac", "Ad", "2s", "4c", "Jh"]
     cat_river = _combo_board_category("7h6h", board_river)
     assert cat_river == "air", f"7h6h on AA2 river should be air, got {cat_river}"
 
     print("  PASS: board-only pair is air")
+
+
+def test_board_only_two_pair_is_air():
+    """7h6h on AcAd2s2h: two pair from board only → air."""
+    board = ["Ac", "Ad", "2s", "2h", "Jh"]
+    cat = _combo_board_category("7h6h", board)
+    assert cat == "air", f"7h6h on AA22J should be air, got {cat}"
+
+    print("  PASS: board-only two pair is air")
+
+
+def test_board_only_trips_is_air():
+    """7h6h on AcAdAh2sJh: trips from board only → air."""
+    board = ["Ac", "Ad", "Ah", "2s", "Jh"]
+    cat = _combo_board_category("7h6h", board)
+    assert cat == "air", f"7h6h on AAA should be air (board-only trips), got {cat}"
+
+    print("  PASS: board-only trips is air")
 
 
 if __name__ == "__main__":
@@ -267,6 +285,8 @@ if __name__ == "__main__":
     test_wheel_draw()
     test_straight_draw_no_false_positive()
     test_board_only_pair_is_air()
+    test_board_only_two_pair_is_air()
+    test_board_only_trips_is_air()
     test_filter_combos_removes_on_new_board()
     print()
     print("All combo-level tests passed.")

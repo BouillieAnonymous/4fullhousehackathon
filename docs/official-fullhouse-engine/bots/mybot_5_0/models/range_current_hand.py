@@ -425,19 +425,7 @@ def _combo_board_category(combo: str, board: List[str]) -> str:
     }
     made_rank = HAND_VALUE.get(hand_type_str, 0)
 
-    # ---- Granular made-hand classification ----
-    # Categories (strongest to weakest):
-    #   nuts (full house+), flush (flush/straight flush), premium (straight+),
-    #   strong_made (trips), made_hands (two pair), one_pair (pair)
-    # Draws: nut_flush_draw, strong_draws (open-ended, combo draw), weak_draws
-    # Air: high card with no draw
-
-    if made_rank >= 6:       # Full House+
-        return "nuts"
-    if made_rank >= 5:       # Flush
-        return "flush"
-
-    # Compute draw potential (used for pair+draw and high-card draws)
+    # ---- Compute draw potential (before board-only check) ----
     s1, s2 = combo[1], combo[3]
     board_suits_list = [c[1] for c in board]
     suit_counts = Counter(board_suits_list)
@@ -449,9 +437,48 @@ def _combo_board_category(combo: str, board: List[str]) -> str:
     nut_blocker = (s1 == dominant_suit and combo[0] == "A") or \
                   (s2 == dominant_suit and combo[2] == "A")
     flush_draw_cat = "nut_flush_draw" if (nut_blocker or base_strength >= 0.55) else "strong_draws"
-
     has_straight_draw = _combo_straight_draw(combo, board)
     straight_draw_cat = "strong_draws" if base_strength >= 0.50 else "weak_draws"
+
+    # ---- P1 fix: board-only contribution check for ALL made hands ----
+    # On river (5-card board), we can compare combo+board vs board-only
+    # using eval7. If both have the same hand type, hole cards add nothing.
+    hole_improves = True  # conservative default
+    if is_river:
+        try:
+            board_only_cards = [eval7.Card(c) for c in board]
+            board_score = eval7.evaluate(board_only_cards)
+            hole_improves = hand_type_str != str(eval7.handtype(board_score))
+        except Exception:
+            hole_improves = True
+
+    if not hole_improves:
+        return "air"
+
+    # On flop/turn with made_rank <= 2, check if hole cards contribute to the pair
+    if not is_river and made_rank <= 2:
+        board_ranks = set(c[0] for c in board)
+        hole_contributes = (combo[0] == combo[2] or
+                            combo[0] in board_ranks or
+                            combo[2] in board_ranks)
+        if not hole_contributes and made_rank <= 1:
+            # Board-only pair: hole cards contribute nothing
+            if has_flush_draw or has_straight_draw:
+                return "weak_draws"
+            return "air"
+
+    # ---- Granular made-hand classification ----
+    # Categories: nuts (FH+), flush (flush), premium (straight+),
+    #   strong_made (trips), made_hands (two pair), one_pair (pair)
+    # Draws: nut_flush_draw, strong_draws, weak_draws. Air: nothing.
+
+    if made_rank >= 6:
+        return "nuts"
+    if made_rank >= 5:
+        return "flush"
+
+    # Board-only check already handled above → all remaining hands
+    # have genuine hole-card contribution.
 
     # River: no draws; made hand only
     if is_river:
@@ -462,38 +489,23 @@ def _combo_board_category(combo: str, board: List[str]) -> str:
         elif made_rank >= 2:
             return "made_hands"
         elif made_rank >= 1:
-            # P1 fix: board-only pair is weak even on river
-            board_ranks = set(c[0] for c in board)
-            hole_makes_pair = (combo[0] == combo[2] or
-                               combo[0] in board_ranks or
-                               combo[2] in board_ranks)
-            return "one_pair" if hole_makes_pair else "air"
+            return "one_pair"
         return "air"
 
     # Flop/turn: made hand + possible draw
-    if made_rank >= 4:       # Straight+
+    if made_rank >= 4:
         return "premium"
-    if made_rank >= 3:       # Trips
+    if made_rank >= 3:
         return "strong_made"
-
-    if made_rank >= 2:       # Two pair
+    if made_rank >= 2:
         if has_flush_draw or has_straight_draw:
-            return "strong_made"  # two pair + draw is very strong
+            return "strong_made"
         return "made_hands"
-
-    if made_rank >= 1:       # One pair
-        # P1 fix: distinguish hole-card pair from board-only pair
-        board_ranks = set(c[0] for c in board)
-        hole_makes_pair = (combo[0] == combo[2] or  # pocket pair
-                           combo[0] in board_ranks or
-                           combo[2] in board_ranks)
-        # P2 fix: pair + draw should not lose draw information
+    if made_rank >= 1:
         if has_flush_draw:
             return flush_draw_cat
         if has_straight_draw:
             return straight_draw_cat
-        if not hole_makes_pair:
-            return "air"  # board-only pair: hole cards contribute nothing
         return "one_pair"
 
     # High card only → check for draws

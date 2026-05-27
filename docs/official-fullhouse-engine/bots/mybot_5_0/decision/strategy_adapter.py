@@ -81,10 +81,18 @@ class StrategyAdapter:
             if ev.equity > 0.55:  # Value-oriented
                 new_amount = int(amount * self.cfg.k_value_size_vs_station)
                 ev.amount = new_amount
-                ev.strategy_adjustment = 0.05  # small positive
+                # P1 fix: recompute EV with the new sizing
+                maximum = ctx.stack + ctx.bet_this_street
+                raise_to = min(new_amount, maximum)
+                hero_cost = max(0, raise_to - ctx.bet_this_street)
+                villain_add = max(0, raise_to - ctx.current_bet)
+                call_prob = 1.0 - ev.fold_probability
+                ev.chip_ev = ev.fold_probability * ctx.pot + call_prob * (
+                    ev.equity * (ctx.pot + villain_add) - (1.0 - ev.equity) * hero_cost
+                )
+                ev.strategy_adjustment = 0.05
                 reasons.append("station_value_sizing_up")
             elif ev.equity < 0.35:  # Bluff
-                # Reduce bluff EV: station calls too much
                 ev.chip_ev *= 0.60
                 ev.strategy_adjustment = -0.05
                 reasons.append("station_reduce_bluff")
@@ -118,7 +126,17 @@ class StrategyAdapter:
         """Vs maniac: value bet bigger, call down lighter."""
         if ev.action_type == "raise" and ev.equity > 0.50:
             if ev.amount > 0:
-                ev.amount = int(ev.amount * 1.20)
+                new_amount = int(ev.amount * 1.20)
+                ev.amount = new_amount
+                # P1 fix: recompute EV with new sizing
+                maximum = ctx.stack + ctx.bet_this_street
+                raise_to = min(new_amount, maximum)
+                hero_cost = max(0, raise_to - ctx.bet_this_street)
+                villain_add = max(0, raise_to - ctx.current_bet)
+                call_prob = 1.0 - ev.fold_probability
+                ev.chip_ev = ev.fold_probability * ctx.pot + call_prob * (
+                    ev.equity * (ctx.pot + villain_add) - (1.0 - ev.equity) * hero_cost
+                )
             ev.strategy_adjustment = 0.04
             reasons.append("maniac_value_sizing_up")
         if ev.action_type == "call":
