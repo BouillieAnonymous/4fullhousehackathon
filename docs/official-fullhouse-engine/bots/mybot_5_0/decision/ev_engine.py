@@ -131,14 +131,20 @@ class ActionEVEngine:
         wetness = ctx.board_texture.get("wetness", 0)
         base -= 0.03 * wetness
 
-        # Suit-aware: hero blockers increase fold equity on wet boards
+        # Blocker-aware: tiered blocker effects on fold equity
         if hero_features is not None and ctx.street in ("turn", "river"):
             blockers = getattr(hero_features, 'blocker_features', []) or []
-            if "flush_blocker" in blockers and ctx.board_texture.get("monotone", False):
-                # Hero blocks the nut flush → opponent less likely to have it
-                base += 0.08
-            if "flush_blocker" in blockers and wetness >= 2:
-                base += 0.05
+            is_monotone = ctx.board_texture.get("monotone", False)
+            # nut_flush_blocker (Ace of flush suit): strongest effect
+            if "nut_flush_blocker" in blockers and is_monotone:
+                base += 0.10
+            elif "high_flush_blocker" in blockers and is_monotone:
+                base += 0.06
+            elif "nut_flush_blocker" in blockers and wetness >= 2:
+                base += 0.06
+            elif "high_flush_blocker" in blockers and wetness >= 2:
+                base += 0.04
+            # weak_flush_blocker: no fold equity adjustment
             if "straight_blocker" in blockers and ctx.board_texture.get("connected", False):
                 base += 0.05
 

@@ -91,9 +91,14 @@ class HeroHandAnalyzer:
             return HeroHandFeatures()
 
     def _analyze_draws(self, cards: List[str], board: List[str]) -> tuple:
-        """Determine draw type and strength."""
+        """Determine draw type and strength.
+
+        P1 fix: on river (5 cards), there are no more draws.
+        """
         if len(board) < 3:
             return "none", 0.0
+        if len(board) >= 5:
+            return "none", 0.0  # River: no more cards coming
 
         all_ranks = [c[0] for c in cards + board]
         all_suits = [c[1] for c in cards + board]
@@ -154,28 +159,43 @@ class HeroHandAnalyzer:
         return 0.0
 
     def _analyze_blockers(self, cards: List[str], board: List[str]) -> List[str]:
-        """Identify blocker features of hero's hand."""
+        """Identify tiered blocker features of hero's hand.
+
+        P1 fix: distinguishes nut_flush_blocker (Ace of flush suit),
+        high_flush_blocker (K/Q/J/T of flush suit), and weak_flush_blocker
+        (lower cards). Downstream modules use these tiers to adjust fold
+        equity and risk penalties proportionally.
+        """
         blockers = []
         if len(board) < 3:
             return blockers
 
-        # Flush blocker: hero holds a card of the flush-draw suit
+        # Flush blocker tiers
         board_suits = [c[1] for c in board]
         suit_counts = {}
         for s in board_suits:
             suit_counts[s] = suit_counts.get(s, 0) + 1
 
-        for card in cards:
-            suit = card[1]
-            if suit_counts.get(suit, 0) >= 3:
-                blockers.append("flush_blocker")
-                break
+        dominant_suit = max(suit_counts, key=suit_counts.get)
+        dominant_count = suit_counts.get(dominant_suit, 0)
+
+        if dominant_count >= 3:
+            for card in cards:
+                if card[1] != dominant_suit:
+                    continue
+                rank = card[0]
+                rank_idx = RANK_INDEX.get(rank, -1)
+                if rank == "A":
+                    blockers.append("nut_flush_blocker")
+                elif rank_idx >= RANK_INDEX.get("T", 8):
+                    blockers.append("high_flush_blocker")
+                else:
+                    blockers.append("weak_flush_blocker")
 
         # Straight blocker
         board_ranks = set(RANK_INDEX.get(c[0], -1) for c in board)
         for card in cards:
             rank_idx = RANK_INDEX.get(card[0], -1)
-            # Check if hero's rank is near board ranks
             for br in board_ranks:
                 if abs(rank_idx - br) <= 2 and rank_idx != br:
                     blockers.append("straight_blocker")

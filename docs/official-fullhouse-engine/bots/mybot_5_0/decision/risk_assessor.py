@@ -151,11 +151,14 @@ class RiskAssessor:
         if hands < 3:
             penalty *= 1.5
 
-        # Blocker-aware: holding nut flush blocker reduces uncertainty
+        # Blocker-aware: nut/high flush blocker reduces uncertainty
         if hero_features is not None and ev.equity < 0.40:
             blockers = getattr(hero_features, 'blocker_features', []) or []
-            if "flush_blocker" in blockers:
-                penalty *= 0.5  # we know more about opponent's flush holdings
+            if "nut_flush_blocker" in blockers:
+                penalty *= 0.4  # Ace blocker: strong certainty
+            elif "high_flush_blocker" in blockers:
+                penalty *= 0.65  # K-T blocker: moderate certainty
+            # weak_flush_blocker: no reduction
 
         return penalty
 
@@ -242,13 +245,15 @@ class RiskAssessor:
                 continue
 
             # Intercept 1: Deep stack river bluff
-            # Blocker-aware: flush_blocker permits the bluff on monotone boards
+            # Blocker-aware: nut/high flush blocker permits the bluff
             if (ctx.street == "river" and ev.action_type in ("raise", "all_in")
                     and situation.effective_stack_bb > 50
                     and ev.equity < 0.25
                     and ev.fold_probability < 0.25):
-                # Don't block if hero has relevant blockers and board is wet
-                has_blocker = "flush_blocker" in hero_blockers and ctx.board_texture.get("monotone", False)
+                has_blocker = (
+                    "nut_flush_blocker" in hero_blockers
+                    or "high_flush_blocker" in hero_blockers
+                ) and ctx.board_texture.get("monotone", False)
                 if not has_blocker:
                     if not ev.blocked:
                         ev.blocked = True
