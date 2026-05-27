@@ -138,9 +138,10 @@ def decide(game_state: dict) -> dict:
         evaluations = STRATEGY_ADAPTER.adapt(evaluations, opponent_signals, ctx)
 
         # Phase 7: Risk assessment and action selection
-        # P2-10 Fix: pass profile_confidence for uncertainty-aware risk
+        # Pass hero_features for blocker-aware risk audit
         evaluations = RISK_ASSESSOR.assess(evaluations, situation, opponent_signals,
-                                            range_confidence, profile_confidence, ctx)
+                                            range_confidence, profile_confidence, ctx,
+                                            hero_features)
         selected = ACTION_SELECTOR.select(evaluations, ctx)
 
         # Trace the decision (diagnostics)

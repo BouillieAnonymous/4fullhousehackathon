@@ -2,17 +2,23 @@
 
 5.0's most important structural difference from 4.3. Instead of using the
 same wide preflop range on the river, this module updates opponent ranges
-based on their actions on each street.
+based on their actions on each street, NOW with board-texture-aware hand
+evaluation that accounts for flush potential, blockers, and straight draws.
 
 The model:
 - Start with preflop base range from RangePreflopModel
 - Apply weight updates per street action
+- Evaluate each hand class against the current board (suits, ranks)
 - Track range_strength and confidence
 - Provide trace for diagnostics
 """
 
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Set, Tuple
+
+RANKS = "23456789TJQKA"
+RANK_INDEX = {rank: index for index, rank in enumerate(RANKS)}
+SUITS = "shdc"
 
 
 @dataclass
@@ -64,7 +70,7 @@ class CurrentHandRangeUpdater:
         self._ranges: Dict[str, OpponentRange] = {}
 
     def reset_all(self):
-        """P0-2: Clear all ranges at the start of a new hand."""
+        """Clear all ranges at the start of a new hand."""
         self._ranges.clear()
 
     def init_range(self, opponent_id: str, base_range: Dict[str, float]) -> OpponentRange:
@@ -81,11 +87,10 @@ class CurrentHandRangeUpdater:
         return self._ranges.get(opponent_id)
 
     def apply_action_log(self, opponent_id: str, ctx, profile_confidence: str):
-        """P0-2: Process all current-hand opponent actions to narrow their range.
+        """Process all current-hand opponent actions to narrow their range.
 
         Iterates through ctx.action_log and calls update_from_action() for
-        each opponent action. Preflop actions set the base range; postflop
-        actions narrow it based on street and action type.
+        each opponent action, passing board context for suit-aware narrowing.
         """
         r = self._ranges.get(opponent_id)
         if not r or r.is_empty:
@@ -97,29 +102,20 @@ class CurrentHandRangeUpdater:
             seat = int(entry.get("seat", -1))
             action = entry.get("action", "")
 
-            # Skip hero actions and non-actions
             if seat == ctx.hero_seat:
                 continue
             if action in ("small_blind", "big_blind"):
                 continue
 
-            # Determine street for this action
             if i < pf_end:
                 street = "preflop"
             else:
-                # Postflop: use current street as approximation
-                # A more precise implementation would track street transitions
                 street = ctx.street
 
-            # Map engine action names to range update categories
-            mapped_action = action
-            if action == "bet":
-                mapped_action = "bet"
-
             if action in ("fold",):
-                continue  # folds don't narrow range further
+                continue
 
-            self.update_from_action(opponent_id, street, mapped_action,
+            self.update_from_action(opponent_id, street, action,
                                      ctx.board_texture, profile_confidence, ctx)
 
     def update_from_action(self, opponent_id: str, street: str, action: str,
@@ -127,7 +123,9 @@ class CurrentHandRangeUpdater:
                            ctx) -> Optional[OpponentRange]:
         """Apply a single action observation to narrow the opponent's range.
 
-        Returns the updated range, or None if no range exists for this opponent.
+        Uses board-aware hand evaluation so that, e.g., on a 3-spade board,
+        suited combos matching spades get treated as premium (made flush)
+        while non-matching suited combos are downgraded.
         """
         r = self._ranges.get(opponent_id)
         if not r or r.is_empty:
@@ -136,20 +134,14 @@ class CurrentHandRangeUpdater:
         event = self._build_event(street, action, board_texture)
         r.update_events.append(event)
 
-        # Apply weight multipliers based on action type
         multiplier_map = self._action_multipliers(street, action, board_texture)
         if multiplier_map:
             r.weighted_combos = self._apply_multipliers(
-                r.weighted_combos, multiplier_map
+                r.weighted_combos, multiplier_map, ctx.board
             )
 
-        # Update strength summary
         r.range_strength_summary = self._classify_strength(r, street)
-
-        # Update confidence
         r.confidence = self._compute_confidence(r, profile_confidence, street, action)
-
-        # Normalize weights
         self._normalize(r)
 
         return r
@@ -180,35 +172,45 @@ class CurrentHandRangeUpdater:
     def _action_multipliers(self, street, action, board_texture) -> Dict[str, float]:
         """Return per-hand-category weight multipliers for an action.
 
-        Categories are: made_hands, strong_draws, weak_draws, air, premium
+        Categories: flush, nut_flush_draw, strong_draws, made_hands,
+                   weak_draws, air, premium
         """
-        wetness = board_texture.get("wetness", 0)
-
         if action == "check":
-            return {"premium": 0.7, "made_hands": 0.85}
+            return {"premium": 0.7, "flush": 0.8, "made_hands": 0.85}
         elif action == "bet":
-            return {"air": 0.5, "weak_draws": 0.8, "made_hands": 1.1, "strong_draws": 1.15}
+            return {"air": 0.5, "weak_draws": 0.8, "made_hands": 1.1,
+                    "strong_draws": 1.15, "nut_flush_draw": 1.2, "flush": 1.0}
         elif action == "raise":
-            return {"air": 0.2, "weak_draws": 0.4, "made_hands": 1.2, "strong_draws": 1.3,
-                    "premium": 1.4}
+            return {"air": 0.2, "weak_draws": 0.4, "made_hands": 1.2,
+                    "strong_draws": 1.3, "nut_flush_draw": 1.35,
+                    "premium": 1.4, "flush": 1.5}
         elif action == "all_in":
             if street == "turn":
                 return {"air": 0.05, "weak_draws": 0.15, "made_hands": 1.3,
-                        "strong_draws": 1.4, "premium": 1.5}
-            else:  # river
+                        "strong_draws": 1.4, "nut_flush_draw": 1.45,
+                        "premium": 1.5, "flush": 1.6}
+            else:
                 return {"air": 0.02, "weak_draws": 0.1, "made_hands": 1.3,
-                        "premium": 1.5}
+                        "nut_flush_draw": 1.35, "premium": 1.5, "flush": 1.6}
         return {}
 
     def _apply_multipliers(self, combos: Dict[str, float],
-                           multipliers: Dict[str, float]) -> Dict[str, float]:
-        """Apply category multipliers to combo weights."""
+                           multipliers: Dict[str, float],
+                           board: List[str]) -> Dict[str, float]:
+        """Apply category multipliers with board-aware hand evaluation.
+
+        Each hand class is evaluated against the current board to determine
+        its true category. For example, 'AKs' on a 3-spade board evaluates
+        differently than 'AKs' on a rainbow board.
+        """
         result = {}
         for hand, weight in combos.items():
-            category = _hand_category(hand)
-            mult = multipliers.get(category, 1.0)
-            new_weight = weight * mult
-            if new_weight > 0.001:
+            category, board_bonus = _board_aware_category(hand, board)
+            base_mult = multipliers.get(category, 1.0)
+            # board_bonus adjusts the multiplier: +1.0 → +30% weight
+            adjusted_mult = base_mult * (1.0 + 0.30 * board_bonus)
+            new_weight = weight * max(0.01, adjusted_mult)
+            if new_weight > 0.0001:
                 result[hand] = new_weight
         return result
 
@@ -229,14 +231,8 @@ class CurrentHandRangeUpdater:
 
     def _compute_confidence(self, r: OpponentRange, profile_confidence: str,
                              street: str, action: str) -> str:
-        """Range confidence = f(history sample, current action strength, street).
-
-        Strong current-hand signals (e.g., turn all-in) raise confidence
-        even when historical profile is thin.
-        """
         strong_actions = {"raise", "all_in"}
         if action in strong_actions and street in ("turn", "river"):
-            # Strong signal → high confidence in range narrowness
             if profile_confidence in ("medium", "high"):
                 return "high"
             return "medium"
@@ -248,20 +244,138 @@ class CurrentHandRangeUpdater:
         return "low"
 
 
-def _hand_category(hand: str) -> str:
-    """Classify a hand string into a category for range updating.
+# ---------------------------------------------------------------------------
+# Board-aware hand evaluation
+# ---------------------------------------------------------------------------
 
-    Uses PREFLOP_HAND_STRENGTH as a heuristic for hand quality.
+def _board_aware_category(hand: str, board: List[str]) -> Tuple[str, float]:
+    """Evaluate a hand class against the current board.
+
+    Returns (category, board_bonus) where:
+    - category: one of flush, nut_flush_draw, strong_draws, made_hands,
+                weak_draws, air, premium
+    - board_bonus: float in [-1.0, 1.0], positive when board strengthens hand
+
+    This is the key function that makes range narrowing suit-aware.
+    Instead of only using preflop hand strength, it considers:
+    - Does this hand class make a flush on this board?
+    - Does it have a flush draw?
+    - Does it contain blockers to the nut flush?
+    - Does it connect with straight draws?
     """
     from models.range_preflop import PREFLOP_HAND_STRENGTH
-    strength = PREFLOP_HAND_STRENGTH.get(hand, 0.35)
+    base_strength = PREFLOP_HAND_STRENGTH.get(hand, 0.35)
 
-    if strength >= 0.75:
-        return "premium"
-    elif strength >= 0.60:
-        return "made_hands"
-    elif strength >= 0.45:
-        return "strong_draws"
-    elif strength >= 0.30:
-        return "weak_draws"
-    return "air"
+    # Determine base category from preflop strength
+    if base_strength >= 0.75:
+        base_cat = "premium"
+    elif base_strength >= 0.60:
+        base_cat = "made_hands"
+    elif base_strength >= 0.45:
+        base_cat = "strong_draws"
+    elif base_strength >= 0.30:
+        base_cat = "weak_draws"
+    else:
+        base_cat = "air"
+
+    # No board → no board-aware adjustment
+    if len(board) < 3:
+        return base_cat, 0.0
+
+    # Analyze board suit distribution
+    dominant_suit, dominant_count, has_two_flush = _board_suit_analysis(board)
+
+    # Determine the hand's suit interaction
+    is_suited = len(hand) == 3 and hand[2] == "s"
+    is_offsuit = len(hand) == 3 and hand[2] == "o"
+    is_paired = len(hand) == 2
+
+    board_bonus = 0.0
+
+    if is_suited and dominant_count >= 3:
+        # Board has 3+ cards of one suit. Suited hands either make the flush
+        # (1/4 of combos) or don't (3/4 of combos).
+        flush_frac = 1.0 / 4.0
+        non_flush_frac = 3.0 / 4.0
+        # Weighted: partial flush upgrade
+        if base_strength >= 0.60:
+            board_bonus = flush_frac * 1.0  # nutted portion
+        elif base_strength >= 0.40:
+            board_bonus = flush_frac * 0.8
+        else:
+            board_bonus = flush_frac * 0.5
+        # Override category to flush for the flush portion
+        if flush_frac > 0.2:
+            base_cat = "flush" if base_strength >= 0.50 else "nut_flush_draw"
+
+    elif is_suited and dominant_count == 2:
+        # 2-flush board: suited hands have a flush draw (1/4 combos match)
+        draw_frac = 1.0 / 4.0
+        if base_strength >= 0.55:
+            board_bonus = draw_frac * 0.7
+            base_cat = "nut_flush_draw"
+        elif base_strength >= 0.40:
+            board_bonus = draw_frac * 0.5
+
+    elif is_offsuit and dominant_count >= 3:
+        # Offsuit on monotone board: possible flush blocker
+        # Each offsuit hand has 2 ranks, 1 suit each. ~1/2 chance one card
+        # matches the flush suit (acts as blocker)
+        blocker_frac = 0.5
+        if base_strength >= 0.50:
+            board_bonus = blocker_frac * 0.3  # mild: blocker has value
+
+    elif is_paired and dominant_count >= 3:
+        # Pocket pair on monotone board: no flush possible, but could boat up
+        board_bonus = 0.0
+
+    # Straight potential: check if hand ranks connect with board
+    straight_bonus = _straight_connect_bonus(hand, board)
+    board_bonus = max(board_bonus, straight_bonus) if straight_bonus > 0 else board_bonus
+    if straight_bonus > 0.3 and base_cat not in ("flush", "premium"):
+        base_cat = "strong_draws"
+
+    # Clamp bonus
+    board_bonus = max(-0.5, min(1.0, board_bonus))
+
+    return base_cat, board_bonus
+
+
+def _board_suit_analysis(board: List[str]) -> Tuple[str, int, bool]:
+    """Analyze board suits. Returns (dominant_suit, count, has_two_flush)."""
+    from collections import Counter
+    suits = [c[1] for c in board]
+    counts = Counter(suits)
+    dominant = counts.most_common(1)[0]
+    has_two_flush = any(c >= 2 for c in counts.values())
+    return dominant[0], dominant[1], has_two_flush
+
+
+def _straight_connect_bonus(hand: str, board: List[str]) -> float:
+    """How well does this hand class connect with board ranks for straights?"""
+    # Get hand ranks
+    if len(hand) >= 2:
+        r1, r2 = hand[0], hand[1]
+    else:
+        return 0.0
+
+    idx1 = RANK_INDEX.get(r1, -1)
+    idx2 = RANK_INDEX.get(r2, -1)
+    board_indices = sorted(set(RANK_INDEX.get(c[0], -1) for c in board if c[0] in RANK_INDEX))
+
+    if idx1 < 0 or idx2 < 0 or len(board_indices) < 3:
+        return 0.0
+
+    all_ranks = sorted(set(board_indices + [idx1, idx2]))
+
+    # Check for 5-card straight sequences
+    for i in range(len(all_ranks) - 4):
+        if all_ranks[i + 4] - all_ranks[i] <= 4:
+            # Both hand cards contribute to the straight
+            hand_cards_in_seq = sum(1 for r in (idx1, idx2) if all_ranks[i] <= r <= all_ranks[i + 4])
+            if hand_cards_in_seq >= 2:
+                return 0.5
+            elif hand_cards_in_seq == 1:
+                return 0.25
+
+    return 0.0

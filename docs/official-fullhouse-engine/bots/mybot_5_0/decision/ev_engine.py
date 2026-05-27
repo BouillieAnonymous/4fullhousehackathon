@@ -97,6 +97,9 @@ class ActionEVEngine:
 
         Conservative defaults. Fold equity estimates only deviate from
         baseline when reliable evidence exists.
+
+        Blocker-aware: if hero holds key blockers (e.g., As on 3-spade board),
+        opponent is less likely to have the nut flush → fold equity increases.
         """
         if action_type in ("fold", "check", "call"):
             return 0.0
@@ -127,6 +130,17 @@ class ActionEVEngine:
         # Adjust by board texture (wet boards = harder to fold)
         wetness = ctx.board_texture.get("wetness", 0)
         base -= 0.03 * wetness
+
+        # Suit-aware: hero blockers increase fold equity on wet boards
+        if hero_features is not None and ctx.street in ("turn", "river"):
+            blockers = getattr(hero_features, 'blocker_features', []) or []
+            if "flush_blocker" in blockers and ctx.board_texture.get("monotone", False):
+                # Hero blocks the nut flush → opponent less likely to have it
+                base += 0.08
+            if "flush_blocker" in blockers and wetness >= 2:
+                base += 0.05
+            if "straight_blocker" in blockers and ctx.board_texture.get("connected", False):
+                base += 0.05
 
         # Adjust by opponent signals (high confidence only)
         if signals.get("hands", 0) >= 6:

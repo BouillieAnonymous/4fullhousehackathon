@@ -162,3 +162,39 @@ Ten issues identified in code review, all resolved:
 ### P2 - Edge cases
 9. **All-in intercept bypass fixed**: Intercept 3 now checks `action_type == "all_in"` directly (not just `amount > pot * 0.5`). Short-stack unblock moved BEFORE hard intercepts so blocked actions can be unblocked.
 10. **Hero features and profile confidence wired**: `hero_features` passed to `EV_ENGINE.evaluate()`; `profile_confidence` passed to `RISK_ASSESSOR.assess()` for uncertainty penalty gating
+
+## Suit-Aware Range & Decision Upgrade (2026-05-27)
+
+Addressed the suit-awareness gap: equity calculation always used suits via `eval7`, but the decision framework didn't consume suit/blocker information.
+
+### Changes
+
+**`models/range_current_hand.py` — board-aware hand evaluation**
+- Replaced `_hand_category()` (pure preflop-strength lookup) with `_board_aware_category()` that evaluates each hand class against the current board
+- On 3-flush boards: suited hands get upgraded to `flush`/`nut_flush_draw` categories with positive board bonus; offsuit hands with matching rank get mild blocker bonus
+- On 2-flush boards: suited hands get `nut_flush_draw` category
+- Added `_straight_connect_bonus()` for rank connectivity evaluation
+- Added `_board_suit_analysis()` for dominant suit detection
+- `_apply_multipliers()` now passes `ctx.board` to `_board_aware_category()`
+
+**`decision/ev_engine.py` — blocker-aware fold equity**
+- `_estimate_fold_probability()` now uses `hero_features.blocker_features`:
+  - `flush_blocker` on monotone board → +8% fold equity
+  - `flush_blocker` on wet board (wetness >= 2) → +5% fold equity
+  - `straight_blocker` on connected board → +5% fold equity
+
+**`decision/risk_assessor.py` — blocker-aware risk audit**
+- `_variance_penalty()`: strong draws (draw_strength > 0.4) reduce variance penalty by 30%
+- `_uncertainty_penalty()`: flush_blocker reduces uncertainty penalty by 50% for low-equity actions
+- `_apply_hard_intercepts()`: deep river bluff NOT blocked when hero has flush_blocker on monotone board
+- `assess()` now accepts `hero_features` parameter
+
+**`bot.py`**
+- Passes `hero_features` to `RISK_ASSESSOR.assess()`
+
+**`tests/test_suit_awareness.py`** (7 tests)
+- Board suit analysis correctness
+- Same hand class, different board suits → different categories
+- Suited hand upgrade on monotone / 2-flush boards
+- Offsuit blocker bonus verification
+- Premium pairs unchanged by board texture

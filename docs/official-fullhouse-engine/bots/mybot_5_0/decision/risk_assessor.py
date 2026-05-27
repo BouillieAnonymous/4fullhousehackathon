@@ -39,8 +39,13 @@ class RiskAssessor:
 
     def assess(self, evaluations: List[ActionEvaluation], situation: MatchSituation,
                opponent_signals: dict, range_confidence: str,
-               profile_confidence: str, ctx) -> List[ActionEvaluation]:
-        """Apply risk assessment to all evaluations. Returns scored list."""
+               profile_confidence: str, ctx, hero_features=None) -> List[ActionEvaluation]:
+        """Apply risk assessment to all evaluations. Returns scored list.
+
+        hero_features, when provided, enables blocker-aware risk assessment:
+        - flush_blocker on monotone board → reduced uncertainty penalty for bluffs
+        - strong draws → lower bust penalty (semi-bluff has backup equity)
+        """
 
         for ev in evaluations:
             if ev.action_type in ("fold", "check"):
@@ -48,10 +53,11 @@ class RiskAssessor:
                 continue
 
             # Compute penalty/bonus components (all in CHIPS)
-            variance_pen = self._variance_penalty(ev, situation)
+            variance_pen = self._variance_penalty(ev, situation, hero_features)
             bust_pen = self._bust_penalty(ev, situation)
             uncertainty_pen = self._uncertainty_penalty(ev, opponent_signals,
-                                                         range_confidence, profile_confidence)
+                                                         range_confidence, profile_confidence,
+                                                         hero_features)
             multiway_pen = self._multiway_penalty(ev, situation)
             lead_prot_pen = self._lead_protection_penalty(ev, situation)
             recovery_bonus = self._recovery_bonus(ev, situation)
@@ -80,24 +86,29 @@ class RiskAssessor:
         # Apply hard intercepts
         evaluations = self._apply_hard_intercepts(evaluations, situation,
                                                    opponent_signals, range_confidence,
-                                                   profile_confidence, ctx)
+                                                   profile_confidence, ctx, hero_features)
 
         evaluations.sort(key=lambda x: x.risk_adjusted_ev, reverse=True)
         return evaluations
 
-    def _variance_penalty(self, ev: ActionEvaluation, sit: MatchSituation) -> float:
+    def _variance_penalty(self, ev: ActionEvaluation, sit: MatchSituation,
+                           hero_features=None) -> float:
         """Penalize large-pot, deep-stack, low-certainty commitments. Returns chips."""
         if ev.action_type in ("fold", "check"):
             return 0.0
 
         risk_fraction = self._risk_fraction(ev, sit)
-        # P1-5 Fix: multiply by BIG_BLIND to convert BB to chips
         penalty = self.cfg.variance_penalty_factor * risk_fraction * sit.pot_bb * BIG_BLIND
 
         if sit.effective_stack_bb > 60:
             penalty *= 1.3
         if ev.equity < 0.40:
-            penalty *= 1.2
+            # Strong draws reduce variance penalty (semi-bluff has backup equity)
+            draw_strength = getattr(hero_features, 'draw_strength', 0.0) if hero_features else 0.0
+            if draw_strength > 0.4:
+                penalty *= 0.7  # strong draw: less variance-sensitive
+            else:
+                penalty *= 1.2
 
         return penalty
 
@@ -107,7 +118,6 @@ class RiskAssessor:
             return 0.0
 
         risk_fraction = self._risk_fraction(ev, sit)
-        # P1-5 Fix: convert BB to chips
         penalty = (self.cfg.bust_penalty_factor * risk_fraction
                    * sit.effective_stack_bb * sit.elimination_pressure * BIG_BLIND)
 
@@ -117,11 +127,15 @@ class RiskAssessor:
         return penalty
 
     def _uncertainty_penalty(self, ev: ActionEvaluation, signals: dict,
-                              range_confidence: str, profile_confidence: str) -> float:
-        """Penalize large actions when range/profile confidence is low. Returns chips."""
+                              range_confidence: str, profile_confidence: str,
+                              hero_features=None) -> float:
+        """Penalize large actions when range/profile confidence is low. Returns chips.
+
+        Blocker-aware: if hero holds the nut flush blocker, uncertainty about
+        opponent's flush holdings is reduced → lower penalty for bluffs.
+        """
         hands = signals.get("hands", 0)
 
-        # P2-10 Fix: also consider profile_confidence
         if hands >= self.cfg.low_confidence_threshold and range_confidence in ("medium", "high"):
             if profile_confidence in ("medium", "high"):
                 return 0.0
@@ -132,11 +146,16 @@ class RiskAssessor:
         elif ev.action_type == "raise" and ev.amount > 0:
             risk_fraction = 0.4
 
-        # P1-5 Fix: scale by BIG_BLIND for chips
         penalty = self.cfg.uncertainty_penalty_factor * risk_fraction * 20.0 * BIG_BLIND
 
         if hands < 3:
             penalty *= 1.5
+
+        # Blocker-aware: holding nut flush blocker reduces uncertainty
+        if hero_features is not None and ev.equity < 0.40:
+            blockers = getattr(hero_features, 'blocker_features', []) or []
+            if "flush_blocker" in blockers:
+                penalty *= 0.5  # we know more about opponent's flush holdings
 
         return penalty
 
@@ -203,7 +222,8 @@ class RiskAssessor:
     def _apply_hard_intercepts(self, evaluations: List[ActionEvaluation],
                                 situation: MatchSituation,
                                 signals: dict, range_confidence: str,
-                                profile_confidence: str, ctx) -> List[ActionEvaluation]:
+                                profile_confidence: str, ctx,
+                                hero_features=None) -> List[ActionEvaluation]:
         """Apply hard blocks to structurally unsound actions.
 
         Per plan section 13.3:
@@ -211,20 +231,29 @@ class RiskAssessor:
         - Multiway below-equity-threshold large raise → block
         - Low-confidence profile-driven large exploit → block
         - Clear lead-protection edge bust-risk → block
+
+        Blocker-aware: hero holding nut flush blocker allows river bluffs
+        that would otherwise be blocked on monotone boards.
         """
+        hero_blockers = getattr(hero_features, 'blocker_features', []) if hero_features else []
+
         for ev in evaluations:
             if ev.action_type in ("fold", "check", "call"):
                 continue
 
             # Intercept 1: Deep stack river bluff
+            # Blocker-aware: flush_blocker permits the bluff on monotone boards
             if (ctx.street == "river" and ev.action_type in ("raise", "all_in")
                     and situation.effective_stack_bb > 50
                     and ev.equity < 0.25
                     and ev.fold_probability < 0.25):
-                if not ev.blocked:
-                    ev.blocked = True
-                    ev.reasons.append("RISK_BLOCK:deep_river_bluff")
-                    ev.risk_adjusted_ev = -999.0
+                # Don't block if hero has relevant blockers and board is wet
+                has_blocker = "flush_blocker" in hero_blockers and ctx.board_texture.get("monotone", False)
+                if not has_blocker:
+                    if not ev.blocked:
+                        ev.blocked = True
+                        ev.reasons.append("RISK_BLOCK:deep_river_bluff")
+                        ev.risk_adjusted_ev = -999.0
 
             # Intercept 2: Multiway raise below equity threshold
             if (ev.action_type == "raise" and situation.active_opponents >= 2
