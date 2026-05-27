@@ -306,6 +306,9 @@ def _build_street_map(action_log, players, pf_end):
                     last_full_raise = max(last_full_raise, actual_raise)
                 current_bet = amount
 
+    # P1 fix: reset bet state for new street (engine resets per street)
+    current_bet = 0
+    last_full_raise = 100
     participating = all_seats - all_in
     pending = set(participating - folded)
     street_names = ["flop", "turn", "river"]

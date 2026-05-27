@@ -1766,6 +1766,9 @@ def _build_street_map(action_log, players, pf_end):
                     last_full_raise = max(last_full_raise, actual_raise)
                 current_bet = amount
 
+    # P1 fix: reset bet state for new street (engine resets per street)
+    current_bet = 0
+    last_full_raise = 100
     participating = all_seats - all_in
     pending = set(participating - folded)
     street_names = ["flop", "turn", "river"]
@@ -3593,6 +3596,9 @@ def decide(game_state: dict) -> dict:
             fm = getattr(ev, '_fold_mult', 1.0)
             if fm != 1.0:
                 ev.fold_probability = min(0.65, ev.fold_probability * fm)
+                # P2 fix: recompute chip_ev with the new fold probability
+                if ev.action_type in ("raise", "all_in"):
+                    EV_ENGINE.recompute_ev(ctx, ev, equity, opponent_signals, hero_features)
             cm = getattr(ev, '_chip_mult', 1.0)
             if cm != 1.0:
                 ev.chip_ev *= cm
