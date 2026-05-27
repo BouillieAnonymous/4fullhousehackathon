@@ -205,14 +205,15 @@ class OpponentModel:
                     profile.observe("fold_to_open", False)
 
             # P1 fix: threebet — opponent reraises when facing an open (>=1 raise)
-            # fold_to_3bet — opponent folds when facing a 3bet (>=2 raises)
+            # Record BOTH positive and negative observations
             if faced_open.get(bot_id, False):
-                if action in ("raise", "all_in"):
-                    profile.observe("threebet", True)
+                was_threebet = action in ("raise", "all_in")
+                profile.observe("threebet", was_threebet)
 
+            # fold_to_3bet — opponent folds when facing a 3bet (>=2 raises)
             if faced_3bet.get(bot_id, False):
-                if action == "fold":
-                    profile.observe("fold_to_3bet", True)
+                was_fold = action == "fold"
+                profile.observe("fold_to_3bet", was_fold)
 
     def profile(self, bot_id) -> Optional[OpponentProfile]:
         return self.profiles.get(bot_id) if bot_id else None

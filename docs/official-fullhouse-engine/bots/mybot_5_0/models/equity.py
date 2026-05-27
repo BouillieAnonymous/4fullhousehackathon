@@ -131,6 +131,14 @@ class EquityModel:
 
 
 def _combinations_for_hand(hand: str, unavailable: set) -> List[Tuple[str, str]]:
+    """Expand a hand key to specific combos, removing blocked cards.
+
+    Supports three key formats:
+    - Class (2-char): 'AA' → ['AsAh', 'AsAd', ...] (6 combos, minus blocked)
+    - Class (3-char): 'AKs' → ['AsKs', 'AhKh', ...] (4 combos)
+                        'AKo' → ['AsKh', 'AsKd', ...] (12 combos)
+    - Combo (4-char): 'AhKh' → [('Ah','Kh')] if neither card is blocked
+    """
     combos = []
     if len(hand) == 2:
         for i in range(4):
@@ -153,4 +161,9 @@ def _combinations_for_hand(hand: str, unavailable: set) -> List[Tuple[str, str]]
                     c1, c2 = hand[0] + s1, hand[1] + s2
                     if c1 not in unavailable and c2 not in unavailable:
                         combos.append((c1, c2))
+    elif len(hand) == 4:
+        # P0 fix: combo-level key like 'AhKh'
+        c1, c2 = hand[0:2], hand[2:4]
+        if c1 not in unavailable and c2 not in unavailable:
+            combos.append((c1, c2))
     return combos
