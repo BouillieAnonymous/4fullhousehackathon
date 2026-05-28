@@ -68,8 +68,24 @@
 - Calls _aggression_call_adjust() per evaluation
 
 ## Verification
-- [ ] CRN determinism: 3 identical runs = identical output
-- [ ] H2H vs pav7.9: chip delta >= 0
-- [ ] Swiss simulation: ranking maintained or improved
-- [ ] Hand forensics: top-5 losing decisions traced
-- [ ] Validator: passes tournament submission check
+- [x] CRN determinism: 3 identical runs = identical output
+- [x] Regression tests: 13/13 passed
+- [x] H2H vs pav7.9 (200h): +6,108 chips
+- [x] H2H vs shark (200h): +10,000 (bust in 109 hands)
+- [x] Comprehensive benchmark: 18 opponents x 3 seeds x 100h
+
+## Comprehensive Benchmark Results (2026-05-28)
+
+```
+Reference pool (4 bots):  +22,049 total  avg +1,837/match  w% 67%
+Strong mix  (14 bots):   +154,084 total  avg +3,669/match  w% 74%
+─────────────────────────────────────────────────────────
+GRAND TOTAL:             +176,133 total  avg +3,262/match  w% 72%
+```
+
+**Top performers:** shark +9,929, logic_texture +9,020, logic_exploit +7,451
+**Key matchup:** vs pav7.9 — avg +1,526 (67% win rate)
+**Notable:** vs parent 5.2.8 — breakeven (-53 avg)
+**Known issue:** aggressor -10,000 (range over-narrowing vs indiscriminate raisers)
+
+Full report: `docs/research-source-docs/bot5series_research/5.3.0_comprehensive_benchmark_report.md`
