@@ -15,7 +15,7 @@
       "atlas_delta": -10000,
       "target_error": [],
       "run_error": null,
-      "elapsed_s": 1.0
+      "elapsed_s": 0.8
     },
     {
       "seed": 5002,
@@ -24,7 +24,7 @@
       "atlas_delta": -10000,
       "target_error": [],
       "run_error": null,
-      "elapsed_s": 0.5
+      "elapsed_s": 0.4
     },
     {
       "seed": 5003,
@@ -33,7 +33,7 @@
       "atlas_delta": 10000,
       "target_error": [],
       "run_error": null,
-      "elapsed_s": 0.9
+      "elapsed_s": 0.6
     }
   ],
   "aggregate": {
