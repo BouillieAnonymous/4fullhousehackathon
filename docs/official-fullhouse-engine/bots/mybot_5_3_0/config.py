@@ -111,19 +111,19 @@ class Config:
     nit_vpip_threshold: float = 0.18
     nit_pfr_threshold: float = 0.10
 
-    # --- Risk assessor (5.3.0: enabled uncertainty + river intercepts) ---
+    # --- Risk assessor (5.3.0: conservative enable — uncertainty only after data) ---
     enable_variance_penalty: bool = True
     enable_bust_penalty: bool = True
-    enable_uncertainty_penalty: bool = True      # 5.3.0: enabled with better opponent data
+    enable_uncertainty_penalty: bool = False     # needs postflop data to be reliable
     enable_multiway_penalty: bool = False
     enable_lead_protection: bool = False
     enable_recovery_bonus: bool = False
     enable_hard_intercept_shove_cap: bool = False
-    enable_hard_intercept_river_bluff: bool = True   # 5.3.0: enabled with river MDF/V2B
+    enable_hard_intercept_river_bluff: bool = True   # river MDF/V2B compatible
     enable_hard_intercept_multiway_raise: bool = False
-    enable_hard_intercept_low_confidence: bool = True  # 5.3.0: enabled with cold-start data
+    enable_hard_intercept_low_confidence: bool = False  # too restrictive without data
     enable_hard_intercept_lead_protect: bool = False
-    enable_hard_intercept_v2b_bluff: bool = True      # 5.3.0: new — blocks V2B-violating river bluffs
+    enable_hard_intercept_v2b_bluff: bool = False   # not yet wired in risk_assessor
 
     # Variance penalty
     variance_penalty_factor: float = 0.08
