@@ -1,0 +1,3806 @@
+{
+  "candidate": "mybot_5_3_0_submit",
+  "seeds": [
+    9001,
+    9002,
+    9003,
+    9004,
+    9005
+  ],
+  "rounds": 3,
+  "hands": 200,
+  "table_size": 6,
+  "results": [
+    {
+      "pool_name": "official_reference",
+      "pool_members": [
+        "shark",
+        "aggressor",
+        "mathematician",
+        "template",
+        "ref_bot_2"
+      ],
+      "n_tables": 15,
+      "total_delta": 177071,
+      "mean_delta": 11804.733333333334,
+      "median_delta": 17516,
+      "positive_rate": 0.8666666666666667,
+      "bust_count": 2,
+      "mean_rank": 1.4,
+      "final_ranks": [
+        1,
+        1,
+        2,
+        1,
+        2
+      ],
+      "best_match": 24750,
+      "worst_match": -10000,
+      "total_hands": 3000,
+      "hand_delta_distribution": {
+        "win_0_500": 1117,
+        "loss_0_500": 117,
+        "loss_2000_5000": 73,
+        "win_1000_2000": 36,
+        "win_5000_plus": 1341,
+        "win_2000_5000": 208,
+        "win_500_1000": 34,
+        "loss_500_1000": 54,
+        "loss_1000_2000": 20
+      },
+      "big_loss_count": 93,
+      "all_in_loss_count": 0,
+      "raise_fold_loss_count": 2,
+      "top_10_worst_hands": [
+        {
+          "hand_num": 34,
+          "hand_delta": -4410,
+          "community_cards": [
+            "9d",
+            "3d",
+            "Tc",
+            "4c",
+            "7d"
+          ],
+          "showdown": true,
+          "all_in": false,
+          "folded": true,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "fold"
+          ],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 12002,
+          "round": 3,
+          "pool": "official_reference",
+          "table_bots": [
+            "mybot_5_3_0_submit",
+            "ref_bot_2",
+            "mathematician",
+            "shark",
+            "template",
+            "aggressor"
+          ]
+        },
+        {
+          "hand_num": 35,
+          "hand_delta": -4410,
+          "community_cards": [
+            "8h",
+            "2s",
+            "6d",
+            "2c",
+            "5c"
+          ],
+          "showdown": true,
+          "all_in": false,
+          "folded": true,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "fold"
+          ],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 12002,
+          "round": 3,
+          "pool": "official_reference",
+          "table_bots": [
+            "mybot_5_3_0_submit",
+            "ref_bot_2",
+            "mathematician",
+            "shark",
+            "template",
+            "aggressor"
+          ]
+        },
+        {
+          "hand_num": 36,
+          "hand_delta": -4410,
+          "community_cards": [
+            "7h",
+            "6d",
+            "Kc"
+          ],
+          "showdown": false,
+          "all_in": false,
+          "folded": true,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "fold"
+          ],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 12002,
+          "round": 3,
+          "pool": "official_reference",
+          "table_bots": [
+            "mybot_5_3_0_submit",
+            "ref_bot_2",
+            "mathematician",
+            "shark",
+            "template",
+            "aggressor"
+          ]
+        },
+        {
+          "hand_num": 37,
+          "hand_delta": -4410,
+          "community_cards": [],
+          "showdown": false,
+          "all_in": false,
+          "folded": true,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "fold"
+          ],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 12002,
+          "round": 3,
+          "pool": "official_reference",
+          "table_bots": [
+            "mybot_5_3_0_submit",
+            "ref_bot_2",
+            "mathematician",
+            "shark",
+            "template",
+            "aggressor"
+          ]
+        },
+        {
+          "hand_num": 38,
+          "hand_delta": -4360,
+          "community_cards": [],
+          "showdown": false,
+          "all_in": false,
+          "folded": false,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 12002,
+          "round": 3,
+          "pool": "official_reference",
+          "table_bots": [
+            "mybot_5_3_0_submit",
+            "ref_bot_2",
+            "mathematician",
+            "shark",
+            "template",
+            "aggressor"
+          ]
+        },
+        {
+          "hand_num": 29,
+          "hand_delta": -4310,
+          "community_cards": [],
+          "showdown": false,
+          "all_in": false,
+          "folded": true,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "fold"
+          ],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 12002,
+          "round": 3,
+          "pool": "official_reference",
+          "table_bots": [
+            "mybot_5_3_0_submit",
+            "ref_bot_2",
+            "mathematician",
+            "shark",
+            "template",
+            "aggressor"
+          ]
+        },
+        {
+          "hand_num": 30,
+          "hand_delta": -4310,
+          "community_cards": [
+            "Ks",
+            "3c",
+            "Qc"
+          ],
+          "showdown": false,
+          "all_in": false,
+          "folded": true,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "fold"
+          ],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 12002,
+          "round": 3,
+          "pool": "official_reference",
+          "table_bots": [
+            "mybot_5_3_0_submit",
+            "ref_bot_2",
+            "mathematician",
+            "shark",
+            "template",
+            "aggressor"
+          ]
+        },
+        {
+          "hand_num": 31,
+          "hand_delta": -4310,
+          "community_cards": [],
+          "showdown": false,
+          "all_in": false,
+          "folded": true,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "fold"
+          ],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 12002,
+          "round": 3,
+          "pool": "official_reference",
+          "table_bots": [
+            "mybot_5_3_0_submit",
+            "ref_bot_2",
+            "mathematician",
+            "shark",
+            "template",
+            "aggressor"
+          ]
+        },
+        {
+          "hand_num": 32,
+          "hand_delta": -4310,
+          "community_cards": [],
+          "showdown": false,
+          "all_in": false,
+          "folded": true,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "fold"
+          ],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 12002,
+          "round": 3,
+          "pool": "official_reference",
+          "table_bots": [
+            "mybot_5_3_0_submit",
+            "ref_bot_2",
+            "mathematician",
+            "shark",
+            "template",
+            "aggressor"
+          ]
+        },
+        {
+          "hand_num": 33,
+          "hand_delta": -4310,
+          "community_cards": [],
+          "showdown": false,
+          "all_in": false,
+          "folded": true,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "fold"
+          ],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 12002,
+          "round": 3,
+          "pool": "official_reference",
+          "table_bots": [
+            "mybot_5_3_0_submit",
+            "ref_bot_2",
+            "mathematician",
+            "shark",
+            "template",
+            "aggressor"
+          ]
+        }
+      ],
+      "table_log": [
+        {
+          "seed": 9001,
+          "round": 1,
+          "table_idx": 1,
+          "match_seed": 10002,
+          "table": [
+            "mybot_5_3_0_submit",
+            "aggressor",
+            "template",
+            "ref_bot_2",
+            "shark",
+            "mathematician"
+          ],
+          "target_delta": 20675,
+          "target_final_stack": 30675,
+          "target_busted": false,
+          "all_deltas": {
+            "mybot_5_3_0_submit": 20675,
+            "aggressor": -10000,
+            "template": -5950,
+            "ref_bot_2": -3200,
+            "shark": 1250,
+            "mathematician": -2775
+          },
+          "elapsed_s": 2.4
+        },
+        {
+          "seed": 9001,
+          "round": 2,
+          "table_idx": 1,
+          "match_seed": 11002,
+          "table": [
+            "mybot_5_3_0_submit",
+            "shark",
+            "mathematician",
+            "ref_bot_2",
+            "template",
+            "aggressor"
+          ],
+          "target_delta": 20500,
+          "target_final_stack": 30500,
+          "target_busted": false,
+          "all_deltas": {
+            "mybot_5_3_0_submit": 20500,
+            "shark": -7400,
+            "mathematician": -1250,
+            "ref_bot_2": 1250,
+            "template": -3100,
+            "aggressor": -10000
+          },
+          "elapsed_s": 1.9
+        },
+        {
+          "seed": 9001,
+          "round": 3,
+          "table_idx": 1,
+          "match_seed": 12002,
+          "table": [
+            "mybot_5_3_0_submit",
+            "ref_bot_2",
+            "mathematician",
+            "shark",
+            "template",
+            "aggressor"
+          ],
+          "target_delta": 715,
+          "target_final_stack": 10715,
+          "target_busted": false,
+          "all_deltas": {
+            "mybot_5_3_0_submit": 715,
+            "ref_bot_2": -4475,
+            "mathematician": -3295,
+            "shark": 9820,
+            "template": 7235,
+            "aggressor": -10000
+          },
+          "elapsed_s": 1.9
+        },
+        {
+          "seed": 9002,
+          "round": 1,
+          "table_idx": 1,
+          "match_seed": 10003,
+          "table": [
+            "aggressor",
+            "ref_bot_2",
+            "shark",
+            "mathematician",
+            "template",
+            "mybot_5_3_0_submit"
+          ],
+          "target_delta": 24750,
+          "target_final_stack": 34750,
+          "target_busted": false,
+          "all_deltas": {
+            "aggressor": -10000,
+            "ref_bot_2": -4400,
+            "shark": -8950,
+            "mathematician": 300,
+            "template": -1700,
+            "mybot_5_3_0_submit": 24750
+          },
+          "elapsed_s": 2.2
+        },
+        {
+          "seed": 9002,
+          "round": 2,
+          "table_idx": 1,
+          "match_seed": 11003,
+          "table": [
+            "mybot_5_3_0_submit",
+            "mathematician",
+            "template",
+            "ref_bot_2",
+            "shark",
+            "aggressor"
+          ],
+          "target_delta": 17805,
+          "target_final_stack": 27805,
+          "target_busted": false,
+          "all_deltas": {
+            "mybot_5_3_0_submit": 17805,
+            "mathematician": -5275,
+            "template": -1950,
+            "ref_bot_2": -1450,
+            "shark": 870,
+            "aggressor": -10000
+          },
+          "elapsed_s": 1.6
+        },
+        {
+          "seed": 9002,
+          "round": 3,
+          "table_idx": 1,
+          "match_seed": 12003,
+          "table": [
+            "mybot_5_3_0_submit",
+            "template",
+            "mathematician",
+            "ref_bot_2",
+            "shark",
+            "aggressor"
+          ],
+          "target_delta": 8080,
+          "target_final_stack": 18080,
+          "target_busted": false,
+          "all_deltas": {
+            "mybot_5_3_0_submit": 8080,
+            "template": -5850,
+            "mathematician": -905,
+            "ref_bot_2": -3125,
+            "shark": 11800,
+            "aggressor": -10000
+          },
+          "elapsed_s": 1.9
+        },
+        {
+          "seed": 9003,
+          "round": 1,
+          "table_idx": 1,
+          "match_seed": 10004,
+          "table": [
+            "template",
+            "mybot_5_3_0_submit",
+            "ref_bot_2",
+            "aggressor",
+            "shark",
+            "mathematician"
+          ],
+          "target_delta": 6675,
+          "target_final_stack": 16675,
+          "target_busted": false,
+          "all_deltas": {
+            "template": 8000,
+            "mybot_5_3_0_submit": 6675,
+            "ref_bot_2": -7200,
+            "aggressor": -10000,
+            "shark": 500,
+            "mathematician": 2025
+          },
+          "elapsed_s": 1.8
+        },
+        {
+          "seed": 9003,
+          "round": 2,
+          "table_idx": 1,
+          "match_seed": 11004,
+          "table": [
+            "template",
+            "mybot_5_3_0_submit",
+            "mathematician",
+            "shark",
+            "ref_bot_2",
+            "aggressor"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "template": -3300,
+            "mybot_5_3_0_submit": -10000,
+            "mathematician": -2250,
+            "shark": 25950,
+            "ref_bot_2": -400,
+            "aggressor": -10000
+          },
+          "elapsed_s": 0.9
+        },
+        {
+          "seed": 9003,
+          "round": 3,
+          "table_idx": 1,
+          "match_seed": 12004,
+          "table": [
+            "shark",
+            "template",
+            "mathematician",
+            "mybot_5_3_0_submit",
+            "ref_bot_2",
+            "aggressor"
+          ],
+          "target_delta": 21450,
+          "target_final_stack": 31450,
+          "target_busted": false,
+          "all_deltas": {
+            "shark": -2000,
+            "template": -900,
+            "mathematician": -3000,
+            "mybot_5_3_0_submit": 21450,
+            "ref_bot_2": -5550,
+            "aggressor": -10000
+          },
+          "elapsed_s": 2.1
+        },
+        {
+          "seed": 9004,
+          "round": 1,
+          "table_idx": 1,
+          "match_seed": 10005,
+          "table": [
+            "mathematician",
+            "ref_bot_2",
+            "template",
+            "mybot_5_3_0_submit",
+            "shark",
+            "aggressor"
+          ],
+          "target_delta": 10050,
+          "target_final_stack": 20050,
+          "target_busted": false,
+          "all_deltas": {
+            "mathematician": -1600,
+            "ref_bot_2": -1075,
+            "template": 7150,
+            "mybot_5_3_0_submit": 10050,
+            "shark": -4525,
+            "aggressor": -10000
+          },
+          "elapsed_s": 2.1
+        },
+        {
+          "seed": 9004,
+          "round": 2,
+          "table_idx": 1,
+          "match_seed": 11005,
+          "table": [
+            "mybot_5_3_0_submit",
+            "template",
+            "ref_bot_2",
+            "mathematician",
+            "shark",
+            "aggressor"
+          ],
+          "target_delta": 9280,
+          "target_final_stack": 19280,
+          "target_busted": false,
+          "all_deltas": {
+            "mybot_5_3_0_submit": 9280,
+            "template": -5700,
+            "ref_bot_2": -1250,
+            "mathematician": -3100,
+            "shark": 10770,
+            "aggressor": -10000
+          },
+          "elapsed_s": 1.7
+        },
+        {
+          "seed": 9004,
+          "round": 3,
+          "table_idx": 1,
+          "match_seed": 12005,
+          "table": [
+            "mybot_5_3_0_submit",
+            "shark",
+            "template",
+            "ref_bot_2",
+            "mathematician",
+            "aggressor"
+          ],
+          "target_delta": 21925,
+          "target_final_stack": 31925,
+          "target_busted": false,
+          "all_deltas": {
+            "mybot_5_3_0_submit": 21925,
+            "shark": -6000,
+            "template": -1700,
+            "ref_bot_2": 550,
+            "mathematician": -4775,
+            "aggressor": -10000
+          },
+          "elapsed_s": 2.1
+        },
+        {
+          "seed": 9005,
+          "round": 1,
+          "table_idx": 1,
+          "match_seed": 10006,
+          "table": [
+            "aggressor",
+            "mathematician",
+            "mybot_5_3_0_submit",
+            "shark",
+            "template",
+            "ref_bot_2"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "aggressor": -10000,
+            "mathematician": -6800,
+            "mybot_5_3_0_submit": -10000,
+            "shark": 44850,
+            "template": -10000,
+            "ref_bot_2": -8050
+          },
+          "elapsed_s": 1.1
+        },
+        {
+          "seed": 9005,
+          "round": 2,
+          "table_idx": 1,
+          "match_seed": 11006,
+          "table": [
+            "shark",
+            "mathematician",
+            "ref_bot_2",
+            "aggressor",
+            "mybot_5_3_0_submit",
+            "template"
+          ],
+          "target_delta": 17650,
+          "target_final_stack": 27650,
+          "target_busted": false,
+          "all_deltas": {
+            "shark": 2150,
+            "mathematician": 750,
+            "ref_bot_2": -4750,
+            "aggressor": -10000,
+            "mybot_5_3_0_submit": 17650,
+            "template": -5800
+          },
+          "elapsed_s": 2.1
+        },
+        {
+          "seed": 9005,
+          "round": 3,
+          "table_idx": 1,
+          "match_seed": 12006,
+          "table": [
+            "shark",
+            "mybot_5_3_0_submit",
+            "mathematician",
+            "ref_bot_2",
+            "template",
+            "aggressor"
+          ],
+          "target_delta": 17516,
+          "target_final_stack": 27516,
+          "target_busted": false,
+          "all_deltas": {
+            "shark": 1400,
+            "mybot_5_3_0_submit": 17516,
+            "mathematician": -4216,
+            "ref_bot_2": -2850,
+            "template": -1850,
+            "aggressor": -10000
+          },
+          "elapsed_s": 1.8
+        }
+      ],
+      "elapsed_s": 27.68533182144165
+    },
+    {
+      "pool_name": "strong_mix",
+      "pool_members": [
+        "mybot_v_final_c",
+        "mybot_v5_candidate",
+        "mybot_value_risk_v3",
+        "mybot_2_1",
+        "shark"
+      ],
+      "n_tables": 15,
+      "total_delta": -48007,
+      "mean_delta": -3200.4666666666667,
+      "median_delta": -10000,
+      "positive_rate": 0.3333333333333333,
+      "bust_count": 9,
+      "mean_rank": 4.0,
+      "final_ranks": [
+        6,
+        3,
+        5,
+        2,
+        4
+      ],
+      "best_match": 12472,
+      "worst_match": -10000,
+      "total_hands": 3000,
+      "hand_delta_distribution": {
+        "win_0_500": 1634,
+        "win_500_1000": 148,
+        "win_1000_2000": 154,
+        "loss_0_500": 365,
+        "loss_2000_5000": 112,
+        "loss_1000_2000": 35,
+        "win_5000_plus": 337,
+        "win_2000_5000": 165,
+        "loss_500_1000": 11,
+        "loss_5000_plus": 39
+      },
+      "big_loss_count": 186,
+      "all_in_loss_count": 4,
+      "raise_fold_loss_count": 1,
+      "top_10_worst_hands": [
+        {
+          "hand_num": 67,
+          "hand_delta": -13633,
+          "community_cards": [
+            "3h",
+            "8c",
+            "Jd",
+            "4d",
+            "Kh"
+          ],
+          "showdown": true,
+          "all_in": false,
+          "folded": false,
+          "raised": true,
+          "raise_then_fold": false,
+          "raise_count": 2,
+          "preflop_actions": [
+            "check"
+          ],
+          "flop_actions": [
+            "call",
+            "call"
+          ],
+          "turn_actions": [
+            "raise",
+            "call"
+          ],
+          "river_actions": [
+            "raise",
+            "call"
+          ],
+          "match_seed": 10003,
+          "round": 1,
+          "pool": "strong_mix",
+          "table_bots": [
+            "mybot_v5_candidate",
+            "shark",
+            "mybot_v_final_c",
+            "mybot_value_risk_v3",
+            "mybot_2_1",
+            "mybot_5_3_0_submit"
+          ]
+        },
+        {
+          "hand_num": 101,
+          "hand_delta": -9439,
+          "community_cards": [
+            "9c",
+            "Js",
+            "7d",
+            "4h",
+            "7h"
+          ],
+          "showdown": true,
+          "all_in": true,
+          "folded": false,
+          "raised": true,
+          "raise_then_fold": false,
+          "raise_count": 3,
+          "preflop_actions": [
+            "raise"
+          ],
+          "flop_actions": [
+            "raise",
+            "call"
+          ],
+          "turn_actions": [
+            "raise",
+            "call"
+          ],
+          "river_actions": [
+            "all_in"
+          ],
+          "match_seed": 10004,
+          "round": 1,
+          "pool": "strong_mix",
+          "table_bots": [
+            "mybot_2_1",
+            "mybot_5_3_0_submit",
+            "shark",
+            "mybot_v5_candidate",
+            "mybot_v_final_c",
+            "mybot_value_risk_v3"
+          ]
+        },
+        {
+          "hand_num": 74,
+          "hand_delta": -8927,
+          "community_cards": [
+            "2s",
+            "3h",
+            "2c",
+            "8h",
+            "7c"
+          ],
+          "showdown": true,
+          "all_in": false,
+          "folded": false,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "call"
+          ],
+          "flop_actions": [
+            "call"
+          ],
+          "turn_actions": [
+            "call"
+          ],
+          "river_actions": [
+            "call"
+          ],
+          "match_seed": 11006,
+          "round": 2,
+          "pool": "strong_mix",
+          "table_bots": [
+            "mybot_v5_candidate",
+            "mybot_value_risk_v3",
+            "mybot_5_3_0_submit",
+            "mybot_2_1",
+            "mybot_v_final_c",
+            "shark"
+          ]
+        },
+        {
+          "hand_num": 105,
+          "hand_delta": -8601,
+          "community_cards": [],
+          "showdown": false,
+          "all_in": false,
+          "folded": true,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "fold"
+          ],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 11004,
+          "round": 2,
+          "pool": "strong_mix",
+          "table_bots": [
+            "mybot_value_risk_v3",
+            "mybot_v_final_c",
+            "mybot_v5_candidate",
+            "shark",
+            "mybot_2_1",
+            "mybot_5_3_0_submit"
+          ]
+        },
+        {
+          "hand_num": 79,
+          "hand_delta": -8452,
+          "community_cards": [
+            "6c",
+            "5d",
+            "Qd",
+            "Kd",
+            "9c"
+          ],
+          "showdown": true,
+          "all_in": false,
+          "folded": false,
+          "raised": true,
+          "raise_then_fold": false,
+          "raise_count": 1,
+          "preflop_actions": [
+            "call"
+          ],
+          "flop_actions": [
+            "check",
+            "call"
+          ],
+          "turn_actions": [
+            "raise",
+            "call"
+          ],
+          "river_actions": [
+            "check",
+            "call"
+          ],
+          "match_seed": 11002,
+          "round": 2,
+          "pool": "strong_mix",
+          "table_bots": [
+            "mybot_v_final_c",
+            "mybot_v5_candidate",
+            "mybot_value_risk_v3",
+            "shark",
+            "mybot_2_1",
+            "mybot_5_3_0_submit"
+          ]
+        },
+        {
+          "hand_num": 150,
+          "hand_delta": -8452,
+          "community_cards": [
+            "2h",
+            "Ts",
+            "4s",
+            "Js",
+            "3c"
+          ],
+          "showdown": true,
+          "all_in": false,
+          "folded": false,
+          "raised": true,
+          "raise_then_fold": false,
+          "raise_count": 1,
+          "preflop_actions": [
+            "call"
+          ],
+          "flop_actions": [
+            "check",
+            "call"
+          ],
+          "turn_actions": [
+            "raise",
+            "call"
+          ],
+          "river_actions": [
+            "check",
+            "call"
+          ],
+          "match_seed": 11003,
+          "round": 2,
+          "pool": "strong_mix",
+          "table_bots": [
+            "mybot_v_final_c",
+            "shark",
+            "mybot_v5_candidate",
+            "mybot_2_1",
+            "mybot_value_risk_v3",
+            "mybot_5_3_0_submit"
+          ]
+        },
+        {
+          "hand_num": 51,
+          "hand_delta": -8354,
+          "community_cards": [
+            "6h",
+            "7s",
+            "9h",
+            "7d",
+            "8c"
+          ],
+          "showdown": true,
+          "all_in": true,
+          "folded": false,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "check"
+          ],
+          "flop_actions": [
+            "check"
+          ],
+          "turn_actions": [
+            "check"
+          ],
+          "river_actions": [
+            "all_in"
+          ],
+          "match_seed": 11006,
+          "round": 2,
+          "pool": "strong_mix",
+          "table_bots": [
+            "mybot_v5_candidate",
+            "mybot_value_risk_v3",
+            "mybot_5_3_0_submit",
+            "mybot_2_1",
+            "mybot_v_final_c",
+            "shark"
+          ]
+        },
+        {
+          "hand_num": 37,
+          "hand_delta": -7950,
+          "community_cards": [
+            "Tc",
+            "2c",
+            "As",
+            "Ts",
+            "Ad"
+          ],
+          "showdown": true,
+          "all_in": false,
+          "folded": false,
+          "raised": true,
+          "raise_then_fold": false,
+          "raise_count": 4,
+          "preflop_actions": [
+            "raise",
+            "call"
+          ],
+          "flop_actions": [
+            "raise"
+          ],
+          "turn_actions": [
+            "raise"
+          ],
+          "river_actions": [
+            "raise"
+          ],
+          "match_seed": 12005,
+          "round": 3,
+          "pool": "strong_mix",
+          "table_bots": [
+            "mybot_v5_candidate",
+            "mybot_value_risk_v3",
+            "mybot_5_3_0_submit",
+            "shark",
+            "mybot_v_final_c",
+            "mybot_2_1"
+          ]
+        },
+        {
+          "hand_num": 194,
+          "hand_delta": -7677,
+          "community_cards": [
+            "8d",
+            "7c",
+            "Qh",
+            "5c",
+            "6c"
+          ],
+          "showdown": true,
+          "all_in": false,
+          "folded": false,
+          "raised": true,
+          "raise_then_fold": false,
+          "raise_count": 3,
+          "preflop_actions": [
+            "call"
+          ],
+          "flop_actions": [
+            "raise"
+          ],
+          "turn_actions": [
+            "raise",
+            "call"
+          ],
+          "river_actions": [
+            "raise",
+            "call"
+          ],
+          "match_seed": 11003,
+          "round": 2,
+          "pool": "strong_mix",
+          "table_bots": [
+            "mybot_v_final_c",
+            "shark",
+            "mybot_v5_candidate",
+            "mybot_2_1",
+            "mybot_value_risk_v3",
+            "mybot_5_3_0_submit"
+          ]
+        },
+        {
+          "hand_num": 41,
+          "hand_delta": -7442,
+          "community_cards": [],
+          "showdown": false,
+          "all_in": false,
+          "folded": true,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "fold"
+          ],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 11005,
+          "round": 2,
+          "pool": "strong_mix",
+          "table_bots": [
+            "mybot_value_risk_v3",
+            "mybot_5_3_0_submit",
+            "mybot_v5_candidate",
+            "shark",
+            "mybot_2_1",
+            "mybot_v_final_c"
+          ]
+        }
+      ],
+      "table_log": [
+        {
+          "seed": 9001,
+          "round": 1,
+          "table_idx": 1,
+          "match_seed": 10002,
+          "table": [
+            "mybot_5_3_0_submit",
+            "mybot_v5_candidate",
+            "mybot_2_1",
+            "shark",
+            "mybot_v_final_c",
+            "mybot_value_risk_v3"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "mybot_5_3_0_submit": -10000,
+            "mybot_v5_candidate": 5979,
+            "mybot_2_1": -9117,
+            "shark": -1350,
+            "mybot_v_final_c": 10452,
+            "mybot_value_risk_v3": 4036
+          },
+          "elapsed_s": 2.8
+        },
+        {
+          "seed": 9001,
+          "round": 2,
+          "table_idx": 1,
+          "match_seed": 11002,
+          "table": [
+            "mybot_v_final_c",
+            "mybot_v5_candidate",
+            "mybot_value_risk_v3",
+            "shark",
+            "mybot_2_1",
+            "mybot_5_3_0_submit"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "mybot_v_final_c": 22342,
+            "mybot_v5_candidate": -8115,
+            "mybot_value_risk_v3": 9550,
+            "shark": -3777,
+            "mybot_2_1": -10000,
+            "mybot_5_3_0_submit": -10000
+          },
+          "elapsed_s": 4.5
+        },
+        {
+          "seed": 9001,
+          "round": 3,
+          "table_idx": 1,
+          "match_seed": 12002,
+          "table": [
+            "mybot_v_final_c",
+            "mybot_value_risk_v3",
+            "mybot_v5_candidate",
+            "shark",
+            "mybot_2_1",
+            "mybot_5_3_0_submit"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "mybot_v_final_c": -1763,
+            "mybot_value_risk_v3": -354,
+            "mybot_v5_candidate": 16082,
+            "shark": -574,
+            "mybot_2_1": -3391,
+            "mybot_5_3_0_submit": -10000
+          },
+          "elapsed_s": 1.9
+        },
+        {
+          "seed": 9002,
+          "round": 1,
+          "table_idx": 1,
+          "match_seed": 10003,
+          "table": [
+            "mybot_v5_candidate",
+            "shark",
+            "mybot_v_final_c",
+            "mybot_value_risk_v3",
+            "mybot_2_1",
+            "mybot_5_3_0_submit"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "mybot_v5_candidate": -2893,
+            "shark": -2800,
+            "mybot_v_final_c": 32462,
+            "mybot_value_risk_v3": -10000,
+            "mybot_2_1": -6769,
+            "mybot_5_3_0_submit": -10000
+          },
+          "elapsed_s": 3.0
+        },
+        {
+          "seed": 9002,
+          "round": 2,
+          "table_idx": 1,
+          "match_seed": 11003,
+          "table": [
+            "mybot_v_final_c",
+            "shark",
+            "mybot_v5_candidate",
+            "mybot_2_1",
+            "mybot_value_risk_v3",
+            "mybot_5_3_0_submit"
+          ],
+          "target_delta": 9767,
+          "target_final_stack": 19767,
+          "target_busted": false,
+          "all_deltas": {
+            "mybot_v_final_c": 22169,
+            "shark": -2825,
+            "mybot_v5_candidate": -10000,
+            "mybot_2_1": -9111,
+            "mybot_value_risk_v3": -10000,
+            "mybot_5_3_0_submit": 9767
+          },
+          "elapsed_s": 5.5
+        },
+        {
+          "seed": 9002,
+          "round": 3,
+          "table_idx": 1,
+          "match_seed": 12003,
+          "table": [
+            "mybot_v_final_c",
+            "mybot_5_3_0_submit",
+            "shark",
+            "mybot_v5_candidate",
+            "mybot_2_1",
+            "mybot_value_risk_v3"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "mybot_v_final_c": 19899,
+            "mybot_5_3_0_submit": -10000,
+            "shark": -10000,
+            "mybot_v5_candidate": 20101,
+            "mybot_2_1": -10000,
+            "mybot_value_risk_v3": -10000
+          },
+          "elapsed_s": 3.1
+        },
+        {
+          "seed": 9003,
+          "round": 1,
+          "table_idx": 1,
+          "match_seed": 10004,
+          "table": [
+            "mybot_2_1",
+            "mybot_5_3_0_submit",
+            "shark",
+            "mybot_v5_candidate",
+            "mybot_v_final_c",
+            "mybot_value_risk_v3"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "mybot_2_1": -9415,
+            "mybot_5_3_0_submit": -10000,
+            "shark": -3900,
+            "mybot_v5_candidate": -3476,
+            "mybot_v_final_c": 10928,
+            "mybot_value_risk_v3": 15863
+          },
+          "elapsed_s": 2.4
+        },
+        {
+          "seed": 9003,
+          "round": 2,
+          "table_idx": 1,
+          "match_seed": 11004,
+          "table": [
+            "mybot_value_risk_v3",
+            "mybot_v_final_c",
+            "mybot_v5_candidate",
+            "shark",
+            "mybot_2_1",
+            "mybot_5_3_0_submit"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "mybot_value_risk_v3": 6975,
+            "mybot_v_final_c": -196,
+            "mybot_v5_candidate": 12097,
+            "shark": 1060,
+            "mybot_2_1": -9936,
+            "mybot_5_3_0_submit": -10000
+          },
+          "elapsed_s": 4.6
+        },
+        {
+          "seed": 9003,
+          "round": 3,
+          "table_idx": 1,
+          "match_seed": 12004,
+          "table": [
+            "mybot_value_risk_v3",
+            "mybot_v_final_c",
+            "mybot_v5_candidate",
+            "shark",
+            "mybot_2_1",
+            "mybot_5_3_0_submit"
+          ],
+          "target_delta": 12472,
+          "target_final_stack": 22472,
+          "target_busted": false,
+          "all_deltas": {
+            "mybot_value_risk_v3": 9794,
+            "mybot_v_final_c": -4750,
+            "mybot_v5_candidate": -10000,
+            "shark": -2350,
+            "mybot_2_1": -5166,
+            "mybot_5_3_0_submit": 12472
+          },
+          "elapsed_s": 7.2
+        },
+        {
+          "seed": 9004,
+          "round": 1,
+          "table_idx": 1,
+          "match_seed": 10005,
+          "table": [
+            "mybot_value_risk_v3",
+            "shark",
+            "mybot_2_1",
+            "mybot_5_3_0_submit",
+            "mybot_v_final_c",
+            "mybot_v5_candidate"
+          ],
+          "target_delta": 6339,
+          "target_final_stack": 16339,
+          "target_busted": false,
+          "all_deltas": {
+            "mybot_value_risk_v3": 12129,
+            "shark": -2375,
+            "mybot_2_1": -9868,
+            "mybot_5_3_0_submit": 6339,
+            "mybot_v_final_c": -10000,
+            "mybot_v5_candidate": 3775
+          },
+          "elapsed_s": 5.3
+        },
+        {
+          "seed": 9004,
+          "round": 2,
+          "table_idx": 1,
+          "match_seed": 11005,
+          "table": [
+            "mybot_value_risk_v3",
+            "mybot_5_3_0_submit",
+            "mybot_v5_candidate",
+            "shark",
+            "mybot_2_1",
+            "mybot_v_final_c"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "mybot_value_risk_v3": -10000,
+            "mybot_5_3_0_submit": -10000,
+            "mybot_v5_candidate": 29223,
+            "shark": -2500,
+            "mybot_2_1": -8094,
+            "mybot_v_final_c": 1371
+          },
+          "elapsed_s": 2.3
+        },
+        {
+          "seed": 9004,
+          "round": 3,
+          "table_idx": 1,
+          "match_seed": 12005,
+          "table": [
+            "mybot_v5_candidate",
+            "mybot_value_risk_v3",
+            "mybot_5_3_0_submit",
+            "shark",
+            "mybot_v_final_c",
+            "mybot_2_1"
+          ],
+          "target_delta": 9339,
+          "target_final_stack": 19339,
+          "target_busted": false,
+          "all_deltas": {
+            "mybot_v5_candidate": 8606,
+            "mybot_value_risk_v3": -10000,
+            "mybot_5_3_0_submit": 9339,
+            "shark": 380,
+            "mybot_v_final_c": 1675,
+            "mybot_2_1": -10000
+          },
+          "elapsed_s": 4.2
+        },
+        {
+          "seed": 9005,
+          "round": 1,
+          "table_idx": 1,
+          "match_seed": 10006,
+          "table": [
+            "mybot_v5_candidate",
+            "mybot_value_risk_v3",
+            "mybot_5_3_0_submit",
+            "mybot_v_final_c",
+            "mybot_2_1",
+            "shark"
+          ],
+          "target_delta": 6272,
+          "target_final_stack": 16272,
+          "target_busted": false,
+          "all_deltas": {
+            "mybot_v5_candidate": 13859,
+            "mybot_value_risk_v3": 9692,
+            "mybot_5_3_0_submit": 6272,
+            "mybot_v_final_c": -10000,
+            "mybot_2_1": -9823,
+            "shark": -10000
+          },
+          "elapsed_s": 5.2
+        },
+        {
+          "seed": 9005,
+          "round": 2,
+          "table_idx": 1,
+          "match_seed": 11006,
+          "table": [
+            "mybot_v5_candidate",
+            "mybot_value_risk_v3",
+            "mybot_5_3_0_submit",
+            "mybot_2_1",
+            "mybot_v_final_c",
+            "shark"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "mybot_v5_candidate": 29183,
+            "mybot_value_risk_v3": -10000,
+            "mybot_5_3_0_submit": -10000,
+            "mybot_2_1": 796,
+            "mybot_v_final_c": -10000,
+            "shark": 21
+          },
+          "elapsed_s": 2.6
+        },
+        {
+          "seed": 9005,
+          "round": 3,
+          "table_idx": 1,
+          "match_seed": 12006,
+          "table": [
+            "mybot_v5_candidate",
+            "mybot_value_risk_v3",
+            "mybot_5_3_0_submit",
+            "mybot_2_1",
+            "shark",
+            "mybot_v_final_c"
+          ],
+          "target_delta": -2196,
+          "target_final_stack": 7804,
+          "target_busted": false,
+          "all_deltas": {
+            "mybot_v5_candidate": -3284,
+            "mybot_value_risk_v3": 4274,
+            "mybot_5_3_0_submit": -2196,
+            "mybot_2_1": -9953,
+            "shark": 14353,
+            "mybot_v_final_c": -3194
+          },
+          "elapsed_s": 3.7
+        }
+      ],
+      "elapsed_s": 58.35594725608826
+    },
+    {
+      "pool_name": "pav_pool",
+      "pool_members": [
+        "external_pav_skantbot7_9",
+        "external_pav_skantbot7_8",
+        "external_pav_skantbot7_7",
+        "external_pav_skantbot7_6",
+        "shark"
+      ],
+      "n_tables": 15,
+      "total_delta": -41281,
+      "mean_delta": -2752.0666666666666,
+      "median_delta": -10000,
+      "positive_rate": 0.26666666666666666,
+      "bust_count": 10,
+      "mean_rank": 4.4,
+      "final_ranks": [
+        5,
+        6,
+        5,
+        5,
+        1
+      ],
+      "best_match": 35119,
+      "worst_match": -10000,
+      "total_hands": 3000,
+      "hand_delta_distribution": {
+        "win_0_500": 1674,
+        "win_2000_5000": 160,
+        "loss_500_1000": 81,
+        "loss_0_500": 310,
+        "win_500_1000": 121,
+        "win_5000_plus": 267,
+        "loss_2000_5000": 133,
+        "win_1000_2000": 125,
+        "loss_1000_2000": 19,
+        "loss_5000_plus": 110
+      },
+      "big_loss_count": 262,
+      "all_in_loss_count": 1,
+      "raise_fold_loss_count": 3,
+      "top_10_worst_hands": [
+        {
+          "hand_num": 143,
+          "hand_delta": -9015,
+          "community_cards": [],
+          "showdown": false,
+          "all_in": false,
+          "folded": false,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 10006,
+          "round": 1,
+          "pool": "pav_pool",
+          "table_bots": [
+            "external_pav_skantbot7_8",
+            "external_pav_skantbot7_7",
+            "mybot_5_3_0_submit",
+            "external_pav_skantbot7_9",
+            "external_pav_skantbot7_6",
+            "shark"
+          ]
+        },
+        {
+          "hand_num": 115,
+          "hand_delta": -8817,
+          "community_cards": [
+            "7c",
+            "Tc",
+            "3h"
+          ],
+          "showdown": false,
+          "all_in": false,
+          "folded": true,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "fold"
+          ],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 10003,
+          "round": 1,
+          "pool": "pav_pool",
+          "table_bots": [
+            "external_pav_skantbot7_8",
+            "shark",
+            "external_pav_skantbot7_9",
+            "external_pav_skantbot7_7",
+            "external_pav_skantbot7_6",
+            "mybot_5_3_0_submit"
+          ]
+        },
+        {
+          "hand_num": 114,
+          "hand_delta": -8800,
+          "community_cards": [
+            "4s",
+            "6s",
+            "Kd",
+            "Td",
+            "6h"
+          ],
+          "showdown": true,
+          "all_in": false,
+          "folded": false,
+          "raised": true,
+          "raise_then_fold": false,
+          "raise_count": 1,
+          "preflop_actions": [
+            "call"
+          ],
+          "flop_actions": [
+            "raise"
+          ],
+          "turn_actions": [
+            "check",
+            "call"
+          ],
+          "river_actions": [
+            "check",
+            "call"
+          ],
+          "match_seed": 10003,
+          "round": 1,
+          "pool": "pav_pool",
+          "table_bots": [
+            "external_pav_skantbot7_8",
+            "shark",
+            "external_pav_skantbot7_9",
+            "external_pav_skantbot7_7",
+            "external_pav_skantbot7_6",
+            "mybot_5_3_0_submit"
+          ]
+        },
+        {
+          "hand_num": 118,
+          "hand_delta": -8315,
+          "community_cards": [],
+          "showdown": false,
+          "all_in": false,
+          "folded": true,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "fold"
+          ],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 10003,
+          "round": 1,
+          "pool": "pav_pool",
+          "table_bots": [
+            "external_pav_skantbot7_8",
+            "shark",
+            "external_pav_skantbot7_9",
+            "external_pav_skantbot7_7",
+            "external_pav_skantbot7_6",
+            "mybot_5_3_0_submit"
+          ]
+        },
+        {
+          "hand_num": 119,
+          "hand_delta": -8315,
+          "community_cards": [
+            "Kd",
+            "9c",
+            "4h"
+          ],
+          "showdown": false,
+          "all_in": false,
+          "folded": true,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "fold"
+          ],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 10003,
+          "round": 1,
+          "pool": "pav_pool",
+          "table_bots": [
+            "external_pav_skantbot7_8",
+            "shark",
+            "external_pav_skantbot7_9",
+            "external_pav_skantbot7_7",
+            "external_pav_skantbot7_6",
+            "mybot_5_3_0_submit"
+          ]
+        },
+        {
+          "hand_num": 120,
+          "hand_delta": -8315,
+          "community_cards": [],
+          "showdown": false,
+          "all_in": false,
+          "folded": true,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "fold"
+          ],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 10003,
+          "round": 1,
+          "pool": "pav_pool",
+          "table_bots": [
+            "external_pav_skantbot7_8",
+            "shark",
+            "external_pav_skantbot7_9",
+            "external_pav_skantbot7_7",
+            "external_pav_skantbot7_6",
+            "mybot_5_3_0_submit"
+          ]
+        },
+        {
+          "hand_num": 122,
+          "hand_delta": -8315,
+          "community_cards": [
+            "6h",
+            "6s",
+            "8c"
+          ],
+          "showdown": false,
+          "all_in": false,
+          "folded": true,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "fold"
+          ],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 10003,
+          "round": 1,
+          "pool": "pav_pool",
+          "table_bots": [
+            "external_pav_skantbot7_8",
+            "shark",
+            "external_pav_skantbot7_9",
+            "external_pav_skantbot7_7",
+            "external_pav_skantbot7_6",
+            "mybot_5_3_0_submit"
+          ]
+        },
+        {
+          "hand_num": 123,
+          "hand_delta": -8315,
+          "community_cards": [],
+          "showdown": false,
+          "all_in": false,
+          "folded": true,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "fold"
+          ],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 10003,
+          "round": 1,
+          "pool": "pav_pool",
+          "table_bots": [
+            "external_pav_skantbot7_8",
+            "shark",
+            "external_pav_skantbot7_9",
+            "external_pav_skantbot7_7",
+            "external_pav_skantbot7_6",
+            "mybot_5_3_0_submit"
+          ]
+        },
+        {
+          "hand_num": 124,
+          "hand_delta": -8315,
+          "community_cards": [],
+          "showdown": false,
+          "all_in": false,
+          "folded": true,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "fold"
+          ],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 10003,
+          "round": 1,
+          "pool": "pav_pool",
+          "table_bots": [
+            "external_pav_skantbot7_8",
+            "shark",
+            "external_pav_skantbot7_9",
+            "external_pav_skantbot7_7",
+            "external_pav_skantbot7_6",
+            "mybot_5_3_0_submit"
+          ]
+        },
+        {
+          "hand_num": 72,
+          "hand_delta": -8278,
+          "community_cards": [
+            "4d",
+            "Js",
+            "Ac",
+            "Qd",
+            "3s"
+          ],
+          "showdown": true,
+          "all_in": false,
+          "folded": false,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "call"
+          ],
+          "flop_actions": [
+            "call"
+          ],
+          "turn_actions": [
+            "call"
+          ],
+          "river_actions": [
+            "call"
+          ],
+          "match_seed": 10003,
+          "round": 1,
+          "pool": "pav_pool",
+          "table_bots": [
+            "external_pav_skantbot7_8",
+            "shark",
+            "external_pav_skantbot7_9",
+            "external_pav_skantbot7_7",
+            "external_pav_skantbot7_6",
+            "mybot_5_3_0_submit"
+          ]
+        }
+      ],
+      "table_log": [
+        {
+          "seed": 9001,
+          "round": 1,
+          "table_idx": 1,
+          "match_seed": 10002,
+          "table": [
+            "mybot_5_3_0_submit",
+            "external_pav_skantbot7_8",
+            "external_pav_skantbot7_6",
+            "shark",
+            "external_pav_skantbot7_9",
+            "external_pav_skantbot7_7"
+          ],
+          "target_delta": 2775,
+          "target_final_stack": 12775,
+          "target_busted": false,
+          "all_deltas": {
+            "mybot_5_3_0_submit": 2775,
+            "external_pav_skantbot7_8": -10000,
+            "external_pav_skantbot7_6": -10000,
+            "shark": -3211,
+            "external_pav_skantbot7_9": 30436,
+            "external_pav_skantbot7_7": -10000
+          },
+          "elapsed_s": 3.3
+        },
+        {
+          "seed": 9001,
+          "round": 2,
+          "table_idx": 1,
+          "match_seed": 11002,
+          "table": [
+            "external_pav_skantbot7_9",
+            "mybot_5_3_0_submit",
+            "shark",
+            "external_pav_skantbot7_8",
+            "external_pav_skantbot7_6",
+            "external_pav_skantbot7_7"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "external_pav_skantbot7_9": 10874,
+            "mybot_5_3_0_submit": -10000,
+            "shark": -10000,
+            "external_pav_skantbot7_8": 12279,
+            "external_pav_skantbot7_6": 6847,
+            "external_pav_skantbot7_7": -10000
+          },
+          "elapsed_s": 2.5
+        },
+        {
+          "seed": 9001,
+          "round": 3,
+          "table_idx": 1,
+          "match_seed": 12002,
+          "table": [
+            "external_pav_skantbot7_9",
+            "external_pav_skantbot7_8",
+            "external_pav_skantbot7_6",
+            "mybot_5_3_0_submit",
+            "shark",
+            "external_pav_skantbot7_7"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "external_pav_skantbot7_9": -10000,
+            "external_pav_skantbot7_8": 5870,
+            "external_pav_skantbot7_6": 21256,
+            "mybot_5_3_0_submit": -10000,
+            "shark": 2874,
+            "external_pav_skantbot7_7": -10000
+          },
+          "elapsed_s": 1.9
+        },
+        {
+          "seed": 9002,
+          "round": 1,
+          "table_idx": 1,
+          "match_seed": 10003,
+          "table": [
+            "external_pav_skantbot7_8",
+            "shark",
+            "external_pav_skantbot7_9",
+            "external_pav_skantbot7_7",
+            "external_pav_skantbot7_6",
+            "mybot_5_3_0_submit"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "external_pav_skantbot7_8": -10000,
+            "shark": -4900,
+            "external_pav_skantbot7_9": -10000,
+            "external_pav_skantbot7_7": 21042,
+            "external_pav_skantbot7_6": 13858,
+            "mybot_5_3_0_submit": -10000
+          },
+          "elapsed_s": 2.6
+        },
+        {
+          "seed": 9002,
+          "round": 2,
+          "table_idx": 1,
+          "match_seed": 11003,
+          "table": [
+            "external_pav_skantbot7_7",
+            "external_pav_skantbot7_6",
+            "shark",
+            "external_pav_skantbot7_8",
+            "external_pav_skantbot7_9",
+            "mybot_5_3_0_submit"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "external_pav_skantbot7_7": -10000,
+            "external_pav_skantbot7_6": -10000,
+            "shark": -3899,
+            "external_pav_skantbot7_8": 17983,
+            "external_pav_skantbot7_9": 15916,
+            "mybot_5_3_0_submit": -10000
+          },
+          "elapsed_s": 2.8
+        },
+        {
+          "seed": 9002,
+          "round": 3,
+          "table_idx": 1,
+          "match_seed": 12003,
+          "table": [
+            "external_pav_skantbot7_7",
+            "external_pav_skantbot7_8",
+            "external_pav_skantbot7_9",
+            "external_pav_skantbot7_6",
+            "shark",
+            "mybot_5_3_0_submit"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "external_pav_skantbot7_7": 30717,
+            "external_pav_skantbot7_8": -10000,
+            "external_pav_skantbot7_9": -10000,
+            "external_pav_skantbot7_6": -8425,
+            "shark": 7708,
+            "mybot_5_3_0_submit": -10000
+          },
+          "elapsed_s": 1.2
+        },
+        {
+          "seed": 9003,
+          "round": 1,
+          "table_idx": 1,
+          "match_seed": 10004,
+          "table": [
+            "external_pav_skantbot7_6",
+            "mybot_5_3_0_submit",
+            "shark",
+            "external_pav_skantbot7_8",
+            "external_pav_skantbot7_9",
+            "external_pav_skantbot7_7"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "external_pav_skantbot7_6": -10000,
+            "mybot_5_3_0_submit": -10000,
+            "shark": 733,
+            "external_pav_skantbot7_8": -10000,
+            "external_pav_skantbot7_9": 22871,
+            "external_pav_skantbot7_7": 6396
+          },
+          "elapsed_s": 1.5
+        },
+        {
+          "seed": 9003,
+          "round": 2,
+          "table_idx": 1,
+          "match_seed": 11004,
+          "table": [
+            "external_pav_skantbot7_9",
+            "external_pav_skantbot7_7",
+            "shark",
+            "external_pav_skantbot7_6",
+            "mybot_5_3_0_submit",
+            "external_pav_skantbot7_8"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "external_pav_skantbot7_9": -5272,
+            "external_pav_skantbot7_7": 11243,
+            "shark": 551,
+            "external_pav_skantbot7_6": -10000,
+            "mybot_5_3_0_submit": -10000,
+            "external_pav_skantbot7_8": 13478
+          },
+          "elapsed_s": 2.8
+        },
+        {
+          "seed": 9003,
+          "round": 3,
+          "table_idx": 1,
+          "match_seed": 12004,
+          "table": [
+            "external_pav_skantbot7_7",
+            "external_pav_skantbot7_9",
+            "external_pav_skantbot7_8",
+            "shark",
+            "external_pav_skantbot7_6",
+            "mybot_5_3_0_submit"
+          ],
+          "target_delta": 5072,
+          "target_final_stack": 15072,
+          "target_busted": false,
+          "all_deltas": {
+            "external_pav_skantbot7_7": 20524,
+            "external_pav_skantbot7_9": -10000,
+            "external_pav_skantbot7_8": -10000,
+            "shark": -5848,
+            "external_pav_skantbot7_6": 252,
+            "mybot_5_3_0_submit": 5072
+          },
+          "elapsed_s": 4.1
+        },
+        {
+          "seed": 9004,
+          "round": 1,
+          "table_idx": 1,
+          "match_seed": 10005,
+          "table": [
+            "external_pav_skantbot7_7",
+            "shark",
+            "external_pav_skantbot7_6",
+            "mybot_5_3_0_submit",
+            "external_pav_skantbot7_9",
+            "external_pav_skantbot7_8"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "external_pav_skantbot7_7": -10000,
+            "shark": -3656,
+            "external_pav_skantbot7_6": -10000,
+            "mybot_5_3_0_submit": -10000,
+            "external_pav_skantbot7_9": 43656,
+            "external_pav_skantbot7_8": -10000
+          },
+          "elapsed_s": 1.3
+        },
+        {
+          "seed": 9004,
+          "round": 2,
+          "table_idx": 1,
+          "match_seed": 11005,
+          "table": [
+            "external_pav_skantbot7_9",
+            "shark",
+            "external_pav_skantbot7_7",
+            "external_pav_skantbot7_6",
+            "mybot_5_3_0_submit",
+            "external_pav_skantbot7_8"
+          ],
+          "target_delta": -2328,
+          "target_final_stack": 7672,
+          "target_busted": false,
+          "all_deltas": {
+            "external_pav_skantbot7_9": -10000,
+            "shark": -3950,
+            "external_pav_skantbot7_7": 12002,
+            "external_pav_skantbot7_6": 7955,
+            "mybot_5_3_0_submit": -2328,
+            "external_pav_skantbot7_8": -3679
+          },
+          "elapsed_s": 3.4
+        },
+        {
+          "seed": 9004,
+          "round": 3,
+          "table_idx": 1,
+          "match_seed": 12005,
+          "table": [
+            "external_pav_skantbot7_9",
+            "external_pav_skantbot7_7",
+            "external_pav_skantbot7_6",
+            "shark",
+            "mybot_5_3_0_submit",
+            "external_pav_skantbot7_8"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "external_pav_skantbot7_9": 19041,
+            "external_pav_skantbot7_7": 7662,
+            "external_pav_skantbot7_6": 3297,
+            "shark": -10000,
+            "mybot_5_3_0_submit": -10000,
+            "external_pav_skantbot7_8": -10000
+          },
+          "elapsed_s": 2.4
+        },
+        {
+          "seed": 9005,
+          "round": 1,
+          "table_idx": 1,
+          "match_seed": 10006,
+          "table": [
+            "external_pav_skantbot7_8",
+            "external_pav_skantbot7_7",
+            "mybot_5_3_0_submit",
+            "external_pav_skantbot7_9",
+            "external_pav_skantbot7_6",
+            "shark"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "external_pav_skantbot7_8": 8762,
+            "external_pav_skantbot7_7": -10000,
+            "mybot_5_3_0_submit": -10000,
+            "external_pav_skantbot7_9": 31238,
+            "external_pav_skantbot7_6": -10000,
+            "shark": -10000
+          },
+          "elapsed_s": 3.4
+        },
+        {
+          "seed": 9005,
+          "round": 2,
+          "table_idx": 1,
+          "match_seed": 11006,
+          "table": [
+            "external_pav_skantbot7_9",
+            "external_pav_skantbot7_8",
+            "external_pav_skantbot7_7",
+            "mybot_5_3_0_submit",
+            "external_pav_skantbot7_6",
+            "shark"
+          ],
+          "target_delta": 18081,
+          "target_final_stack": 28081,
+          "target_busted": false,
+          "all_deltas": {
+            "external_pav_skantbot7_9": -10000,
+            "external_pav_skantbot7_8": 13107,
+            "external_pav_skantbot7_7": -4456,
+            "mybot_5_3_0_submit": 18081,
+            "external_pav_skantbot7_6": -10000,
+            "shark": -6732
+          },
+          "elapsed_s": 3.4
+        },
+        {
+          "seed": 9005,
+          "round": 3,
+          "table_idx": 1,
+          "match_seed": 12006,
+          "table": [
+            "external_pav_skantbot7_8",
+            "external_pav_skantbot7_9",
+            "mybot_5_3_0_submit",
+            "external_pav_skantbot7_7",
+            "shark",
+            "external_pav_skantbot7_6"
+          ],
+          "target_delta": 35119,
+          "target_final_stack": 45119,
+          "target_busted": false,
+          "all_deltas": {
+            "external_pav_skantbot7_8": -10000,
+            "external_pav_skantbot7_9": 4881,
+            "mybot_5_3_0_submit": 35119,
+            "external_pav_skantbot7_7": -10000,
+            "shark": -10000,
+            "external_pav_skantbot7_6": -10000
+          },
+          "elapsed_s": 2.8
+        }
+      ],
+      "elapsed_s": 39.505101680755615
+    },
+    {
+      "pool_name": "52x_siblings",
+      "pool_members": [
+        "mybot_5_2_8",
+        "mybot_5_2_7",
+        "mybot_5_2_6b_submit",
+        "mybot_5_2_5_submit",
+        "mybot_5_2_4_submit"
+      ],
+      "n_tables": 15,
+      "total_delta": 15030,
+      "mean_delta": 1002.0,
+      "median_delta": -10000,
+      "positive_rate": 0.3333333333333333,
+      "bust_count": 9,
+      "mean_rank": 3.2,
+      "final_ranks": [
+        2,
+        5,
+        5,
+        1,
+        3
+      ],
+      "best_match": 40700,
+      "worst_match": -10000,
+      "total_hands": 3000,
+      "hand_delta_distribution": {
+        "win_0_500": 1652,
+        "loss_0_500": 287,
+        "win_500_1000": 73,
+        "loss_1000_2000": 56,
+        "loss_500_1000": 66,
+        "win_1000_2000": 101,
+        "win_5000_plus": 569,
+        "win_2000_5000": 52,
+        "loss_2000_5000": 120,
+        "loss_5000_plus": 24
+      },
+      "big_loss_count": 200,
+      "all_in_loss_count": 1,
+      "raise_fold_loss_count": 4,
+      "top_10_worst_hands": [
+        {
+          "hand_num": 54,
+          "hand_delta": -14736,
+          "community_cards": [
+            "3h",
+            "Ts",
+            "Qs",
+            "2d",
+            "5h"
+          ],
+          "showdown": true,
+          "all_in": false,
+          "folded": false,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "check"
+          ],
+          "flop_actions": [
+            "call",
+            "call"
+          ],
+          "turn_actions": [
+            "call"
+          ],
+          "river_actions": [
+            "check"
+          ],
+          "match_seed": 12006,
+          "round": 3,
+          "pool": "52x_siblings",
+          "table_bots": [
+            "mybot_5_2_5_submit",
+            "mybot_5_2_6b_submit",
+            "mybot_5_3_0_submit",
+            "mybot_5_2_8",
+            "mybot_5_2_7",
+            "mybot_5_2_4_submit"
+          ]
+        },
+        {
+          "hand_num": 89,
+          "hand_delta": -8351,
+          "community_cards": [],
+          "showdown": false,
+          "all_in": false,
+          "folded": false,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 12004,
+          "round": 3,
+          "pool": "52x_siblings",
+          "table_bots": [
+            "mybot_5_2_6b_submit",
+            "mybot_5_2_5_submit",
+            "mybot_5_2_8",
+            "mybot_5_2_7",
+            "mybot_5_3_0_submit",
+            "mybot_5_2_4_submit"
+          ]
+        },
+        {
+          "hand_num": 85,
+          "hand_delta": -8101,
+          "community_cards": [],
+          "showdown": false,
+          "all_in": false,
+          "folded": false,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 12004,
+          "round": 3,
+          "pool": "52x_siblings",
+          "table_bots": [
+            "mybot_5_2_6b_submit",
+            "mybot_5_2_5_submit",
+            "mybot_5_2_8",
+            "mybot_5_2_7",
+            "mybot_5_3_0_submit",
+            "mybot_5_2_4_submit"
+          ]
+        },
+        {
+          "hand_num": 93,
+          "hand_delta": -8101,
+          "community_cards": [],
+          "showdown": false,
+          "all_in": false,
+          "folded": false,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 12004,
+          "round": 3,
+          "pool": "52x_siblings",
+          "table_bots": [
+            "mybot_5_2_6b_submit",
+            "mybot_5_2_5_submit",
+            "mybot_5_2_8",
+            "mybot_5_2_7",
+            "mybot_5_3_0_submit",
+            "mybot_5_2_4_submit"
+          ]
+        },
+        {
+          "hand_num": 97,
+          "hand_delta": -8101,
+          "community_cards": [],
+          "showdown": false,
+          "all_in": false,
+          "folded": false,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 12004,
+          "round": 3,
+          "pool": "52x_siblings",
+          "table_bots": [
+            "mybot_5_2_6b_submit",
+            "mybot_5_2_5_submit",
+            "mybot_5_2_8",
+            "mybot_5_2_7",
+            "mybot_5_3_0_submit",
+            "mybot_5_2_4_submit"
+          ]
+        },
+        {
+          "hand_num": 168,
+          "hand_delta": -7229,
+          "community_cards": [],
+          "showdown": false,
+          "all_in": false,
+          "folded": true,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "fold"
+          ],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 12006,
+          "round": 3,
+          "pool": "52x_siblings",
+          "table_bots": [
+            "mybot_5_2_5_submit",
+            "mybot_5_2_6b_submit",
+            "mybot_5_3_0_submit",
+            "mybot_5_2_8",
+            "mybot_5_2_7",
+            "mybot_5_2_4_submit"
+          ]
+        },
+        {
+          "hand_num": 169,
+          "hand_delta": -7229,
+          "community_cards": [],
+          "showdown": false,
+          "all_in": false,
+          "folded": true,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "fold"
+          ],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 12006,
+          "round": 3,
+          "pool": "52x_siblings",
+          "table_bots": [
+            "mybot_5_2_5_submit",
+            "mybot_5_2_6b_submit",
+            "mybot_5_3_0_submit",
+            "mybot_5_2_8",
+            "mybot_5_2_7",
+            "mybot_5_2_4_submit"
+          ]
+        },
+        {
+          "hand_num": 167,
+          "hand_delta": -7179,
+          "community_cards": [],
+          "showdown": false,
+          "all_in": false,
+          "folded": true,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "fold"
+          ],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 12006,
+          "round": 3,
+          "pool": "52x_siblings",
+          "table_bots": [
+            "mybot_5_2_5_submit",
+            "mybot_5_2_6b_submit",
+            "mybot_5_3_0_submit",
+            "mybot_5_2_8",
+            "mybot_5_2_7",
+            "mybot_5_2_4_submit"
+          ]
+        },
+        {
+          "hand_num": 81,
+          "hand_delta": -7151,
+          "community_cards": [],
+          "showdown": false,
+          "all_in": false,
+          "folded": false,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 12004,
+          "round": 3,
+          "pool": "52x_siblings",
+          "table_bots": [
+            "mybot_5_2_6b_submit",
+            "mybot_5_2_5_submit",
+            "mybot_5_2_8",
+            "mybot_5_2_7",
+            "mybot_5_3_0_submit",
+            "mybot_5_2_4_submit"
+          ]
+        },
+        {
+          "hand_num": 35,
+          "hand_delta": -6964,
+          "community_cards": [],
+          "showdown": false,
+          "all_in": false,
+          "folded": true,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "fold"
+          ],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 12006,
+          "round": 3,
+          "pool": "52x_siblings",
+          "table_bots": [
+            "mybot_5_2_5_submit",
+            "mybot_5_2_6b_submit",
+            "mybot_5_3_0_submit",
+            "mybot_5_2_8",
+            "mybot_5_2_7",
+            "mybot_5_2_4_submit"
+          ]
+        }
+      ],
+      "table_log": [
+        {
+          "seed": 9001,
+          "round": 1,
+          "table_idx": 1,
+          "match_seed": 10002,
+          "table": [
+            "mybot_5_3_0_submit",
+            "mybot_5_2_7",
+            "mybot_5_2_5_submit",
+            "mybot_5_2_4_submit",
+            "mybot_5_2_8",
+            "mybot_5_2_6b_submit"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "mybot_5_3_0_submit": -10000,
+            "mybot_5_2_7": -5700,
+            "mybot_5_2_5_submit": 43200,
+            "mybot_5_2_4_submit": -10000,
+            "mybot_5_2_8": -7500,
+            "mybot_5_2_6b_submit": -10000
+          },
+          "elapsed_s": 1.9
+        },
+        {
+          "seed": 9001,
+          "round": 2,
+          "table_idx": 1,
+          "match_seed": 11002,
+          "table": [
+            "mybot_5_2_5_submit",
+            "mybot_5_2_7",
+            "mybot_5_2_8",
+            "mybot_5_3_0_submit",
+            "mybot_5_2_4_submit",
+            "mybot_5_2_6b_submit"
+          ],
+          "target_delta": 40700,
+          "target_final_stack": 50700,
+          "target_busted": false,
+          "all_deltas": {
+            "mybot_5_2_5_submit": -10000,
+            "mybot_5_2_7": -8750,
+            "mybot_5_2_8": -1950,
+            "mybot_5_3_0_submit": 40700,
+            "mybot_5_2_4_submit": -10000,
+            "mybot_5_2_6b_submit": -10000
+          },
+          "elapsed_s": 2.4
+        },
+        {
+          "seed": 9001,
+          "round": 3,
+          "table_idx": 1,
+          "match_seed": 12002,
+          "table": [
+            "mybot_5_2_5_submit",
+            "mybot_5_3_0_submit",
+            "mybot_5_2_8",
+            "mybot_5_2_7",
+            "mybot_5_2_4_submit",
+            "mybot_5_2_6b_submit"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "mybot_5_2_5_submit": -10000,
+            "mybot_5_3_0_submit": -10000,
+            "mybot_5_2_8": -7950,
+            "mybot_5_2_7": -1050,
+            "mybot_5_2_4_submit": 39000,
+            "mybot_5_2_6b_submit": -10000
+          },
+          "elapsed_s": 2.1
+        },
+        {
+          "seed": 9002,
+          "round": 1,
+          "table_idx": 1,
+          "match_seed": 10003,
+          "table": [
+            "mybot_5_2_7",
+            "mybot_5_2_4_submit",
+            "mybot_5_2_8",
+            "mybot_5_2_6b_submit",
+            "mybot_5_2_5_submit",
+            "mybot_5_3_0_submit"
+          ],
+          "target_delta": -3535,
+          "target_final_stack": 6465,
+          "target_busted": false,
+          "all_deltas": {
+            "mybot_5_2_7": -5400,
+            "mybot_5_2_4_submit": 7760,
+            "mybot_5_2_8": -5250,
+            "mybot_5_2_6b_submit": 16425,
+            "mybot_5_2_5_submit": -10000,
+            "mybot_5_3_0_submit": -3535
+          },
+          "elapsed_s": 3.3
+        },
+        {
+          "seed": 9002,
+          "round": 2,
+          "table_idx": 1,
+          "match_seed": 11003,
+          "table": [
+            "mybot_5_2_6b_submit",
+            "mybot_5_2_4_submit",
+            "mybot_5_3_0_submit",
+            "mybot_5_2_8",
+            "mybot_5_2_7",
+            "mybot_5_2_5_submit"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "mybot_5_2_6b_submit": -10000,
+            "mybot_5_2_4_submit": 39100,
+            "mybot_5_3_0_submit": -10000,
+            "mybot_5_2_8": -8100,
+            "mybot_5_2_7": -1000,
+            "mybot_5_2_5_submit": -10000
+          },
+          "elapsed_s": 2.5
+        },
+        {
+          "seed": 9002,
+          "round": 3,
+          "table_idx": 1,
+          "match_seed": 12003,
+          "table": [
+            "mybot_5_2_4_submit",
+            "mybot_5_2_6b_submit",
+            "mybot_5_2_7",
+            "mybot_5_2_8",
+            "mybot_5_3_0_submit",
+            "mybot_5_2_5_submit"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "mybot_5_2_4_submit": -10000,
+            "mybot_5_2_6b_submit": 42600,
+            "mybot_5_2_7": -9500,
+            "mybot_5_2_8": -3100,
+            "mybot_5_3_0_submit": -10000,
+            "mybot_5_2_5_submit": -10000
+          },
+          "elapsed_s": 1.4
+        },
+        {
+          "seed": 9003,
+          "round": 1,
+          "table_idx": 1,
+          "match_seed": 10004,
+          "table": [
+            "mybot_5_2_5_submit",
+            "mybot_5_3_0_submit",
+            "mybot_5_2_4_submit",
+            "mybot_5_2_7",
+            "mybot_5_2_8",
+            "mybot_5_2_6b_submit"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "mybot_5_2_5_submit": -10000,
+            "mybot_5_3_0_submit": -10000,
+            "mybot_5_2_4_submit": -10000,
+            "mybot_5_2_7": -9350,
+            "mybot_5_2_8": -4350,
+            "mybot_5_2_6b_submit": 43700
+          },
+          "elapsed_s": 1.4
+        },
+        {
+          "seed": 9003,
+          "round": 2,
+          "table_idx": 1,
+          "match_seed": 11004,
+          "table": [
+            "mybot_5_2_6b_submit",
+            "mybot_5_2_8",
+            "mybot_5_2_7",
+            "mybot_5_2_5_submit",
+            "mybot_5_3_0_submit",
+            "mybot_5_2_4_submit"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "mybot_5_2_6b_submit": -10000,
+            "mybot_5_2_8": -6750,
+            "mybot_5_2_7": -2550,
+            "mybot_5_2_5_submit": 39300,
+            "mybot_5_3_0_submit": -10000,
+            "mybot_5_2_4_submit": -10000
+          },
+          "elapsed_s": 2.9
+        },
+        {
+          "seed": 9003,
+          "round": 3,
+          "table_idx": 1,
+          "match_seed": 12004,
+          "table": [
+            "mybot_5_2_6b_submit",
+            "mybot_5_2_5_submit",
+            "mybot_5_2_8",
+            "mybot_5_2_7",
+            "mybot_5_3_0_submit",
+            "mybot_5_2_4_submit"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "mybot_5_2_6b_submit": -10000,
+            "mybot_5_2_5_submit": 44100,
+            "mybot_5_2_8": -8500,
+            "mybot_5_2_7": -5600,
+            "mybot_5_3_0_submit": -10000,
+            "mybot_5_2_4_submit": -10000
+          },
+          "elapsed_s": 3.3
+        },
+        {
+          "seed": 9004,
+          "round": 1,
+          "table_idx": 1,
+          "match_seed": 10005,
+          "table": [
+            "mybot_5_2_6b_submit",
+            "mybot_5_2_4_submit",
+            "mybot_5_2_5_submit",
+            "mybot_5_3_0_submit",
+            "mybot_5_2_8",
+            "mybot_5_2_7"
+          ],
+          "target_delta": 22207,
+          "target_final_stack": 32207,
+          "target_busted": false,
+          "all_deltas": {
+            "mybot_5_2_6b_submit": -10000,
+            "mybot_5_2_4_submit": 4893,
+            "mybot_5_2_5_submit": -10000,
+            "mybot_5_3_0_submit": 22207,
+            "mybot_5_2_8": -6050,
+            "mybot_5_2_7": -1050
+          },
+          "elapsed_s": 2.9
+        },
+        {
+          "seed": 9004,
+          "round": 2,
+          "table_idx": 1,
+          "match_seed": 11005,
+          "table": [
+            "mybot_5_3_0_submit",
+            "mybot_5_2_4_submit",
+            "mybot_5_2_7",
+            "mybot_5_2_8",
+            "mybot_5_2_6b_submit",
+            "mybot_5_2_5_submit"
+          ],
+          "target_delta": 12496,
+          "target_final_stack": 22496,
+          "target_busted": false,
+          "all_deltas": {
+            "mybot_5_3_0_submit": 12496,
+            "mybot_5_2_4_submit": -10000,
+            "mybot_5_2_7": -6700,
+            "mybot_5_2_8": -1050,
+            "mybot_5_2_6b_submit": -10000,
+            "mybot_5_2_5_submit": 15254
+          },
+          "elapsed_s": 2.8
+        },
+        {
+          "seed": 9004,
+          "round": 3,
+          "table_idx": 1,
+          "match_seed": 12005,
+          "table": [
+            "mybot_5_3_0_submit",
+            "mybot_5_2_5_submit",
+            "mybot_5_2_4_submit",
+            "mybot_5_2_8",
+            "mybot_5_2_7",
+            "mybot_5_2_6b_submit"
+          ],
+          "target_delta": 25060,
+          "target_final_stack": 35060,
+          "target_busted": false,
+          "all_deltas": {
+            "mybot_5_3_0_submit": 25060,
+            "mybot_5_2_5_submit": -10000,
+            "mybot_5_2_4_submit": -10000,
+            "mybot_5_2_8": -6500,
+            "mybot_5_2_7": -750,
+            "mybot_5_2_6b_submit": 2190
+          },
+          "elapsed_s": 2.8
+        },
+        {
+          "seed": 9005,
+          "round": 1,
+          "table_idx": 1,
+          "match_seed": 10006,
+          "table": [
+            "mybot_5_2_7",
+            "mybot_5_2_6b_submit",
+            "mybot_5_3_0_submit",
+            "mybot_5_2_8",
+            "mybot_5_2_5_submit",
+            "mybot_5_2_4_submit"
+          ],
+          "target_delta": 8102,
+          "target_final_stack": 18102,
+          "target_busted": false,
+          "all_deltas": {
+            "mybot_5_2_7": -5700,
+            "mybot_5_2_6b_submit": 12270,
+            "mybot_5_3_0_submit": 8102,
+            "mybot_5_2_8": -5900,
+            "mybot_5_2_5_submit": 1228,
+            "mybot_5_2_4_submit": -10000
+          },
+          "elapsed_s": 3.0
+        },
+        {
+          "seed": 9005,
+          "round": 2,
+          "table_idx": 1,
+          "match_seed": 11006,
+          "table": [
+            "mybot_5_2_6b_submit",
+            "mybot_5_3_0_submit",
+            "mybot_5_2_5_submit",
+            "mybot_5_2_7",
+            "mybot_5_2_8",
+            "mybot_5_2_4_submit"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "mybot_5_2_6b_submit": -10000,
+            "mybot_5_3_0_submit": -10000,
+            "mybot_5_2_5_submit": 43950,
+            "mybot_5_2_7": -8950,
+            "mybot_5_2_8": -5000,
+            "mybot_5_2_4_submit": -10000
+          },
+          "elapsed_s": 1.4
+        },
+        {
+          "seed": 9005,
+          "round": 3,
+          "table_idx": 1,
+          "match_seed": 12006,
+          "table": [
+            "mybot_5_2_5_submit",
+            "mybot_5_2_6b_submit",
+            "mybot_5_3_0_submit",
+            "mybot_5_2_8",
+            "mybot_5_2_7",
+            "mybot_5_2_4_submit"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "mybot_5_2_5_submit": -10000,
+            "mybot_5_2_6b_submit": 39050,
+            "mybot_5_3_0_submit": -10000,
+            "mybot_5_2_8": -7400,
+            "mybot_5_2_7": -1650,
+            "mybot_5_2_4_submit": -10000
+          },
+          "elapsed_s": 3.8
+        }
+      ],
+      "elapsed_s": 38.060200691223145
+    },
+    {
+      "pool_name": "diverse_6max",
+      "pool_members": [
+        "external_toby_master",
+        "external_pav_skantbot7_9",
+        "mybot_5_2_8",
+        "mybot_4_3",
+        "mybot_v5_candidate"
+      ],
+      "n_tables": 15,
+      "total_delta": -23295,
+      "mean_delta": -1553.0,
+      "median_delta": -10000,
+      "positive_rate": 0.2,
+      "bust_count": 10,
+      "mean_rank": 4.0,
+      "final_ranks": [
+        5,
+        4,
+        5,
+        5,
+        1
+      ],
+      "best_match": 50000,
+      "worst_match": -10000,
+      "total_hands": 2983,
+      "hand_delta_distribution": {
+        "win_0_500": 1700,
+        "loss_0_500": 311,
+        "loss_1000_2000": 138,
+        "loss_2000_5000": 211,
+        "loss_5000_plus": 86,
+        "win_5000_plus": 321,
+        "win_500_1000": 55,
+        "win_2000_5000": 47,
+        "loss_500_1000": 83,
+        "win_1000_2000": 31
+      },
+      "big_loss_count": 435,
+      "all_in_loss_count": 4,
+      "raise_fold_loss_count": 10,
+      "top_10_worst_hands": [
+        {
+          "hand_num": 88,
+          "hand_delta": -10726,
+          "community_cards": [
+            "Qh",
+            "Qd",
+            "Th",
+            "6c",
+            "3s"
+          ],
+          "showdown": true,
+          "all_in": true,
+          "folded": false,
+          "raised": true,
+          "raise_then_fold": false,
+          "raise_count": 3,
+          "preflop_actions": [
+            "raise"
+          ],
+          "flop_actions": [
+            "raise",
+            "raise",
+            "all_in"
+          ],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 12003,
+          "round": 3,
+          "pool": "diverse_6max",
+          "table_bots": [
+            "external_toby_master",
+            "mybot_5_3_0_submit",
+            "external_pav_skantbot7_9",
+            "mybot_4_3",
+            "mybot_5_2_8",
+            "mybot_v5_candidate"
+          ]
+        },
+        {
+          "hand_num": 87,
+          "hand_delta": -9846,
+          "community_cards": [],
+          "showdown": false,
+          "all_in": false,
+          "folded": false,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 12005,
+          "round": 3,
+          "pool": "diverse_6max",
+          "table_bots": [
+            "mybot_v5_candidate",
+            "external_pav_skantbot7_9",
+            "mybot_4_3",
+            "mybot_5_2_8",
+            "mybot_5_3_0_submit",
+            "external_toby_master"
+          ]
+        },
+        {
+          "hand_num": 14,
+          "hand_delta": -9800,
+          "community_cards": [],
+          "showdown": false,
+          "all_in": false,
+          "folded": true,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "fold"
+          ],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 12004,
+          "round": 3,
+          "pool": "diverse_6max",
+          "table_bots": [
+            "mybot_v5_candidate",
+            "mybot_4_3",
+            "external_pav_skantbot7_9",
+            "mybot_5_3_0_submit",
+            "mybot_5_2_8",
+            "external_toby_master"
+          ]
+        },
+        {
+          "hand_num": 15,
+          "hand_delta": -9800,
+          "community_cards": [
+            "6d",
+            "4h",
+            "Kh"
+          ],
+          "showdown": false,
+          "all_in": false,
+          "folded": true,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "fold"
+          ],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 12004,
+          "round": 3,
+          "pool": "diverse_6max",
+          "table_bots": [
+            "mybot_v5_candidate",
+            "mybot_4_3",
+            "external_pav_skantbot7_9",
+            "mybot_5_3_0_submit",
+            "mybot_5_2_8",
+            "external_toby_master"
+          ]
+        },
+        {
+          "hand_num": 16,
+          "hand_delta": -9800,
+          "community_cards": [
+            "Th",
+            "Jd",
+            "9d",
+            "9h",
+            "Kh"
+          ],
+          "showdown": true,
+          "all_in": false,
+          "folded": true,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "fold"
+          ],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 12004,
+          "round": 3,
+          "pool": "diverse_6max",
+          "table_bots": [
+            "mybot_v5_candidate",
+            "mybot_4_3",
+            "external_pav_skantbot7_9",
+            "mybot_5_3_0_submit",
+            "mybot_5_2_8",
+            "external_toby_master"
+          ]
+        },
+        {
+          "hand_num": 17,
+          "hand_delta": -9800,
+          "community_cards": [
+            "As",
+            "7s",
+            "2c"
+          ],
+          "showdown": false,
+          "all_in": false,
+          "folded": true,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "fold"
+          ],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 12004,
+          "round": 3,
+          "pool": "diverse_6max",
+          "table_bots": [
+            "mybot_v5_candidate",
+            "mybot_4_3",
+            "external_pav_skantbot7_9",
+            "mybot_5_3_0_submit",
+            "mybot_5_2_8",
+            "external_toby_master"
+          ]
+        },
+        {
+          "hand_num": 18,
+          "hand_delta": -9800,
+          "community_cards": [
+            "6s",
+            "3h",
+            "Tc"
+          ],
+          "showdown": false,
+          "all_in": false,
+          "folded": true,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "fold"
+          ],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 12004,
+          "round": 3,
+          "pool": "diverse_6max",
+          "table_bots": [
+            "mybot_v5_candidate",
+            "mybot_4_3",
+            "external_pav_skantbot7_9",
+            "mybot_5_3_0_submit",
+            "mybot_5_2_8",
+            "external_toby_master"
+          ]
+        },
+        {
+          "hand_num": 33,
+          "hand_delta": -9794,
+          "community_cards": [],
+          "showdown": false,
+          "all_in": false,
+          "folded": true,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "fold"
+          ],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 11002,
+          "round": 2,
+          "pool": "diverse_6max",
+          "table_bots": [
+            "mybot_v5_candidate",
+            "mybot_4_3",
+            "mybot_5_2_8",
+            "mybot_5_3_0_submit",
+            "external_pav_skantbot7_9",
+            "external_toby_master"
+          ]
+        },
+        {
+          "hand_num": 13,
+          "hand_delta": -9750,
+          "community_cards": [
+            "6h",
+            "Ac",
+            "2s",
+            "8h"
+          ],
+          "showdown": false,
+          "all_in": false,
+          "folded": true,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "fold"
+          ],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 12004,
+          "round": 3,
+          "pool": "diverse_6max",
+          "table_bots": [
+            "mybot_v5_candidate",
+            "mybot_4_3",
+            "external_pav_skantbot7_9",
+            "mybot_5_3_0_submit",
+            "mybot_5_2_8",
+            "external_toby_master"
+          ]
+        },
+        {
+          "hand_num": 25,
+          "hand_delta": -9700,
+          "community_cards": [],
+          "showdown": false,
+          "all_in": false,
+          "folded": true,
+          "raised": false,
+          "raise_then_fold": false,
+          "raise_count": 0,
+          "preflop_actions": [
+            "fold"
+          ],
+          "flop_actions": [],
+          "turn_actions": [],
+          "river_actions": [],
+          "match_seed": 12004,
+          "round": 3,
+          "pool": "diverse_6max",
+          "table_bots": [
+            "mybot_v5_candidate",
+            "mybot_4_3",
+            "external_pav_skantbot7_9",
+            "mybot_5_3_0_submit",
+            "mybot_5_2_8",
+            "external_toby_master"
+          ]
+        }
+      ],
+      "table_log": [
+        {
+          "seed": 9001,
+          "round": 1,
+          "table_idx": 1,
+          "match_seed": 10002,
+          "table": [
+            "mybot_5_3_0_submit",
+            "external_pav_skantbot7_9",
+            "mybot_4_3",
+            "mybot_v5_candidate",
+            "external_toby_master",
+            "mybot_5_2_8"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "mybot_5_3_0_submit": -10000,
+            "external_pav_skantbot7_9": -10000,
+            "mybot_4_3": -545,
+            "mybot_v5_candidate": 37195,
+            "external_toby_master": -10000,
+            "mybot_5_2_8": -6650
+          },
+          "elapsed_s": 1.1
+        },
+        {
+          "seed": 9001,
+          "round": 2,
+          "table_idx": 1,
+          "match_seed": 11002,
+          "table": [
+            "mybot_v5_candidate",
+            "mybot_4_3",
+            "mybot_5_2_8",
+            "mybot_5_3_0_submit",
+            "external_pav_skantbot7_9",
+            "external_toby_master"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "mybot_v5_candidate": -10000,
+            "mybot_4_3": -10000,
+            "mybot_5_2_8": -7750,
+            "mybot_5_3_0_submit": -10000,
+            "external_pav_skantbot7_9": 47750,
+            "external_toby_master": -10000
+          },
+          "elapsed_s": 1.8
+        },
+        {
+          "seed": 9001,
+          "round": 3,
+          "table_idx": 1,
+          "match_seed": 12002,
+          "table": [
+            "external_pav_skantbot7_9",
+            "mybot_v5_candidate",
+            "mybot_4_3",
+            "mybot_5_2_8",
+            "mybot_5_3_0_submit",
+            "external_toby_master"
+          ],
+          "target_delta": -3893,
+          "target_final_stack": 6107,
+          "target_busted": false,
+          "all_deltas": {
+            "external_pav_skantbot7_9": 27686,
+            "mybot_v5_candidate": 2807,
+            "mybot_4_3": -10000,
+            "mybot_5_2_8": -6600,
+            "mybot_5_3_0_submit": -3893,
+            "external_toby_master": -10000
+          },
+          "elapsed_s": 3.4
+        },
+        {
+          "seed": 9002,
+          "round": 1,
+          "table_idx": 1,
+          "match_seed": 10003,
+          "table": [
+            "external_pav_skantbot7_9",
+            "mybot_v5_candidate",
+            "external_toby_master",
+            "mybot_5_2_8",
+            "mybot_4_3",
+            "mybot_5_3_0_submit"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "external_pav_skantbot7_9": -10000,
+            "mybot_v5_candidate": -10000,
+            "external_toby_master": 26308,
+            "mybot_5_2_8": -7800,
+            "mybot_4_3": 11492,
+            "mybot_5_3_0_submit": -10000
+          },
+          "elapsed_s": 2.1
+        },
+        {
+          "seed": 9002,
+          "round": 2,
+          "table_idx": 1,
+          "match_seed": 11003,
+          "table": [
+            "external_toby_master",
+            "mybot_4_3",
+            "mybot_5_2_8",
+            "external_pav_skantbot7_9",
+            "mybot_v5_candidate",
+            "mybot_5_3_0_submit"
+          ],
+          "target_delta": 20597,
+          "target_final_stack": 30597,
+          "target_busted": false,
+          "all_deltas": {
+            "external_toby_master": -10000,
+            "mybot_4_3": -10000,
+            "mybot_5_2_8": -8250,
+            "external_pav_skantbot7_9": 17653,
+            "mybot_v5_candidate": -10000,
+            "mybot_5_3_0_submit": 20597
+          },
+          "elapsed_s": 2.4
+        },
+        {
+          "seed": 9002,
+          "round": 3,
+          "table_idx": 1,
+          "match_seed": 12003,
+          "table": [
+            "external_toby_master",
+            "mybot_5_3_0_submit",
+            "external_pav_skantbot7_9",
+            "mybot_4_3",
+            "mybot_5_2_8",
+            "mybot_v5_candidate"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "external_toby_master": -10000,
+            "mybot_5_3_0_submit": -10000,
+            "external_pav_skantbot7_9": -10000,
+            "mybot_4_3": 10862,
+            "mybot_5_2_8": -4350,
+            "mybot_v5_candidate": 23488
+          },
+          "elapsed_s": 2.4
+        },
+        {
+          "seed": 9003,
+          "round": 1,
+          "table_idx": 1,
+          "match_seed": 10004,
+          "table": [
+            "mybot_4_3",
+            "mybot_5_3_0_submit",
+            "mybot_v5_candidate",
+            "external_pav_skantbot7_9",
+            "external_toby_master",
+            "mybot_5_2_8"
+          ],
+          "target_delta": -56,
+          "target_final_stack": 9944,
+          "target_busted": false,
+          "all_deltas": {
+            "mybot_4_3": -14,
+            "mybot_5_3_0_submit": -56,
+            "mybot_v5_candidate": 26770,
+            "external_pav_skantbot7_9": -10000,
+            "external_toby_master": -10000,
+            "mybot_5_2_8": -6700
+          },
+          "elapsed_s": 2.3
+        },
+        {
+          "seed": 9003,
+          "round": 2,
+          "table_idx": 1,
+          "match_seed": 11004,
+          "table": [
+            "mybot_v5_candidate",
+            "mybot_4_3",
+            "mybot_5_3_0_submit",
+            "mybot_5_2_8",
+            "external_pav_skantbot7_9",
+            "external_toby_master"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "mybot_v5_candidate": 7899,
+            "mybot_4_3": 5015,
+            "mybot_5_3_0_submit": -10000,
+            "mybot_5_2_8": -5800,
+            "external_pav_skantbot7_9": 12886,
+            "external_toby_master": -10000
+          },
+          "elapsed_s": 1.5
+        },
+        {
+          "seed": 9003,
+          "round": 3,
+          "table_idx": 1,
+          "match_seed": 12004,
+          "table": [
+            "mybot_v5_candidate",
+            "mybot_4_3",
+            "external_pav_skantbot7_9",
+            "mybot_5_3_0_submit",
+            "mybot_5_2_8",
+            "external_toby_master"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "mybot_v5_candidate": 3558,
+            "mybot_4_3": 13272,
+            "external_pav_skantbot7_9": 7820,
+            "mybot_5_3_0_submit": -10000,
+            "mybot_5_2_8": -4650,
+            "external_toby_master": -10000
+          },
+          "elapsed_s": 2.1
+        },
+        {
+          "seed": 9004,
+          "round": 1,
+          "table_idx": 1,
+          "match_seed": 10005,
+          "table": [
+            "mybot_5_2_8",
+            "mybot_v5_candidate",
+            "mybot_4_3",
+            "mybot_5_3_0_submit",
+            "external_toby_master",
+            "external_pav_skantbot7_9"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "mybot_5_2_8": -3700,
+            "mybot_v5_candidate": 28732,
+            "mybot_4_3": -10000,
+            "mybot_5_3_0_submit": -10000,
+            "external_toby_master": -10000,
+            "external_pav_skantbot7_9": 4968
+          },
+          "elapsed_s": 3.4
+        },
+        {
+          "seed": 9004,
+          "round": 2,
+          "table_idx": 1,
+          "match_seed": 11005,
+          "table": [
+            "mybot_v5_candidate",
+            "external_pav_skantbot7_9",
+            "mybot_5_2_8",
+            "mybot_4_3",
+            "mybot_5_3_0_submit",
+            "external_toby_master"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "mybot_v5_candidate": 20709,
+            "external_pav_skantbot7_9": -2439,
+            "mybot_5_2_8": -2750,
+            "mybot_4_3": 4480,
+            "mybot_5_3_0_submit": -10000,
+            "external_toby_master": -10000
+          },
+          "elapsed_s": 2.1
+        },
+        {
+          "seed": 9004,
+          "round": 3,
+          "table_idx": 1,
+          "match_seed": 12005,
+          "table": [
+            "mybot_v5_candidate",
+            "external_pav_skantbot7_9",
+            "mybot_4_3",
+            "mybot_5_2_8",
+            "mybot_5_3_0_submit",
+            "external_toby_master"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "mybot_v5_candidate": -2299,
+            "external_pav_skantbot7_9": 14572,
+            "mybot_4_3": 13027,
+            "mybot_5_2_8": -5300,
+            "mybot_5_3_0_submit": -10000,
+            "external_toby_master": -10000
+          },
+          "elapsed_s": 2.0
+        },
+        {
+          "seed": 9005,
+          "round": 1,
+          "table_idx": 1,
+          "match_seed": 10006,
+          "table": [
+            "external_pav_skantbot7_9",
+            "mybot_5_2_8",
+            "mybot_5_3_0_submit",
+            "external_toby_master",
+            "mybot_4_3",
+            "mybot_v5_candidate"
+          ],
+          "target_delta": 10057,
+          "target_final_stack": 20057,
+          "target_busted": false,
+          "all_deltas": {
+            "external_pav_skantbot7_9": 4766,
+            "mybot_5_2_8": -6000,
+            "mybot_5_3_0_submit": 10057,
+            "external_toby_master": -10000,
+            "mybot_4_3": -10000,
+            "mybot_v5_candidate": 11177
+          },
+          "elapsed_s": 3.1
+        },
+        {
+          "seed": 9005,
+          "round": 2,
+          "table_idx": 1,
+          "match_seed": 11006,
+          "table": [
+            "mybot_v5_candidate",
+            "mybot_5_3_0_submit",
+            "external_pav_skantbot7_9",
+            "mybot_5_2_8",
+            "external_toby_master",
+            "mybot_4_3"
+          ],
+          "target_delta": -10000,
+          "target_final_stack": 0,
+          "target_busted": true,
+          "all_deltas": {
+            "mybot_v5_candidate": -10000,
+            "mybot_5_3_0_submit": -10000,
+            "external_pav_skantbot7_9": 19803,
+            "mybot_5_2_8": -2700,
+            "external_toby_master": -10000,
+            "mybot_4_3": 12897
+          },
+          "elapsed_s": 1.5
+        },
+        {
+          "seed": 9005,
+          "round": 3,
+          "table_idx": 1,
+          "match_seed": 12006,
+          "table": [
+            "external_pav_skantbot7_9",
+            "mybot_4_3",
+            "mybot_v5_candidate",
+            "mybot_5_3_0_submit",
+            "mybot_5_2_8",
+            "external_toby_master"
+          ],
+          "target_delta": 50000,
+          "target_final_stack": 60000,
+          "target_busted": false,
+          "all_deltas": {
+            "external_pav_skantbot7_9": -10000,
+            "mybot_4_3": -10000,
+            "mybot_v5_candidate": -10000,
+            "mybot_5_3_0_submit": 50000,
+            "mybot_5_2_8": -10000,
+            "external_toby_master": -10000
+          },
+          "elapsed_s": 2.1
+        }
+      ],
+      "elapsed_s": 33.507776737213135
+    }
+  ],
+  "aggregate": {
+    "total_delta": 79518,
+    "n_tables": 75,
+    "bust_count": 40,
+    "big_loss_count": 1176,
+    "all_in_loss_count": 10,
+    "raise_fold_loss_count": 20,
+    "total_hands": 14983
+  }
+}

@@ -72,8 +72,13 @@ class RiskAssessor:
             ev.situation_adjustment = lead_prot_pen + recovery_bonus
 
             # Compute risk-adjusted EV
+            # 5.3.1: Wire strategy_adjustment (cold-start, river MDF/V2B,
+            # aggression call widen, match standing) into final score.
+            # Convert equity-space (0.01-0.38) → chip-space via * pot.
+            strategy_bonus = getattr(ev, 'strategy_adjustment', 0.0) * (ctx.pot or 0)
             ev.risk_adjusted_ev = (
                 ev.chip_ev
+                + strategy_bonus
                 - variance_pen
                 - bust_pen
                 - uncertainty_pen
