@@ -1,0 +1,3557 @@
+[
+  {
+    "opponent": "external_pav_skantbot7_8",
+    "category": "Pav Skantbot 系列",
+    "is_key": true,
+    "total_delta": -30000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 3,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 5.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 4.4
+      },
+      {
+        "seed": 7003,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.7
+      }
+    ]
+  },
+  {
+    "opponent": "external_pav_skantbot7_9",
+    "category": "Pav Skantbot 系列",
+    "is_key": true,
+    "total_delta": -30000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 3,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 7.1
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      },
+      {
+        "seed": 7003,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_2_1",
+    "category": "2.x 系列",
+    "is_key": true,
+    "total_delta": 30000,
+    "mean_delta": 10000.0,
+    "wins": 3,
+    "losses": 0,
+    "draws": 0,
+    "win_rate": 1.0,
+    "best": 10000,
+    "worst": 10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.9
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.8
+      },
+      {
+        "seed": 7003,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.8
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_3_0_atlas_c",
+    "category": "3.0 系列",
+    "is_key": true,
+    "total_delta": -10000,
+    "mean_delta": -3333.3333333333335,
+    "wins": 1,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.3333333333333333,
+    "best": 10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.5
+      },
+      {
+        "seed": 7003,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.1
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_5_2_4_submit",
+    "category": "5.2.4",
+    "is_key": true,
+    "total_delta": -30000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 3,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.5
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.4
+      },
+      {
+        "seed": 7003,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.5
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_5_2_5_submit",
+    "category": "5.2.5",
+    "is_key": true,
+    "total_delta": -30000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 3,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.5
+      },
+      {
+        "seed": 7003,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_5_2_6a_submit",
+    "category": "5.2.6 系列",
+    "is_key": true,
+    "total_delta": -30000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 3,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.5
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.4
+      },
+      {
+        "seed": 7003,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_5_2_6b_submit",
+    "category": "5.2.6 系列",
+    "is_key": true,
+    "total_delta": -30000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 3,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.4
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.4
+      },
+      {
+        "seed": 7003,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_v_final_c",
+    "category": "v-final 系列",
+    "is_key": true,
+    "total_delta": 10000,
+    "mean_delta": 3333.3333333333335,
+    "wins": 2,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.6666666666666666,
+    "best": 10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.4
+      },
+      {
+        "seed": 7003,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.1
+      }
+    ]
+  },
+  {
+    "opponent": "shark",
+    "category": "官方参考",
+    "is_key": true,
+    "total_delta": 30000,
+    "mean_delta": 10000.0,
+    "wins": 3,
+    "losses": 0,
+    "draws": 0,
+    "win_rate": 1.0,
+    "best": 10000,
+    "worst": 10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.3
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.0
+      },
+      {
+        "seed": 7003,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.2
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_2_0",
+    "category": "2.x 系列",
+    "is_key": false,
+    "total_delta": 0,
+    "mean_delta": 0.0,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.5,
+    "best": 10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.7
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.5
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_2_2",
+    "category": "2.x 系列",
+    "is_key": false,
+    "total_delta": 20000,
+    "mean_delta": 10000.0,
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "win_rate": 1.0,
+    "best": 10000,
+    "worst": 10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.4
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.0
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_3_0_guarded_c",
+    "category": "3.0 系列",
+    "is_key": false,
+    "total_delta": -3519,
+    "mean_delta": -1759.5,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.5,
+    "best": 6481,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.9
+      },
+      {
+        "seed": 7002,
+        "target_delta": 6481,
+        "opp_delta": -6481,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.7
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_3_0_hybrid_a",
+    "category": "3.0 系列",
+    "is_key": false,
+    "total_delta": -3503,
+    "mean_delta": -1751.5,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.5,
+    "best": 6497,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.7
+      },
+      {
+        "seed": 7002,
+        "target_delta": 6497,
+        "opp_delta": -6497,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 3.0
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_3_0_hybrid_b",
+    "category": "3.0 系列",
+    "is_key": false,
+    "total_delta": -20000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.7
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.5
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_3_0_hybrid_c",
+    "category": "3.0 系列",
+    "is_key": false,
+    "total_delta": 0,
+    "mean_delta": 0.0,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.5,
+    "best": 10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.4
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_3_0_hybrid_c_veto_tuned",
+    "category": "3.0 系列",
+    "is_key": false,
+    "total_delta": -20000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.7
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.5
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_3_0_observer_c",
+    "category": "3.0 系列",
+    "is_key": false,
+    "total_delta": -4635,
+    "mean_delta": -2317.5,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.5,
+    "best": 5365,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.7
+      },
+      {
+        "seed": 7002,
+        "target_delta": 5365,
+        "opp_delta": -5365,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.6
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_4_0_framework",
+    "category": "4.x 系列",
+    "is_key": false,
+    "total_delta": -20000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.7
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_4_1",
+    "category": "4.x 系列",
+    "is_key": false,
+    "total_delta": 0,
+    "mean_delta": 0.0,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.5,
+    "best": 10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.3
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_4_2",
+    "category": "4.x 系列",
+    "is_key": false,
+    "total_delta": -20000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.7
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_4_3",
+    "category": "4.x 系列",
+    "is_key": false,
+    "total_delta": 0,
+    "mean_delta": 0.0,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.5,
+    "best": 10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.4
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_5_0",
+    "category": "5.0 系列",
+    "is_key": false,
+    "total_delta": 20000,
+    "mean_delta": 10000.0,
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "win_rate": 1.0,
+    "best": 10000,
+    "worst": 10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 133,
+        "run_error": null,
+        "elapsed_s": 0.8
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 132,
+        "run_error": null,
+        "elapsed_s": 0.8
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_5_0_submit",
+    "category": "5.0 系列",
+    "is_key": false,
+    "total_delta": -20000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.7
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_5_1",
+    "category": "5.1 系列",
+    "is_key": false,
+    "total_delta": 20000,
+    "mean_delta": 10000.0,
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "win_rate": 1.0,
+    "best": 10000,
+    "worst": 10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 135,
+        "run_error": null,
+        "elapsed_s": 0.8
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 132,
+        "run_error": null,
+        "elapsed_s": 0.8
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_5_1_submit",
+    "category": "5.1 系列",
+    "is_key": false,
+    "total_delta": -20000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.8
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.7
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_5_2",
+    "category": "5.2.0",
+    "is_key": false,
+    "total_delta": 20000,
+    "mean_delta": 10000.0,
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "win_rate": 1.0,
+    "best": 10000,
+    "worst": 10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 133,
+        "run_error": null,
+        "elapsed_s": 0.9
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 133,
+        "run_error": null,
+        "elapsed_s": 0.9
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_5_2_submit",
+    "category": "5.2.0",
+    "is_key": false,
+    "total_delta": -20000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.7
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.8
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_5_2_1",
+    "category": "5.2.1",
+    "is_key": false,
+    "total_delta": 20000,
+    "mean_delta": 10000.0,
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "win_rate": 1.0,
+    "best": 10000,
+    "worst": 10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 135,
+        "run_error": null,
+        "elapsed_s": 0.8
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 133,
+        "run_error": null,
+        "elapsed_s": 0.8
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_5_2_1_submit",
+    "category": "5.2.1",
+    "is_key": false,
+    "total_delta": -20000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.7
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_5_2_2",
+    "category": "5.2.2",
+    "is_key": false,
+    "total_delta": 20000,
+    "mean_delta": 10000.0,
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "win_rate": 1.0,
+    "best": 10000,
+    "worst": 10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 135,
+        "run_error": null,
+        "elapsed_s": 0.8
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 132,
+        "run_error": null,
+        "elapsed_s": 0.8
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_5_2_2_submit",
+    "category": "5.2.2",
+    "is_key": false,
+    "total_delta": -20000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.4
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.4
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_5_2_3",
+    "category": "5.2.3",
+    "is_key": false,
+    "total_delta": 20000,
+    "mean_delta": 10000.0,
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "win_rate": 1.0,
+    "best": 10000,
+    "worst": 10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 135,
+        "run_error": null,
+        "elapsed_s": 0.8
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 132,
+        "run_error": null,
+        "elapsed_s": 0.9
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_5_2_3_submit",
+    "category": "5.2.3",
+    "is_key": false,
+    "total_delta": -20000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.5
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.4
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_5_2_4",
+    "category": "5.2.4",
+    "is_key": false,
+    "total_delta": 20000,
+    "mean_delta": 10000.0,
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "win_rate": 1.0,
+    "best": 10000,
+    "worst": 10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 135,
+        "run_error": null,
+        "elapsed_s": 0.8
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 132,
+        "run_error": null,
+        "elapsed_s": 0.8
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_5_2_5",
+    "category": "5.2.5",
+    "is_key": false,
+    "total_delta": 20000,
+    "mean_delta": 10000.0,
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "win_rate": 1.0,
+    "best": 10000,
+    "worst": 10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 135,
+        "run_error": null,
+        "elapsed_s": 0.8
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 132,
+        "run_error": null,
+        "elapsed_s": 0.8
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_5_2_6a",
+    "category": "5.2.6 系列",
+    "is_key": false,
+    "total_delta": 20000,
+    "mean_delta": 10000.0,
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "win_rate": 1.0,
+    "best": 10000,
+    "worst": 10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 135,
+        "run_error": null,
+        "elapsed_s": 0.8
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 132,
+        "run_error": null,
+        "elapsed_s": 0.8
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_5_2_6b",
+    "category": "5.2.6 系列",
+    "is_key": false,
+    "total_delta": 20000,
+    "mean_delta": 10000.0,
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "win_rate": 1.0,
+    "best": 10000,
+    "worst": 10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 135,
+        "run_error": null,
+        "elapsed_s": 0.8
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 132,
+        "run_error": null,
+        "elapsed_s": 0.8
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_5_2_7",
+    "category": "5.2.7 (self)",
+    "is_key": false,
+    "total_delta": 20000,
+    "mean_delta": 10000.0,
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "win_rate": 1.0,
+    "best": 10000,
+    "worst": 10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 135,
+        "run_error": null,
+        "elapsed_s": 0.8
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 132,
+        "run_error": null,
+        "elapsed_s": 0.8
+      }
+    ]
+  },
+  {
+    "opponent": "logic_balanced",
+    "category": "Logic 实验",
+    "is_key": false,
+    "total_delta": -20000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.5
+      }
+    ]
+  },
+  {
+    "opponent": "logic_bluff",
+    "category": "Logic 实验",
+    "is_key": false,
+    "total_delta": 0,
+    "mean_delta": 0.0,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.5,
+    "best": 10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.2
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.2
+      }
+    ]
+  },
+  {
+    "opponent": "logic_exploit",
+    "category": "Logic 实验",
+    "is_key": false,
+    "total_delta": 0,
+    "mean_delta": 0.0,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.5,
+    "best": 10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.5
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.2
+      }
+    ]
+  },
+  {
+    "opponent": "logic_position",
+    "category": "Logic 实验",
+    "is_key": false,
+    "total_delta": -19072,
+    "mean_delta": -9536.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -9072,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -9072,
+        "opp_delta": 9072,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 3.8
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.7
+      }
+    ]
+  },
+  {
+    "opponent": "logic_pot_odds",
+    "category": "Logic 实验",
+    "is_key": false,
+    "total_delta": -20000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.5
+      }
+    ]
+  },
+  {
+    "opponent": "logic_random",
+    "category": "Logic 实验",
+    "is_key": false,
+    "total_delta": 20000,
+    "mean_delta": 10000.0,
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "win_rate": 1.0,
+    "best": 10000,
+    "worst": 10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.1
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.5
+      }
+    ]
+  },
+  {
+    "opponent": "logic_range",
+    "category": "Logic 实验",
+    "is_key": false,
+    "total_delta": 20000,
+    "mean_delta": 10000.0,
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "win_rate": 1.0,
+    "best": 10000,
+    "worst": 10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.5
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.9
+      }
+    ]
+  },
+  {
+    "opponent": "logic_risk",
+    "category": "Logic 实验",
+    "is_key": false,
+    "total_delta": 20000,
+    "mean_delta": 10000.0,
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "win_rate": 1.0,
+    "best": 10000,
+    "worst": 10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.2
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.7
+      }
+    ]
+  },
+  {
+    "opponent": "logic_texture",
+    "category": "Logic 实验",
+    "is_key": false,
+    "total_delta": 20000,
+    "mean_delta": 10000.0,
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "win_rate": 1.0,
+    "best": 10000,
+    "worst": 10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.1
+      }
+    ]
+  },
+  {
+    "opponent": "logic_tuning",
+    "category": "Logic 实验",
+    "is_key": false,
+    "total_delta": 0,
+    "mean_delta": 0.0,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.5,
+    "best": 10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.3
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.5
+      }
+    ]
+  },
+  {
+    "opponent": "logic_value",
+    "category": "Logic 实验",
+    "is_key": false,
+    "total_delta": 0,
+    "mean_delta": 0.0,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.5,
+    "best": 10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.3
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.2
+      }
+    ]
+  },
+  {
+    "opponent": "external_pav_skantbot",
+    "category": "Pav Skantbot 系列",
+    "is_key": false,
+    "total_delta": 0,
+    "mean_delta": 0.0,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.5,
+    "best": 10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.3
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.7
+      }
+    ]
+  },
+  {
+    "opponent": "external_pav_skantbot2",
+    "category": "Pav Skantbot 系列",
+    "is_key": false,
+    "total_delta": -3899,
+    "mean_delta": -1949.5,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.5,
+    "best": 6101,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 6101,
+        "opp_delta": -6101,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 4.0
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      }
+    ]
+  },
+  {
+    "opponent": "external_pav_skantbot3",
+    "category": "Pav Skantbot 系列",
+    "is_key": false,
+    "total_delta": -4560,
+    "mean_delta": -2280.0,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.5,
+    "best": 5440,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 5440,
+        "opp_delta": -5440,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 4.3
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.3
+      }
+    ]
+  },
+  {
+    "opponent": "external_pav_skantbot4",
+    "category": "Pav Skantbot 系列",
+    "is_key": false,
+    "total_delta": -1456,
+    "mean_delta": -728.0,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.5,
+    "best": 8544,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 8544,
+        "opp_delta": -8544,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 4.3
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.4
+      }
+    ]
+  },
+  {
+    "opponent": "external_pav_skantbot6",
+    "category": "Pav Skantbot 系列",
+    "is_key": false,
+    "total_delta": -266,
+    "mean_delta": -133.0,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.5,
+    "best": 9734,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 9734,
+        "opp_delta": -9734,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 4.7
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.6
+      }
+    ]
+  },
+  {
+    "opponent": "external_pav_skantbot6_phase1",
+    "category": "Pav Skantbot 系列",
+    "is_key": false,
+    "total_delta": 14754,
+    "mean_delta": 7377.0,
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "win_rate": 1.0,
+    "best": 10000,
+    "worst": 4754,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 4754,
+        "opp_delta": -4754,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 4.3
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.3
+      }
+    ]
+  },
+  {
+    "opponent": "external_pav_skantbot6_phase4_baseline",
+    "category": "Pav Skantbot 系列",
+    "is_key": false,
+    "total_delta": -10863,
+    "mean_delta": -5431.5,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -863,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -863,
+        "opp_delta": 863,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 4.7
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.5
+      }
+    ]
+  },
+  {
+    "opponent": "external_pav_skantbot6_phase5_baseline",
+    "category": "Pav Skantbot 系列",
+    "is_key": false,
+    "total_delta": -20000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.2
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 3.2
+      }
+    ]
+  },
+  {
+    "opponent": "external_pav_skantbot6_phase6_baseline",
+    "category": "Pav Skantbot 系列",
+    "is_key": false,
+    "total_delta": -2987,
+    "mean_delta": -1493.5,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.5,
+    "best": 7013,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 7013,
+        "opp_delta": -7013,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 4.2
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.4
+      }
+    ]
+  },
+  {
+    "opponent": "external_pav_skantbot7",
+    "category": "Pav Skantbot 系列",
+    "is_key": false,
+    "total_delta": -11890,
+    "mean_delta": -5945.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -1890,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -1890,
+        "opp_delta": 1890,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 4.9
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.9
+      }
+    ]
+  },
+  {
+    "opponent": "external_pav_skantbot7_1",
+    "category": "Pav Skantbot 系列",
+    "is_key": false,
+    "total_delta": -20000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.7
+      }
+    ]
+  },
+  {
+    "opponent": "external_pav_skantbot7_3",
+    "category": "Pav Skantbot 系列",
+    "is_key": false,
+    "total_delta": -8089,
+    "mean_delta": -4044.5,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.5,
+    "best": 1911,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 1911,
+        "opp_delta": -1911,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 4.7
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.3
+      }
+    ]
+  },
+  {
+    "opponent": "external_pav_skantbot7_4",
+    "category": "Pav Skantbot 系列",
+    "is_key": false,
+    "total_delta": -20000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.7
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.9
+      }
+    ]
+  },
+  {
+    "opponent": "external_pav_skantbot7_5",
+    "category": "Pav Skantbot 系列",
+    "is_key": false,
+    "total_delta": 0,
+    "mean_delta": 0.0,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.5,
+    "best": 10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.9
+      }
+    ]
+  },
+  {
+    "opponent": "external_pav_skantbot7_6",
+    "category": "Pav Skantbot 系列",
+    "is_key": false,
+    "total_delta": -3718,
+    "mean_delta": -1859.0,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.5,
+    "best": 6282,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 6282,
+        "opp_delta": -6282,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 4.4
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.0
+      }
+    ]
+  },
+  {
+    "opponent": "external_pav_skantbot7_7",
+    "category": "Pav Skantbot 系列",
+    "is_key": false,
+    "total_delta": -3263,
+    "mean_delta": -1631.5,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.5,
+    "best": 6737,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 6737,
+        "opp_delta": -6737,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 4.0
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.1
+      }
+    ]
+  },
+  {
+    "opponent": "sunzhengkaibot",
+    "category": "Sun Zhengkai",
+    "is_key": false,
+    "total_delta": 20000,
+    "mean_delta": 10000.0,
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "win_rate": 1.0,
+    "best": 10000,
+    "worst": 10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.1
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.6
+      }
+    ]
+  },
+  {
+    "opponent": "external_toby_bluff_heavy",
+    "category": "Toby 系列",
+    "is_key": false,
+    "total_delta": -20000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.4
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      }
+    ]
+  },
+  {
+    "opponent": "external_toby_loose_aggressive",
+    "category": "Toby 系列",
+    "is_key": false,
+    "total_delta": 0,
+    "mean_delta": 0.0,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.5,
+    "best": 10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.4
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.4
+      }
+    ]
+  },
+  {
+    "opponent": "external_toby_loose_passive",
+    "category": "Toby 系列",
+    "is_key": false,
+    "total_delta": 0,
+    "mean_delta": 0.0,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.5,
+    "best": 10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.9
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.1
+      }
+    ]
+  },
+  {
+    "opponent": "external_toby_master",
+    "category": "Toby 系列",
+    "is_key": false,
+    "total_delta": -20000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.1
+      }
+    ]
+  },
+  {
+    "opponent": "external_toby_position_exploiter",
+    "category": "Toby 系列",
+    "is_key": false,
+    "total_delta": -20000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.9
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.5
+      }
+    ]
+  },
+  {
+    "opponent": "external_toby_pure_pot_odds",
+    "category": "Toby 系列",
+    "is_key": false,
+    "total_delta": -20000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.8
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.8
+      }
+    ]
+  },
+  {
+    "opponent": "external_toby_random_bot",
+    "category": "Toby 系列",
+    "is_key": false,
+    "total_delta": 20000,
+    "mean_delta": 10000.0,
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "win_rate": 1.0,
+    "best": 10000,
+    "worst": 10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.4
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.8
+      }
+    ]
+  },
+  {
+    "opponent": "external_toby_stack_pressure",
+    "category": "Toby 系列",
+    "is_key": false,
+    "total_delta": 0,
+    "mean_delta": 0.0,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.5,
+    "best": 10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.3
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.5
+      }
+    ]
+  },
+  {
+    "opponent": "external_toby_tight_aggressive",
+    "category": "Toby 系列",
+    "is_key": false,
+    "total_delta": -20000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.2
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.0
+      }
+    ]
+  },
+  {
+    "opponent": "external_toby_tight_passive",
+    "category": "Toby 系列",
+    "is_key": false,
+    "total_delta": 18262,
+    "mean_delta": 9131.0,
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "win_rate": 1.0,
+    "best": 10000,
+    "worst": 8262,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 8262,
+        "opp_delta": -8262,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.8
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.1
+      }
+    ]
+  },
+  {
+    "opponent": "external_toby_trap_slow_player",
+    "category": "Toby 系列",
+    "is_key": false,
+    "total_delta": 0,
+    "mean_delta": 0.0,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.5,
+    "best": 10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.3
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.8
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_v5_anti_balanced",
+    "category": "v-final 系列",
+    "is_key": false,
+    "total_delta": -20000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.5
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_v5_candidate",
+    "category": "v-final 系列",
+    "is_key": false,
+    "total_delta": -20000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.5
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_v5_low_variance",
+    "category": "v-final 系列",
+    "is_key": false,
+    "total_delta": 14417,
+    "mean_delta": 7208.5,
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "win_rate": 1.0,
+    "best": 10000,
+    "worst": 4417,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.2
+      },
+      {
+        "seed": 7002,
+        "target_delta": 4417,
+        "opp_delta": -4417,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.7
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_v_final",
+    "category": "v-final 系列",
+    "is_key": false,
+    "total_delta": -2704,
+    "mean_delta": -1352.0,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.5,
+    "best": 7296,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": 7296,
+        "opp_delta": -7296,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.5
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_v_final_a",
+    "category": "v-final 系列",
+    "is_key": false,
+    "total_delta": -2081,
+    "mean_delta": -1040.5,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.5,
+    "best": 7919,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": 7919,
+        "opp_delta": -7919,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.6
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_v_final_b",
+    "category": "v-final 系列",
+    "is_key": false,
+    "total_delta": -20000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.7
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.5
+      }
+    ]
+  },
+  {
+    "opponent": "mybot",
+    "category": "其他 mybot",
+    "is_key": false,
+    "total_delta": -20000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.1
+      }
+    ]
+  },
+  {
+    "opponent": "aggressor",
+    "category": "官方参考",
+    "is_key": false,
+    "total_delta": -20000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.4
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.5
+      }
+    ]
+  },
+  {
+    "opponent": "mathematician",
+    "category": "官方参考",
+    "is_key": false,
+    "total_delta": 19800,
+    "mean_delta": 9900.0,
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "win_rate": 1.0,
+    "best": 10000,
+    "worst": 9800,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": 9800,
+        "opp_delta": -9800,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 4.0
+      }
+    ]
+  },
+  {
+    "opponent": "ref_bot_2",
+    "category": "官方参考",
+    "is_key": false,
+    "total_delta": 16928,
+    "mean_delta": 8464.0,
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "win_rate": 1.0,
+    "best": 10000,
+    "worst": 6928,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.1
+      },
+      {
+        "seed": 7002,
+        "target_delta": 6928,
+        "opp_delta": -6928,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 3.9
+      }
+    ]
+  },
+  {
+    "opponent": "template",
+    "category": "官方参考",
+    "is_key": false,
+    "total_delta": 20000,
+    "mean_delta": 10000.0,
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "win_rate": 1.0,
+    "best": 10000,
+    "worst": 10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.2
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.3
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_final_drawdiscipline_v1",
+    "category": "早期 final",
+    "is_key": false,
+    "total_delta": -2095,
+    "mean_delta": -1047.5,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.5,
+    "best": 7905,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": 7905,
+        "opp_delta": -7905,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.6
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_final_potcontrol_v1",
+    "category": "早期 final",
+    "is_key": false,
+    "total_delta": 0,
+    "mean_delta": 0.0,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.5,
+    "best": 10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.0
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_final_pressure_v1",
+    "category": "早期 final",
+    "is_key": false,
+    "total_delta": -20000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.5
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_v3_core",
+    "category": "早期 v-series",
+    "is_key": false,
+    "total_delta": -18022,
+    "mean_delta": -9011.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -8022,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": -8022,
+        "opp_delta": 8022,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 3.0
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_v4_high_ev_guarded",
+    "category": "早期 v-series",
+    "is_key": false,
+    "total_delta": 0,
+    "mean_delta": 0.0,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.5,
+    "best": 10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.7
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.9
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_value_risk_v3",
+    "category": "早期 v-series",
+    "is_key": false,
+    "total_delta": -20000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.5
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_value_v2",
+    "category": "早期 v-series",
+    "is_key": false,
+    "total_delta": -20000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.6
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_range_light_v3",
+    "category": "早期 variant",
+    "is_key": false,
+    "total_delta": -13083,
+    "mean_delta": -6541.5,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -3083,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": -3083,
+        "opp_delta": 3083,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 3.2
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_range_v2",
+    "category": "早期 variant",
+    "is_key": false,
+    "total_delta": -13461,
+    "mean_delta": -6730.5,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -3461,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": -3461,
+        "opp_delta": 3461,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 3.1
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_risk_v2",
+    "category": "早期 variant",
+    "is_key": false,
+    "total_delta": -20000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.5
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_stable_v4",
+    "category": "早期 variant",
+    "is_key": false,
+    "total_delta": -1219,
+    "mean_delta": -609.5,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.5,
+    "best": 8781,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": 8781,
+        "opp_delta": -8781,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.6
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_anti_balanced_v1",
+    "category": "早期实验",
+    "is_key": false,
+    "total_delta": -20000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.2
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.6
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_anti_balanced_v2",
+    "category": "早期实验",
+    "is_key": false,
+    "total_delta": 0,
+    "mean_delta": 0.0,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.5,
+    "best": 10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": 10000,
+        "opp_delta": -10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 2.2
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_balanced_exploit_v3",
+    "category": "早期实验",
+    "is_key": false,
+    "total_delta": -20000,
+    "mean_delta": -10000.0,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -10000,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.3
+      },
+      {
+        "seed": 7002,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 1.6
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_balanced_v2",
+    "category": "早期实验",
+    "is_key": false,
+    "total_delta": -7176,
+    "mean_delta": -3588.0,
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "win_rate": 0.5,
+    "best": 2824,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": 2824,
+        "opp_delta": -2824,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 3.3
+      }
+    ]
+  },
+  {
+    "opponent": "mybot_exploit_v2",
+    "category": "早期实验",
+    "is_key": false,
+    "total_delta": -13869,
+    "mean_delta": -6934.5,
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "win_rate": 0.0,
+    "best": -3869,
+    "worst": -10000,
+    "seeds": [
+      {
+        "seed": 7001,
+        "target_delta": -10000,
+        "opp_delta": 10000,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 0.6
+      },
+      {
+        "seed": 7002,
+        "target_delta": -3869,
+        "opp_delta": 3869,
+        "target_errors": 0,
+        "opp_errors": 0,
+        "run_error": null,
+        "elapsed_s": 3.0
+      }
+    ]
+  }
+]

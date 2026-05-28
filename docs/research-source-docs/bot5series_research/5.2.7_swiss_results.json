@@ -1,0 +1,112 @@
+[
+  {
+    "pool": "官方参考池",
+    "members": [
+      "shark",
+      "aggressor",
+      "mathematician",
+      "template",
+      "ref_bot_2"
+    ],
+    "total_delta": 4985,
+    "mean_delta": 1246.25,
+    "median_delta": 7202,
+    "positive_rate": 0.5,
+    "best_match": 17783,
+    "worst_match": -10000,
+    "final_ranks": [
+      2,
+      3
+    ],
+    "mean_rank": 2.5,
+    "elapsed_s": 7.114635705947876
+  },
+  {
+    "pool": "强手混合池",
+    "members": [
+      "mybot_v_final_c",
+      "mybot_v5_candidate",
+      "mybot_2_1",
+      "mybot_3_0_atlas_c",
+      "mybot_5_2_6b_submit"
+    ],
+    "total_delta": -21407,
+    "mean_delta": -5351.75,
+    "median_delta": -10000,
+    "positive_rate": 0.25,
+    "best_match": 8593,
+    "worst_match": -10000,
+    "final_ranks": [
+      3,
+      6
+    ],
+    "mean_rank": 4.5,
+    "elapsed_s": 10.975077867507935
+  },
+  {
+    "pool": "Pav Skantbot 池",
+    "members": [
+      "external_pav_skantbot7_9",
+      "external_pav_skantbot7_8",
+      "external_pav_skantbot7_7",
+      "external_pav_skantbot7_6",
+      "external_pav_skantbot7_5"
+    ],
+    "total_delta": 6070,
+    "mean_delta": 1517.5,
+    "median_delta": 3699,
+    "positive_rate": 0.5,
+    "best_match": 22371,
+    "worst_match": -10000,
+    "final_ranks": [
+      4,
+      2
+    ],
+    "mean_rank": 3.0,
+    "elapsed_s": 9.547449111938477
+  },
+  {
+    "pool": "Toby 池",
+    "members": [
+      "external_toby_random_bot",
+      "external_toby_tight_passive",
+      "external_toby_stack_pressure",
+      "external_toby_position_exploiter",
+      "external_toby_tight_aggressive"
+    ],
+    "total_delta": -40000,
+    "mean_delta": -10000.0,
+    "median_delta": -10000,
+    "positive_rate": 0.0,
+    "best_match": -10000,
+    "worst_match": -10000,
+    "final_ranks": [
+      4,
+      5
+    ],
+    "mean_rank": 4.5,
+    "elapsed_s": 5.013866186141968
+  },
+  {
+    "pool": "5.2.x 兄弟池",
+    "members": [
+      "mybot_5_2_3",
+      "mybot_5_2_4",
+      "mybot_5_2_5_submit",
+      "mybot_5_2_3_submit",
+      "mybot_5_2_6b"
+    ],
+    "total_delta": 65468,
+    "mean_delta": 16367.0,
+    "median_delta": 26600,
+    "positive_rate": 0.75,
+    "best_match": 28450,
+    "worst_match": -10000,
+    "final_ranks": [
+      1,
+      1
+    ],
+    "mean_rank": 1.0,
+    "elapsed_s": 6.106805801391602
+  }
+]
