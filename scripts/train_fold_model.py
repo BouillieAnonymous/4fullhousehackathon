@@ -28,7 +28,6 @@ from sklearn.preprocessing import StandardScaler
 
 ROOT = Path(__file__).resolve().parents[1]
 BOTS_DIR = ROOT / "docs" / "official-fullhouse-engine" / "bots"
-DATA_DIR = BOTS_DIR / "mybot_5_1" / "data"
 
 
 def load_samples(input_path):
@@ -296,7 +295,11 @@ def main():
     parser.add_argument("--model", type=str, default="lr",
                         choices=["lr", "mlp", "gbdt", "all"],
                         help="Model type to train")
+    parser.add_argument("--bot", type=str, default="mybot_5_2",
+                        help="Bot name for weight export path (e.g. mybot_5_2)")
     args = parser.parse_args()
+
+    DATA_DIR = BOTS_DIR / args.bot / "data"
 
     samples = load_samples(args.input)
     if not samples:
