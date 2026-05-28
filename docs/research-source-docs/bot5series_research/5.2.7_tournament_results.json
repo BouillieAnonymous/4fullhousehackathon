@@ -1,0 +1,2349 @@
+[
+  {
+    "pool_name": "Pav 重灾区",
+    "pool_members": [
+      "external_pav_skantbot7_9",
+      "external_pav_skantbot7_8",
+      "external_pav_skantbot7_7",
+      "external_pav_skantbot7_6",
+      "external_pav_skantbot7_5"
+    ],
+    "n_matches": 9,
+    "total_delta": -79206,
+    "mean_delta": -8800.666666666666,
+    "median_delta": -10000,
+    "positive_rate": 0.1111111111111111,
+    "mean_rank": 4.666666666666667,
+    "final_ranks": [
+      4,
+      5,
+      5
+    ],
+    "seed_results": [
+      {
+        "seed": 8201,
+        "cumulative": -30000,
+        "rank": 4,
+        "standings": [
+          [
+            "external_pav_skantbot7_6",
+            60691
+          ],
+          [
+            "external_pav_skantbot7_5",
+            30000
+          ],
+          [
+            "external_pav_skantbot7_8",
+            -691
+          ],
+          [
+            "mybot_5_2_7_submit",
+            -30000
+          ],
+          [
+            "external_pav_skantbot7_9",
+            -30000
+          ],
+          [
+            "external_pav_skantbot7_7",
+            -30000
+          ]
+        ],
+        "match_deltas": [
+          {
+            "round": 1,
+            "table_idx": 1,
+            "delta": -10000,
+            "final_stack": 0,
+            "table": [
+              "external_pav_skantbot7_9",
+              "mybot_5_2_7_submit",
+              "external_pav_skantbot7_8",
+              "external_pav_skantbot7_5",
+              "external_pav_skantbot7_6",
+              "external_pav_skantbot7_7"
+            ],
+            "all_deltas": {
+              "external_pav_skantbot7_9": -10000,
+              "mybot_5_2_7_submit": -10000,
+              "external_pav_skantbot7_8": -10000,
+              "external_pav_skantbot7_5": -10000,
+              "external_pav_skantbot7_6": 50000,
+              "external_pav_skantbot7_7": -10000
+            }
+          },
+          {
+            "round": 2,
+            "table_idx": 1,
+            "delta": -10000,
+            "final_stack": 0,
+            "table": [
+              "external_pav_skantbot7_6",
+              "external_pav_skantbot7_9",
+              "mybot_5_2_7_submit",
+              "external_pav_skantbot7_8",
+              "external_pav_skantbot7_5",
+              "external_pav_skantbot7_7"
+            ],
+            "all_deltas": {
+              "external_pav_skantbot7_6": 20691,
+              "external_pav_skantbot7_9": -10000,
+              "mybot_5_2_7_submit": -10000,
+              "external_pav_skantbot7_8": 19309,
+              "external_pav_skantbot7_5": -10000,
+              "external_pav_skantbot7_7": -10000
+            }
+          },
+          {
+            "round": 3,
+            "table_idx": 1,
+            "delta": -10000,
+            "final_stack": 0,
+            "table": [
+              "external_pav_skantbot7_6",
+              "external_pav_skantbot7_8",
+              "external_pav_skantbot7_9",
+              "mybot_5_2_7_submit",
+              "external_pav_skantbot7_5",
+              "external_pav_skantbot7_7"
+            ],
+            "all_deltas": {
+              "external_pav_skantbot7_6": -10000,
+              "external_pav_skantbot7_8": -10000,
+              "external_pav_skantbot7_9": -10000,
+              "mybot_5_2_7_submit": -10000,
+              "external_pav_skantbot7_5": 50000,
+              "external_pav_skantbot7_7": -10000
+            }
+          }
+        ],
+        "n_hands": 478
+      },
+      {
+        "seed": 8202,
+        "cumulative": -19206,
+        "rank": 5,
+        "standings": [
+          [
+            "external_pav_skantbot7_8",
+            21328
+          ],
+          [
+            "external_pav_skantbot7_9",
+            18122
+          ],
+          [
+            "external_pav_skantbot7_7",
+            2014
+          ],
+          [
+            "external_pav_skantbot7_5",
+            688
+          ],
+          [
+            "mybot_5_2_7_submit",
+            -19206
+          ],
+          [
+            "external_pav_skantbot7_6",
+            -22946
+          ]
+        ],
+        "match_deltas": [
+          {
+            "round": 1,
+            "table_idx": 1,
+            "delta": -10000,
+            "final_stack": 0,
+            "table": [
+              "external_pav_skantbot7_7",
+              "external_pav_skantbot7_5",
+              "external_pav_skantbot7_6",
+              "mybot_5_2_7_submit",
+              "external_pav_skantbot7_9",
+              "external_pav_skantbot7_8"
+            ],
+            "all_deltas": {
+              "external_pav_skantbot7_7": -10000,
+              "external_pav_skantbot7_5": 20688,
+              "external_pav_skantbot7_6": -10000,
+              "mybot_5_2_7_submit": -10000,
+              "external_pav_skantbot7_9": -10000,
+              "external_pav_skantbot7_8": 19312
+            }
+          },
+          {
+            "round": 2,
+            "table_idx": 1,
+            "delta": 794,
+            "final_stack": 10794,
+            "table": [
+              "external_pav_skantbot7_5",
+              "external_pav_skantbot7_8",
+              "external_pav_skantbot7_7",
+              "external_pav_skantbot7_6",
+              "mybot_5_2_7_submit",
+              "external_pav_skantbot7_9"
+            ],
+            "all_deltas": {
+              "external_pav_skantbot7_5": -10000,
+              "external_pav_skantbot7_8": 12016,
+              "external_pav_skantbot7_7": 13773,
+              "external_pav_skantbot7_6": -6583,
+              "mybot_5_2_7_submit": 794,
+              "external_pav_skantbot7_9": -10000
+            }
+          },
+          {
+            "round": 3,
+            "table_idx": 1,
+            "delta": -10000,
+            "final_stack": 0,
+            "table": [
+              "external_pav_skantbot7_8",
+              "external_pav_skantbot7_5",
+              "external_pav_skantbot7_7",
+              "mybot_5_2_7_submit",
+              "external_pav_skantbot7_6",
+              "external_pav_skantbot7_9"
+            ],
+            "all_deltas": {
+              "external_pav_skantbot7_8": -10000,
+              "external_pav_skantbot7_5": -10000,
+              "external_pav_skantbot7_7": -1759,
+              "mybot_5_2_7_submit": -10000,
+              "external_pav_skantbot7_6": -6363,
+              "external_pav_skantbot7_9": 38122
+            }
+          }
+        ],
+        "n_hands": 600
+      },
+      {
+        "seed": 8203,
+        "cumulative": -30000,
+        "rank": 5,
+        "standings": [
+          [
+            "external_pav_skantbot7_8",
+            102916
+          ],
+          [
+            "external_pav_skantbot7_9",
+            -1470
+          ],
+          [
+            "external_pav_skantbot7_6",
+            -15188
+          ],
+          [
+            "external_pav_skantbot7_7",
+            -26258
+          ],
+          [
+            "mybot_5_2_7_submit",
+            -30000
+          ],
+          [
+            "external_pav_skantbot7_5",
+            -30000
+          ]
+        ],
+        "match_deltas": [
+          {
+            "round": 1,
+            "table_idx": 1,
+            "delta": -10000,
+            "final_stack": 0,
+            "table": [
+              "external_pav_skantbot7_7",
+              "mybot_5_2_7_submit",
+              "external_pav_skantbot7_9",
+              "external_pav_skantbot7_5",
+              "external_pav_skantbot7_8",
+              "external_pav_skantbot7_6"
+            ],
+            "all_deltas": {
+              "external_pav_skantbot7_7": -10000,
+              "mybot_5_2_7_submit": -10000,
+              "external_pav_skantbot7_9": 18530,
+              "external_pav_skantbot7_5": -10000,
+              "external_pav_skantbot7_8": 21470,
+              "external_pav_skantbot7_6": -10000
+            }
+          },
+          {
+            "round": 2,
+            "table_idx": 1,
+            "delta": -10000,
+            "final_stack": 0,
+            "table": [
+              "external_pav_skantbot7_8",
+              "external_pav_skantbot7_9",
+              "external_pav_skantbot7_7",
+              "mybot_5_2_7_submit",
+              "external_pav_skantbot7_5",
+              "external_pav_skantbot7_6"
+            ],
+            "all_deltas": {
+              "external_pav_skantbot7_8": 50000,
+              "external_pav_skantbot7_9": -10000,
+              "external_pav_skantbot7_7": -10000,
+              "mybot_5_2_7_submit": -10000,
+              "external_pav_skantbot7_5": -10000,
+              "external_pav_skantbot7_6": -10000
+            }
+          },
+          {
+            "round": 3,
+            "table_idx": 1,
+            "delta": -10000,
+            "final_stack": 0,
+            "table": [
+              "external_pav_skantbot7_8",
+              "external_pav_skantbot7_9",
+              "external_pav_skantbot7_7",
+              "mybot_5_2_7_submit",
+              "external_pav_skantbot7_5",
+              "external_pav_skantbot7_6"
+            ],
+            "all_deltas": {
+              "external_pav_skantbot7_8": 31446,
+              "external_pav_skantbot7_9": -10000,
+              "external_pav_skantbot7_7": -6258,
+              "mybot_5_2_7_submit": -10000,
+              "external_pav_skantbot7_5": -10000,
+              "external_pav_skantbot7_6": 4812
+            }
+          }
+        ],
+        "n_hands": 569
+      }
+    ],
+    "total_hands": 1647,
+    "hand_delta_distribution": {
+      "微赢 (<500)": 1502,
+      "微亏 (<500)": 30,
+      "小赢 (500-1000)": 21,
+      "巨亏 (>=5000)": 44,
+      "大亏 (2000-5000)": 22,
+      "巨赢 (>=5000)": 12,
+      "中赢 (1000-2000)": 10,
+      "大赢 (2000-5000)": 1,
+      "中亏 (1000-2000)": 3,
+      "小亏 (500-1000)": 2
+    },
+    "big_loss_count": 69,
+    "all_in_loss_count": 5,
+    "raise_fold_loss_count": 1,
+    "turn_overbet_loss_count": 0,
+    "cbet_loss_count": 2,
+    "showdown_count": 224,
+    "folded_count": 654,
+    "top_10_worst_hands": [
+      {
+        "hand_num": 49,
+        "hand_id": "tourney_Pav 重灾区_8203_r1_t1_h0049",
+        "start_stack": 10782,
+        "end_stack": 253,
+        "hand_delta": -10529,
+        "community_cards": [
+          "Ts",
+          "Tc",
+          "8c",
+          "5h",
+          "Kh"
+        ],
+        "showdown": true,
+        "all_in": true,
+        "folded": false,
+        "raises_then_fold": false,
+        "turn_overbet": false,
+        "cbet": false,
+        "raise_count": 1,
+        "street_summary": "PF:raise/all_in F:none T:none R:none",
+        "total_actions": 2,
+        "winners": [
+          {
+            "bot_id": "external_pav_skantbot7_9",
+            "seat": 1,
+            "amount": 30,
+            "pot_type": "main"
+          },
+          {
+            "bot_id": "external_pav_skantbot7_9",
+            "seat": 1,
+            "amount": 21038,
+            "pot_type": "side"
+          },
+          {
+            "bot_id": "mybot_5_2_7_submit",
+            "seat": 0,
+            "amount": 253,
+            "pot_type": "side"
+          }
+        ],
+        "match_seed": 9204,
+        "round": 1,
+        "table_bots": [
+          "external_pav_skantbot7_7",
+          "mybot_5_2_7_submit",
+          "external_pav_skantbot7_9",
+          "external_pav_skantbot7_5",
+          "external_pav_skantbot7_8",
+          "external_pav_skantbot7_6"
+        ],
+        "match_delta": -10000
+      },
+      {
+        "hand_num": 138,
+        "hand_id": "tourney_Pav 重灾区_8203_r2_t1_h0138",
+        "start_stack": 10000,
+        "end_stack": 834,
+        "hand_delta": -9166,
+        "community_cards": [],
+        "showdown": false,
+        "all_in": false,
+        "folded": false,
+        "raises_then_fold": false,
+        "turn_overbet": false,
+        "cbet": false,
+        "raise_count": 0,
+        "street_summary": "PF:none F:none T:none R:none",
+        "total_actions": 0,
+        "winners": [
+          {
+            "bot_id": "mybot_5_2_7_submit",
+            "seat": 2,
+            "amount": 150,
+            "pot_type": "main"
+          }
+        ],
+        "match_seed": 10204,
+        "round": 2,
+        "table_bots": [
+          "external_pav_skantbot7_8",
+          "external_pav_skantbot7_9",
+          "external_pav_skantbot7_7",
+          "mybot_5_2_7_submit",
+          "external_pav_skantbot7_5",
+          "external_pav_skantbot7_6"
+        ],
+        "match_delta": -10000
+      },
+      {
+        "hand_num": 141,
+        "hand_id": "tourney_Pav 重灾区_8203_r2_t1_h0141",
+        "start_stack": 10000,
+        "end_stack": 984,
+        "hand_delta": -9016,
+        "community_cards": [],
+        "showdown": false,
+        "all_in": false,
+        "folded": false,
+        "raises_then_fold": false,
+        "turn_overbet": false,
+        "cbet": false,
+        "raise_count": 0,
+        "street_summary": "PF:none F:none T:none R:none",
+        "total_actions": 0,
+        "winners": [
+          {
+            "bot_id": "mybot_5_2_7_submit",
+            "seat": 2,
+            "amount": 150,
+            "pot_type": "main"
+          }
+        ],
+        "match_seed": 10204,
+        "round": 2,
+        "table_bots": [
+          "external_pav_skantbot7_8",
+          "external_pav_skantbot7_9",
+          "external_pav_skantbot7_7",
+          "mybot_5_2_7_submit",
+          "external_pav_skantbot7_5",
+          "external_pav_skantbot7_6"
+        ],
+        "match_delta": -10000
+      },
+      {
+        "hand_num": 132,
+        "hand_id": "tourney_Pav 重灾区_8203_r2_t1_h0132",
+        "start_stack": 10000,
+        "end_stack": 1084,
+        "hand_delta": -8916,
+        "community_cards": [],
+        "showdown": false,
+        "all_in": false,
+        "folded": false,
+        "raises_then_fold": false,
+        "turn_overbet": false,
+        "cbet": false,
+        "raise_count": 0,
+        "street_summary": "PF:none F:none T:none R:none",
+        "total_actions": 0,
+        "winners": [
+          {
+            "bot_id": "mybot_5_2_7_submit",
+            "seat": 2,
+            "amount": 150,
+            "pot_type": "main"
+          }
+        ],
+        "match_seed": 10204,
+        "round": 2,
+        "table_bots": [
+          "external_pav_skantbot7_8",
+          "external_pav_skantbot7_9",
+          "external_pav_skantbot7_7",
+          "mybot_5_2_7_submit",
+          "external_pav_skantbot7_5",
+          "external_pav_skantbot7_6"
+        ],
+        "match_delta": -10000
+      },
+      {
+        "hand_num": 144,
+        "hand_id": "tourney_Pav 重灾区_8203_r2_t1_h0144",
+        "start_stack": 10000,
+        "end_stack": 1434,
+        "hand_delta": -8566,
+        "community_cards": [],
+        "showdown": false,
+        "all_in": false,
+        "folded": false,
+        "raises_then_fold": false,
+        "turn_overbet": false,
+        "cbet": false,
+        "raise_count": 0,
+        "street_summary": "PF:none F:none T:none R:none",
+        "total_actions": 0,
+        "winners": [
+          {
+            "bot_id": "mybot_5_2_7_submit",
+            "seat": 2,
+            "amount": 150,
+            "pot_type": "main"
+          }
+        ],
+        "match_seed": 10204,
+        "round": 2,
+        "table_bots": [
+          "external_pav_skantbot7_8",
+          "external_pav_skantbot7_9",
+          "external_pav_skantbot7_7",
+          "mybot_5_2_7_submit",
+          "external_pav_skantbot7_5",
+          "external_pav_skantbot7_6"
+        ],
+        "match_delta": -10000
+      },
+      {
+        "hand_num": 29,
+        "hand_id": "tourney_Pav 重灾区_8201_r2_t1_h0029",
+        "start_stack": 10000,
+        "end_stack": 1934,
+        "hand_delta": -8066,
+        "community_cards": [],
+        "showdown": false,
+        "all_in": false,
+        "folded": false,
+        "raises_then_fold": false,
+        "turn_overbet": false,
+        "cbet": false,
+        "raise_count": 0,
+        "street_summary": "PF:none F:none T:none R:none",
+        "total_actions": 0,
+        "winners": [
+          {
+            "bot_id": "mybot_5_2_7_submit",
+            "seat": 1,
+            "amount": 150,
+            "pot_type": "main"
+          }
+        ],
+        "match_seed": 10202,
+        "round": 2,
+        "table_bots": [
+          "external_pav_skantbot7_6",
+          "external_pav_skantbot7_9",
+          "mybot_5_2_7_submit",
+          "external_pav_skantbot7_8",
+          "external_pav_skantbot7_5",
+          "external_pav_skantbot7_7"
+        ],
+        "match_delta": -10000
+      },
+      {
+        "hand_num": 38,
+        "hand_id": "tourney_Pav 重灾区_8201_r2_t1_h0038",
+        "start_stack": 10000,
+        "end_stack": 2234,
+        "hand_delta": -7766,
+        "community_cards": [],
+        "showdown": false,
+        "all_in": false,
+        "folded": false,
+        "raises_then_fold": false,
+        "turn_overbet": false,
+        "cbet": false,
+        "raise_count": 0,
+        "street_summary": "PF:none F:none T:none R:none",
+        "total_actions": 0,
+        "winners": [
+          {
+            "bot_id": "mybot_5_2_7_submit",
+            "seat": 1,
+            "amount": 150,
+            "pot_type": "main"
+          }
+        ],
+        "match_seed": 10202,
+        "round": 2,
+        "table_bots": [
+          "external_pav_skantbot7_6",
+          "external_pav_skantbot7_9",
+          "mybot_5_2_7_submit",
+          "external_pav_skantbot7_8",
+          "external_pav_skantbot7_5",
+          "external_pav_skantbot7_7"
+        ],
+        "match_delta": -10000
+      },
+      {
+        "hand_num": 41,
+        "hand_id": "tourney_Pav 重灾区_8201_r2_t1_h0041",
+        "start_stack": 10000,
+        "end_stack": 2234,
+        "hand_delta": -7766,
+        "community_cards": [],
+        "showdown": false,
+        "all_in": false,
+        "folded": false,
+        "raises_then_fold": false,
+        "turn_overbet": false,
+        "cbet": false,
+        "raise_count": 0,
+        "street_summary": "PF:none F:none T:none R:none",
+        "total_actions": 0,
+        "winners": [
+          {
+            "bot_id": "mybot_5_2_7_submit",
+            "seat": 1,
+            "amount": 150,
+            "pot_type": "main"
+          }
+        ],
+        "match_seed": 10202,
+        "round": 2,
+        "table_bots": [
+          "external_pav_skantbot7_6",
+          "external_pav_skantbot7_9",
+          "mybot_5_2_7_submit",
+          "external_pav_skantbot7_8",
+          "external_pav_skantbot7_5",
+          "external_pav_skantbot7_7"
+        ],
+        "match_delta": -10000
+      },
+      {
+        "hand_num": 27,
+        "hand_id": "tourney_Pav 重灾区_8201_r2_t1_h0027",
+        "start_stack": 9648,
+        "end_stack": 1884,
+        "hand_delta": -7764,
+        "community_cards": [
+          "5s",
+          "Kh",
+          "As",
+          "Kd",
+          "6h"
+        ],
+        "showdown": true,
+        "all_in": false,
+        "folded": false,
+        "raises_then_fold": false,
+        "turn_overbet": false,
+        "cbet": false,
+        "raise_count": 1,
+        "street_summary": "PF:raise/call F:check/call T:check R:check",
+        "total_actions": 6,
+        "winners": [
+          {
+            "bot_id": "external_pav_skantbot7_6",
+            "seat": 0,
+            "amount": 300,
+            "pot_type": "main"
+          },
+          {
+            "bot_id": "external_pav_skantbot7_6",
+            "seat": 0,
+            "amount": 15328,
+            "pot_type": "side"
+          }
+        ],
+        "match_seed": 10202,
+        "round": 2,
+        "table_bots": [
+          "external_pav_skantbot7_6",
+          "external_pav_skantbot7_9",
+          "mybot_5_2_7_submit",
+          "external_pav_skantbot7_8",
+          "external_pav_skantbot7_5",
+          "external_pav_skantbot7_7"
+        ],
+        "match_delta": -10000
+      },
+      {
+        "hand_num": 95,
+        "hand_id": "tourney_Pav 重灾区_8201_r1_t1_h0095",
+        "start_stack": 10000,
+        "end_stack": 2265,
+        "hand_delta": -7735,
+        "community_cards": [],
+        "showdown": false,
+        "all_in": false,
+        "folded": false,
+        "raises_then_fold": false,
+        "turn_overbet": false,
+        "cbet": false,
+        "raise_count": 0,
+        "street_summary": "PF:none F:none T:none R:none",
+        "total_actions": 0,
+        "winners": [
+          {
+            "bot_id": "mybot_5_2_7_submit",
+            "seat": 1,
+            "amount": 150,
+            "pot_type": "main"
+          }
+        ],
+        "match_seed": 9202,
+        "round": 1,
+        "table_bots": [
+          "external_pav_skantbot7_9",
+          "mybot_5_2_7_submit",
+          "external_pav_skantbot7_8",
+          "external_pav_skantbot7_5",
+          "external_pav_skantbot7_6",
+          "external_pav_skantbot7_7"
+        ],
+        "match_delta": -10000
+      }
+    ]
+  },
+  {
+    "pool_name": "强手混合池",
+    "pool_members": [
+      "mybot_3_0_atlas_c",
+      "mybot_v_final_c",
+      "mybot_5_2_6b_submit",
+      "shark",
+      "mybot_2_1"
+    ],
+    "n_matches": 9,
+    "total_delta": 85000,
+    "mean_delta": 9444.444444444445,
+    "median_delta": 8722,
+    "positive_rate": 0.5555555555555556,
+    "mean_rank": 3.3333333333333335,
+    "final_ranks": [
+      5,
+      1,
+      4
+    ],
+    "seed_results": [
+      {
+        "seed": 8201,
+        "cumulative": -7697,
+        "rank": 5,
+        "standings": [
+          [
+            "mybot_5_2_6b_submit",
+            29050
+          ],
+          [
+            "shark",
+            5437
+          ],
+          [
+            "mybot_3_0_atlas_c",
+            3927
+          ],
+          [
+            "mybot_v_final_c",
+            -2437
+          ],
+          [
+            "mybot_5_2_7_submit",
+            -7697
+          ],
+          [
+            "mybot_2_1",
+            -28280
+          ]
+        ],
+        "match_deltas": [
+          {
+            "round": 1,
+            "table_idx": 1,
+            "delta": 12303,
+            "final_stack": 22303,
+            "table": [
+              "mybot_3_0_atlas_c",
+              "mybot_5_2_7_submit",
+              "mybot_v_final_c",
+              "mybot_2_1",
+              "shark",
+              "mybot_5_2_6b_submit"
+            ],
+            "all_deltas": {
+              "mybot_3_0_atlas_c": -10000,
+              "mybot_5_2_7_submit": 12303,
+              "mybot_v_final_c": 5885,
+              "mybot_2_1": -10000,
+              "shark": 11812,
+              "mybot_5_2_6b_submit": -10000
+            }
+          },
+          {
+            "round": 2,
+            "table_idx": 1,
+            "delta": -10000,
+            "final_stack": 0,
+            "table": [
+              "mybot_5_2_7_submit",
+              "shark",
+              "mybot_v_final_c",
+              "mybot_3_0_atlas_c",
+              "mybot_2_1",
+              "mybot_5_2_6b_submit"
+            ],
+            "all_deltas": {
+              "mybot_5_2_7_submit": -10000,
+              "shark": 2675,
+              "mybot_v_final_c": 1678,
+              "mybot_3_0_atlas_c": 23927,
+              "mybot_2_1": -8280,
+              "mybot_5_2_6b_submit": -10000
+            }
+          },
+          {
+            "round": 3,
+            "table_idx": 1,
+            "delta": -10000,
+            "final_stack": 0,
+            "table": [
+              "shark",
+              "mybot_3_0_atlas_c",
+              "mybot_v_final_c",
+              "mybot_5_2_7_submit",
+              "mybot_2_1",
+              "mybot_5_2_6b_submit"
+            ],
+            "all_deltas": {
+              "shark": -9050,
+              "mybot_3_0_atlas_c": -10000,
+              "mybot_v_final_c": -10000,
+              "mybot_5_2_7_submit": -10000,
+              "mybot_2_1": -10000,
+              "mybot_5_2_6b_submit": 49050
+            }
+          }
+        ],
+        "n_hands": 600
+      },
+      {
+        "seed": 8202,
+        "cumulative": 103975,
+        "rank": 1,
+        "standings": [
+          [
+            "mybot_5_2_7_submit",
+            103975
+          ],
+          [
+            "mybot_v_final_c",
+            -7934
+          ],
+          [
+            "shark",
+            -12600
+          ],
+          [
+            "mybot_3_0_atlas_c",
+            -24460
+          ],
+          [
+            "mybot_2_1",
+            -28981
+          ],
+          [
+            "mybot_5_2_6b_submit",
+            -30000
+          ]
+        ],
+        "match_deltas": [
+          {
+            "round": 1,
+            "table_idx": 1,
+            "delta": 34322,
+            "final_stack": 44322,
+            "table": [
+              "mybot_5_2_6b_submit",
+              "mybot_2_1",
+              "shark",
+              "mybot_5_2_7_submit",
+              "mybot_3_0_atlas_c",
+              "mybot_v_final_c"
+            ],
+            "all_deltas": {
+              "mybot_5_2_6b_submit": -10000,
+              "mybot_2_1": -9322,
+              "shark": 5000,
+              "mybot_5_2_7_submit": 34322,
+              "mybot_3_0_atlas_c": -10000,
+              "mybot_v_final_c": -10000
+            }
+          },
+          {
+            "round": 2,
+            "table_idx": 1,
+            "delta": 35766,
+            "final_stack": 45766,
+            "table": [
+              "mybot_5_2_7_submit",
+              "shark",
+              "mybot_2_1",
+              "mybot_5_2_6b_submit",
+              "mybot_3_0_atlas_c",
+              "mybot_v_final_c"
+            ],
+            "all_deltas": {
+              "mybot_5_2_7_submit": 35766,
+              "shark": -7600,
+              "mybot_2_1": -10000,
+              "mybot_5_2_6b_submit": -10000,
+              "mybot_3_0_atlas_c": -10000,
+              "mybot_v_final_c": 1834
+            }
+          },
+          {
+            "round": 3,
+            "table_idx": 1,
+            "delta": 33887,
+            "final_stack": 43887,
+            "table": [
+              "mybot_5_2_7_submit",
+              "shark",
+              "mybot_v_final_c",
+              "mybot_2_1",
+              "mybot_5_2_6b_submit",
+              "mybot_3_0_atlas_c"
+            ],
+            "all_deltas": {
+              "mybot_5_2_7_submit": 33887,
+              "shark": -10000,
+              "mybot_v_final_c": 232,
+              "mybot_2_1": -9659,
+              "mybot_5_2_6b_submit": -10000,
+              "mybot_3_0_atlas_c": -4460
+            }
+          }
+        ],
+        "n_hands": 600
+      },
+      {
+        "seed": 8203,
+        "cumulative": -11278,
+        "rank": 4,
+        "standings": [
+          [
+            "mybot_3_0_atlas_c",
+            28523
+          ],
+          [
+            "mybot_5_2_6b_submit",
+            21450
+          ],
+          [
+            "mybot_v_final_c",
+            4763
+          ],
+          [
+            "mybot_5_2_7_submit",
+            -11278
+          ],
+          [
+            "shark",
+            -15378
+          ],
+          [
+            "mybot_2_1",
+            -28080
+          ]
+        ],
+        "match_deltas": [
+          {
+            "round": 1,
+            "table_idx": 1,
+            "delta": 8722,
+            "final_stack": 18722,
+            "table": [
+              "mybot_5_2_6b_submit",
+              "mybot_5_2_7_submit",
+              "mybot_3_0_atlas_c",
+              "mybot_2_1",
+              "mybot_v_final_c",
+              "shark"
+            ],
+            "all_deltas": {
+              "mybot_5_2_6b_submit": 7550,
+              "mybot_5_2_7_submit": 8722,
+              "mybot_3_0_atlas_c": -5461,
+              "mybot_2_1": -10000,
+              "mybot_v_final_c": 9189,
+              "shark": -10000
+            }
+          },
+          {
+            "round": 2,
+            "table_idx": 1,
+            "delta": -10000,
+            "final_stack": 0,
+            "table": [
+              "mybot_v_final_c",
+              "mybot_5_2_7_submit",
+              "mybot_5_2_6b_submit",
+              "mybot_3_0_atlas_c",
+              "mybot_2_1",
+              "shark"
+            ],
+            "all_deltas": {
+              "mybot_v_final_c": -5464,
+              "mybot_5_2_7_submit": -10000,
+              "mybot_5_2_6b_submit": 23900,
+              "mybot_3_0_atlas_c": 2556,
+              "mybot_2_1": -10000,
+              "shark": -992
+            }
+          },
+          {
+            "round": 3,
+            "table_idx": 1,
+            "delta": -10000,
+            "final_stack": 0,
+            "table": [
+              "mybot_5_2_6b_submit",
+              "mybot_v_final_c",
+              "mybot_5_2_7_submit",
+              "mybot_3_0_atlas_c",
+              "shark",
+              "mybot_2_1"
+            ],
+            "all_deltas": {
+              "mybot_5_2_6b_submit": -10000,
+              "mybot_v_final_c": 1038,
+              "mybot_5_2_7_submit": -10000,
+              "mybot_3_0_atlas_c": 31428,
+              "shark": -4386,
+              "mybot_2_1": -8080
+            }
+          }
+        ],
+        "n_hands": 600
+      }
+    ],
+    "total_hands": 1800,
+    "hand_delta_distribution": {
+      "微赢 (<500)": 1576,
+      "小赢 (500-1000)": 47,
+      "微亏 (<500)": 34,
+      "巨赢 (>=5000)": 82,
+      "巨亏 (>=5000)": 6,
+      "中赢 (1000-2000)": 19,
+      "大亏 (2000-5000)": 10,
+      "大赢 (2000-5000)": 15,
+      "小亏 (500-1000)": 6,
+      "中亏 (1000-2000)": 5
+    },
+    "big_loss_count": 21,
+    "all_in_loss_count": 7,
+    "raise_fold_loss_count": 5,
+    "turn_overbet_loss_count": 0,
+    "cbet_loss_count": 5,
+    "showdown_count": 176,
+    "folded_count": 676,
+    "top_10_worst_hands": [
+      {
+        "hand_num": 24,
+        "hand_id": "tourney_强手混合池_8201_r1_t1_h0024",
+        "start_stack": 22978,
+        "end_stack": 10323,
+        "hand_delta": -12655,
+        "community_cards": [
+          "3d",
+          "Qs",
+          "9c",
+          "2c",
+          "6s"
+        ],
+        "showdown": true,
+        "all_in": true,
+        "folded": false,
+        "raises_then_fold": false,
+        "turn_overbet": false,
+        "cbet": false,
+        "raise_count": 1,
+        "street_summary": "PF:raise F:check/all_in T:none R:none",
+        "total_actions": 3,
+        "winners": [
+          {
+            "bot_id": "mybot_v_final_c",
+            "seat": 1,
+            "amount": 300,
+            "pot_type": "main"
+          },
+          {
+            "bot_id": "mybot_v_final_c",
+            "seat": 1,
+            "amount": 25110,
+            "pot_type": "side"
+          },
+          {
+            "bot_id": "mybot_5_2_7_submit",
+            "seat": 0,
+            "amount": 10323,
+            "pot_type": "side"
+          }
+        ],
+        "match_seed": 9202,
+        "round": 1,
+        "table_bots": [
+          "mybot_3_0_atlas_c",
+          "mybot_5_2_7_submit",
+          "mybot_v_final_c",
+          "mybot_2_1",
+          "shark",
+          "mybot_5_2_6b_submit"
+        ],
+        "match_delta": 12303
+      },
+      {
+        "hand_num": 115,
+        "hand_id": "tourney_强手混合池_8203_r1_t1_h0115",
+        "start_stack": 19327,
+        "end_stack": 9076,
+        "hand_delta": -10251,
+        "community_cards": [
+          "Jh",
+          "8d",
+          "6d",
+          "7c",
+          "6c"
+        ],
+        "showdown": true,
+        "all_in": true,
+        "folded": false,
+        "raises_then_fold": false,
+        "turn_overbet": false,
+        "cbet": false,
+        "raise_count": 1,
+        "street_summary": "PF:raise F:check/all_in T:none R:none",
+        "total_actions": 3,
+        "winners": [
+          {
+            "bot_id": "mybot_v_final_c",
+            "seat": 4,
+            "amount": 400,
+            "pot_type": "main"
+          },
+          {
+            "bot_id": "mybot_v_final_c",
+            "seat": 4,
+            "amount": 20302,
+            "pot_type": "side"
+          },
+          {
+            "bot_id": "mybot_5_2_7_submit",
+            "seat": 1,
+            "amount": 9076,
+            "pot_type": "side"
+          }
+        ],
+        "match_seed": 9204,
+        "round": 1,
+        "table_bots": [
+          "mybot_5_2_6b_submit",
+          "mybot_5_2_7_submit",
+          "mybot_3_0_atlas_c",
+          "mybot_2_1",
+          "mybot_v_final_c",
+          "shark"
+        ],
+        "match_delta": 8722
+      },
+      {
+        "hand_num": 19,
+        "hand_id": "tourney_强手混合池_8203_r3_t1_h0019",
+        "start_stack": 12361,
+        "end_stack": 3051,
+        "hand_delta": -9310,
+        "community_cards": [
+          "4s",
+          "7s",
+          "6s",
+          "Ac",
+          "3c"
+        ],
+        "showdown": true,
+        "all_in": true,
+        "folded": false,
+        "raises_then_fold": false,
+        "turn_overbet": false,
+        "cbet": false,
+        "raise_count": 1,
+        "street_summary": "PF:raise F:check/all_in T:none R:none",
+        "total_actions": 3,
+        "winners": [
+          {
+            "bot_id": "mybot_3_0_atlas_c",
+            "seat": 3,
+            "amount": 675,
+            "pot_type": "main"
+          },
+          {
+            "bot_id": "mybot_3_0_atlas_c",
+            "seat": 3,
+            "amount": 18170,
+            "pot_type": "side"
+          },
+          {
+            "bot_id": "mybot_5_2_7_submit",
+            "seat": 2,
+            "amount": 3051,
+            "pot_type": "side"
+          }
+        ],
+        "match_seed": 11204,
+        "round": 3,
+        "table_bots": [
+          "mybot_5_2_6b_submit",
+          "mybot_v_final_c",
+          "mybot_5_2_7_submit",
+          "mybot_3_0_atlas_c",
+          "shark",
+          "mybot_2_1"
+        ],
+        "match_delta": -10000
+      },
+      {
+        "hand_num": 101,
+        "hand_id": "tourney_强手混合池_8202_r1_t1_h0101",
+        "start_stack": 31808,
+        "end_stack": 23536,
+        "hand_delta": -8272,
+        "community_cards": [
+          "2c",
+          "7h",
+          "Ts",
+          "5h",
+          "Kc"
+        ],
+        "showdown": true,
+        "all_in": true,
+        "folded": false,
+        "raises_then_fold": false,
+        "turn_overbet": false,
+        "cbet": false,
+        "raise_count": 1,
+        "street_summary": "PF:raise F:check/all_in T:none R:none",
+        "total_actions": 3,
+        "winners": [
+          {
+            "bot_id": "mybot_3_0_atlas_c",
+            "seat": 3,
+            "amount": 16544,
+            "pot_type": "main"
+          },
+          {
+            "bot_id": "mybot_5_2_7_submit",
+            "seat": 2,
+            "amount": 23536,
+            "pot_type": "side"
+          }
+        ],
+        "match_seed": 9203,
+        "round": 1,
+        "table_bots": [
+          "mybot_5_2_6b_submit",
+          "mybot_2_1",
+          "shark",
+          "mybot_5_2_7_submit",
+          "mybot_3_0_atlas_c",
+          "mybot_v_final_c"
+        ],
+        "match_delta": 34322
+      },
+      {
+        "hand_num": 59,
+        "hand_id": "tourney_强手混合池_8203_r3_t1_h0059",
+        "start_stack": 10000,
+        "end_stack": 3986,
+        "hand_delta": -6014,
+        "community_cards": [],
+        "showdown": false,
+        "all_in": false,
+        "folded": false,
+        "raises_then_fold": false,
+        "turn_overbet": false,
+        "cbet": false,
+        "raise_count": 0,
+        "street_summary": "PF:none F:none T:none R:none",
+        "total_actions": 0,
+        "winners": [
+          {
+            "bot_id": "mybot_5_2_7_submit",
+            "seat": 1,
+            "amount": 150,
+            "pot_type": "main"
+          }
+        ],
+        "match_seed": 11204,
+        "round": 3,
+        "table_bots": [
+          "mybot_5_2_6b_submit",
+          "mybot_v_final_c",
+          "mybot_5_2_7_submit",
+          "mybot_3_0_atlas_c",
+          "shark",
+          "mybot_2_1"
+        ],
+        "match_delta": -10000
+      },
+      {
+        "hand_num": 191,
+        "hand_id": "tourney_强手混合池_8202_r3_t1_h0191",
+        "start_stack": 48803,
+        "end_stack": 43587,
+        "hand_delta": -5216,
+        "community_cards": [
+          "Td",
+          "6s",
+          "7c",
+          "9h",
+          "2c"
+        ],
+        "showdown": true,
+        "all_in": false,
+        "folded": false,
+        "raises_then_fold": false,
+        "turn_overbet": false,
+        "cbet": false,
+        "raise_count": 5,
+        "street_summary": "PF:call F:raise T:raise/raise/raise R:raise",
+        "total_actions": 6,
+        "winners": [
+          {
+            "bot_id": "mybot_v_final_c",
+            "seat": 1,
+            "amount": 10532,
+            "pot_type": "main"
+          },
+          {
+            "bot_id": "mybot_5_2_7_submit",
+            "seat": 0,
+            "amount": 7050,
+            "pot_type": "side"
+          }
+        ],
+        "match_seed": 11203,
+        "round": 3,
+        "table_bots": [
+          "mybot_5_2_7_submit",
+          "shark",
+          "mybot_v_final_c",
+          "mybot_2_1",
+          "mybot_5_2_6b_submit",
+          "mybot_3_0_atlas_c"
+        ],
+        "match_delta": 33887
+      },
+      {
+        "hand_num": 144,
+        "hand_id": "tourney_强手混合池_8201_r1_t1_h0144",
+        "start_stack": 21834,
+        "end_stack": 17207,
+        "hand_delta": -4627,
+        "community_cards": [
+          "8c",
+          "2h",
+          "7s"
+        ],
+        "showdown": false,
+        "all_in": false,
+        "folded": true,
+        "raises_then_fold": true,
+        "turn_overbet": false,
+        "cbet": true,
+        "raise_count": 3,
+        "street_summary": "PF:raise F:raise/raise/fold T:none R:none",
+        "total_actions": 4,
+        "winners": [
+          {
+            "bot_id": "mybot_v_final_c",
+            "seat": 1,
+            "amount": 14074,
+            "pot_type": "main"
+          }
+        ],
+        "match_seed": 9202,
+        "round": 1,
+        "table_bots": [
+          "mybot_3_0_atlas_c",
+          "mybot_5_2_7_submit",
+          "mybot_v_final_c",
+          "mybot_2_1",
+          "shark",
+          "mybot_5_2_6b_submit"
+        ],
+        "match_delta": 12303
+      },
+      {
+        "hand_num": 82,
+        "hand_id": "tourney_强手混合池_8201_r3_t1_h0082",
+        "start_stack": 14620,
+        "end_stack": 0,
+        "hand_delta": -4620,
+        "community_cards": [
+          "Th",
+          "8s",
+          "Js",
+          "Ac",
+          "8c"
+        ],
+        "showdown": true,
+        "all_in": true,
+        "folded": false,
+        "raises_then_fold": false,
+        "turn_overbet": false,
+        "cbet": true,
+        "raise_count": 2,
+        "street_summary": "PF:raise F:raise/all_in T:none R:none",
+        "total_actions": 3,
+        "winners": [
+          {
+            "bot_id": "mybot_5_2_6b_submit",
+            "seat": 4,
+            "amount": 29240,
+            "pot_type": "main"
+          },
+          {
+            "bot_id": "mybot_5_2_6b_submit",
+            "seat": 4,
+            "amount": 5860,
+            "pot_type": "side"
+          }
+        ],
+        "match_seed": 11202,
+        "round": 3,
+        "table_bots": [
+          "shark",
+          "mybot_3_0_atlas_c",
+          "mybot_v_final_c",
+          "mybot_5_2_7_submit",
+          "mybot_2_1",
+          "mybot_5_2_6b_submit"
+        ],
+        "match_delta": -10000
+      },
+      {
+        "hand_num": 136,
+        "hand_id": "tourney_强手混合池_8203_r1_t1_h0136",
+        "start_stack": 20664,
+        "end_stack": 17239,
+        "hand_delta": -3425,
+        "community_cards": [
+          "7h",
+          "Ad",
+          "5s",
+          "4h",
+          "Qh"
+        ],
+        "showdown": true,
+        "all_in": true,
+        "folded": false,
+        "raises_then_fold": false,
+        "turn_overbet": false,
+        "cbet": false,
+        "raise_count": 1,
+        "street_summary": "PF:raise F:all_in T:none R:none",
+        "total_actions": 2,
+        "winners": [
+          {
+            "bot_id": "mybot_3_0_atlas_c",
+            "seat": 2,
+            "amount": 300,
+            "pot_type": "main"
+          },
+          {
+            "bot_id": "mybot_3_0_atlas_c",
+            "seat": 2,
+            "amount": 6650,
+            "pot_type": "side"
+          },
+          {
+            "bot_id": "mybot_5_2_7_submit",
+            "seat": 1,
+            "amount": 17239,
+            "pot_type": "side"
+          }
+        ],
+        "match_seed": 9204,
+        "round": 1,
+        "table_bots": [
+          "mybot_5_2_6b_submit",
+          "mybot_5_2_7_submit",
+          "mybot_3_0_atlas_c",
+          "mybot_2_1",
+          "mybot_v_final_c",
+          "shark"
+        ],
+        "match_delta": 8722
+      },
+      {
+        "hand_num": 45,
+        "hand_id": "tourney_强手混合池_8201_r1_t1_h0045",
+        "start_stack": 13480,
+        "end_stack": 10203,
+        "hand_delta": -3277,
+        "community_cards": [],
+        "showdown": false,
+        "all_in": false,
+        "folded": true,
+        "raises_then_fold": true,
+        "turn_overbet": false,
+        "cbet": false,
+        "raise_count": 2,
+        "street_summary": "PF:raise/raise/fold F:none T:none R:none",
+        "total_actions": 3,
+        "winners": [
+          {
+            "bot_id": "shark",
+            "seat": 3,
+            "amount": 19014,
+            "pot_type": "main"
+          }
+        ],
+        "match_seed": 9202,
+        "round": 1,
+        "table_bots": [
+          "mybot_3_0_atlas_c",
+          "mybot_5_2_7_submit",
+          "mybot_v_final_c",
+          "mybot_2_1",
+          "shark",
+          "mybot_5_2_6b_submit"
+        ],
+        "match_delta": 12303
+      }
+    ]
+  },
+  {
+    "pool_name": "多样化池",
+    "pool_members": [
+      "external_toby_master",
+      "mybot_5_2_5_submit",
+      "external_pav_skantbot7_9",
+      "mybot_4_3",
+      "mybot_v5_candidate"
+    ],
+    "n_matches": 9,
+    "total_delta": 20411,
+    "mean_delta": 2267.8888888888887,
+    "median_delta": -10000,
+    "positive_rate": 0.3333333333333333,
+    "mean_rank": 3.3333333333333335,
+    "final_ranks": [
+      2,
+      2,
+      6
+    ],
+    "seed_results": [
+      {
+        "seed": 8201,
+        "cumulative": 14329,
+        "rank": 2,
+        "standings": [
+          [
+            "mybot_5_2_5_submit",
+            27917
+          ],
+          [
+            "mybot_5_2_7_submit",
+            14329
+          ],
+          [
+            "mybot_v5_candidate",
+            2616
+          ],
+          [
+            "external_pav_skantbot7_9",
+            -3348
+          ],
+          [
+            "mybot_4_3",
+            -11514
+          ],
+          [
+            "external_toby_master",
+            -30000
+          ]
+        ],
+        "match_deltas": [
+          {
+            "round": 1,
+            "table_idx": 1,
+            "delta": 14449,
+            "final_stack": 24449,
+            "table": [
+              "external_toby_master",
+              "mybot_5_2_7_submit",
+              "mybot_5_2_5_submit",
+              "mybot_v5_candidate",
+              "mybot_4_3",
+              "external_pav_skantbot7_9"
+            ],
+            "all_deltas": {
+              "external_toby_master": -10000,
+              "mybot_5_2_7_submit": 14449,
+              "mybot_5_2_5_submit": -3679,
+              "mybot_v5_candidate": 15706,
+              "mybot_4_3": -10000,
+              "external_pav_skantbot7_9": -6476
+            }
+          },
+          {
+            "round": 2,
+            "table_idx": 1,
+            "delta": -10000,
+            "final_stack": 0,
+            "table": [
+              "mybot_v5_candidate",
+              "mybot_5_2_7_submit",
+              "mybot_5_2_5_submit",
+              "external_pav_skantbot7_9",
+              "external_toby_master",
+              "mybot_4_3"
+            ],
+            "all_deltas": {
+              "mybot_v5_candidate": -10000,
+              "mybot_5_2_7_submit": -10000,
+              "mybot_5_2_5_submit": 41596,
+              "external_pav_skantbot7_9": -1596,
+              "external_toby_master": -10000,
+              "mybot_4_3": -10000
+            }
+          },
+          {
+            "round": 3,
+            "table_idx": 1,
+            "delta": 9880,
+            "final_stack": 19880,
+            "table": [
+              "mybot_5_2_5_submit",
+              "mybot_v5_candidate",
+              "mybot_5_2_7_submit",
+              "external_pav_skantbot7_9",
+              "external_toby_master",
+              "mybot_4_3"
+            ],
+            "all_deltas": {
+              "mybot_5_2_5_submit": -10000,
+              "mybot_v5_candidate": -3090,
+              "mybot_5_2_7_submit": 9880,
+              "external_pav_skantbot7_9": 4724,
+              "external_toby_master": -10000,
+              "mybot_4_3": 8486
+            }
+          }
+        ],
+        "n_hands": 600
+      },
+      {
+        "seed": 8202,
+        "cumulative": 36082,
+        "rank": 2,
+        "standings": [
+          [
+            "external_pav_skantbot7_9",
+            66938
+          ],
+          [
+            "mybot_5_2_7_submit",
+            36082
+          ],
+          [
+            "mybot_v5_candidate",
+            -13020
+          ],
+          [
+            "external_toby_master",
+            -30000
+          ],
+          [
+            "mybot_5_2_5_submit",
+            -30000
+          ],
+          [
+            "mybot_4_3",
+            -30000
+          ]
+        ],
+        "match_deltas": [
+          {
+            "round": 1,
+            "table_idx": 1,
+            "delta": -3918,
+            "final_stack": 6082,
+            "table": [
+              "external_pav_skantbot7_9",
+              "mybot_v5_candidate",
+              "mybot_4_3",
+              "mybot_5_2_7_submit",
+              "external_toby_master",
+              "mybot_5_2_5_submit"
+            ],
+            "all_deltas": {
+              "external_pav_skantbot7_9": 43918,
+              "mybot_v5_candidate": -10000,
+              "mybot_4_3": -10000,
+              "mybot_5_2_7_submit": -3918,
+              "external_toby_master": -10000,
+              "mybot_5_2_5_submit": -10000
+            }
+          },
+          {
+            "round": 2,
+            "table_idx": 1,
+            "delta": 50000,
+            "final_stack": 60000,
+            "table": [
+              "external_pav_skantbot7_9",
+              "mybot_5_2_7_submit",
+              "mybot_v5_candidate",
+              "mybot_4_3",
+              "external_toby_master",
+              "mybot_5_2_5_submit"
+            ],
+            "all_deltas": {
+              "external_pav_skantbot7_9": -10000,
+              "mybot_5_2_7_submit": 50000,
+              "mybot_v5_candidate": -10000,
+              "mybot_4_3": -10000,
+              "external_toby_master": -10000,
+              "mybot_5_2_5_submit": -10000
+            }
+          },
+          {
+            "round": 3,
+            "table_idx": 1,
+            "delta": -10000,
+            "final_stack": 0,
+            "table": [
+              "mybot_5_2_7_submit",
+              "external_pav_skantbot7_9",
+              "mybot_v5_candidate",
+              "mybot_4_3",
+              "external_toby_master",
+              "mybot_5_2_5_submit"
+            ],
+            "all_deltas": {
+              "mybot_5_2_7_submit": -10000,
+              "external_pav_skantbot7_9": 33020,
+              "mybot_v5_candidate": 6980,
+              "mybot_4_3": -10000,
+              "external_toby_master": -10000,
+              "mybot_5_2_5_submit": -10000
+            }
+          }
+        ],
+        "n_hands": 551
+      },
+      {
+        "seed": 8203,
+        "cumulative": -30000,
+        "rank": 6,
+        "standings": [
+          [
+            "external_pav_skantbot7_9",
+            39742
+          ],
+          [
+            "mybot_5_2_5_submit",
+            30000
+          ],
+          [
+            "mybot_v5_candidate",
+            625
+          ],
+          [
+            "mybot_4_3",
+            -18259
+          ],
+          [
+            "external_toby_master",
+            -22108
+          ],
+          [
+            "mybot_5_2_7_submit",
+            -30000
+          ]
+        ],
+        "match_deltas": [
+          {
+            "round": 1,
+            "table_idx": 1,
+            "delta": -10000,
+            "final_stack": 0,
+            "table": [
+              "external_pav_skantbot7_9",
+              "mybot_5_2_7_submit",
+              "external_toby_master",
+              "mybot_v5_candidate",
+              "mybot_5_2_5_submit",
+              "mybot_4_3"
+            ],
+            "all_deltas": {
+              "external_pav_skantbot7_9": 24059,
+              "mybot_5_2_7_submit": -10000,
+              "external_toby_master": -2108,
+              "mybot_v5_candidate": 8049,
+              "mybot_5_2_5_submit": -10000,
+              "mybot_4_3": -10000
+            }
+          },
+          {
+            "round": 2,
+            "table_idx": 1,
+            "delta": -10000,
+            "final_stack": 0,
+            "table": [
+              "external_pav_skantbot7_9",
+              "mybot_v5_candidate",
+              "external_toby_master",
+              "mybot_5_2_7_submit",
+              "mybot_5_2_5_submit",
+              "mybot_4_3"
+            ],
+            "all_deltas": {
+              "external_pav_skantbot7_9": -10000,
+              "mybot_v5_candidate": -10000,
+              "external_toby_master": -10000,
+              "mybot_5_2_7_submit": -10000,
+              "mybot_5_2_5_submit": 50000,
+              "mybot_4_3": -10000
+            }
+          },
+          {
+            "round": 3,
+            "table_idx": 1,
+            "delta": -10000,
+            "final_stack": 0,
+            "table": [
+              "mybot_5_2_5_submit",
+              "external_pav_skantbot7_9",
+              "mybot_v5_candidate",
+              "external_toby_master",
+              "mybot_5_2_7_submit",
+              "mybot_4_3"
+            ],
+            "all_deltas": {
+              "mybot_5_2_5_submit": -10000,
+              "external_pav_skantbot7_9": 25683,
+              "mybot_v5_candidate": 2576,
+              "external_toby_master": -10000,
+              "mybot_5_2_7_submit": -10000,
+              "mybot_4_3": 1741
+            }
+          }
+        ],
+        "n_hands": 583
+      }
+    ],
+    "total_hands": 1734,
+    "hand_delta_distribution": {
+      "微赢 (<500)": 1453,
+      "巨赢 (>=5000)": 78,
+      "微亏 (<500)": 78,
+      "中赢 (1000-2000)": 17,
+      "巨亏 (>=5000)": 10,
+      "小赢 (500-1000)": 48,
+      "大亏 (2000-5000)": 15,
+      "大赢 (2000-5000)": 18,
+      "小亏 (500-1000)": 11,
+      "中亏 (1000-2000)": 6
+    },
+    "big_loss_count": 31,
+    "all_in_loss_count": 8,
+    "raise_fold_loss_count": 5,
+    "turn_overbet_loss_count": 0,
+    "cbet_loss_count": 3,
+    "showdown_count": 262,
+    "folded_count": 783,
+    "top_10_worst_hands": [
+      {
+        "hand_num": 138,
+        "hand_id": "tourney_多样化池_8202_r1_t1_h0138",
+        "start_stack": 30095,
+        "end_stack": 390,
+        "hand_delta": -29705,
+        "community_cards": [
+          "2d",
+          "Kd",
+          "9c",
+          "8s",
+          "8d"
+        ],
+        "showdown": true,
+        "all_in": true,
+        "folded": false,
+        "raises_then_fold": false,
+        "turn_overbet": false,
+        "cbet": false,
+        "raise_count": 2,
+        "street_summary": "PF:call F:raise T:raise/all_in R:none",
+        "total_actions": 4,
+        "winners": [
+          {
+            "bot_id": "external_pav_skantbot7_9",
+            "seat": 0,
+            "amount": 59610,
+            "pot_type": "main"
+          },
+          {
+            "bot_id": "mybot_5_2_7_submit",
+            "seat": 1,
+            "amount": 390,
+            "pot_type": "side"
+          }
+        ],
+        "match_seed": 9203,
+        "round": 1,
+        "table_bots": [
+          "external_pav_skantbot7_9",
+          "mybot_v5_candidate",
+          "mybot_4_3",
+          "mybot_5_2_7_submit",
+          "external_toby_master",
+          "mybot_5_2_5_submit"
+        ],
+        "match_delta": -3918
+      },
+      {
+        "hand_num": 135,
+        "hand_id": "tourney_多样化池_8201_r3_t1_h0135",
+        "start_stack": 26344,
+        "end_stack": 14219,
+        "hand_delta": -12125,
+        "community_cards": [
+          "Td",
+          "Jc",
+          "3c",
+          "6h",
+          "6c"
+        ],
+        "showdown": true,
+        "all_in": true,
+        "folded": false,
+        "raises_then_fold": false,
+        "turn_overbet": false,
+        "cbet": false,
+        "raise_count": 3,
+        "street_summary": "PF:call F:raise T:raise R:raise/all_in",
+        "total_actions": 5,
+        "winners": [
+          {
+            "bot_id": "mybot_4_3",
+            "seat": 4,
+            "amount": 150,
+            "pot_type": "main"
+          },
+          {
+            "bot_id": "mybot_4_3",
+            "seat": 4,
+            "amount": 24350,
+            "pot_type": "side"
+          },
+          {
+            "bot_id": "mybot_5_2_7_submit",
+            "seat": 2,
+            "amount": 14219,
+            "pot_type": "side"
+          }
+        ],
+        "match_seed": 11202,
+        "round": 3,
+        "table_bots": [
+          "mybot_5_2_5_submit",
+          "mybot_v5_candidate",
+          "mybot_5_2_7_submit",
+          "external_pav_skantbot7_9",
+          "external_toby_master",
+          "mybot_4_3"
+        ],
+        "match_delta": 9880
+      },
+      {
+        "hand_num": 146,
+        "hand_id": "tourney_多样化池_8202_r1_t1_h0146",
+        "start_stack": 10000,
+        "end_stack": 1210,
+        "hand_delta": -8790,
+        "community_cards": [],
+        "showdown": false,
+        "all_in": false,
+        "folded": false,
+        "raises_then_fold": false,
+        "turn_overbet": false,
+        "cbet": false,
+        "raise_count": 0,
+        "street_summary": "PF:none F:none T:none R:none",
+        "total_actions": 0,
+        "winners": [
+          {
+            "bot_id": "mybot_5_2_7_submit",
+            "seat": 1,
+            "amount": 150,
+            "pot_type": "main"
+          }
+        ],
+        "match_seed": 9203,
+        "round": 1,
+        "table_bots": [
+          "external_pav_skantbot7_9",
+          "mybot_v5_candidate",
+          "mybot_4_3",
+          "mybot_5_2_7_submit",
+          "external_toby_master",
+          "mybot_5_2_5_submit"
+        ],
+        "match_delta": -3918
+      },
+      {
+        "hand_num": 89,
+        "hand_id": "tourney_多样化池_8201_r1_t1_h0089",
+        "start_stack": 28622,
+        "end_stack": 19954,
+        "hand_delta": -8668,
+        "community_cards": [
+          "6c",
+          "Qs",
+          "Kh",
+          "Ts",
+          "2d"
+        ],
+        "showdown": true,
+        "all_in": true,
+        "folded": false,
+        "raises_then_fold": false,
+        "turn_overbet": false,
+        "cbet": true,
+        "raise_count": 2,
+        "street_summary": "PF:raise F:raise/all_in T:none R:none",
+        "total_actions": 3,
+        "winners": [
+          {
+            "bot_id": "mybot_5_2_5_submit",
+            "seat": 1,
+            "amount": 17336,
+            "pot_type": "main"
+          },
+          {
+            "bot_id": "mybot_5_2_7_submit",
+            "seat": 0,
+            "amount": 19954,
+            "pot_type": "side"
+          }
+        ],
+        "match_seed": 9202,
+        "round": 1,
+        "table_bots": [
+          "external_toby_master",
+          "mybot_5_2_7_submit",
+          "mybot_5_2_5_submit",
+          "mybot_v5_candidate",
+          "mybot_4_3",
+          "external_pav_skantbot7_9"
+        ],
+        "match_delta": 14449
+      },
+      {
+        "hand_num": 148,
+        "hand_id": "tourney_多样化池_8202_r1_t1_h0148",
+        "start_stack": 10000,
+        "end_stack": 1360,
+        "hand_delta": -8640,
+        "community_cards": [],
+        "showdown": false,
+        "all_in": false,
+        "folded": false,
+        "raises_then_fold": false,
+        "turn_overbet": false,
+        "cbet": false,
+        "raise_count": 0,
+        "street_summary": "PF:none F:none T:none R:none",
+        "total_actions": 0,
+        "winners": [
+          {
+            "bot_id": "mybot_5_2_7_submit",
+            "seat": 1,
+            "amount": 150,
+            "pot_type": "main"
+          }
+        ],
+        "match_seed": 9203,
+        "round": 1,
+        "table_bots": [
+          "external_pav_skantbot7_9",
+          "mybot_v5_candidate",
+          "mybot_4_3",
+          "mybot_5_2_7_submit",
+          "external_toby_master",
+          "mybot_5_2_5_submit"
+        ],
+        "match_delta": -3918
+      },
+      {
+        "hand_num": 19,
+        "hand_id": "tourney_多样化池_8203_r1_t1_h0019",
+        "start_stack": 11167,
+        "end_stack": 2696,
+        "hand_delta": -8471,
+        "community_cards": [
+          "6h",
+          "9s",
+          "2c",
+          "9h",
+          "Ah"
+        ],
+        "showdown": true,
+        "all_in": true,
+        "folded": false,
+        "raises_then_fold": false,
+        "turn_overbet": false,
+        "cbet": false,
+        "raise_count": 3,
+        "street_summary": "PF:raise F:check T:raise R:raise/all_in",
+        "total_actions": 5,
+        "winners": [
+          {
+            "bot_id": "external_toby_master",
+            "seat": 2,
+            "amount": 300,
+            "pot_type": "main"
+          },
+          {
+            "bot_id": "external_toby_master",
+            "seat": 2,
+            "amount": 16742,
+            "pot_type": "side"
+          },
+          {
+            "bot_id": "mybot_5_2_7_submit",
+            "seat": 1,
+            "amount": 2696,
+            "pot_type": "side"
+          }
+        ],
+        "match_seed": 9204,
+        "round": 1,
+        "table_bots": [
+          "external_pav_skantbot7_9",
+          "mybot_5_2_7_submit",
+          "external_toby_master",
+          "mybot_v5_candidate",
+          "mybot_5_2_5_submit",
+          "mybot_4_3"
+        ],
+        "match_delta": -10000
+      },
+      {
+        "hand_num": 158,
+        "hand_id": "tourney_多样化池_8202_r1_t1_h0158",
+        "start_stack": 10000,
+        "end_stack": 2621,
+        "hand_delta": -7379,
+        "community_cards": [],
+        "showdown": false,
+        "all_in": false,
+        "folded": false,
+        "raises_then_fold": false,
+        "turn_overbet": false,
+        "cbet": false,
+        "raise_count": 0,
+        "street_summary": "PF:none F:none T:none R:none",
+        "total_actions": 0,
+        "winners": [
+          {
+            "bot_id": "mybot_5_2_7_submit",
+            "seat": 1,
+            "amount": 150,
+            "pot_type": "main"
+          }
+        ],
+        "match_seed": 9203,
+        "round": 1,
+        "table_bots": [
+          "external_pav_skantbot7_9",
+          "mybot_v5_candidate",
+          "mybot_4_3",
+          "mybot_5_2_7_submit",
+          "external_toby_master",
+          "mybot_5_2_5_submit"
+        ],
+        "match_delta": -3918
+      },
+      {
+        "hand_num": 154,
+        "hand_id": "tourney_多样化池_8202_r1_t1_h0154",
+        "start_stack": 10000,
+        "end_stack": 2996,
+        "hand_delta": -7004,
+        "community_cards": [],
+        "showdown": false,
+        "all_in": false,
+        "folded": false,
+        "raises_then_fold": false,
+        "turn_overbet": false,
+        "cbet": false,
+        "raise_count": 0,
+        "street_summary": "PF:none F:none T:none R:none",
+        "total_actions": 0,
+        "winners": [
+          {
+            "bot_id": "mybot_5_2_7_submit",
+            "seat": 1,
+            "amount": 150,
+            "pot_type": "main"
+          }
+        ],
+        "match_seed": 9203,
+        "round": 1,
+        "table_bots": [
+          "external_pav_skantbot7_9",
+          "mybot_v5_candidate",
+          "mybot_4_3",
+          "mybot_5_2_7_submit",
+          "external_toby_master",
+          "mybot_5_2_5_submit"
+        ],
+        "match_delta": -3918
+      },
+      {
+        "hand_num": 100,
+        "hand_id": "tourney_多样化池_8203_r2_t1_h0100",
+        "start_stack": 15430,
+        "end_stack": 9090,
+        "hand_delta": -6340,
+        "community_cards": [
+          "4s",
+          "3c",
+          "Ah",
+          "5h",
+          "Tc"
+        ],
+        "showdown": true,
+        "all_in": true,
+        "folded": false,
+        "raises_then_fold": false,
+        "turn_overbet": false,
+        "cbet": false,
+        "raise_count": 1,
+        "street_summary": "PF:raise F:all_in T:none R:none",
+        "total_actions": 2,
+        "winners": [
+          {
+            "bot_id": "mybot_v5_candidate",
+            "seat": 1,
+            "amount": 12680,
+            "pot_type": "main"
+          },
+          {
+            "bot_id": "mybot_5_2_7_submit",
+            "seat": 2,
+            "amount": 9090,
+            "pot_type": "side"
+          }
+        ],
+        "match_seed": 10204,
+        "round": 2,
+        "table_bots": [
+          "external_pav_skantbot7_9",
+          "mybot_v5_candidate",
+          "external_toby_master",
+          "mybot_5_2_7_submit",
+          "mybot_5_2_5_submit",
+          "mybot_4_3"
+        ],
+        "match_delta": -10000
+      },
+      {
+        "hand_num": 46,
+        "hand_id": "tourney_多样化池_8203_r2_t1_h0046",
+        "start_stack": 20238,
+        "end_stack": 14205,
+        "hand_delta": -6033,
+        "community_cards": [
+          "2c",
+          "8s",
+          "4d",
+          "Ad",
+          "8c"
+        ],
+        "showdown": true,
+        "all_in": true,
+        "folded": false,
+        "raises_then_fold": false,
+        "turn_overbet": false,
+        "cbet": false,
+        "raise_count": 4,
+        "street_summary": "PF:call F:raise/raise/raise T:raise R:all_in",
+        "total_actions": 6,
+        "winners": [
+          {
+            "bot_id": "mybot_5_2_5_submit",
+            "seat": 3,
+            "amount": 300,
+            "pot_type": "main"
+          },
+          {
+            "bot_id": "mybot_5_2_5_submit",
+            "seat": 3,
+            "amount": 11966,
+            "pot_type": "side"
+          },
+          {
+            "bot_id": "mybot_5_2_7_submit",
+            "seat": 2,
+            "amount": 14205,
+            "pot_type": "side"
+          }
+        ],
+        "match_seed": 10204,
+        "round": 2,
+        "table_bots": [
+          "external_pav_skantbot7_9",
+          "mybot_v5_candidate",
+          "external_toby_master",
+          "mybot_5_2_7_submit",
+          "mybot_5_2_5_submit",
+          "mybot_4_3"
+        ],
+        "match_delta": -10000
+      }
+    ]
+  }
+]
