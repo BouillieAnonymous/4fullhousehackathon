@@ -1,11 +1,11 @@
 """Collect labeled fold-probability training samples from match replays.
 
-Runs Swiss matches with mybot_5_1 and extracts decision-point features
+Runs Swiss matches with a Fullhouse bot and extracts decision-point features
 + fold outcomes from the engine's action_log. Outputs a JSON file of
 labeled samples ready for sklearn training.
 
 Usage:
-    python scripts/collect_training_data.py --hands 100 --seeds 3 --output data/training/fold_samples.json
+    python scripts/collect_training_data.py --candidate mybot_5_2 --hands 100 --seeds 3
 """
 
 import json
@@ -23,7 +23,6 @@ from scripts.tune_mybot_2_2_params import ledger_rows_for_result
 
 ENGINE_DIR = ROOT / "docs" / "official-fullhouse-engine"
 BOTS_DIR = ENGINE_DIR / "bots"
-CANDIDATE = "mybot_5_1"
 
 # Opponent pools for diverse data collection
 COLLECTION_POOLS = [
@@ -135,9 +134,9 @@ def make_tables(standings, tie_break, table_size):
     return tables
 
 
-def run_collection_swiss(pool_name, pool_members, seeds, rounds, hands_per_match):
+def run_collection_swiss(pool_name, pool_members, candidate, seeds, rounds, hands_per_match):
     """Run a Swiss tournament for data collection, extracting labeled samples."""
-    all_bots = [CANDIDATE] + pool_members
+    all_bots = [candidate] + pool_members
     all_samples = []
     table_count = 0
 
@@ -170,7 +169,7 @@ def run_collection_swiss(pool_name, pool_members, seeds, rounds, hands_per_match
                 table_count += 1
 
                 deltas = {bot: int(delta) for bot, delta in (result.get("chip_delta") or {}).items()}
-                target_delta = deltas.get(CANDIDATE, 0)
+                target_delta = deltas.get(candidate, 0)
                 n_folds = sum(1 for s in samples if s["opponent_folded"])
                 n_no_fold = sum(1 for s in samples if not s["opponent_folded"])
                 print(f"  [{pool_name}] seed={seed} r={round_num} t={table_idx}: "
@@ -187,6 +186,7 @@ def run_collection_swiss(pool_name, pool_members, seeds, rounds, hands_per_match
 def main():
     import argparse
     parser = argparse.ArgumentParser(description="Collect fold probability training data")
+    parser.add_argument("--candidate", type=str, default="mybot_5_2", help="Bot name to collect data from")
     parser.add_argument("--hands", type=int, default=100, help="Hands per match")
     parser.add_argument("--seeds", type=int, default=3, help="Number of seeds per pool")
     parser.add_argument("--rounds", type=int, default=2, help="Swiss rounds per seed")
@@ -194,17 +194,20 @@ def main():
     parser.add_argument("--output", type=str, default=None, help="Output JSON path")
     args = parser.parse_args()
 
+    candidate = args.candidate
+
     if args.output:
         output_path = Path(args.output)
     else:
-        output_path = BOTS_DIR / "mybot_5_1" / "data" / "training" / "fold_samples.json"
+        output_path = BOTS_DIR / candidate / "data" / "training" / "fold_samples.json"
 
-    # Validate candidate
-    ok, msg = validate_bot(CANDIDATE)
+    # Validate candidate (use submit version for running)
+    candidate_submit = candidate + "_submit"
+    ok, msg = validate_bot(candidate_submit)
     if not ok:
-        print(f"FATAL: {CANDIDATE} validation failed: {msg}")
+        print(f"FATAL: {candidate_submit} validation failed: {msg}")
         return 1
-    print(f"OK {CANDIDATE}")
+    print(f"OK {candidate_submit}")
 
     # Validate all opponent bots
     all_opponents = set()
@@ -231,11 +234,11 @@ def main():
         # Build pool from available bots
         members = []
         for name in pool_template:
-            if name == CANDIDATE:
+            if name == candidate_submit:
                 continue
             if available.get(name):
                 members.append(name)
-        fallback = [b for b, ok in available.items() if ok and b != CANDIDATE and b not in members]
+        fallback = [b for b, ok in available.items() if ok and b != candidate_submit and b not in members]
         while len(members) < 5 and fallback:
             members.append(fallback.pop(0))
         members = members[:5]
@@ -245,7 +248,7 @@ def main():
         print(f"{'='*60}")
 
         samples = run_collection_swiss(
-            pool_name, members,
+            pool_name, members, candidate_submit,
             seeds=list(range(5001, 5001 + args.seeds)),
             rounds=args.rounds,
             hands_per_match=args.hands,
@@ -270,7 +273,7 @@ def main():
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps({
         "config": {
-            "candidate": CANDIDATE,
+            "candidate": candidate_submit,
             "hands_per_match": args.hands,
             "seeds": args.seeds,
             "rounds": args.rounds,
