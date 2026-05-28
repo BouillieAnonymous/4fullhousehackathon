@@ -129,3 +129,17 @@ python sandbox/validator.py bots/mybot_5_2_submit/bot.py
 3. Run Swiss benchmark to verify fold model doesn't regress any pool
 4. If successful, proceed with multiplier optimization
 5. Consider adding opponent-specific fold models (per-player-type weights)
+
+---
+
+## 2026-05-28: Branch 5.2.1
+
+5.2 is FROZEN at ML fold model + opponent calibration state. The preflop mixed-frequency pipeline (Pav-style chart-driven hero decisions) is developed in 5.2.1.
+
+**Branch:** mybot_5_2_1 continues from this point with:
+- Chart-driven hero preflop decisions (RFI/3bet/4bet/HU)
+- 6-factor frequency pipeline (_effective_freq)
+- Deterministic per-hand RNG (zlib.crc32)
+- Stack-aware tightness curve + field-size widening
+- Feature flag: enable_mixed_preflop (default True)
+- See `mybot_5_2_1/DEVELOPMENT_LOG.md` for details
