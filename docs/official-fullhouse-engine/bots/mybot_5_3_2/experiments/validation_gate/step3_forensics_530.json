@@ -1,0 +1,703 @@
+{
+  "total_hands_analyzed": 14983,
+  "big_loss_count": 1176,
+  "all_in_loss_count": 10,
+  "raise_fold_loss_count": 20,
+  "loss_patterns": {
+    "loss_2000_other": 47,
+    "all_in_loss": 3
+  },
+  "worst_20_hands": [
+    {
+      "hand_num": 54,
+      "hand_delta": -14736,
+      "community_cards": [
+        "3h",
+        "Ts",
+        "Qs",
+        "2d",
+        "5h"
+      ],
+      "showdown": true,
+      "all_in": false,
+      "folded": false,
+      "raised": false,
+      "raise_then_fold": false,
+      "raise_count": 0,
+      "preflop_actions": [
+        "check"
+      ],
+      "flop_actions": [
+        "call",
+        "call"
+      ],
+      "turn_actions": [
+        "call"
+      ],
+      "river_actions": [
+        "check"
+      ],
+      "match_seed": 12006,
+      "round": 3,
+      "pool": "52x_siblings",
+      "table_bots": [
+        "mybot_5_2_5_submit",
+        "mybot_5_2_6b_submit",
+        "mybot_5_3_0_submit",
+        "mybot_5_2_8",
+        "mybot_5_2_7",
+        "mybot_5_2_4_submit"
+      ]
+    },
+    {
+      "hand_num": 67,
+      "hand_delta": -13633,
+      "community_cards": [
+        "3h",
+        "8c",
+        "Jd",
+        "4d",
+        "Kh"
+      ],
+      "showdown": true,
+      "all_in": false,
+      "folded": false,
+      "raised": true,
+      "raise_then_fold": false,
+      "raise_count": 2,
+      "preflop_actions": [
+        "check"
+      ],
+      "flop_actions": [
+        "call",
+        "call"
+      ],
+      "turn_actions": [
+        "raise",
+        "call"
+      ],
+      "river_actions": [
+        "raise",
+        "call"
+      ],
+      "match_seed": 10003,
+      "round": 1,
+      "pool": "strong_mix",
+      "table_bots": [
+        "mybot_v5_candidate",
+        "shark",
+        "mybot_v_final_c",
+        "mybot_value_risk_v3",
+        "mybot_2_1",
+        "mybot_5_3_0_submit"
+      ]
+    },
+    {
+      "hand_num": 88,
+      "hand_delta": -10726,
+      "community_cards": [
+        "Qh",
+        "Qd",
+        "Th",
+        "6c",
+        "3s"
+      ],
+      "showdown": true,
+      "all_in": true,
+      "folded": false,
+      "raised": true,
+      "raise_then_fold": false,
+      "raise_count": 3,
+      "preflop_actions": [
+        "raise"
+      ],
+      "flop_actions": [
+        "raise",
+        "raise",
+        "all_in"
+      ],
+      "turn_actions": [],
+      "river_actions": [],
+      "match_seed": 12003,
+      "round": 3,
+      "pool": "diverse_6max",
+      "table_bots": [
+        "external_toby_master",
+        "mybot_5_3_0_submit",
+        "external_pav_skantbot7_9",
+        "mybot_4_3",
+        "mybot_5_2_8",
+        "mybot_v5_candidate"
+      ]
+    },
+    {
+      "hand_num": 87,
+      "hand_delta": -9846,
+      "community_cards": [],
+      "showdown": false,
+      "all_in": false,
+      "folded": false,
+      "raised": false,
+      "raise_then_fold": false,
+      "raise_count": 0,
+      "preflop_actions": [],
+      "flop_actions": [],
+      "turn_actions": [],
+      "river_actions": [],
+      "match_seed": 12005,
+      "round": 3,
+      "pool": "diverse_6max",
+      "table_bots": [
+        "mybot_v5_candidate",
+        "external_pav_skantbot7_9",
+        "mybot_4_3",
+        "mybot_5_2_8",
+        "mybot_5_3_0_submit",
+        "external_toby_master"
+      ]
+    },
+    {
+      "hand_num": 14,
+      "hand_delta": -9800,
+      "community_cards": [],
+      "showdown": false,
+      "all_in": false,
+      "folded": true,
+      "raised": false,
+      "raise_then_fold": false,
+      "raise_count": 0,
+      "preflop_actions": [
+        "fold"
+      ],
+      "flop_actions": [],
+      "turn_actions": [],
+      "river_actions": [],
+      "match_seed": 12004,
+      "round": 3,
+      "pool": "diverse_6max",
+      "table_bots": [
+        "mybot_v5_candidate",
+        "mybot_4_3",
+        "external_pav_skantbot7_9",
+        "mybot_5_3_0_submit",
+        "mybot_5_2_8",
+        "external_toby_master"
+      ]
+    },
+    {
+      "hand_num": 15,
+      "hand_delta": -9800,
+      "community_cards": [
+        "6d",
+        "4h",
+        "Kh"
+      ],
+      "showdown": false,
+      "all_in": false,
+      "folded": true,
+      "raised": false,
+      "raise_then_fold": false,
+      "raise_count": 0,
+      "preflop_actions": [
+        "fold"
+      ],
+      "flop_actions": [],
+      "turn_actions": [],
+      "river_actions": [],
+      "match_seed": 12004,
+      "round": 3,
+      "pool": "diverse_6max",
+      "table_bots": [
+        "mybot_v5_candidate",
+        "mybot_4_3",
+        "external_pav_skantbot7_9",
+        "mybot_5_3_0_submit",
+        "mybot_5_2_8",
+        "external_toby_master"
+      ]
+    },
+    {
+      "hand_num": 16,
+      "hand_delta": -9800,
+      "community_cards": [
+        "Th",
+        "Jd",
+        "9d",
+        "9h",
+        "Kh"
+      ],
+      "showdown": true,
+      "all_in": false,
+      "folded": true,
+      "raised": false,
+      "raise_then_fold": false,
+      "raise_count": 0,
+      "preflop_actions": [
+        "fold"
+      ],
+      "flop_actions": [],
+      "turn_actions": [],
+      "river_actions": [],
+      "match_seed": 12004,
+      "round": 3,
+      "pool": "diverse_6max",
+      "table_bots": [
+        "mybot_v5_candidate",
+        "mybot_4_3",
+        "external_pav_skantbot7_9",
+        "mybot_5_3_0_submit",
+        "mybot_5_2_8",
+        "external_toby_master"
+      ]
+    },
+    {
+      "hand_num": 17,
+      "hand_delta": -9800,
+      "community_cards": [
+        "As",
+        "7s",
+        "2c"
+      ],
+      "showdown": false,
+      "all_in": false,
+      "folded": true,
+      "raised": false,
+      "raise_then_fold": false,
+      "raise_count": 0,
+      "preflop_actions": [
+        "fold"
+      ],
+      "flop_actions": [],
+      "turn_actions": [],
+      "river_actions": [],
+      "match_seed": 12004,
+      "round": 3,
+      "pool": "diverse_6max",
+      "table_bots": [
+        "mybot_v5_candidate",
+        "mybot_4_3",
+        "external_pav_skantbot7_9",
+        "mybot_5_3_0_submit",
+        "mybot_5_2_8",
+        "external_toby_master"
+      ]
+    },
+    {
+      "hand_num": 18,
+      "hand_delta": -9800,
+      "community_cards": [
+        "6s",
+        "3h",
+        "Tc"
+      ],
+      "showdown": false,
+      "all_in": false,
+      "folded": true,
+      "raised": false,
+      "raise_then_fold": false,
+      "raise_count": 0,
+      "preflop_actions": [
+        "fold"
+      ],
+      "flop_actions": [],
+      "turn_actions": [],
+      "river_actions": [],
+      "match_seed": 12004,
+      "round": 3,
+      "pool": "diverse_6max",
+      "table_bots": [
+        "mybot_v5_candidate",
+        "mybot_4_3",
+        "external_pav_skantbot7_9",
+        "mybot_5_3_0_submit",
+        "mybot_5_2_8",
+        "external_toby_master"
+      ]
+    },
+    {
+      "hand_num": 33,
+      "hand_delta": -9794,
+      "community_cards": [],
+      "showdown": false,
+      "all_in": false,
+      "folded": true,
+      "raised": false,
+      "raise_then_fold": false,
+      "raise_count": 0,
+      "preflop_actions": [
+        "fold"
+      ],
+      "flop_actions": [],
+      "turn_actions": [],
+      "river_actions": [],
+      "match_seed": 11002,
+      "round": 2,
+      "pool": "diverse_6max",
+      "table_bots": [
+        "mybot_v5_candidate",
+        "mybot_4_3",
+        "mybot_5_2_8",
+        "mybot_5_3_0_submit",
+        "external_pav_skantbot7_9",
+        "external_toby_master"
+      ]
+    },
+    {
+      "hand_num": 13,
+      "hand_delta": -9750,
+      "community_cards": [
+        "6h",
+        "Ac",
+        "2s",
+        "8h"
+      ],
+      "showdown": false,
+      "all_in": false,
+      "folded": true,
+      "raised": false,
+      "raise_then_fold": false,
+      "raise_count": 0,
+      "preflop_actions": [
+        "fold"
+      ],
+      "flop_actions": [],
+      "turn_actions": [],
+      "river_actions": [],
+      "match_seed": 12004,
+      "round": 3,
+      "pool": "diverse_6max",
+      "table_bots": [
+        "mybot_v5_candidate",
+        "mybot_4_3",
+        "external_pav_skantbot7_9",
+        "mybot_5_3_0_submit",
+        "mybot_5_2_8",
+        "external_toby_master"
+      ]
+    },
+    {
+      "hand_num": 25,
+      "hand_delta": -9700,
+      "community_cards": [],
+      "showdown": false,
+      "all_in": false,
+      "folded": true,
+      "raised": false,
+      "raise_then_fold": false,
+      "raise_count": 0,
+      "preflop_actions": [
+        "fold"
+      ],
+      "flop_actions": [],
+      "turn_actions": [],
+      "river_actions": [],
+      "match_seed": 12004,
+      "round": 3,
+      "pool": "diverse_6max",
+      "table_bots": [
+        "mybot_v5_candidate",
+        "mybot_4_3",
+        "external_pav_skantbot7_9",
+        "mybot_5_3_0_submit",
+        "mybot_5_2_8",
+        "external_toby_master"
+      ]
+    },
+    {
+      "hand_num": 101,
+      "hand_delta": -9439,
+      "community_cards": [
+        "9c",
+        "Js",
+        "7d",
+        "4h",
+        "7h"
+      ],
+      "showdown": true,
+      "all_in": true,
+      "folded": false,
+      "raised": true,
+      "raise_then_fold": false,
+      "raise_count": 3,
+      "preflop_actions": [
+        "raise"
+      ],
+      "flop_actions": [
+        "raise",
+        "call"
+      ],
+      "turn_actions": [
+        "raise",
+        "call"
+      ],
+      "river_actions": [
+        "all_in"
+      ],
+      "match_seed": 10004,
+      "round": 1,
+      "pool": "strong_mix",
+      "table_bots": [
+        "mybot_2_1",
+        "mybot_5_3_0_submit",
+        "shark",
+        "mybot_v5_candidate",
+        "mybot_v_final_c",
+        "mybot_value_risk_v3"
+      ]
+    },
+    {
+      "hand_num": 143,
+      "hand_delta": -9015,
+      "community_cards": [],
+      "showdown": false,
+      "all_in": false,
+      "folded": false,
+      "raised": false,
+      "raise_then_fold": false,
+      "raise_count": 0,
+      "preflop_actions": [],
+      "flop_actions": [],
+      "turn_actions": [],
+      "river_actions": [],
+      "match_seed": 10006,
+      "round": 1,
+      "pool": "pav_pool",
+      "table_bots": [
+        "external_pav_skantbot7_8",
+        "external_pav_skantbot7_7",
+        "mybot_5_3_0_submit",
+        "external_pav_skantbot7_9",
+        "external_pav_skantbot7_6",
+        "shark"
+      ]
+    },
+    {
+      "hand_num": 74,
+      "hand_delta": -8927,
+      "community_cards": [
+        "2s",
+        "3h",
+        "2c",
+        "8h",
+        "7c"
+      ],
+      "showdown": true,
+      "all_in": false,
+      "folded": false,
+      "raised": false,
+      "raise_then_fold": false,
+      "raise_count": 0,
+      "preflop_actions": [
+        "call"
+      ],
+      "flop_actions": [
+        "call"
+      ],
+      "turn_actions": [
+        "call"
+      ],
+      "river_actions": [
+        "call"
+      ],
+      "match_seed": 11006,
+      "round": 2,
+      "pool": "strong_mix",
+      "table_bots": [
+        "mybot_v5_candidate",
+        "mybot_value_risk_v3",
+        "mybot_5_3_0_submit",
+        "mybot_2_1",
+        "mybot_v_final_c",
+        "shark"
+      ]
+    },
+    {
+      "hand_num": 115,
+      "hand_delta": -8817,
+      "community_cards": [
+        "7c",
+        "Tc",
+        "3h"
+      ],
+      "showdown": false,
+      "all_in": false,
+      "folded": true,
+      "raised": false,
+      "raise_then_fold": false,
+      "raise_count": 0,
+      "preflop_actions": [
+        "fold"
+      ],
+      "flop_actions": [],
+      "turn_actions": [],
+      "river_actions": [],
+      "match_seed": 10003,
+      "round": 1,
+      "pool": "pav_pool",
+      "table_bots": [
+        "external_pav_skantbot7_8",
+        "shark",
+        "external_pav_skantbot7_9",
+        "external_pav_skantbot7_7",
+        "external_pav_skantbot7_6",
+        "mybot_5_3_0_submit"
+      ]
+    },
+    {
+      "hand_num": 114,
+      "hand_delta": -8800,
+      "community_cards": [
+        "4s",
+        "6s",
+        "Kd",
+        "Td",
+        "6h"
+      ],
+      "showdown": true,
+      "all_in": false,
+      "folded": false,
+      "raised": true,
+      "raise_then_fold": false,
+      "raise_count": 1,
+      "preflop_actions": [
+        "call"
+      ],
+      "flop_actions": [
+        "raise"
+      ],
+      "turn_actions": [
+        "check",
+        "call"
+      ],
+      "river_actions": [
+        "check",
+        "call"
+      ],
+      "match_seed": 10003,
+      "round": 1,
+      "pool": "pav_pool",
+      "table_bots": [
+        "external_pav_skantbot7_8",
+        "shark",
+        "external_pav_skantbot7_9",
+        "external_pav_skantbot7_7",
+        "external_pav_skantbot7_6",
+        "mybot_5_3_0_submit"
+      ]
+    },
+    {
+      "hand_num": 105,
+      "hand_delta": -8601,
+      "community_cards": [],
+      "showdown": false,
+      "all_in": false,
+      "folded": true,
+      "raised": false,
+      "raise_then_fold": false,
+      "raise_count": 0,
+      "preflop_actions": [
+        "fold"
+      ],
+      "flop_actions": [],
+      "turn_actions": [],
+      "river_actions": [],
+      "match_seed": 11004,
+      "round": 2,
+      "pool": "strong_mix",
+      "table_bots": [
+        "mybot_value_risk_v3",
+        "mybot_v_final_c",
+        "mybot_v5_candidate",
+        "shark",
+        "mybot_2_1",
+        "mybot_5_3_0_submit"
+      ]
+    },
+    {
+      "hand_num": 79,
+      "hand_delta": -8452,
+      "community_cards": [
+        "6c",
+        "5d",
+        "Qd",
+        "Kd",
+        "9c"
+      ],
+      "showdown": true,
+      "all_in": false,
+      "folded": false,
+      "raised": true,
+      "raise_then_fold": false,
+      "raise_count": 1,
+      "preflop_actions": [
+        "call"
+      ],
+      "flop_actions": [
+        "check",
+        "call"
+      ],
+      "turn_actions": [
+        "raise",
+        "call"
+      ],
+      "river_actions": [
+        "check",
+        "call"
+      ],
+      "match_seed": 11002,
+      "round": 2,
+      "pool": "strong_mix",
+      "table_bots": [
+        "mybot_v_final_c",
+        "mybot_v5_candidate",
+        "mybot_value_risk_v3",
+        "shark",
+        "mybot_2_1",
+        "mybot_5_3_0_submit"
+      ]
+    },
+    {
+      "hand_num": 150,
+      "hand_delta": -8452,
+      "community_cards": [
+        "2h",
+        "Ts",
+        "4s",
+        "Js",
+        "3c"
+      ],
+      "showdown": true,
+      "all_in": false,
+      "folded": false,
+      "raised": true,
+      "raise_then_fold": false,
+      "raise_count": 1,
+      "preflop_actions": [
+        "call"
+      ],
+      "flop_actions": [
+        "check",
+        "call"
+      ],
+      "turn_actions": [
+        "raise",
+        "call"
+      ],
+      "river_actions": [
+        "check",
+        "call"
+      ],
+      "match_seed": 11003,
+      "round": 2,
+      "pool": "strong_mix",
+      "table_bots": [
+        "mybot_v_final_c",
+        "shark",
+        "mybot_v5_candidate",
+        "mybot_2_1",
+        "mybot_value_risk_v3",
+        "mybot_5_3_0_submit"
+      ]
+    }
+  ]
+}
