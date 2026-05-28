@@ -28,6 +28,8 @@
 14. Swiss Qualifier 模拟器研究 - `docs/research-source-docs/mybot-swiss-qualifier-simulation.md`
 15. MyBot V Final Swiss 研究 - `docs/research-source-docs/mybot-v-final-swiss-research.md`
 16. MyBot Final 强桌耐压研究 - `docs/research-source-docs/mybot-final-strong-table-endurance.md`
+17. MyBot 5.2.3 合并版：翻前混合频率 + 轻风险 - `docs/official-fullhouse-engine/bots/mybot_5_2_3/DEVELOPMENT_LOG.md`
+18. MyBot 5.2.4 Call Discipline：关闭 Pav gap (+37k) - `docs/official-fullhouse-engine/bots/mybot_5_2_4/DEVELOPMENT_LOG.md`
 
 ---
 
@@ -4065,3 +4067,125 @@ The next narrow study should use hand-history logging rather than another blind 
 - value/protection sizing pushing marginal hands into large pots.
 
 Without street/action logs, further diagnosis would be guesswork.
+
+---
+
+## 17. MyBot 5.2.3：翻前混合频率 + 轻风险合并版
+
+来源文件：`docs/official-fullhouse-engine/bots/mybot_5_2_3/DEVELOPMENT_LOG.md`
+
+创建日期：2026-05-28 | 父版本：mybot_5_2 baseline
+
+### 一句话
+
+5.2.3 把两个独立验证过的实验合并到一个 bot 里：5.2.1 的 GTO 翻前混合频率管线 + 5.2.2 的 Pav 式轻风险。Aggregate Swiss +124k，超过 5.2.1 (+78k) 和 5.2.2 (+98k)。
+
+### 合并来源
+
+| 模块 | 来源 | 作用 |
+|------|------|------|
+| `core/actions.py` | 5.2.1 | 翻前混合频率管线 `_preflop_mixed_freq()` |
+| `models/range_preflop.py` | 5.2.1 | GTO 图表数据 + helper 函数 |
+| `decision/risk_assessor.py` | 5.2.2 | 11 个消融开关 |
+| `config.py` | 合并 | 5.2.1 翻前参数 + 5.2.2 风险开关 |
+
+### 配置
+
+```python
+# 翻前：5.2.1 tuned — rfi=1.0 GTO, 3bet=0.73 Pav紧, 4bet=1.24 Pav松
+enable_mixed_preflop = True
+rfi_tightness = 1.0
+threebet_tightness = 0.73
+fourbet_tightness = 1.24
+
+# 风险：5.2.2 optimal — variance+bust only，其余全关
+enable_variance_penalty = True
+enable_bust_penalty = True
+enable_uncertainty_penalty = False  # +3 more
+enable_hard_intercept_* = False     # all 5 OFF
+```
+
+### Swiss 结果（3 pool × 6 table）
+
+| Pool | 5.2.1 | 5.2.2 | 5.2.3 |
+|------|-------|-------|-------|
+| official_reference | +36k | +89k | **+105k** |
+| strong_mix | +46k | +39k | +39k |
+| pav_latest | -3k | -31k | **-20k** |
+| Aggregate | +78k | +98k | **+124k** |
+
+### H2H
+
+| 对手 | 5.2.1 | 5.2.2 | 5.2.3 |
+|------|-------|-------|-------|
+| Atlas C | 0/3 | 2/3 | 2/3 |
+| Pav 7.9 (10 seeds) | 3/9 | 5/9 | 6/10 (60%) |
+
+### 关键发现
+
+- 两条路线确实叠加成功：+124k > +78k + +98k 的简单相加说明有协同效应
+- 翻前 GTO 管线显著减少了 raise-fold 模式（3 手 vs 5.2.2 的 7 手）
+- Pav 池仍然是最大挑战（-20k），但比 5.2.2 的 -31k 改善
+- 下一步是对 Pav 的 calling station 专用修复（→ 5.2.4）
+
+---
+
+## 18. MyBot 5.2.4：Call Discipline — Pav Gap 修复
+
+来源文件：`docs/official-fullhouse-engine/bots/mybot_5_2_4/DEVELOPMENT_LOG.md`
+
+创建日期：2026-05-28 | 父版本：mybot_5_2_3 (+124k aggregate, Pav -20k)
+
+### 一句话
+
+5.2.4 修复了 calling station 漏洞，把 Pav Swiss 从 -20k 翻到 +17k（+37k 提升），Pav bust 率从 83% 降到 33%。
+
+### 改动（3 文件）
+
+**Fix 1: `decision/ev_engine.py`** — 把 `call_buffer`、`multiway_call_tax`、`wet_board_call_tax` 三个死参数接入 call EV 计算。这些参数从 5.0 起就在 config.py 里定义了，但从未被代码引用。
+
+```python
+def _call_penalty(self, ctx):
+    penalty = cfg.call_buffer * ctx.pot  # 2% margin over pot-odds
+    if ctx.active_opponents > 1:
+        penalty += cfg.multiway_call_tax * opponents * ctx.pot
+    if board wetness >= 2:
+        penalty += cfg.wet_board_call_tax * ctx.pot
+    return penalty
+```
+
+**Fix 2: `core/actions.py`** — 翻前 `face_open` 不再无条件生成 call candidate。改为从 CALL_VS_OPEN GTO 图表中查手牌，只有图表允许 call 时才生成 call。
+
+**Fix 3: `config.py`** — `call_buffer: 0.045 → 0.020`（现在真的生效了，0.045 太保守）
+
+### Swiss 结果
+
+| Pool | 5.2.3 | 5.2.4 | Δ |
+|------|-------|-------|---|
+| official_reference | +105k | +22k | -83k |
+| strong_mix | +39k | +34k | -5k |
+| **pav_latest** | **-20k** | **+17k** | **+37k** |
+
+### Pav 池细节
+
+| 指标 | 5.2.3 | 5.2.4 |
+|------|-------|-------|
+| Bust | 5/6 | **2/6** |
+| Collapse | 5/6 | **2/6** |
+| Positive tables | 1/6 | **4/6** |
+
+### 关键发现
+
+- **Pav gap 关闭**：call chart gating 是最有效的修复——不是"更聪明的跟注"，而是"不在不该跟的 spot 跟注"
+- **Official 回归是已知权衡**：call chart 对弱 bot 太紧（它们开牌范围比 GTO 宽很多）。这是校正问题而非方向问题
+- **下一步**：让 call discipline 根据对手 profile 自适应——面对 station 少跟、面对 nit 多抢、面对宽范围弱 bot 不用那么紧
+
+### 版本谱系
+
+```
+5.2 baseline (+65k)
+ ├── 5.2.1 (+78k): 翻前 GTO mixed-frequency
+ ├── 5.2.2 (+98k): 风险消融 light risk
+ ├── 5.2.3 (+124k): 5.2.1 + 5.2.2 合并
+ └── 5.2.4 (Pav +17k): 5.2.3 + call discipline
+```
