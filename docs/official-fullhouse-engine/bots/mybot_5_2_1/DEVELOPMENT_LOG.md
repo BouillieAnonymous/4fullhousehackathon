@@ -69,12 +69,26 @@ fourbet_bluff_freq: float = 0.30
 - **Hurts against weak opponents** (-41k official): fewer opens with marginal hands -> less value extraction from weak players who can't defend properly
 - **Hurts heads-up** (0/3 vs 3/3): HU ranges at tightness=1.0 are too tight for 2-player dynamics
 
+### Tuning Results (2026-05-28)
+
+Tested 4 configs against same-seeds Swiss benchmark:
+
+| Config | rfi | 3bet | 4bet | official | strong_mix | pav | **Agg** |
+|--------|-----|------|------|----------|------------|-----|----------|
+| t=1.0 | 1.0 | 1.0 | 1.0 | +57k | +18k | -25k | +50k |
+| Pav全值 | 1.51 | 0.73 | 1.24 | +34k | +46k | -3k | +76k |
+| rfi=1.3 | 1.3 | 0.73 | 1.24 | +33k | +46k | -3k | +75k |
+| **最优** | **1.0** | **0.73** | **1.24** | **+36k** | **+46k** | **-3k** | **+78k** |
+
+**Key finding:** `threebet_tightness=0.73` and `fourbet_tightness=1.24` are the parameters that matter. Changing rfi_tightness from 1.0 to 1.51 barely affects strong_mix and pav results but hurts official by ~23k.
+
+**Optimal config: rfi=1.0, threebet=0.73, fourbet=1.24**: Aggregate +78,382 (new all-time high).
+
 ### Next Steps
 
-1. **Tune `rfi_tightness`**: Pav's Optuna value is 1.51 (51% wider than GTO). Testing at 1.3-1.5 should recover the official pool without losing strong_mix gains.
-2. **Tune `threebet_tightness`**: Pav's value is 0.73 (tighter than GTO). Our 1.0 may be too loose.
-3. **HU-specific tuning**: HU ranges need separate tightness parameters or wider defaults.
-4. **Risk ablation (parallel)**: The preflop tightness may be masking risk-layer passivity.
+1. **HU fix**: H2H 0/3 vs Atlas across all configs. HU ranges need investigation.
+2. **Risk ablation (parallel)**: Run 5.2.2 experiments to verify if lighter risk helps further.
+3. **Merge with 5.2.2 results**: If risk ablation finds gains, apply best risk config on top of tuned preflop.
 
 ## File Structure
 

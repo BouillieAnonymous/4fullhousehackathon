@@ -1,5 +1,5 @@
 {
-  "candidate": "mybot_5_2_submit",
+  "candidate": "mybot_5_2_1_submit",
   "opponent": "mybot_3_0_atlas_c",
   "seeds": [
     5001,
@@ -24,7 +24,7 @@
       "atlas_delta": 10000,
       "target_error": [],
       "run_error": null,
-      "elapsed_s": 2.6
+      "elapsed_s": 2.7
     },
     {
       "seed": 5003,
@@ -33,7 +33,7 @@
       "atlas_delta": 10000,
       "target_error": [],
       "run_error": null,
-      "elapsed_s": 2.3
+      "elapsed_s": 2.1
     }
   ],
   "aggregate": {
