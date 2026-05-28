@@ -295,14 +295,19 @@ def _play_hand(engine, procs, active_bots, match_action_log, hand_num, verbose):
         if verbose:
             print("  [" + bot_id + "] " + str(action), file=sys.stderr)
 
-        match_action_log.append({
+        # Preserve all keys from action dict for diagnostics (e.g. _fp_features)
+        log_entry = {
             "hand_num": hand_num,
             "seat":     seat,
             "bot_id":   bot_id,
             "action":   action.get("action"),
             "amount":   action.get("amount"),
             "street":   state.get("street", "preflop"),
-        })
+        }
+        for k, v in action.items():
+            if k not in log_entry:
+                log_entry[k] = v
+        match_action_log.append(log_entry)
 
         state = _inject_match_log(engine.apply_action(seat, action), match_action_log)
         steps += 1

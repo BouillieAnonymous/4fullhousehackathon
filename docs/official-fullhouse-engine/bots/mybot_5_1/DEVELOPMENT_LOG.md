@@ -263,3 +263,15 @@ H2H vs Atlas C: 2/3 → 1/3
 - Big losses improved 17% (29→24)
 - Official pool at all-time high
 - Pav is the remaining hard problem — needs deeper work (multiway equity, opponent-specific range models)
+
+---
+
+## 2026-05-28: Branch 5.2
+
+5.1 is FROZEN at Fix 10a+10b state (commit: `34d6af6`). Further improvements to the fold-probability heuristic and range-action multipliers require ML-based weight optimization due to the high-dimensional parameter space (~110 hand-tuned parameters).
+
+**Branch:** mybot_5_2 continues from this point with:
+- ML-based fold probability estimation (.npz weights, sklearn → numpy inference)
+- Externalizable range-action multipliers (optimizable via black-box search)
+- Decision-point data collection infrastructure
+- See `mybot_5_2/DEVELOPMENT_LOG.md` for details

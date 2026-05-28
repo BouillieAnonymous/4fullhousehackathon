@@ -79,8 +79,16 @@ class Action:
     action: str
     amount: int = 0
 
+    def __init__(self, seat: int, action: str, amount: int = 0, **extra):
+        self.seat = seat
+        self.action = action
+        self.amount = amount
+        self.extra = extra
+
     def to_dict(self) -> dict:
-        return {"seat": self.seat, "action": self.action, "amount": self.amount}
+        d = {"seat": self.seat, "action": self.action, "amount": self.amount}
+        d.update(self.extra)
+        return d
 
 
 # ---------------------------------------------------------------------------
@@ -388,29 +396,32 @@ class PokerEngine:
         except (TypeError, ValueError):
             amount = 0
 
+        # Preserve diagnostic keys (prefixed with _) through the action log
+        extra = {k: v for k, v in raw.items() if k.startswith("_")}
+
         if act not in ("fold", "check", "call", "raise", "all_in"):
-            return Action(seat, "fold")
+            return Action(seat, "fold", **extra)
 
         owed = self.current_bet - p.bet_this_street
 
         if act == "check":
-            return Action(seat, "check") if owed == 0 else Action(seat, "call", owed)
+            return Action(seat, "check", owed if owed > 0 else 0, **extra) if owed == 0 else Action(seat, "call", owed, **extra)
 
         if act == "call":
-            return Action(seat, "check") if owed == 0 else Action(seat, "call", owed)
+            return Action(seat, "check", 0, **extra) if owed == 0 else Action(seat, "call", owed, **extra)
 
         if act == "raise":
             min_total    = self.current_bet + self.min_raise
             amount       = max(amount, min_total)
             chips_needed = amount - p.bet_this_street
             if chips_needed >= p.stack:
-                return Action(seat, "all_in", p.stack + p.bet_this_street)
-            return Action(seat, "raise", amount)
+                return Action(seat, "all_in", p.stack + p.bet_this_street, **extra)
+            return Action(seat, "raise", amount, **extra)
 
         if act == "all_in":
-            return Action(seat, "all_in", p.stack + p.bet_this_street)
+            return Action(seat, "all_in", p.stack + p.bet_this_street, **extra)
 
-        return Action(seat, act, amount)
+        return Action(seat, act, amount, **extra)
 
     # -----------------------------------------------------------------------
     # Resolution
