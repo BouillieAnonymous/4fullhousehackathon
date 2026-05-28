@@ -2888,8 +2888,14 @@ def _extract_fold_features(ctx, action_type, amount, signals, hero_features):
     return feat
 
 
-def _predict_fold_ml(features):
-    """Run ML inference for fold probability. Returns float in [0.03, 0.65]."""
+def _predict_fold_ml(features, ctx=None, signals=None):
+    """Run ML inference for fold probability. Returns float in [0.03, 0.65].
+
+    After raw ML prediction, applies a light opponent-aware calibration to
+    correct for the training data's over-representation of weak opponents
+    (who fold 70%+). The calibration is deliberately lighter than the old
+    heuristic — it only adjusts for the strongest signal (opponent type).
+    """
     if _FOLD_MODEL is None or features is None:
         return None
 
@@ -2917,10 +2923,55 @@ def _predict_fold_ml(features):
         else:
             return None
 
+        # ---- Opponent-aware calibration ----
+        # Training data: 70% fold rate overall, but 3-7% vs aggro/maniac.
+        # Without calibration, ML over-estimates fold equity vs strong opponents.
+        if ctx is not None and signals is not None:
+            prob = _calibrate_ml_prob(prob, ctx, signals)
+
         return max(0.03, min(0.65, prob))
 
     except Exception:
         return None
+
+
+def _calibrate_ml_prob(prob, ctx, signals):
+    """Apply light opponent/risk calibration to ML fold probability.
+
+    The ML model (AUC=0.857) is more accurate than the heuristic (AUC=0.645)
+    but was trained on data dominated by weak opponents. This calibration
+    corrects for opponent type and high-risk situations with multiplicative
+    factors — lighter than the old heuristic's ad-hoc adjustments.
+    """
+    pfr = signals.get("pfr", 0.20)
+    hands = signals.get("hands", 0)
+
+    # Opponent-type calibration (strongest signal from data analysis)
+    if hands >= 6:
+        if pfr > 0.40:
+            prob *= 0.35   # Aggro/maniac: fold rate ~3-7% in training data
+        elif pfr > 0.25:
+            prob *= 0.65   # Tight-aggressive: less fold equity
+        elif pfr < 0.10:
+            prob *= 1.15   # Nit: folds 84% in training data — boost slightly
+
+    elif hands >= 3:
+        # Limited data: gentle calibration toward population mean
+        if pfr > 0.35:
+            prob *= 0.55
+        elif pfr < 0.08:
+            prob *= 1.08
+
+    # Multiway: geometric discount per extra opponent
+    if ctx.active_opponents > 1:
+        prob *= 0.35 ** (ctx.active_opponents - 1)
+
+    # Deep-stack river: opponents call wider, fold less
+    stack_bb = getattr(ctx, 'stack_bb', 50)
+    if ctx.street == "river" and stack_bb > 50:
+        prob *= 0.75
+
+    return prob
 
 
 class ActionEVEngine:
@@ -3050,7 +3101,7 @@ class ActionEVEngine:
         # Try ML model first
         if _ML_ENABLED:
             feat = _extract_fold_features(ctx, action_type, amount, signals, hero_features)
-            ml_pred = _predict_fold_ml(feat)
+            ml_pred = _predict_fold_ml(feat, ctx, signals)
             if ml_pred is not None:
                 return ml_pred
 
