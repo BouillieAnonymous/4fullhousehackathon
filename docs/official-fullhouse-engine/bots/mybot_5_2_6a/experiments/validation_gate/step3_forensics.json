@@ -1,0 +1,1528 @@
+{
+  "total_hands": 2700,
+  "big_loss_1000": 33,
+  "big_loss_2000": 20,
+  "raise_fold_big_loss": 4,
+  "all_in_loss": 13,
+  "loss_patterns": {
+    "all_in_loss": 10,
+    "loss_2000_other": 8,
+    "raise_fold_big_loss": 3,
+    "loss_1000": 12
+  },
+  "worst_20_hands": [
+    {
+      "outer_swiss_seed": 5103,
+      "round": 2,
+      "table_index": 1,
+      "match_seed": 7104,
+      "match_id": "v5_mybot_5_2_6a_submit_strong_mix_5103_r2_t1",
+      "hand_num": 22,
+      "hand_id": "v5_mybot_5_2_6a_submit_strong_mix_5103_r2_t1_h0022",
+      "table_bots": [
+        "mybot_5_2_6a_submit",
+        "shark",
+        "mybot_v5_candidate",
+        "mybot_2_1",
+        "mybot_value_risk_v3",
+        "mybot_v_final_c"
+      ],
+      "start_stack": 11300,
+      "end_stack": 445,
+      "hand_delta": -10855,
+      "pot": 22420,
+      "showdown": true,
+      "mybot_actions": [
+        {
+          "street": "preflop",
+          "action": "check",
+          "amount": 0,
+          "pot": 350,
+          "pot_after": 350,
+          "stack_after": 11200,
+          "seat": 0
+        },
+        {
+          "street": "flop",
+          "action": "raise",
+          "amount": 115,
+          "pot": 465,
+          "pot_after": 465,
+          "stack_after": 11085,
+          "seat": 0
+        },
+        {
+          "street": "flop",
+          "action": "raise",
+          "amount": 1342,
+          "pot": 2478,
+          "pot_after": 2478,
+          "stack_after": 9858,
+          "seat": 0
+        },
+        {
+          "street": "flop",
+          "action": "raise",
+          "amount": 7440,
+          "pot": 11625,
+          "pot_after": 11625,
+          "stack_after": 3760,
+          "seat": 0
+        },
+        {
+          "street": "turn",
+          "action": "all_in",
+          "amount": 3760,
+          "pot": 19105,
+          "pot_after": 19105,
+          "stack_after": 0,
+          "seat": 0
+        }
+      ],
+      "mybot_all_in": true,
+      "mybot_folded": false,
+      "loss_1000": true,
+      "loss_2000": true,
+      "win_1000": false,
+      "win_2000": false,
+      "all_in_loss": true,
+      "bust_hand": false,
+      "raise_fold_big_loss": false,
+      "preflop_reraise_fold_loss": false,
+      "postflop_raise_fold_loss": false
+    },
+    {
+      "outer_swiss_seed": 5102,
+      "round": 1,
+      "table_index": 1,
+      "match_seed": 6103,
+      "match_id": "v5_mybot_5_2_6a_submit_strong_mix_5102_r1_t1",
+      "hand_num": 0,
+      "hand_id": "v5_mybot_5_2_6a_submit_strong_mix_5102_r1_t1_h0000",
+      "table_bots": [
+        "mybot_5_2_6a_submit",
+        "shark",
+        "mybot_v5_candidate",
+        "mybot_2_1",
+        "mybot_v_final_c",
+        "mybot_value_risk_v3"
+      ],
+      "start_stack": 10000,
+      "end_stack": 0,
+      "hand_delta": -10000,
+      "pot": 20150,
+      "showdown": true,
+      "mybot_actions": [
+        {
+          "street": "preflop",
+          "action": "raise",
+          "amount": 225,
+          "pot": 475,
+          "pot_after": 475,
+          "stack_after": 9775,
+          "seat": 0
+        },
+        {
+          "street": "flop",
+          "action": "raise",
+          "amount": 1008,
+          "pot": 2112,
+          "pot_after": 2112,
+          "stack_after": 8767,
+          "seat": 0
+        },
+        {
+          "street": "flop",
+          "action": "call",
+          "amount": 1837,
+          "pot": 6290,
+          "pot_after": 6290,
+          "stack_after": 6930,
+          "seat": 0
+        },
+        {
+          "street": "turn",
+          "action": "all_in",
+          "amount": 6930,
+          "pot": 18503,
+          "pot_after": 18503,
+          "stack_after": 0,
+          "seat": 0
+        }
+      ],
+      "mybot_all_in": true,
+      "mybot_folded": false,
+      "loss_1000": true,
+      "loss_2000": true,
+      "win_1000": false,
+      "win_2000": false,
+      "all_in_loss": true,
+      "bust_hand": true,
+      "raise_fold_big_loss": false,
+      "preflop_reraise_fold_loss": false,
+      "postflop_raise_fold_loss": false
+    },
+    {
+      "outer_swiss_seed": 5103,
+      "round": 1,
+      "table_index": 1,
+      "match_seed": 6104,
+      "match_id": "v5_mybot_5_2_6a_submit_official_reference_5103_r1_t1",
+      "hand_num": 4,
+      "hand_id": "v5_mybot_5_2_6a_submit_official_reference_5103_r1_t1_h0004",
+      "table_bots": [
+        "aggressor",
+        "mybot_2_1",
+        "template",
+        "shark",
+        "mathematician",
+        "mybot_5_2_6a_submit"
+      ],
+      "start_stack": 9900,
+      "end_stack": 0,
+      "hand_delta": -9900,
+      "pot": 20850,
+      "showdown": true,
+      "mybot_actions": [
+        {
+          "street": "preflop",
+          "action": "call",
+          "amount": 50,
+          "pot": 300,
+          "pot_after": 300,
+          "stack_after": 9800,
+          "seat": 5
+        },
+        {
+          "street": "preflop",
+          "action": "call",
+          "amount": 500,
+          "pot": 1300,
+          "pot_after": 1300,
+          "stack_after": 9300,
+          "seat": 5
+        },
+        {
+          "street": "flop",
+          "action": "raise",
+          "amount": 650,
+          "pot": 1950,
+          "pot_after": 1950,
+          "stack_after": 8650,
+          "seat": 5
+        },
+        {
+          "street": "flop",
+          "action": "call",
+          "amount": 3250,
+          "pot": 9100,
+          "pot_after": 9100,
+          "stack_after": 5400,
+          "seat": 5
+        },
+        {
+          "street": "turn",
+          "action": "raise",
+          "amount": 3640,
+          "pot": 12740,
+          "pot_after": 12740,
+          "stack_after": 1760,
+          "seat": 5
+        },
+        {
+          "street": "river",
+          "action": "all_in",
+          "amount": 1760,
+          "pot": 20850,
+          "pot_after": 20850,
+          "stack_after": 0,
+          "seat": 5
+        }
+      ],
+      "mybot_all_in": true,
+      "mybot_folded": false,
+      "loss_1000": true,
+      "loss_2000": true,
+      "win_1000": false,
+      "win_2000": false,
+      "all_in_loss": true,
+      "bust_hand": true,
+      "raise_fold_big_loss": false,
+      "preflop_reraise_fold_loss": false,
+      "postflop_raise_fold_loss": false
+    },
+    {
+      "outer_swiss_seed": 5101,
+      "round": 1,
+      "table_index": 1,
+      "match_seed": 6102,
+      "match_id": "v5_mybot_5_2_6a_submit_strong_mix_5101_r1_t1",
+      "hand_num": 55,
+      "hand_id": "v5_mybot_5_2_6a_submit_strong_mix_5101_r1_t1_h0055",
+      "table_bots": [
+        "mybot_2_1",
+        "mybot_v5_candidate",
+        "shark",
+        "mybot_5_2_6a_submit",
+        "mybot_v_final_c",
+        "mybot_value_risk_v3"
+      ],
+      "start_stack": 14062,
+      "end_stack": 5748,
+      "hand_delta": -8314,
+      "pot": 22526,
+      "showdown": true,
+      "mybot_actions": [
+        {
+          "street": "preflop",
+          "action": "check",
+          "amount": 0,
+          "pot": 350,
+          "pot_after": 350,
+          "stack_after": 13962,
+          "seat": 3
+        },
+        {
+          "street": "flop",
+          "action": "raise",
+          "amount": 115,
+          "pot": 465,
+          "pot_after": 465,
+          "stack_after": 13847,
+          "seat": 3
+        },
+        {
+          "street": "flop",
+          "action": "all_in",
+          "amount": 13962,
+          "pot": 14733,
+          "pot_after": 14733,
+          "stack_after": 0,
+          "seat": 3
+        }
+      ],
+      "mybot_all_in": true,
+      "mybot_folded": false,
+      "loss_1000": true,
+      "loss_2000": true,
+      "win_1000": false,
+      "win_2000": false,
+      "all_in_loss": true,
+      "bust_hand": false,
+      "raise_fold_big_loss": false,
+      "preflop_reraise_fold_loss": false,
+      "postflop_raise_fold_loss": false
+    },
+    {
+      "outer_swiss_seed": 5102,
+      "round": 2,
+      "table_index": 1,
+      "match_seed": 7103,
+      "match_id": "v5_mybot_5_2_6a_submit_strong_mix_5102_r2_t1",
+      "hand_num": 81,
+      "hand_id": "v5_mybot_5_2_6a_submit_strong_mix_5102_r2_t1_h0081",
+      "table_bots": [
+        "mybot_value_risk_v3",
+        "shark",
+        "mybot_v5_candidate",
+        "mybot_2_1",
+        "mybot_v_final_c",
+        "mybot_5_2_6a_submit"
+      ],
+      "start_stack": 17270,
+      "end_stack": 9019,
+      "hand_delta": -8251,
+      "pot": 26017,
+      "showdown": true,
+      "mybot_actions": [
+        {
+          "street": "preflop",
+          "action": "check",
+          "amount": 0,
+          "pot": 400,
+          "pot_after": 400,
+          "stack_after": 17170,
+          "seat": 5
+        },
+        {
+          "street": "flop",
+          "action": "check",
+          "amount": 0,
+          "pot": 400,
+          "pot_after": 400,
+          "stack_after": 17170,
+          "seat": 5
+        },
+        {
+          "street": "flop",
+          "action": "raise",
+          "amount": 592,
+          "pot": 1584,
+          "pot_after": 1584,
+          "stack_after": 16578,
+          "seat": 5
+        },
+        {
+          "street": "flop",
+          "action": "raise",
+          "amount": 3654,
+          "pot": 6177,
+          "pot_after": 6177,
+          "stack_after": 13516,
+          "seat": 5
+        },
+        {
+          "street": "flop",
+          "action": "all_in",
+          "amount": 17170,
+          "pot": 26017,
+          "pot_after": 26017,
+          "stack_after": 0,
+          "seat": 5
+        }
+      ],
+      "mybot_all_in": true,
+      "mybot_folded": false,
+      "loss_1000": true,
+      "loss_2000": true,
+      "win_1000": false,
+      "win_2000": false,
+      "all_in_loss": true,
+      "bust_hand": false,
+      "raise_fold_big_loss": false,
+      "preflop_reraise_fold_loss": false,
+      "postflop_raise_fold_loss": false
+    },
+    {
+      "outer_swiss_seed": 5103,
+      "round": 2,
+      "table_index": 1,
+      "match_seed": 7104,
+      "match_id": "v5_mybot_5_2_6a_submit_pav_latest_5103_r2_t1",
+      "hand_num": 89,
+      "hand_id": "v5_mybot_5_2_6a_submit_pav_latest_5103_r2_t1_h0089",
+      "table_bots": [
+        "external_pav_skantbot7_8",
+        "mybot_5_2_6a_submit",
+        "shark",
+        "external_pav_skantbot7_9",
+        "external_pav_skantbot7_7",
+        "external_pav_skantbot7_6"
+      ],
+      "start_stack": 17889,
+      "end_stack": 9929,
+      "hand_delta": -7960,
+      "pot": 26251,
+      "showdown": true,
+      "mybot_actions": [
+        {
+          "street": "preflop",
+          "action": "call",
+          "amount": 101,
+          "pot": 804,
+          "pot_after": 804,
+          "stack_after": 17688,
+          "seat": 1
+        },
+        {
+          "street": "flop",
+          "action": "raise",
+          "amount": 265,
+          "pot": 1069,
+          "pot_after": 1069,
+          "stack_after": 17423,
+          "seat": 1
+        },
+        {
+          "street": "flop",
+          "action": "raise",
+          "amount": 4096,
+          "pot": 6363,
+          "pot_after": 6363,
+          "stack_after": 13592,
+          "seat": 1
+        },
+        {
+          "street": "flop",
+          "action": "raise",
+          "amount": 15518,
+          "pot": 24081,
+          "pot_after": 24081,
+          "stack_after": 2170,
+          "seat": 1
+        },
+        {
+          "street": "turn",
+          "action": "all_in",
+          "amount": 2170,
+          "pot": 26251,
+          "pot_after": 26251,
+          "stack_after": 0,
+          "seat": 1
+        }
+      ],
+      "mybot_all_in": true,
+      "mybot_folded": false,
+      "loss_1000": true,
+      "loss_2000": true,
+      "win_1000": false,
+      "win_2000": false,
+      "all_in_loss": true,
+      "bust_hand": false,
+      "raise_fold_big_loss": false,
+      "preflop_reraise_fold_loss": false,
+      "postflop_raise_fold_loss": false
+    },
+    {
+      "outer_swiss_seed": 5101,
+      "round": 1,
+      "table_index": 1,
+      "match_seed": 6102,
+      "match_id": "v5_mybot_5_2_6a_submit_strong_mix_5101_r1_t1",
+      "hand_num": 87,
+      "hand_id": "v5_mybot_5_2_6a_submit_strong_mix_5101_r1_t1_h0087",
+      "table_bots": [
+        "mybot_2_1",
+        "mybot_v5_candidate",
+        "shark",
+        "mybot_5_2_6a_submit",
+        "mybot_v_final_c",
+        "mybot_value_risk_v3"
+      ],
+      "start_stack": 7585,
+      "end_stack": 0,
+      "hand_delta": -7585,
+      "pot": 18204,
+      "showdown": true,
+      "mybot_actions": [
+        {
+          "street": "preflop",
+          "action": "raise",
+          "amount": 225,
+          "pot": 375,
+          "pot_after": 375,
+          "stack_after": 7360,
+          "seat": 3
+        },
+        {
+          "street": "flop",
+          "action": "raise",
+          "amount": 876,
+          "pot": 1989,
+          "pot_after": 1989,
+          "stack_after": 6484,
+          "seat": 3
+        },
+        {
+          "street": "turn",
+          "action": "raise",
+          "amount": 4076,
+          "pot": 8541,
+          "pot_after": 8541,
+          "stack_after": 2408,
+          "seat": 3
+        },
+        {
+          "street": "turn",
+          "action": "all_in",
+          "amount": 6484,
+          "pot": 18204,
+          "pot_after": 18204,
+          "stack_after": 0,
+          "seat": 3
+        }
+      ],
+      "mybot_all_in": true,
+      "mybot_folded": false,
+      "loss_1000": true,
+      "loss_2000": true,
+      "win_1000": false,
+      "win_2000": false,
+      "all_in_loss": true,
+      "bust_hand": true,
+      "raise_fold_big_loss": false,
+      "preflop_reraise_fold_loss": false,
+      "postflop_raise_fold_loss": false
+    },
+    {
+      "outer_swiss_seed": 5101,
+      "round": 2,
+      "table_index": 1,
+      "match_seed": 7102,
+      "match_id": "v5_mybot_5_2_6a_submit_official_reference_5101_r2_t1",
+      "hand_num": 24,
+      "hand_id": "v5_mybot_5_2_6a_submit_official_reference_5101_r2_t1_h0024",
+      "table_bots": [
+        "mybot_2_1",
+        "mathematician",
+        "mybot_5_2_6a_submit",
+        "shark",
+        "template",
+        "aggressor"
+      ],
+      "start_stack": 8900,
+      "end_stack": 1864,
+      "hand_delta": -7036,
+      "pot": 14218,
+      "showdown": true,
+      "mybot_actions": [
+        {
+          "street": "preflop",
+          "action": "call",
+          "amount": 700,
+          "pot": 1650,
+          "pot_after": 1650,
+          "stack_after": 8100,
+          "seat": 2
+        },
+        {
+          "street": "flop",
+          "action": "raise",
+          "amount": 1484,
+          "pot": 3134,
+          "pot_after": 3134,
+          "stack_after": 6616,
+          "seat": 2
+        },
+        {
+          "street": "flop",
+          "action": "call",
+          "amount": 4452,
+          "pot": 13522,
+          "pot_after": 13522,
+          "stack_after": 2164,
+          "seat": 2
+        },
+        {
+          "street": "turn",
+          "action": "check",
+          "amount": 0,
+          "pot": 13522,
+          "pot_after": 13522,
+          "stack_after": 2164,
+          "seat": 2
+        },
+        {
+          "street": "turn",
+          "action": "call",
+          "amount": 300,
+          "pot": 14122,
+          "pot_after": 14122,
+          "stack_after": 1864,
+          "seat": 2
+        },
+        {
+          "street": "river",
+          "action": "check",
+          "amount": 0,
+          "pot": 14122,
+          "pot_after": 14122,
+          "stack_after": 1864,
+          "seat": 2
+        }
+      ],
+      "mybot_all_in": false,
+      "mybot_folded": false,
+      "loss_1000": true,
+      "loss_2000": true,
+      "win_1000": false,
+      "win_2000": false,
+      "all_in_loss": false,
+      "bust_hand": false,
+      "raise_fold_big_loss": false,
+      "preflop_reraise_fold_loss": false,
+      "postflop_raise_fold_loss": false
+    },
+    {
+      "outer_swiss_seed": 5102,
+      "round": 2,
+      "table_index": 1,
+      "match_seed": 7103,
+      "match_id": "v5_mybot_5_2_6a_submit_strong_mix_5102_r2_t1",
+      "hand_num": 133,
+      "hand_id": "v5_mybot_5_2_6a_submit_strong_mix_5102_r2_t1_h0133",
+      "table_bots": [
+        "mybot_value_risk_v3",
+        "shark",
+        "mybot_v5_candidate",
+        "mybot_2_1",
+        "mybot_v_final_c",
+        "mybot_5_2_6a_submit"
+      ],
+      "start_stack": 12459,
+      "end_stack": 5893,
+      "hand_delta": -6566,
+      "pot": 19125,
+      "showdown": true,
+      "mybot_actions": [
+        {
+          "street": "preflop",
+          "action": "call",
+          "amount": 50,
+          "pot": 300,
+          "pot_after": 300,
+          "stack_after": 12359,
+          "seat": 4
+        },
+        {
+          "street": "preflop",
+          "action": "call",
+          "amount": 300,
+          "pot": 900,
+          "pot_after": 900,
+          "stack_after": 12059,
+          "seat": 4
+        },
+        {
+          "street": "flop",
+          "action": "raise",
+          "amount": 450,
+          "pot": 1350,
+          "pot_after": 1350,
+          "stack_after": 11609,
+          "seat": 4
+        },
+        {
+          "street": "flop",
+          "action": "all_in",
+          "amount": 12059,
+          "pot": 14299,
+          "pot_after": 14299,
+          "stack_after": 0,
+          "seat": 4
+        }
+      ],
+      "mybot_all_in": true,
+      "mybot_folded": false,
+      "loss_1000": true,
+      "loss_2000": true,
+      "win_1000": false,
+      "win_2000": false,
+      "all_in_loss": true,
+      "bust_hand": false,
+      "raise_fold_big_loss": false,
+      "preflop_reraise_fold_loss": false,
+      "postflop_raise_fold_loss": false
+    },
+    {
+      "outer_swiss_seed": 5102,
+      "round": 1,
+      "table_index": 1,
+      "match_seed": 6103,
+      "match_id": "v5_mybot_5_2_6a_submit_pav_latest_5102_r1_t1",
+      "hand_num": 64,
+      "hand_id": "v5_mybot_5_2_6a_submit_pav_latest_5102_r1_t1_h0064",
+      "table_bots": [
+        "mybot_5_2_6a_submit",
+        "shark",
+        "external_pav_skantbot7_8",
+        "external_pav_skantbot7_6",
+        "external_pav_skantbot7_9",
+        "external_pav_skantbot7_7"
+      ],
+      "start_stack": 11126,
+      "end_stack": 5016,
+      "hand_delta": -6110,
+      "pot": 12622,
+      "showdown": true,
+      "mybot_actions": [
+        {
+          "street": "preflop",
+          "action": "call",
+          "amount": 101,
+          "pot": 804,
+          "pot_after": 804,
+          "stack_after": 10925,
+          "seat": 0
+        },
+        {
+          "street": "flop",
+          "action": "check",
+          "amount": 0,
+          "pot": 804,
+          "pot_after": 804,
+          "stack_after": 10925,
+          "seat": 0
+        },
+        {
+          "street": "flop",
+          "action": "raise",
+          "amount": 1444,
+          "pot": 2970,
+          "pot_after": 2970,
+          "stack_after": 9481,
+          "seat": 0
+        },
+        {
+          "street": "turn",
+          "action": "raise",
+          "amount": 1476,
+          "pot": 5168,
+          "pot_after": 5168,
+          "stack_after": 8005,
+          "seat": 0
+        },
+        {
+          "street": "river",
+          "action": "raise",
+          "amount": 2989,
+          "pot": 9633,
+          "pot_after": 9633,
+          "stack_after": 5016,
+          "seat": 0
+        }
+      ],
+      "mybot_all_in": false,
+      "mybot_folded": false,
+      "loss_1000": true,
+      "loss_2000": true,
+      "win_1000": false,
+      "win_2000": false,
+      "all_in_loss": false,
+      "bust_hand": false,
+      "raise_fold_big_loss": false,
+      "preflop_reraise_fold_loss": false,
+      "postflop_raise_fold_loss": false
+    },
+    {
+      "outer_swiss_seed": 5101,
+      "round": 1,
+      "table_index": 1,
+      "match_seed": 6102,
+      "match_id": "v5_mybot_5_2_6a_submit_official_reference_5101_r1_t1",
+      "hand_num": 127,
+      "hand_id": "v5_mybot_5_2_6a_submit_official_reference_5101_r1_t1_h0127",
+      "table_bots": [
+        "mathematician",
+        "shark",
+        "template",
+        "mybot_5_2_6a_submit",
+        "mybot_2_1",
+        "aggressor"
+      ],
+      "start_stack": 16069,
+      "end_stack": 10679,
+      "hand_delta": -5390,
+      "pot": 10780,
+      "showdown": true,
+      "mybot_actions": [
+        {
+          "street": "preflop",
+          "action": "raise",
+          "amount": 225,
+          "pot": 325,
+          "pot_after": 325,
+          "stack_after": 15844,
+          "seat": 3
+        },
+        {
+          "street": "preflop",
+          "action": "call",
+          "amount": 125,
+          "pot": 700,
+          "pot_after": 700,
+          "stack_after": 15719,
+          "seat": 3
+        },
+        {
+          "street": "flop",
+          "action": "raise",
+          "amount": 350,
+          "pot": 1050,
+          "pot_after": 1050,
+          "stack_after": 15369,
+          "seat": 3
+        },
+        {
+          "street": "turn",
+          "action": "raise",
+          "amount": 840,
+          "pot": 2240,
+          "pot_after": 2240,
+          "stack_after": 14529,
+          "seat": 3
+        },
+        {
+          "street": "river",
+          "action": "raise",
+          "amount": 3850,
+          "pot": 6930,
+          "pot_after": 6930,
+          "stack_after": 10679,
+          "seat": 3
+        }
+      ],
+      "mybot_all_in": false,
+      "mybot_folded": false,
+      "loss_1000": true,
+      "loss_2000": true,
+      "win_1000": false,
+      "win_2000": false,
+      "all_in_loss": false,
+      "bust_hand": false,
+      "raise_fold_big_loss": false,
+      "preflop_reraise_fold_loss": false,
+      "postflop_raise_fold_loss": false
+    },
+    {
+      "outer_swiss_seed": 5102,
+      "round": 1,
+      "table_index": 1,
+      "match_seed": 6103,
+      "match_id": "v5_mybot_5_2_6a_submit_pav_latest_5102_r1_t1",
+      "hand_num": 67,
+      "hand_id": "v5_mybot_5_2_6a_submit_pav_latest_5102_r1_t1_h0067",
+      "table_bots": [
+        "mybot_5_2_6a_submit",
+        "shark",
+        "external_pav_skantbot7_8",
+        "external_pav_skantbot7_6",
+        "external_pav_skantbot7_9",
+        "external_pav_skantbot7_7"
+      ],
+      "start_stack": 4966,
+      "end_stack": 0,
+      "hand_delta": -4966,
+      "pot": 32767,
+      "showdown": true,
+      "mybot_actions": [
+        {
+          "street": "preflop",
+          "action": "raise",
+          "amount": 225,
+          "pot": 375,
+          "pot_after": 375,
+          "stack_after": 4741,
+          "seat": 0
+        },
+        {
+          "street": "preflop",
+          "action": "all_in",
+          "amount": 4966,
+          "pot": 25367,
+          "pot_after": 25367,
+          "stack_after": 0,
+          "seat": 0
+        }
+      ],
+      "mybot_all_in": true,
+      "mybot_folded": false,
+      "loss_1000": true,
+      "loss_2000": true,
+      "win_1000": false,
+      "win_2000": false,
+      "all_in_loss": true,
+      "bust_hand": true,
+      "raise_fold_big_loss": false,
+      "preflop_reraise_fold_loss": false,
+      "postflop_raise_fold_loss": false
+    },
+    {
+      "outer_swiss_seed": 5103,
+      "round": 1,
+      "table_index": 1,
+      "match_seed": 6104,
+      "match_id": "v5_mybot_5_2_6a_submit_pav_latest_5103_r1_t1",
+      "hand_num": 89,
+      "hand_id": "v5_mybot_5_2_6a_submit_pav_latest_5103_r1_t1_h0089",
+      "table_bots": [
+        "external_pav_skantbot7_7",
+        "external_pav_skantbot7_9",
+        "shark",
+        "external_pav_skantbot7_8",
+        "external_pav_skantbot7_6",
+        "mybot_5_2_6a_submit"
+      ],
+      "start_stack": 10456,
+      "end_stack": 6513,
+      "hand_delta": -3943,
+      "pot": 11507,
+      "showdown": true,
+      "mybot_actions": [
+        {
+          "street": "preflop",
+          "action": "raise",
+          "amount": 225,
+          "pot": 375,
+          "pot_after": 375,
+          "stack_after": 10231,
+          "seat": 4
+        },
+        {
+          "street": "flop",
+          "action": "raise",
+          "amount": 898,
+          "pot": 1847,
+          "pot_after": 1847,
+          "stack_after": 9333,
+          "seat": 4
+        },
+        {
+          "street": "turn",
+          "action": "raise",
+          "amount": 918,
+          "pot": 3214,
+          "pot_after": 3214,
+          "stack_after": 8415,
+          "seat": 4
+        },
+        {
+          "street": "turn",
+          "action": "call",
+          "amount": 1902,
+          "pot": 7936,
+          "pot_after": 7936,
+          "stack_after": 6513,
+          "seat": 4
+        },
+        {
+          "street": "river",
+          "action": "raise",
+          "amount": 3571,
+          "pot": 11507,
+          "pot_after": 11507,
+          "stack_after": 2942,
+          "seat": 4
+        }
+      ],
+      "mybot_all_in": false,
+      "mybot_folded": false,
+      "loss_1000": true,
+      "loss_2000": true,
+      "win_1000": false,
+      "win_2000": false,
+      "all_in_loss": false,
+      "bust_hand": false,
+      "raise_fold_big_loss": false,
+      "preflop_reraise_fold_loss": false,
+      "postflop_raise_fold_loss": false
+    },
+    {
+      "outer_swiss_seed": 5101,
+      "round": 1,
+      "table_index": 1,
+      "match_seed": 6102,
+      "match_id": "v5_mybot_5_2_6a_submit_pav_latest_5101_r1_t1",
+      "hand_num": 96,
+      "hand_id": "v5_mybot_5_2_6a_submit_pav_latest_5101_r1_t1_h0096",
+      "table_bots": [
+        "external_pav_skantbot7_6",
+        "external_pav_skantbot7_8",
+        "shark",
+        "mybot_5_2_6a_submit",
+        "external_pav_skantbot7_9",
+        "external_pav_skantbot7_7"
+      ],
+      "start_stack": 21200,
+      "end_stack": 17518,
+      "hand_delta": -3682,
+      "pot": 13804,
+      "showdown": true,
+      "mybot_actions": [
+        {
+          "street": "preflop",
+          "action": "raise",
+          "amount": 824,
+          "pot": 1075,
+          "pot_after": 1075,
+          "stack_after": 20376,
+          "seat": 2
+        },
+        {
+          "street": "preflop",
+          "action": "call",
+          "amount": 2858,
+          "pot": 7414,
+          "pot_after": 7414,
+          "stack_after": 17518,
+          "seat": 2
+        },
+        {
+          "street": "flop",
+          "action": "raise",
+          "amount": 2446,
+          "pot": 9860,
+          "pot_after": 9860,
+          "stack_after": 15072,
+          "seat": 2
+        },
+        {
+          "street": "turn",
+          "action": "raise",
+          "amount": 3944,
+          "pot": 13804,
+          "pot_after": 13804,
+          "stack_after": 11128,
+          "seat": 2
+        },
+        {
+          "street": "river",
+          "action": "check",
+          "amount": 0,
+          "pot": 13804,
+          "pot_after": 13804,
+          "stack_after": 11128,
+          "seat": 2
+        }
+      ],
+      "mybot_all_in": false,
+      "mybot_folded": false,
+      "loss_1000": true,
+      "loss_2000": true,
+      "win_1000": false,
+      "win_2000": false,
+      "all_in_loss": false,
+      "bust_hand": false,
+      "raise_fold_big_loss": false,
+      "preflop_reraise_fold_loss": false,
+      "postflop_raise_fold_loss": false
+    },
+    {
+      "outer_swiss_seed": 5101,
+      "round": 1,
+      "table_index": 1,
+      "match_seed": 6102,
+      "match_id": "v5_mybot_5_2_6a_submit_official_reference_5101_r1_t1",
+      "hand_num": 36,
+      "hand_id": "v5_mybot_5_2_6a_submit_official_reference_5101_r1_t1_h0036",
+      "table_bots": [
+        "mathematician",
+        "shark",
+        "template",
+        "mybot_5_2_6a_submit",
+        "mybot_2_1",
+        "aggressor"
+      ],
+      "start_stack": 18296,
+      "end_stack": 14892,
+      "hand_delta": -3404,
+      "pot": 6908,
+      "showdown": true,
+      "mybot_actions": [
+        {
+          "street": "preflop",
+          "action": "check",
+          "amount": 0,
+          "pot": 300,
+          "pot_after": 300,
+          "stack_after": 18196,
+          "seat": 3
+        },
+        {
+          "street": "flop",
+          "action": "raise",
+          "amount": 100,
+          "pot": 400,
+          "pot_after": 400,
+          "stack_after": 18096,
+          "seat": 3
+        },
+        {
+          "street": "flop",
+          "action": "raise",
+          "amount": 860,
+          "pot": 1590,
+          "pot_after": 1590,
+          "stack_after": 17336,
+          "seat": 3
+        },
+        {
+          "street": "turn",
+          "action": "raise",
+          "amount": 808,
+          "pot": 2828,
+          "pot_after": 2828,
+          "stack_after": 16528,
+          "seat": 3
+        },
+        {
+          "street": "river",
+          "action": "raise",
+          "amount": 1636,
+          "pot": 5272,
+          "pot_after": 5272,
+          "stack_after": 14892,
+          "seat": 3
+        }
+      ],
+      "mybot_all_in": false,
+      "mybot_folded": false,
+      "loss_1000": true,
+      "loss_2000": true,
+      "win_1000": false,
+      "win_2000": false,
+      "all_in_loss": false,
+      "bust_hand": false,
+      "raise_fold_big_loss": false,
+      "preflop_reraise_fold_loss": false,
+      "postflop_raise_fold_loss": false
+    },
+    {
+      "outer_swiss_seed": 5101,
+      "round": 2,
+      "table_index": 1,
+      "match_seed": 7102,
+      "match_id": "v5_mybot_5_2_6a_submit_pav_latest_5101_r2_t1",
+      "hand_num": 64,
+      "hand_id": "v5_mybot_5_2_6a_submit_pav_latest_5101_r2_t1_h0064",
+      "table_bots": [
+        "external_pav_skantbot7_7",
+        "mybot_5_2_6a_submit",
+        "shark",
+        "external_pav_skantbot7_6",
+        "external_pav_skantbot7_8",
+        "external_pav_skantbot7_9"
+      ],
+      "start_stack": 12246,
+      "end_stack": 9424,
+      "hand_delta": -2822,
+      "pot": 16932,
+      "showdown": true,
+      "mybot_actions": [
+        {
+          "street": "preflop",
+          "action": "call",
+          "amount": 101,
+          "pot": 603,
+          "pot_after": 603,
+          "stack_after": 12045,
+          "seat": 1
+        },
+        {
+          "street": "flop",
+          "action": "raise",
+          "amount": 1082,
+          "pot": 2226,
+          "pot_after": 2226,
+          "stack_after": 10963,
+          "seat": 1
+        },
+        {
+          "street": "turn",
+          "action": "raise",
+          "amount": 1539,
+          "pot": 5388,
+          "pot_after": 5388,
+          "stack_after": 9424,
+          "seat": 1
+        },
+        {
+          "street": "river",
+          "action": "check",
+          "amount": 0,
+          "pot": 8466,
+          "pot_after": 8466,
+          "stack_after": 9424,
+          "seat": 1
+        },
+        {
+          "street": "river",
+          "action": "fold",
+          "amount": 0,
+          "pot": 16932,
+          "pot_after": 16932,
+          "stack_after": 9424,
+          "seat": 1
+        }
+      ],
+      "mybot_all_in": false,
+      "mybot_folded": true,
+      "loss_1000": true,
+      "loss_2000": true,
+      "win_1000": false,
+      "win_2000": false,
+      "all_in_loss": false,
+      "bust_hand": false,
+      "raise_fold_big_loss": false,
+      "preflop_reraise_fold_loss": false,
+      "postflop_raise_fold_loss": false
+    },
+    {
+      "outer_swiss_seed": 5101,
+      "round": 2,
+      "table_index": 1,
+      "match_seed": 7102,
+      "match_id": "v5_mybot_5_2_6a_submit_strong_mix_5101_r2_t1",
+      "hand_num": 82,
+      "hand_id": "v5_mybot_5_2_6a_submit_strong_mix_5101_r2_t1_h0082",
+      "table_bots": [
+        "mybot_v_final_c",
+        "mybot_value_risk_v3",
+        "mybot_v5_candidate",
+        "shark",
+        "mybot_2_1",
+        "mybot_5_2_6a_submit"
+      ],
+      "start_stack": 36556,
+      "end_stack": 34096,
+      "hand_delta": -2460,
+      "pot": 11210,
+      "showdown": false,
+      "mybot_actions": [
+        {
+          "street": "preflop",
+          "action": "raise",
+          "amount": 2460,
+          "pot": 3160,
+          "pot_after": 3160,
+          "stack_after": 34096,
+          "seat": 3
+        },
+        {
+          "street": "preflop",
+          "action": "fold",
+          "amount": 0,
+          "pot": 11210,
+          "pot_after": 11210,
+          "stack_after": 34096,
+          "seat": 3
+        }
+      ],
+      "mybot_all_in": false,
+      "mybot_folded": true,
+      "loss_1000": true,
+      "loss_2000": true,
+      "win_1000": false,
+      "win_2000": false,
+      "all_in_loss": false,
+      "bust_hand": false,
+      "raise_fold_big_loss": true,
+      "preflop_reraise_fold_loss": true,
+      "postflop_raise_fold_loss": false
+    },
+    {
+      "outer_swiss_seed": 5103,
+      "round": 1,
+      "table_index": 1,
+      "match_seed": 6104,
+      "match_id": "v5_mybot_5_2_6a_submit_pav_latest_5103_r1_t1",
+      "hand_num": 130,
+      "hand_id": "v5_mybot_5_2_6a_submit_pav_latest_5103_r1_t1_h0130",
+      "table_bots": [
+        "external_pav_skantbot7_7",
+        "external_pav_skantbot7_9",
+        "shark",
+        "external_pav_skantbot7_8",
+        "external_pav_skantbot7_6",
+        "mybot_5_2_6a_submit"
+      ],
+      "start_stack": 15172,
+      "end_stack": 12837,
+      "hand_delta": -2335,
+      "pot": 17507,
+      "showdown": true,
+      "mybot_actions": [
+        {
+          "street": "preflop",
+          "action": "raise",
+          "amount": 225,
+          "pot": 325,
+          "pot_after": 325,
+          "stack_after": 14947,
+          "seat": 3
+        },
+        {
+          "street": "flop",
+          "action": "raise",
+          "amount": 225,
+          "pot": 675,
+          "pot_after": 675,
+          "stack_after": 14722,
+          "seat": 3
+        },
+        {
+          "street": "flop",
+          "action": "raise",
+          "amount": 2066,
+          "pot": 3549,
+          "pot_after": 3549,
+          "stack_after": 12881,
+          "seat": 3
+        },
+        {
+          "street": "turn",
+          "action": "raise",
+          "amount": 2775,
+          "pot": 7401,
+          "pot_after": 7401,
+          "stack_after": 10106,
+          "seat": 3
+        },
+        {
+          "street": "river",
+          "action": "all_in",
+          "amount": 10106,
+          "pot": 17507,
+          "pot_after": 17507,
+          "stack_after": 0,
+          "seat": 3
+        }
+      ],
+      "mybot_all_in": true,
+      "mybot_folded": false,
+      "loss_1000": true,
+      "loss_2000": true,
+      "win_1000": false,
+      "win_2000": false,
+      "all_in_loss": true,
+      "bust_hand": false,
+      "raise_fold_big_loss": false,
+      "preflop_reraise_fold_loss": false,
+      "postflop_raise_fold_loss": false
+    },
+    {
+      "outer_swiss_seed": 5103,
+      "round": 1,
+      "table_index": 1,
+      "match_seed": 6104,
+      "match_id": "v5_mybot_5_2_6a_submit_pav_latest_5103_r1_t1",
+      "hand_num": 137,
+      "hand_id": "v5_mybot_5_2_6a_submit_pav_latest_5103_r1_t1_h0137",
+      "table_bots": [
+        "external_pav_skantbot7_7",
+        "external_pav_skantbot7_9",
+        "shark",
+        "external_pav_skantbot7_8",
+        "external_pav_skantbot7_6",
+        "mybot_5_2_6a_submit"
+      ],
+      "start_stack": 14258,
+      "end_stack": 12019,
+      "hand_delta": -2239,
+      "pot": 8656,
+      "showdown": false,
+      "mybot_actions": [
+        {
+          "street": "preflop",
+          "action": "call",
+          "amount": 101,
+          "pot": 603,
+          "pot_after": 603,
+          "stack_after": 14057,
+          "seat": 3
+        },
+        {
+          "street": "flop",
+          "action": "raise",
+          "amount": 565,
+          "pot": 1168,
+          "pot_after": 1168,
+          "stack_after": 13492,
+          "seat": 3
+        },
+        {
+          "street": "turn",
+          "action": "raise",
+          "amount": 1473,
+          "pot": 3206,
+          "pot_after": 3206,
+          "stack_after": 12019,
+          "seat": 3
+        },
+        {
+          "street": "river",
+          "action": "fold",
+          "amount": 0,
+          "pot": 8656,
+          "pot_after": 8656,
+          "stack_after": 12019,
+          "seat": 3
+        }
+      ],
+      "mybot_all_in": false,
+      "mybot_folded": true,
+      "loss_1000": true,
+      "loss_2000": true,
+      "win_1000": false,
+      "win_2000": false,
+      "all_in_loss": false,
+      "bust_hand": false,
+      "raise_fold_big_loss": true,
+      "preflop_reraise_fold_loss": false,
+      "postflop_raise_fold_loss": true
+    },
+    {
+      "outer_swiss_seed": 5103,
+      "round": 2,
+      "table_index": 1,
+      "match_seed": 7104,
+      "match_id": "v5_mybot_5_2_6a_submit_pav_latest_5103_r2_t1",
+      "hand_num": 13,
+      "hand_id": "v5_mybot_5_2_6a_submit_pav_latest_5103_r2_t1_h0013",
+      "table_bots": [
+        "external_pav_skantbot7_8",
+        "mybot_5_2_6a_submit",
+        "shark",
+        "external_pav_skantbot7_9",
+        "external_pav_skantbot7_7",
+        "external_pav_skantbot7_6"
+      ],
+      "start_stack": 10100,
+      "end_stack": 8059,
+      "hand_delta": -2041,
+      "pot": 4132,
+      "showdown": true,
+      "mybot_actions": [
+        {
+          "street": "preflop",
+          "action": "raise",
+          "amount": 225,
+          "pot": 375,
+          "pot_after": 375,
+          "stack_after": 9875,
+          "seat": 1
+        },
+        {
+          "street": "flop",
+          "action": "raise",
+          "amount": 898,
+          "pot": 1847,
+          "pot_after": 1847,
+          "stack_after": 8977,
+          "seat": 1
+        },
+        {
+          "street": "turn",
+          "action": "raise",
+          "amount": 918,
+          "pot": 3214,
+          "pot_after": 3214,
+          "stack_after": 8059,
+          "seat": 1
+        },
+        {
+          "street": "river",
+          "action": "check",
+          "amount": 0,
+          "pot": 4132,
+          "pot_after": 4132,
+          "stack_after": 8059,
+          "seat": 1
+        }
+      ],
+      "mybot_all_in": false,
+      "mybot_folded": false,
+      "loss_1000": true,
+      "loss_2000": true,
+      "win_1000": false,
+      "win_2000": false,
+      "all_in_loss": false,
+      "bust_hand": false,
+      "raise_fold_big_loss": false,
+      "preflop_reraise_fold_loss": false,
+      "postflop_raise_fold_loss": false
+    }
+  ],
+  "hand_delta_distribution": {
+    "loss_5000_plus": 11,
+    "loss_2000_5000": 9,
+    "loss_1000_2000": 13,
+    "loss_500_1000": 8,
+    "loss_0_500": 233,
+    "win_0_500": 2344,
+    "win_500_1000": 46,
+    "win_1000_2000": 18,
+    "win_2000_5000": 9,
+    "win_5000_plus": 9
+  }
+}
