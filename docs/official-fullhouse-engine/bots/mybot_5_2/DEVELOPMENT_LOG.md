@@ -143,3 +143,13 @@ python sandbox/validator.py bots/mybot_5_2_submit/bot.py
 - Stack-aware tightness curve + field-size widening
 - Feature flag: enable_mixed_preflop (default True)
 - See `mybot_5_2_1/DEVELOPMENT_LOG.md` for details
+
+## 2026-05-28: Branch 5.2.2
+
+5.2.2 is a parallel branch from 5.2 (not from 5.2.1). It adds configurable risk ablation switches to test whether the RiskAssessor is too conservative, independent of preflop strategy changes.
+
+**Branch:** mybot_5_2_2 adds:
+- 11 boolean switches to enable/disable individual penalties and hard intercepts
+- 7 ablation experiment designs (A-G) from full risk to raw ChipEV
+- All defaults True = identical to 5.2 behavior
+- See `mybot_5_2_2/DEVELOPMENT_LOG.md` for details
