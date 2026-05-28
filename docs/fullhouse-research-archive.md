@@ -30,6 +30,7 @@
 16. MyBot Final 强桌耐压研究 - `docs/research-source-docs/mybot-final-strong-table-endurance.md`
 17. MyBot 5.2.3 合并版：翻前混合频率 + 轻风险 - `docs/official-fullhouse-engine/bots/mybot_5_2_3/DEVELOPMENT_LOG.md`
 18. MyBot 5.2.4 Call Discipline：关闭 Pav gap (+37k) - `docs/official-fullhouse-engine/bots/mybot_5_2_4/DEVELOPMENT_LOG.md`
+19. MyBot 5.2.5 Adaptive Call Discipline：Pav 保持正 (+8k) + Official 恢复 - `docs/official-fullhouse-engine/bots/mybot_5_2_5/DEVELOPMENT_LOG.md`
 
 ---
 
