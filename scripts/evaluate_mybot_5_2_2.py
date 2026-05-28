@@ -24,7 +24,7 @@ OUT_DIR = BOTS_DIR / "mybot_5_2_2" / "experiments" / "validation_gate"
 STARTING_STACK = 10000
 MATCH_TIMEOUT = 180
 
-CANDIDATE = "mybot_5_2_2_2_submit"
+CANDIDATE = "mybot_5_2_2_submit"
 ATLAS_BOT = "mybot_3_0_atlas_c"
 
 # Pools for Swiss screening

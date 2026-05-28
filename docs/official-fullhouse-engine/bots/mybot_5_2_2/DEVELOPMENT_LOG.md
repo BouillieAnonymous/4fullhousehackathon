@@ -80,3 +80,43 @@ mybot_5_2_2/           (from mybot_5_2)
 │   └── risk_assessor.py +gating on all penalties/intercepts
 └── ... (all other modules unchanged from 5.2)
 ```
+
+## Ablation Results (2026-05-28)
+
+### Experiment F: Pav-Style Light Risk (OPTIMAL)
+
+Config: variance + bust only. Uncertainty, multiway, lead protection, recovery, and ALL hard intercepts OFF.
+
+| Run | official | strong_mix | pav | **Aggregate** | Busts |
+|-----|----------|------------|-----|---------------|-------|
+| 5.2 baseline | +98k | +4k | -37k | +65k | 8 |
+| F run 1 | +89k | +39k | -31k | **+98k** | 6 |
+| F run 2 | +80k | +39k | -31k | **+88k** | 6 |
+
+**strong_mix +35k, aggregate +23-33k vs baseline.** Pav-style light risk confirmed as optimal.
+
+### Experiment F+Shove Cap: REGRESSION
+
+Adding shove cap back to F causes -60k to -40k regression. The shove cap blocks legitimate all-ins that are +EV when other risk penalties are absent. **Do not use shove cap with light risk.**
+
+### Key Finding
+
+5.2 has 5 penalty layers + 4 hard intercepts. Pav has 1 variance penalty + 2 thresholds. The 5.2 risk layer IS too heavy — removing 3 penalties and 4 hard intercepts gives +33k aggregate improvement.
+
+The Fix 6-8 lesson is confirmed: **"Blanket conservative rules kill more EV than they save."** The optimal config keeps only variance + bust penalties, matching Pav's lighter risk philosophy.
+
+### Optimal Config
+
+```python
+enable_variance_penalty = True
+enable_bust_penalty = True
+enable_uncertainty_penalty = False
+enable_multiway_penalty = False
+enable_lead_protection = False
+enable_recovery_bonus = False
+enable_hard_intercept_shove_cap = False
+enable_hard_intercept_river_bluff = False
+enable_hard_intercept_multiway_raise = False
+enable_hard_intercept_low_confidence = False
+enable_hard_intercept_lead_protect = False
+```
