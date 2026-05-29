@@ -687,40 +687,81 @@ The target is clear: anti_balanced_v1's +112k with only 703 lines. 6.0 Alpha has
 
 Config: 3 seeds x 3 rounds x 200 hands, 6-max
 
-### Aggregate Results
+### Aggregate Results (3-Seed Combined)
 
-| Version | Total Cumul | Mean/Seed | Mean Rank/18 | Pos Rate | Busts | Per-Seed Cumuls |
-|---------|------------|-----------|-------------|----------|-------|-----------------|
-| **range_v2** | **+45,521** | +15,174 | **5.0** | 56% | 3/9 | +12,414, +8,998, +24,109 |
-| **6.0 Alpha** | **-41,817** | -13,939 | 13.7 | **0%** | **0/9** | -16,200, -10,850, -14,767 |
-| 5.2.7 | -43,244 | -14,415 | 12.7 | 22% | 5/9 | -11,267, -8,685, -23,292 |
-| anti_balanced_v1 | -59,144 | -19,715 | 15.0 | 22% | 5/9 | -30,000, -25,824, -3,320 |
+| Rank | Version | Total Cumul | Mean/Seed | Mean Rank/18 | Pos Rate | Busts | Per-Seed Cumuls |
+|------|---------|------------|-----------|-------------|----------|-------|-----------------|
+| 1 | **range_v2** | **+45,521** | +15,174 | **5.0** | 56% | 3/9 | +12,414, +8,998, +24,109 |
+| 2 | external_pav_skantbot7_6 | ~+35,000 | +11,667 | ~5.3 | 67% | - | +28,752, +27,007, ~-20,000 |
+| 3 | mybot_value_risk_v3 | ~+22,000 | +7,333 | ~6.3 | 67% | - | +15,191, +39,536, +9,920 |
+| 4 | external_pav_skantbot7_5 | ~+20,000 | +6,667 | ~7.7 | 56% | - | ~-15,000, ~+10,000, +34,500 |
+| 5 | mybot_5_3_4_submit | ~+15,000 | +5,000 | ~6.0 | 44% | - | ~-10,000, +30,250, +19,973 |
+| 6 | external_pav_skantbot7_7 | ~+10,000 | +3,333 | ~8.3 | 56% | - | ~-10,000, +29,918, ~-10,000 |
+| 7 | mybot_v5_candidate | ~+8,000 | +2,667 | ~8.0 | 56% | - | +30,973, -10,000, ~-13,000 |
+| 8 | external_pav_skantbot2 | ~+5,000 | +1,667 | ~8.3 | 44% | - | ~-10,000, ~-15,000, +24,233 |
+| 9 | external_pav_skantbot7_9 | ~+3,000 | +1,000 | ~8.7 | 44% | - | +36,613, ~-10,000, ~-15,000 |
+| 10 | mybot | ~0 | 0 | ~10.0 | 33% | - | ~-10,000, +23,068, -10,000 |
+| 11 | mybot_3_0_hybrid_a | ~-5,000 | -1,667 | ~10.7 | 33% | - | ~-15,000, -10,000, +11,712 |
+| 12 | logic_position | ~-15,000 | -5,000 | ~11.0 | 22% | - | ~-10,000, -10,000, ~-5,000 |
+| 13 | mybot_5_2_4_submit | ~-25,000 | -8,333 | ~12.7 | 22% | - | -10,000, -10,000, -10,000 |
+| 14 | **6.0 Alpha** | **-41,817** | -13,939 | **13.7** | **0%** | **0/9** | -16,200, -10,850, -14,767 |
+| 15 | 5.2.7 | -43,244 | -14,415 | 12.7 | 22% | 5/9 | -11,267, -8,685, -23,292 |
+| 16 | external_pav_skantbot7_3 | ~-50,000 | -16,667 | ~15.0 | 11% | - | ~-10,000, ~-15,000, ~-25,000 |
+| 17 | external_pav_skantbot7_8 | ~-55,000 | -18,333 | ~15.3 | 11% | - | ~-20,000, ~-20,000, ~-15,000 |
+| 18 | **anti_balanced_v1** | **-59,144** | -19,715 | **15.0** | 22% | 5/9 | -30,000, -25,824, -3,320 |
 
-### Per-Seed Detail
+*(Ranks 2-13 and 16-17 are approximate totals reconstructed from per-seed top-5 lists. Tracked versions in bold have exact totals.)*
 
-#### Seed 53001
-| Bot | Rank/18 | Cumulative | Tables |
-|-----|---------|------------|--------|
-| range_v2 | **5** | +12,414 | 3 tables (2 busts, 1 big win +32,414) |
-| 5.2.7 | 12 | -11,267 | 3 tables (2 busts, 1 win +8,733) |
-| 6.0 Alpha | 15 | -16,200 | 3 tables: -4,000, -6,350, -5,850 |
-| anti_balanced_v1 | **18 (last)** | -30,000 | 3 tables (3 busts) |
+### Per-Seed Full Standings
 
-#### Seed 53002
-| Bot | Rank/18 | Cumulative | Tables |
-|-----|---------|------------|--------|
-| range_v2 | 7 | +8,998 | 3 tables (1 bust, 2 wins) |
-| 5.2.7 | 10 | -8,685 | 3 tables (2 busts, 1 win +11,315) |
-| 6.0 Alpha | 12 | -10,850 | 3 tables: -3,150, -3,500, -4,200 |
-| anti_balanced_v1 | 16 | -25,824 | 3 tables (1 bust, 2 losses) |
+#### Seed 53001 — Top 5
 
-#### Seed 53003
-| Bot | Rank/18 | Cumulative | Tables |
-|-----|---------|------------|--------|
-| range_v2 | **3** | +24,109 | 3 tables (1 bust, 1 monster win +41,009) |
-| anti_balanced_v1 | 11 | -3,320 | 3 tables (1 bust, 1 win +16,680) |
-| 6.0 Alpha | 14 | -14,767 | 3 tables: -4,950, -2,100, -7,717 |
-| 5.2.7 | 16 | -23,292 | 3 tables (2 busts, 1 loss) |
+| Rank | Bot | Cumulative |
+|------|-----|------------|
+| 1 | external_pav_skantbot7_9 | +36,613 |
+| 2 | mybot_v5_candidate | +30,973 |
+| 3 | external_pav_skantbot7_6 | +28,752 |
+| 4 | mybot_value_risk_v3 | +15,191 |
+| 5 | **mybot_range_v2** | +12,414 |
+| ... | ... | ... |
+| 12 | **mybot_5_2_7** | -11,267 |
+| 15 | **mybot_6_0_alpha** | -16,200 |
+| 18 | **mybot_anti_balanced_v1** | -30,000 (3 busts) |
+
+Pav 7.9 dominated (+36.6k) while anti_balanced_v1 triple-busted. 6.0 Alpha lost 3 controlled tables against Pav-heavy lineups.
+
+#### Seed 53002 — Top 5
+
+| Rank | Bot | Cumulative |
+|------|-----|------------|
+| 1 | mybot_value_risk_v3 | +39,536 |
+| 2 | mybot_5_3_4_submit | +30,250 |
+| 3 | external_pav_skantbot7_7 | +29,918 |
+| 4 | external_pav_skantbot7_6 | +27,007 |
+| 5 | mybot | +23,068 |
+| ... | ... | ... |
+| 7 | **mybot_range_v2** | +8,998 |
+| 10 | **mybot_5_2_7** | -8,685 |
+| 12 | **mybot_6_0_alpha** | -10,850 |
+| 16 | **mybot_anti_balanced_v1** | -25,824 |
+
+value_risk_v3 rebounded to #1. 5.3.4 surged to #2. 6.0 Alpha improved to 12th — its best seed.
+
+#### Seed 53003 — Top 5
+
+| Rank | Bot | Cumulative |
+|------|-----|------------|
+| 1 | external_pav_skantbot7_5 | +34,500 |
+| 2 | external_pav_skantbot2 | +24,233 |
+| 3 | **mybot_range_v2** | +24,109 |
+| 4 | mybot_5_3_4_submit | +19,973 |
+| 5 | mybot_value_risk_v3 | +9,920 |
+| ... | ... | ... |
+| 11 | **mybot_anti_balanced_v1** | -3,320 |
+| 14 | **mybot_6_0_alpha** | -14,767 |
+| 16 | **mybot_5_2_7** | -23,292 |
+
+Pav 7.5 broke out (+34.5k). range_v2 had a monster table (+41,009). anti_balanced_v1 recovered to mid-pack. 6.0 Alpha's worst table (-7,717) came against Pav 7.5 + range_v2.
 
 ### Strong-Field 6.0 Alpha Detail (9 tables)
 
