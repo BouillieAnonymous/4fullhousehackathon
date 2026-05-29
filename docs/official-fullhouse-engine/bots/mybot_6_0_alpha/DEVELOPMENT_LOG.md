@@ -104,3 +104,446 @@ The real test is Swiss format where:
 2. Run 101-bot full-scale Swiss (3 seeds x 3 rounds)
 3. Compare vs anti_balanced_v1, range_v2, 5.2.7
 4. Tune exploitation magnitudes based on Swiss results
+
+---
+
+## Appendix A: Architecture Design Plan (from plan mode)
+
+# MyBot 6.0 架构设计文档（修订版：模块化 + 全量追踪）
+
+## 背景
+
+经过三轮大规模 Swiss 测试（v1.0 → v2.0 101-bot 5种子 → v2.1 101-bot 3种子完整排名），数据明确：
+
+| Bot | 101-bot 排名 | 行数 | 架构 |
+|-----|-------------|------|------|
+| mybot_anti_balanced_v1 | **#1 (+155k)** | 703 | 单文件，4个离散标志 |
+| mybot_range_v2 | **#2 (+132k)** | 627 | 单文件，1个连续压力变量 |
+| mybot_5_2_7 | #47 (+14k) | 4,364 | 模块化管���，GTO图表 |
+
+**赢家规律**：GTO基线 + 离散剥削标志 + 不建模范围/不计算EV/不惩罚风险。
+
+**但单文件的代价**：anti_balanced_v1 和 range_v2 的对手追踪非常简陋——只有 raises/calls/folds/allins 四个计数，没有区分翻前翻后、没有位置信息、没有贝叶斯平滑。如果需要一个更全面的对手画像（比如后续要加新的剥削策略），单文件架构很难扩展。
+
+**用户选择**：保留模块化架构（便于扩展），但核心决策逻辑用前两名验证过的简单方案。
+
+---
+
+## 核心设计理念
+
+```
+Phase 1: GTO基线（始终运行，决策基础）
+   ↓
+Phase 2: 全量统计收集（始终运行，静默不干预）
+   ↓
+Phase 3: 剥削覆盖层（对手手数 >= 8 时激活，修改GTO决策的阈值）
+```
+
+### 三条硬约束
+
+1. **GTO基线永远不被绕过**——剥削层只能修改阈值参数，不能替换决策逻辑
+2. **统计收集与决策解耦**——追踪器不参与决策，只提供数据
+3. **每步剥削调整必须回答"对手露了什么漏洞，我改了什么，幅度多大"**
+
+---
+
+## 模块结构
+
+```
+mybot_6_0_alpha/
+├── config.py          — 所有可调参数(~80行)
+├── bot.py             — decide()入口 + 管道编排(~100行)
+├── core/
+│   ├── context.py     — 状态解析，单数据源(~150行)
+│   ├── actions.py     — 候选动作生成 + GTO翻前图表(~250行)
+│   └── situation.py   — 比赛情境(筹码位置/淘汰压力)(~80行)
+├── models/
+│   ├── opponent.py    — 对手追踪器(全量统计收集)(~200行)
+│   ├── equity.py      — eval7 MC权益计算(~80行)
+│   └── hand.py        — 手牌评估(成牌/听牌/价值/纹理)(~120行)
+├── decision/
+│   ├── gto_preflop.py — GTO翻前决策(图表+混合频率)(~150行)
+│   ├── gto_postflop.py— GTO翻后决策(权益+纹理+位置)(~180行)
+│   └── exploit.py     — 剥削覆盖层(离散标志+阈值修改)(~80行)
+└── bundle.py          — 打包脚本
+```
+
+总行数目标：~1,500（远小于5.2.7的4,364，但保留了模块化结构）
+
+---
+
+## 各模块详细设计
+
+### 1. config.py — 只保留验证过的参数
+
+```python
+@dataclass(frozen=True)
+class Config:
+    bot_name = "MYBOT_6_0_ALPHA"
+    
+    # === GTO翻前图表参数(从5.2.7继承) ===
+    rfi_tightness: float = 1.0
+    threebet_tightness: float = 0.73
+    fourbet_tightness: float = 1.24
+    open_size_bb: float = 2.25
+    threebet_size_ip: float = 3.70
+    threebet_size_oop: float = 4.10
+    cbet_frequency: float = 0.54
+    
+    # === MC模拟 ===
+    sims_flop: int = 72
+    sims_turn: int = 88
+    sims_river: int = 96
+    
+    # === 对手追踪 ===
+    min_hands_for_exploit: int = 8
+    
+    # === 剥削标志阈值 (anti_balanced_v1的精确值) ===
+    exploit_loose_aggro_aggr: float = 0.42
+    exploit_passive_aggr: float = 0.15
+    exploit_station_call: float = 0.38
+    exploit_station_fold: float = 0.24
+    exploit_overfold_fold: float = 0.42
+    exploit_overfold_call: float = 0.30
+    
+    # === 剥削幅度 ===
+    exploit_call_margin_loose: float = +0.02
+    exploit_call_margin_passive: float = -0.02
+    exploit_value_bonus_station: float = +0.07
+    exploit_bluff_bonus_overfold: float = +0.03
+    exploit_pfr_call_widen_max: float = 1.50
+    exploit_pfr_call_widen_min: float = 0.70
+```
+
+### 2. models/opponent.py — 全量追踪
+
+追踪尽可能多的信息，即使当前剥削层只用其中一部分。后续加新策略时数据已经在了。
+
+```python
+class OpponentProfile:
+    """全量对手画像。当前剥削层只用前7个字段，其余为后续扩展预留。"""
+    
+    # ── 当前使用的 (anti_balanced_v1的4维 + 5.2.7的3维) ──
+    hands: int = 0              # 观测手数
+    pf_raises: int = 0          # 翻前加注次数(含all_in)
+    pf_calls: int = 0           # 翻前跟注次数
+    pf_folds: int = 0           # 翻前弃牌次数
+    pf_allins: int = 0          # 翻前全下次数(独立计数)
+    
+    # ── 5.2.7贝叶斯统计 (PFR自适应跟注需要) ──
+    vpip_opps: int = 0          # VPIP机会(翻前第一次行动)
+    vpip_active: int = 0        # VPIP主动(非弃牌)
+    pfr_opps: int = 0           # PFR机会
+    pfr_active: int = 0         # PFR主动(加注)
+    threebet_opps: int = 0      # 3bet机会(面对开池)
+    threebet_active: int = 0    # 3bet主动
+    fold_to_open_opps: int = 0  # 面对开池弃牌机会
+    fold_to_open_active: int = 0
+    fold_to_3bet_opps: int = 0  # 面对3bet弃牌机会
+    fold_to_3bet_active: int = 0
+    
+    # ── 翻后追踪 (当前不用，后续扩展) ──
+    postflop_actions: int = 0   # 翻后总行动数
+    postflop_bets: int = 0      # 翻后下注/加注
+    postflop_calls: int = 0     # 翻后跟注
+    postflop_folds: int = 0     # 翻后弃牌
+    postflop_allins: int = 0    # 翻后全下
+    
+    # ── 牌面纹理感知的翻后统计 (当前不用，后续扩展) ──
+    faced_cbet_dry: int = 0     # 面对干燥牌面cbet
+    fold_to_cbet_dry: int = 0
+    faced_cbet_wet: int = 0     # 面对湿润牌面cbet
+    fold_to_cbet_wet: int = 0
+    faced_donk: int = 0         # 面对donk bet
+    fold_to_donk: int = 0
+    
+    # ── 按位置追踪 (当前不用，但不影响收敛时可能有用) ──
+    lp_actions: int = 0         # 后位(CO/BTN)行动数
+    lp_raises: int = 0
+    ep_actions: int = 0         # 前位(UTG/MP/盲注)行动数
+    ep_raises: int = 0
+    
+    # ── 聚合属性 ──
+    @property
+    def pf_total(self):
+        return self.pf_raises + self.pf_calls + self.pf_folds
+    
+    @property
+    def aggression(self):
+        return (self.pf_raises + self.pf_allins) / max(1, self.pf_total)
+    
+    @property
+    def call_rate(self):
+        return self.pf_calls / max(1, self.pf_total)
+    
+    @property
+    def fold_rate(self):
+        return self.pf_folds / max(1, self.pf_total)
+    
+    @property
+    def allin_rate(self):
+        return self.pf_allins / max(1, self.pf_total)
+    
+    @property
+    def vpip(self):
+        return self.vpip_active / max(1, self.vpip_opps)
+    
+    @property
+    def pfr(self):
+        return self.pfr_active / max(1, self.pfr_opps)
+    
+    @property
+    def threebet(self):
+        return self.threebet_active / max(1, self.threebet_opps)
+    
+    @property
+    def fold_to_open(self):
+        return self.fold_to_open_active / max(1, self.fold_to_open_opps)
+    
+    @property
+    def fold_to_3bet(self):
+        return self.fold_to_3bet_active / max(1, self.fold_to_3bet_opps)
+    
+    @property
+    def confidence(self):
+        return min(1.0, self.hands / 20.0)
+    
+    # ── 4个离散标志 (anti_balanced_v1的精确逻辑) ──
+    @property
+    def is_loose_aggro(self):
+        return self.pf_total >= 8 and (
+            self.aggression >= 0.42 or self.allin_rate >= 0.08
+        )
+    
+    @property
+    def is_passive(self):
+        return self.pf_total >= 8 and self.aggression <= 0.15
+    
+    @property
+    def is_calling_station(self):
+        return self.pf_total >= 8 and (
+            self.call_rate >= 0.38 and self.fold_rate <= 0.24
+        )
+    
+    @property
+    def is_overfolder(self):
+        return self.pf_total >= 8 and (
+            self.fold_rate >= 0.42 and self.call_rate <= 0.30
+        )
+```
+
+**追踪逻辑**：在 `OpponentModel.refresh(ctx)` 中，扫描 `match_action_log` 中的新完成手牌，按 bot_id 分组更新。
+
+- 翻前第一次行动 → VPIP/PFR机会
+- 翻前面对开池弃牌 → fold_to_open机会
+- 翻前面对3bet弃牌 → fold_to_3bet机会
+- 翻后第一次面对下注 → faced_cbet机会 (根据牌面纹理分类)
+- 翻后任何行动 → postflop_actions计数
+- 按位置分桶 → lp/ep计数
+
+### 3. decision/gto_preflop.py — 图表驱动
+
+从5.2.7移植GTO翻前图表和混合频率管道。核心逻辑：
+
+```python
+def decide(ctx, opponent, cfg, rng):
+    """GTO翻前决策。返回动作dict。"""
+    hand = hand_key(ctx.cards)
+    pos = ctx.position
+    scenario = ctx.scenario
+    
+    if scenario == "open":
+        freq = rfi_freq(pos, hand)
+        freq = apply_tightness(freq, pos, ctx.stack_bb, cfg)
+        if rng_pass(rng, freq):
+            return raise_to(int(cfg.big_blind * cfg.open_size_bb))
+        return fold_or_check(ctx)
+    
+    elif scenario == "face_open":
+        opp_pos = get_opponent_position(ctx)
+        call_freq = call_vs_open(pos, opp_pos, hand)
+        threebet_freq = threebet_freqs(pos, opp_pos, hand)
+        
+        # PFR自适应扩展 (剥削层在此介入)
+        call_freq = apply_pfr_widen(call_freq, opponent, cfg)
+        
+        if rng_pass(rng, threebet_freq):
+            mult = cfg.threebet_size_ip if in_position(pos) else cfg.threebet_size_oop
+            return raise_to(int(ctx.current_bet * mult))
+        if rng_pass(rng, call_freq):
+            return call_action()
+        return fold_or_check(ctx)
+    
+    # ... face_3bet, face_4bet_plus, HU branches
+```
+
+### 4. decision/gto_postflop.py — 公式驱动
+
+不计算EV，不建模对手范围。直接用MC权益+牌面分析做阈值判断。
+
+```python
+def decide(ctx, cfg):
+    """GTO翻后决策。anti_balanced_v1风格的阈值判断。"""
+    equity = mc_estimate(ctx, cfg)
+    made = made_rank(ctx)
+    draw = draw_score(ctx)
+    value = value_grade(ctx, made)
+    wetness = board_wetness(ctx.board)
+    pos = position_score(ctx)
+    opps = live_opponents(ctx)
+    
+    if ctx.owed > 0:
+        return _facing_bet(ctx, equity, made, draw, value, wetness, pos, opps)
+    else:
+        return _initiating(ctx, equity, made, draw, value, wetness, pos, opps)
+```
+
+内部实现完全遵循 anti_balanced_v1 的精确逻辑（fragile_made, thin_showdown, underpair_to_board, 防御性弃牌, 价值加注, 听牌半诈唬, 诈唬位置）。
+
+### 5. decision/exploit.py — 离散标志覆盖
+
+```python
+def apply(action, ctx, opponent, cfg):
+    """在GTO动作之上应用剥削调整。
+    
+    只在对手数据足够时激活(>=8手)。
+    只修改GTO动作的参数(大小/阈值), 不替换动作类型。
+    """
+    if opponent.pf_total < cfg.min_hands_for_exploit:
+        return action  # Phase 1: 静默收集
+    
+    # ── 翻前: PFR自适应跟注扩展 ──
+    if ctx.street == "preflop" and action["action"] == "call":
+        if opponent.pfr_opps > 0:
+            pfr = opponent.pfr
+            if pfr > 0.25:  # 对手开池比GTO宽
+                widen = min(cfg.exploit_pfr_call_widen_max, 1.0 + (pfr - 0.25))
+                # 放宽跟注范围 —— 在外层实现了
+            elif pfr < 0.12:  # 对手只加注强牌
+                tighten = max(cfg.exploit_pfr_call_widen_min, 0.70)
+                # 收紧跟注范围
+    
+    # ── 翻后: 4个离散标志 ──
+    if ctx.street != "preflop":
+        equity = getattr(action, '_equity', 0.5)
+        
+        if opponent.is_calling_station:
+            if action["action"] == "raise" and equity > 0.55:
+                action["amount"] = int(action["amount"] * (1.0 + cfg.exploit_value_bonus_station))
+            elif action["action"] == "raise" and equity < 0.35:
+                return fold_or_check(ctx)
+        
+        if opponent.is_loose_aggro:
+            if action["action"] == "call" and _is_marginal(ctx, equity):
+                return fold_action()
+        
+        if opponent.is_overfolder:
+            if action["action"] in ("check", "fold") and _bluff_spot(ctx):
+                return raise_action(int(ctx.pot * 0.35))
+        
+        if opponent.is_passive and ctx.owed > 0:
+            if action["action"] == "call" and _is_marginal(ctx, equity):
+                return fold_action()
+    
+    return action
+```
+
+### 6. bot.py — 管道编排
+
+```python
+CFG = Config()
+OPPONENT_MODEL = OpponentModel(CFG)
+
+def decide(state: dict) -> dict:
+    try:
+        if state.get("type") == "warmup":
+            return {"action": "check"}
+        
+        # Phase 1: 解析
+        ctx = DecisionContext.from_state(state, CFG)
+        
+        # Phase 2: 静默收集对手统计
+        OPPONENT_MODEL.refresh(ctx)
+        opponent = OPPONENT_MODEL.get_primary_profile(ctx)
+        
+        # Phase 3: GTO基线决策
+        if ctx.street == "preflop":
+            rng_val = deterministic_rng(state)
+            action = gto_preflop_decide(ctx, opponent, CFG, rng_val)
+        else:
+            action = gto_postflop_decide(ctx, CFG)
+        
+        # Phase 4: 剥削覆盖
+        action = exploit_apply(action, ctx, opponent, CFG)
+        
+        # Phase 5: 合法化
+        return legalize(action, ctx)
+        
+    except Exception:
+        return {"action": "check"} if state.get("can_check") else {"action": "fold"}
+```
+
+---
+
+## 关键设计决策
+
+| # | 决策 | 理由 |
+|---|------|------|
+| 1 | **模块化但极简** | 保留5.2.7的模块清晰度, 但每个模块不超过200行 |
+| 2 | **不计算EV, 不建模对手范围** | #1 #2都不做, 5.2.7做了但排名47 |
+| 3 | **离散标志 > 连续变量 > 风格分类** | #1的离散标志(+155k) > #2的连续压力(+132k) > 5.2.7的风格分类(+14k) |
+| 4 | **GTO图表翻前 + 公式翻后** | 图表翻前是5.2.7唯一被证明有价值的特性。翻后用公式就够了 |
+| 5 | **全量追踪, 按需使用** | 追踪尽可能多的统计量。当前剥削层只用7个, 后续加新策略时数据已在 |
+| 6 | **8手置信度门槛** | #1的精确阈值 |
+| 7 | **零风险惩罚** | #1 #2都没有。通过位置/压力/纹理隐式管理 |
+
+---
+
+## 与5.2.7/5.4.0的关键差异
+
+| 模块 | 5.2.7 | 5.4.0 | 6.0 | 理由 |
+|------|-------|-------|-----|------|
+| 对手统计 | 5维贝叶斯 | 2维原始计数 | **全量原始计数**(~20维) | 追踪但不全用 |
+| 剥削方式 | 5类风格分类 | 4布尔标记(±2-3%) | **4离散标志**(±2-7%) | 从#1精确移植 |
+| EV计算 | 完整EV管道 | 无 | **无** | #1 #2都不计算EV |
+| 范围建模 | 863行范围更新器 | 无 | **无** | #1 #2都不建模 |
+| 风险惩罚 | 方差+爆冷 | bust_only | **零** | #1 #2都没有 |
+| 翻前 | GTO图表 | GTO图表 | **GTO图表** | 5.2.7的MVP |
+| 翻后 | EV管道 | ExploitGate | **公式阈值** | #1的精确算法 |
+| 架构 | 17文件 | 17文件 | **~10文件** | 减模块, 不减清晰度 |
+
+---
+
+## 实施计划
+
+### Step 1: mybot_6_0_alpha — GTO骨架
+- 创建目录结构, 写config.py
+- 实现 core/context.py (状态解析)
+- 实现 models/equity.py (MC权益)
+- 实现 models/hand.py (手牌评估)
+- 实现 decision/gto_preflop.py (图表移植)
+- 实现 decision/gto_postflop.py (公式移植)
+- 实现 bot.py (管道编排)
+- **验证**: 纯GTO应稳定击败shark
+
+### Step 2: 对手追踪 + 剥削覆盖
+- 实现 models/opponent.py (全量追踪)
+- 实现 decision/exploit.py (4标志覆盖)
+- 接入bot.py管道
+- **验证**: H2H应击败5.2.7
+
+### Step 3: 完整验证
+- 12-bot Swiss mini-tournament
+- 101-bot Swiss (3种子x3轮)
+- 对比 anti_balanced_v1, range_v2, 5.2.7
+- **目标**: 101-bot排名前30
+
+---
+
+## 验证标准
+
+每步跑:
+1. `H2H vs shark` (基础)
+2. `H2H vs logic_balanced + logic_position` (无漏洞测试)
+3. `H2H vs anti_balanced_v1` (对标#1)
+4. `12-bot Swiss` (多人桌)
