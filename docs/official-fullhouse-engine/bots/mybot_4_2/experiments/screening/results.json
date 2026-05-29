@@ -1,0 +1,449 @@
+{
+  "candidates": [
+    "mybot_4_2",
+    "mybot_4_1",
+    "mybot_4_0_framework"
+  ],
+  "seeds": [
+    3906,
+    3907,
+    3908,
+    3909,
+    3910
+  ],
+  "rounds": 2,
+  "hands": 100,
+  "results": [
+    {
+      "candidate": "mybot_4_2",
+      "pool": "official_reference",
+      "metrics": {
+        "total_delta": 115772,
+        "mean_delta": 11577.2,
+        "median_delta": 13383,
+        "positive_rate": 1.0,
+        "bust_count": 0,
+        "collapse_count": 0,
+        "worst_match": 4220,
+        "worst_3_average": 4811.0,
+        "min_hand_delta": -8200,
+        "count_loss_1000": 12,
+        "count_loss_2000": 3,
+        "raise_fold_big_loss_count": 3,
+        "all_in_loss_count": 1,
+        "error_count": 0,
+        "timeout_count": 0,
+        "hands_played": 1000,
+        "final_rank_mean": 1.0,
+        "seed_totals": {
+          "3906": 10213,
+          "3907": 17917,
+          "3908": 23770,
+          "3909": 31210,
+          "3910": 32662
+        }
+      },
+      "n_tables": 10
+    },
+    {
+      "candidate": "mybot_4_2",
+      "pool": "strong_mix",
+      "metrics": {
+        "total_delta": -44278,
+        "mean_delta": -4427.8,
+        "median_delta": -4915,
+        "positive_rate": 0.4,
+        "bust_count": 5,
+        "collapse_count": 5,
+        "worst_match": -10000,
+        "worst_3_average": -10000.0,
+        "min_hand_delta": -10374,
+        "count_loss_1000": 18,
+        "count_loss_2000": 14,
+        "raise_fold_big_loss_count": 6,
+        "all_in_loss_count": 5,
+        "error_count": 0,
+        "timeout_count": 0,
+        "hands_played": 1000,
+        "final_rank_mean": 5.0,
+        "seed_totals": {
+          "3906": -7363,
+          "3907": 3773,
+          "3908": -14915,
+          "3909": -5773,
+          "3910": -20000
+        }
+      },
+      "n_tables": 10
+    },
+    {
+      "candidate": "mybot_4_2",
+      "pool": "pav_latest",
+      "metrics": {
+        "total_delta": -12045,
+        "mean_delta": -1204.5,
+        "median_delta": -4163,
+        "positive_rate": 0.4,
+        "bust_count": 2,
+        "collapse_count": 3,
+        "worst_match": -10000,
+        "worst_3_average": -8344.666666666666,
+        "min_hand_delta": -7011,
+        "count_loss_1000": 20,
+        "count_loss_2000": 13,
+        "raise_fold_big_loss_count": 7,
+        "all_in_loss_count": 4,
+        "error_count": 0,
+        "timeout_count": 0,
+        "hands_played": 1000,
+        "final_rank_mean": 3.6,
+        "seed_totals": {
+          "3906": -6341,
+          "3907": -15034,
+          "3908": 9041,
+          "3909": -1258,
+          "3910": 1547
+        }
+      },
+      "n_tables": 10
+    },
+    {
+      "candidate": "mybot_4_2",
+      "pool": "pav_version_stack",
+      "metrics": {
+        "total_delta": -53386,
+        "mean_delta": -5338.6,
+        "median_delta": -10000,
+        "positive_rate": 0.3,
+        "bust_count": 6,
+        "collapse_count": 6,
+        "worst_match": -10000,
+        "worst_3_average": -10000.0,
+        "min_hand_delta": -11171,
+        "count_loss_1000": 19,
+        "count_loss_2000": 15,
+        "raise_fold_big_loss_count": 3,
+        "all_in_loss_count": 6,
+        "error_count": 0,
+        "timeout_count": 0,
+        "hands_played": 1000,
+        "final_rank_mean": 4.8,
+        "seed_totals": {
+          "3906": -8262,
+          "3907": -3136,
+          "3908": -12897,
+          "3909": -9091,
+          "3910": -20000
+        }
+      },
+      "n_tables": 10
+    },
+    {
+      "candidate": "mybot_4_1",
+      "pool": "official_reference",
+      "metrics": {
+        "total_delta": 52119,
+        "mean_delta": 5211.9,
+        "median_delta": 8725,
+        "positive_rate": 0.7,
+        "bust_count": 1,
+        "collapse_count": 2,
+        "worst_match": -10000,
+        "worst_3_average": -6079.666666666667,
+        "min_hand_delta": -17050,
+        "count_loss_1000": 19,
+        "count_loss_2000": 10,
+        "raise_fold_big_loss_count": 8,
+        "all_in_loss_count": 2,
+        "error_count": 0,
+        "timeout_count": 0,
+        "hands_played": 1000,
+        "final_rank_mean": 2.0,
+        "seed_totals": {
+          "3906": -6359,
+          "3907": 29834,
+          "3908": 6375,
+          "3909": 14018,
+          "3910": 8251
+        }
+      },
+      "n_tables": 10
+    },
+    {
+      "candidate": "mybot_4_1",
+      "pool": "strong_mix",
+      "metrics": {
+        "total_delta": -51584,
+        "mean_delta": -5158.4,
+        "median_delta": -6643,
+        "positive_rate": 0.2,
+        "bust_count": 4,
+        "collapse_count": 6,
+        "worst_match": -10000,
+        "worst_3_average": -10000.0,
+        "min_hand_delta": -10470,
+        "count_loss_1000": 23,
+        "count_loss_2000": 15,
+        "raise_fold_big_loss_count": 8,
+        "all_in_loss_count": 3,
+        "error_count": 0,
+        "timeout_count": 0,
+        "hands_played": 1000,
+        "final_rank_mean": 5.6,
+        "seed_totals": {
+          "3906": -10520,
+          "3907": -20000,
+          "3908": -11734,
+          "3909": -3680,
+          "3910": -5650
+        }
+      },
+      "n_tables": 10
+    },
+    {
+      "candidate": "mybot_4_1",
+      "pool": "pav_latest",
+      "metrics": {
+        "total_delta": -26013,
+        "mean_delta": -2601.3,
+        "median_delta": -346,
+        "positive_rate": 0.4,
+        "bust_count": 3,
+        "collapse_count": 5,
+        "worst_match": -10000,
+        "worst_3_average": -10000.0,
+        "min_hand_delta": -7751,
+        "count_loss_1000": 15,
+        "count_loss_2000": 12,
+        "raise_fold_big_loss_count": 5,
+        "all_in_loss_count": 4,
+        "error_count": 0,
+        "timeout_count": 0,
+        "hands_played": 1000,
+        "final_rank_mean": 3.2,
+        "seed_totals": {
+          "3906": 103,
+          "3907": -4688,
+          "3908": 2511,
+          "3909": -3939,
+          "3910": -20000
+        }
+      },
+      "n_tables": 10
+    },
+    {
+      "candidate": "mybot_4_1",
+      "pool": "pav_version_stack",
+      "metrics": {
+        "total_delta": -46860,
+        "mean_delta": -4686.0,
+        "median_delta": -4767,
+        "positive_rate": 0.2,
+        "bust_count": 4,
+        "collapse_count": 5,
+        "worst_match": -10000,
+        "worst_3_average": -10000.0,
+        "min_hand_delta": -13909,
+        "count_loss_1000": 28,
+        "count_loss_2000": 23,
+        "raise_fold_big_loss_count": 4,
+        "all_in_loss_count": 5,
+        "error_count": 0,
+        "timeout_count": 0,
+        "hands_played": 1000,
+        "final_rank_mean": 4.8,
+        "seed_totals": {
+          "3906": -12780,
+          "3907": -19968,
+          "3908": 2851,
+          "3909": -2196,
+          "3910": -14767
+        }
+      },
+      "n_tables": 10
+    },
+    {
+      "candidate": "mybot_4_0_framework",
+      "pool": "official_reference",
+      "metrics": {
+        "total_delta": 59194,
+        "mean_delta": 5919.4,
+        "median_delta": 3485,
+        "positive_rate": 0.8,
+        "bust_count": 2,
+        "collapse_count": 2,
+        "worst_match": -10000,
+        "worst_3_average": -6633.333333333333,
+        "min_hand_delta": -9950,
+        "count_loss_1000": 11,
+        "count_loss_2000": 6,
+        "raise_fold_big_loss_count": 3,
+        "all_in_loss_count": 2,
+        "error_count": 0,
+        "timeout_count": 0,
+        "hands_played": 1000,
+        "final_rank_mean": 2.2,
+        "seed_totals": {
+          "3906": 6962,
+          "3907": -9900,
+          "3908": 36536,
+          "3909": 18829,
+          "3910": 6767
+        }
+      },
+      "n_tables": 10
+    },
+    {
+      "candidate": "mybot_4_0_framework",
+      "pool": "strong_mix",
+      "metrics": {
+        "total_delta": -31235,
+        "mean_delta": -3123.5,
+        "median_delta": -2843,
+        "positive_rate": 0.3,
+        "bust_count": 5,
+        "collapse_count": 5,
+        "worst_match": -10000,
+        "worst_3_average": -10000.0,
+        "min_hand_delta": -12014,
+        "count_loss_1000": 22,
+        "count_loss_2000": 15,
+        "raise_fold_big_loss_count": 6,
+        "all_in_loss_count": 6,
+        "error_count": 0,
+        "timeout_count": 0,
+        "hands_played": 1000,
+        "final_rank_mean": 4.0,
+        "seed_totals": {
+          "3906": -20000,
+          "3907": 9707,
+          "3908": -20000,
+          "3909": 7475,
+          "3910": -8417
+        }
+      },
+      "n_tables": 10
+    },
+    {
+      "candidate": "mybot_4_0_framework",
+      "pool": "pav_latest",
+      "metrics": {
+        "total_delta": -31063,
+        "mean_delta": -3106.3,
+        "median_delta": -887,
+        "positive_rate": 0.3,
+        "bust_count": 2,
+        "collapse_count": 4,
+        "worst_match": -10000,
+        "worst_3_average": -9162.333333333334,
+        "min_hand_delta": -8056,
+        "count_loss_1000": 12,
+        "count_loss_2000": 9,
+        "raise_fold_big_loss_count": 6,
+        "all_in_loss_count": 3,
+        "error_count": 0,
+        "timeout_count": 0,
+        "hands_played": 1000,
+        "final_rank_mean": 3.8,
+        "seed_totals": {
+          "3906": -15558,
+          "3907": -388,
+          "3908": -5109,
+          "3909": -17487,
+          "3910": 7479
+        }
+      },
+      "n_tables": 10
+    },
+    {
+      "candidate": "mybot_4_0_framework",
+      "pool": "pav_version_stack",
+      "metrics": {
+        "total_delta": -40836,
+        "mean_delta": -4083.6,
+        "median_delta": -4595,
+        "positive_rate": 0.3,
+        "bust_count": 2,
+        "collapse_count": 4,
+        "worst_match": -10000,
+        "worst_3_average": -8800.666666666666,
+        "min_hand_delta": -13182,
+        "count_loss_1000": 16,
+        "count_loss_2000": 11,
+        "raise_fold_big_loss_count": 9,
+        "all_in_loss_count": 2,
+        "error_count": 0,
+        "timeout_count": 0,
+        "hands_played": 1000,
+        "final_rank_mean": 4.6,
+        "seed_totals": {
+          "3906": -3531,
+          "3907": -6641,
+          "3908": -4608,
+          "3909": -9654,
+          "3910": -16402
+        }
+      },
+      "n_tables": 10
+    }
+  ],
+  "aggregate": {
+    "mybot_4_2": {
+      "total_delta": 6063,
+      "mean_delta": 606.3000000000002,
+      "median_delta": -5695,
+      "positive_rate": 2.0999999999999996,
+      "bust_count": 13,
+      "collapse_count": 14,
+      "worst_match": -25780,
+      "worst_3_average": -23533.666666666664,
+      "min_hand_delta": -36756,
+      "count_loss_1000": 69,
+      "count_loss_2000": 45,
+      "raise_fold_big_loss_count": 19,
+      "all_in_loss_count": 16,
+      "error_count": 0,
+      "timeout_count": 0,
+      "hands_played": 4000,
+      "final_rank_mean": 14.399999999999999
+    },
+    "mybot_4_1": {
+      "total_delta": -72338,
+      "mean_delta": -7233.8,
+      "median_delta": -3031,
+      "positive_rate": 1.4999999999999998,
+      "bust_count": 12,
+      "collapse_count": 18,
+      "worst_match": -40000,
+      "worst_3_average": -36079.66666666667,
+      "min_hand_delta": -49180,
+      "count_loss_1000": 85,
+      "count_loss_2000": 60,
+      "raise_fold_big_loss_count": 25,
+      "all_in_loss_count": 14,
+      "error_count": 0,
+      "timeout_count": 0,
+      "hands_played": 4000,
+      "final_rank_mean": 15.600000000000001
+    },
+    "mybot_4_0_framework": {
+      "total_delta": -43940,
+      "mean_delta": -4394.0,
+      "median_delta": -4840,
+      "positive_rate": 1.7000000000000002,
+      "bust_count": 11,
+      "collapse_count": 15,
+      "worst_match": -40000,
+      "worst_3_average": -34596.33333333333,
+      "min_hand_delta": -43202,
+      "count_loss_1000": 61,
+      "count_loss_2000": 41,
+      "raise_fold_big_loss_count": 24,
+      "all_in_loss_count": 13,
+      "error_count": 0,
+      "timeout_count": 0,
+      "hands_played": 4000,
+      "final_rank_mean": 14.6
+    }
+  }
+}

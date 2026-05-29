@@ -1,0 +1,2194 @@
+{
+  "seed": 777,
+  "final_stacks": {
+    "bots/mybot_5_2_2_submit/bot.py": 20000,
+    "bots/external_pav_skantbot7_9/bot.py": 0
+  },
+  "chip_delta": {
+    "bots/mybot_5_2_2_submit/bot.py": 10000,
+    "bots/external_pav_skantbot7_9/bot.py": -10000
+  },
+  "n_hands": 10,
+  "hands": [
+    {
+      "hand_num": 0,
+      "hand_id": "analysis_hu_777_h0000",
+      "type": "hand_complete",
+      "street": "flop",
+      "pot": 787,
+      "community_cards": [
+        "4s",
+        "2d",
+        "6s"
+      ],
+      "winners": [
+        {
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "seat": 0,
+          "amount": 787,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": false,
+      "revealed_cards": {},
+      "hand_strengths": {},
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 225,
+          "_fp_features": {
+            "street": "preflop",
+            "amount": 225,
+            "pot": 150,
+            "owed": 50,
+            "stack": 9950,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.3,
+            "opponent_pfr": 0.2,
+            "opponent_hands": 0,
+            "opponent_fold_to_3bet": 0.6,
+            "is_limp_pot": true,
+            "is_facing_bet": true
+          },
+          "_fp_predicted": 0.3625
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 125
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 337,
+          "_fp_features": {
+            "street": "flop",
+            "amount": 337,
+            "pot": 450,
+            "owed": 0,
+            "stack": 9775,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 2,
+            "monotone": false,
+            "connected": true,
+            "blockers": [],
+            "opponent_vpip": 0.3,
+            "opponent_pfr": 0.2,
+            "opponent_hands": 0,
+            "opponent_fold_to_3bet": 0.6,
+            "is_limp_pot": true,
+            "is_facing_bet": false
+          },
+          "_fp_predicted": 0.32
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 325,
+          "seat": 0,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "action": "raise",
+          "amount": 225,
+          "pot_after": 325,
+          "stack_after": 9775,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 9775,
+            "bots/external_pav_skantbot7_9/bot.py": 9900
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 450,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "call",
+          "amount": 125,
+          "pot_after": 450,
+          "stack_after": 9775,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 9775,
+            "bots/external_pav_skantbot7_9/bot.py": 9775
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "flop",
+          "pot": 450,
+          "community_cards": [
+            "4s",
+            "2d",
+            "6s"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 450,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "check",
+          "amount": 0,
+          "pot_after": 450,
+          "stack_after": 9775,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 9775,
+            "bots/external_pav_skantbot7_9/bot.py": 9775
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 787,
+          "seat": 0,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "action": "raise",
+          "amount": 337,
+          "pot_after": 787,
+          "stack_after": 9438,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 9438,
+            "bots/external_pav_skantbot7_9/bot.py": 9775
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 787,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "fold",
+          "amount": 0,
+          "pot_after": 787,
+          "stack_after": 9775,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 9438,
+            "bots/external_pav_skantbot7_9/bot.py": 9775
+          }
+        },
+        {
+          "type": "uncontested_win",
+          "street": "flop",
+          "pot": 787,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "amount": 787
+        }
+      ],
+      "final_stacks": {
+        "bots/mybot_5_2_2_submit/bot.py": 10225,
+        "bots/external_pav_skantbot7_9/bot.py": 9775
+      }
+    },
+    {
+      "hand_num": 1,
+      "hand_id": "analysis_hu_777_h0001",
+      "type": "hand_complete",
+      "street": "preflop",
+      "pot": 301,
+      "community_cards": [],
+      "winners": [
+        {
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "seat": 1,
+          "amount": 301,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": false,
+      "revealed_cards": {},
+      "hand_strengths": {},
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 201
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 301,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "raise",
+          "amount": 201,
+          "pot_after": 301,
+          "stack_after": 9574,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 10125,
+            "bots/external_pav_skantbot7_9/bot.py": 9574
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 301,
+          "seat": 0,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "action": "fold",
+          "amount": 0,
+          "pot_after": 301,
+          "stack_after": 10125,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 10125,
+            "bots/external_pav_skantbot7_9/bot.py": 9574
+          }
+        },
+        {
+          "type": "uncontested_win",
+          "street": "preflop",
+          "pot": 301,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "amount": 301
+        }
+      ],
+      "final_stacks": {
+        "bots/mybot_5_2_2_submit/bot.py": 10125,
+        "bots/external_pav_skantbot7_9/bot.py": 9875
+      }
+    },
+    {
+      "hand_num": 2,
+      "hand_id": "analysis_hu_777_h0002",
+      "type": "hand_complete",
+      "street": "flop",
+      "pot": 675,
+      "community_cards": [
+        "Kc",
+        "Qd",
+        "5h"
+      ],
+      "winners": [
+        {
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "seat": 0,
+          "amount": 675,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": false,
+      "revealed_cards": {},
+      "hand_strengths": {},
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 225,
+          "_fp_features": {
+            "street": "preflop",
+            "amount": 225,
+            "pot": 150,
+            "owed": 50,
+            "stack": 10075,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.44000000000000006,
+            "opponent_pfr": 0.26,
+            "opponent_hands": 2,
+            "opponent_fold_to_3bet": 0.6000000000000001,
+            "is_limp_pot": true,
+            "is_facing_bet": true
+          },
+          "_fp_predicted": 0.3625
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 125
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 225,
+          "_fp_features": {
+            "street": "flop",
+            "amount": 225,
+            "pot": 450,
+            "owed": 0,
+            "stack": 9900,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [
+              "straight_blocker"
+            ],
+            "opponent_vpip": 0.44000000000000006,
+            "opponent_pfr": 0.26,
+            "opponent_hands": 2,
+            "opponent_fold_to_3bet": 0.6000000000000001,
+            "is_limp_pot": true,
+            "is_facing_bet": false
+          },
+          "_fp_predicted": 0.3
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 325,
+          "seat": 0,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "action": "raise",
+          "amount": 225,
+          "pot_after": 325,
+          "stack_after": 9900,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 9900,
+            "bots/external_pav_skantbot7_9/bot.py": 9775
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 450,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "call",
+          "amount": 125,
+          "pot_after": 450,
+          "stack_after": 9650,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 9900,
+            "bots/external_pav_skantbot7_9/bot.py": 9650
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "flop",
+          "pot": 450,
+          "community_cards": [
+            "Kc",
+            "Qd",
+            "5h"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 450,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "check",
+          "amount": 0,
+          "pot_after": 450,
+          "stack_after": 9650,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 9900,
+            "bots/external_pav_skantbot7_9/bot.py": 9650
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 675,
+          "seat": 0,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "action": "raise",
+          "amount": 225,
+          "pot_after": 675,
+          "stack_after": 9675,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 9675,
+            "bots/external_pav_skantbot7_9/bot.py": 9650
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 675,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "fold",
+          "amount": 0,
+          "pot_after": 675,
+          "stack_after": 9650,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 9675,
+            "bots/external_pav_skantbot7_9/bot.py": 9650
+          }
+        },
+        {
+          "type": "uncontested_win",
+          "street": "flop",
+          "pot": 675,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "amount": 675
+        }
+      ],
+      "final_stacks": {
+        "bots/mybot_5_2_2_submit/bot.py": 10350,
+        "bots/external_pav_skantbot7_9/bot.py": 9650
+      }
+    },
+    {
+      "hand_num": 3,
+      "hand_id": "analysis_hu_777_h0003",
+      "type": "hand_complete",
+      "street": "flop",
+      "pot": 2289,
+      "community_cards": [
+        "9h",
+        "Tc",
+        "Td"
+      ],
+      "winners": [
+        {
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "seat": 0,
+          "amount": 2289,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": false,
+      "revealed_cards": {},
+      "hand_strengths": {},
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 201
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 763,
+          "_fp_features": {
+            "street": "preflop",
+            "amount": 763,
+            "pot": 301,
+            "owed": 101,
+            "stack": 10250,
+            "active_opponents": 1,
+            "scenario": "face_open",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.49090909090909096,
+            "opponent_pfr": 0.23636363636363636,
+            "opponent_hands": 3,
+            "opponent_fold_to_3bet": 0.6000000000000001,
+            "is_limp_pot": false,
+            "is_facing_bet": true
+          },
+          "_fp_predicted": 0.4
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 562
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 763,
+          "_fp_features": {
+            "street": "flop",
+            "amount": 763,
+            "pot": 1526,
+            "owed": 0,
+            "stack": 9587,
+            "active_opponents": 1,
+            "scenario": "face_3bet",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.49090909090909096,
+            "opponent_pfr": 0.23636363636363636,
+            "opponent_hands": 3,
+            "opponent_fold_to_3bet": 0.6000000000000001,
+            "is_limp_pot": false,
+            "is_facing_bet": false
+          },
+          "_fp_predicted": 0.3
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 301,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "raise",
+          "amount": 201,
+          "pot_after": 301,
+          "stack_after": 9449,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 10250,
+            "bots/external_pav_skantbot7_9/bot.py": 9449
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 964,
+          "seat": 0,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "action": "raise",
+          "amount": 763,
+          "pot_after": 964,
+          "stack_after": 9587,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 9587,
+            "bots/external_pav_skantbot7_9/bot.py": 9449
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 1526,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "call",
+          "amount": 562,
+          "pot_after": 1526,
+          "stack_after": 8887,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 9587,
+            "bots/external_pav_skantbot7_9/bot.py": 8887
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "flop",
+          "pot": 1526,
+          "community_cards": [
+            "9h",
+            "Tc",
+            "Td"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 2289,
+          "seat": 0,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "action": "raise",
+          "amount": 763,
+          "pot_after": 2289,
+          "stack_after": 8824,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 8824,
+            "bots/external_pav_skantbot7_9/bot.py": 8887
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 2289,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "fold",
+          "amount": 0,
+          "pot_after": 2289,
+          "stack_after": 8887,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 8824,
+            "bots/external_pav_skantbot7_9/bot.py": 8887
+          }
+        },
+        {
+          "type": "uncontested_win",
+          "street": "flop",
+          "pot": 2289,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "amount": 2289
+        }
+      ],
+      "final_stacks": {
+        "bots/mybot_5_2_2_submit/bot.py": 11113,
+        "bots/external_pav_skantbot7_9/bot.py": 8887
+      }
+    },
+    {
+      "hand_num": 4,
+      "hand_id": "analysis_hu_777_h0004",
+      "type": "hand_complete",
+      "street": "flop",
+      "pot": 675,
+      "community_cards": [
+        "3c",
+        "Kc",
+        "Js"
+      ],
+      "winners": [
+        {
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "seat": 0,
+          "amount": 675,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": false,
+      "revealed_cards": {},
+      "hand_strengths": {},
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 225,
+          "_fp_features": {
+            "street": "preflop",
+            "amount": 225,
+            "pot": 150,
+            "owed": 50,
+            "stack": 11063,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.5333333333333333,
+            "opponent_pfr": 0.3,
+            "opponent_hands": 4,
+            "opponent_fold_to_3bet": 0.5333333333333334,
+            "is_limp_pot": true,
+            "is_facing_bet": true
+          },
+          "_fp_predicted": 0.3625
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 125
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 225,
+          "_fp_features": {
+            "street": "flop",
+            "amount": 225,
+            "pot": 450,
+            "owed": 0,
+            "stack": 10888,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 1,
+            "monotone": false,
+            "connected": false,
+            "blockers": [
+              "straight_blocker"
+            ],
+            "opponent_vpip": 0.5333333333333333,
+            "opponent_pfr": 0.3,
+            "opponent_hands": 4,
+            "opponent_fold_to_3bet": 0.5333333333333334,
+            "is_limp_pot": true,
+            "is_facing_bet": false
+          },
+          "_fp_predicted": 0.27
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 325,
+          "seat": 0,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "action": "raise",
+          "amount": 225,
+          "pot_after": 325,
+          "stack_after": 10888,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 10888,
+            "bots/external_pav_skantbot7_9/bot.py": 8787
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 450,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "call",
+          "amount": 125,
+          "pot_after": 450,
+          "stack_after": 8662,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 10888,
+            "bots/external_pav_skantbot7_9/bot.py": 8662
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "flop",
+          "pot": 450,
+          "community_cards": [
+            "3c",
+            "Kc",
+            "Js"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 450,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "check",
+          "amount": 0,
+          "pot_after": 450,
+          "stack_after": 8662,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 10888,
+            "bots/external_pav_skantbot7_9/bot.py": 8662
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 675,
+          "seat": 0,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "action": "raise",
+          "amount": 225,
+          "pot_after": 675,
+          "stack_after": 10663,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 10663,
+            "bots/external_pav_skantbot7_9/bot.py": 8662
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 675,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "fold",
+          "amount": 0,
+          "pot_after": 675,
+          "stack_after": 8662,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 10663,
+            "bots/external_pav_skantbot7_9/bot.py": 8662
+          }
+        },
+        {
+          "type": "uncontested_win",
+          "street": "flop",
+          "pot": 675,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "amount": 675
+        }
+      ],
+      "final_stacks": {
+        "bots/mybot_5_2_2_submit/bot.py": 11338,
+        "bots/external_pav_skantbot7_9/bot.py": 8662
+      }
+    },
+    {
+      "hand_num": 5,
+      "hand_id": "analysis_hu_777_h0005",
+      "type": "hand_complete",
+      "street": "flop",
+      "pot": 2289,
+      "community_cards": [
+        "Qs",
+        "8h",
+        "Jc"
+      ],
+      "winners": [
+        {
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "seat": 0,
+          "amount": 2289,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": false,
+      "revealed_cards": {},
+      "hand_strengths": {},
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 201
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 763,
+          "_fp_features": {
+            "street": "preflop",
+            "amount": 763,
+            "pot": 301,
+            "owed": 101,
+            "stack": 11238,
+            "active_opponents": 1,
+            "scenario": "face_open",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.5692307692307692,
+            "opponent_pfr": 0.27692307692307694,
+            "opponent_hands": 5,
+            "opponent_fold_to_3bet": 0.5333333333333334,
+            "is_limp_pot": false,
+            "is_facing_bet": true
+          },
+          "_fp_predicted": 0.4
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 562
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 763,
+          "_fp_features": {
+            "street": "flop",
+            "amount": 763,
+            "pot": 1526,
+            "owed": 0,
+            "stack": 10575,
+            "active_opponents": 1,
+            "scenario": "face_3bet",
+            "wetness": 1,
+            "monotone": false,
+            "connected": true,
+            "blockers": [],
+            "opponent_vpip": 0.5692307692307692,
+            "opponent_pfr": 0.27692307692307694,
+            "opponent_hands": 5,
+            "opponent_fold_to_3bet": 0.5333333333333334,
+            "is_limp_pot": false,
+            "is_facing_bet": false
+          },
+          "_fp_predicted": 0.27
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 301,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "raise",
+          "amount": 201,
+          "pot_after": 301,
+          "stack_after": 8461,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 11238,
+            "bots/external_pav_skantbot7_9/bot.py": 8461
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 964,
+          "seat": 0,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "action": "raise",
+          "amount": 763,
+          "pot_after": 964,
+          "stack_after": 10575,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 10575,
+            "bots/external_pav_skantbot7_9/bot.py": 8461
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 1526,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "call",
+          "amount": 562,
+          "pot_after": 1526,
+          "stack_after": 7899,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 10575,
+            "bots/external_pav_skantbot7_9/bot.py": 7899
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "flop",
+          "pot": 1526,
+          "community_cards": [
+            "Qs",
+            "8h",
+            "Jc"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 2289,
+          "seat": 0,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "action": "raise",
+          "amount": 763,
+          "pot_after": 2289,
+          "stack_after": 9812,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 9812,
+            "bots/external_pav_skantbot7_9/bot.py": 7899
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 2289,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "fold",
+          "amount": 0,
+          "pot_after": 2289,
+          "stack_after": 7899,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 9812,
+            "bots/external_pav_skantbot7_9/bot.py": 7899
+          }
+        },
+        {
+          "type": "uncontested_win",
+          "street": "flop",
+          "pot": 2289,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "amount": 2289
+        }
+      ],
+      "final_stacks": {
+        "bots/mybot_5_2_2_submit/bot.py": 12101,
+        "bots/external_pav_skantbot7_9/bot.py": 7899
+      }
+    },
+    {
+      "hand_num": 6,
+      "hand_id": "analysis_hu_777_h0006",
+      "type": "hand_complete",
+      "street": "flop",
+      "pot": 854,
+      "community_cards": [
+        "3c",
+        "9d",
+        "Kd"
+      ],
+      "winners": [
+        {
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "seat": 1,
+          "amount": 854,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": false,
+      "revealed_cards": {},
+      "hand_strengths": {},
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 225,
+          "_fp_features": {
+            "street": "preflop",
+            "amount": 225,
+            "pot": 150,
+            "owed": 50,
+            "stack": 12051,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.6,
+            "opponent_pfr": 0.32857142857142857,
+            "opponent_hands": 6,
+            "opponent_fold_to_3bet": 0.4800000000000001,
+            "is_limp_pot": true,
+            "is_facing_bet": true
+          },
+          "_fp_predicted": 0.3625
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 125
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 404
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 325,
+          "seat": 0,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "action": "raise",
+          "amount": 225,
+          "pot_after": 325,
+          "stack_after": 11876,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 11876,
+            "bots/external_pav_skantbot7_9/bot.py": 7799
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 450,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "call",
+          "amount": 125,
+          "pot_after": 450,
+          "stack_after": 7674,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 11876,
+            "bots/external_pav_skantbot7_9/bot.py": 7674
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "flop",
+          "pot": 450,
+          "community_cards": [
+            "3c",
+            "9d",
+            "Kd"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 854,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "raise",
+          "amount": 404,
+          "pot_after": 854,
+          "stack_after": 7270,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 11876,
+            "bots/external_pav_skantbot7_9/bot.py": 7270
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 854,
+          "seat": 0,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "action": "fold",
+          "amount": 0,
+          "pot_after": 854,
+          "stack_after": 11876,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 11876,
+            "bots/external_pav_skantbot7_9/bot.py": 7270
+          }
+        },
+        {
+          "type": "uncontested_win",
+          "street": "flop",
+          "pot": 854,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "amount": 854
+        }
+      ],
+      "final_stacks": {
+        "bots/mybot_5_2_2_submit/bot.py": 11876,
+        "bots/external_pav_skantbot7_9/bot.py": 8124
+      }
+    },
+    {
+      "hand_num": 7,
+      "hand_id": "analysis_hu_777_h0007",
+      "type": "hand_complete",
+      "street": "flop",
+      "pot": 2670,
+      "community_cards": [
+        "Td",
+        "6d",
+        "5s"
+      ],
+      "winners": [
+        {
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "seat": 0,
+          "amount": 2670,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": false,
+      "revealed_cards": {},
+      "hand_strengths": {},
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 201
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 763,
+          "_fp_features": {
+            "street": "preflop",
+            "amount": 763,
+            "pot": 301,
+            "owed": 101,
+            "stack": 11776,
+            "active_opponents": 1,
+            "scenario": "face_open",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.6266666666666667,
+            "opponent_pfr": 0.30666666666666664,
+            "opponent_hands": 7,
+            "opponent_fold_to_3bet": 0.4800000000000001,
+            "is_limp_pot": false,
+            "is_facing_bet": true
+          },
+          "_fp_predicted": 0.4
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 562
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 1144,
+          "_fp_features": {
+            "street": "flop",
+            "amount": 1144,
+            "pot": 1526,
+            "owed": 0,
+            "stack": 11113,
+            "active_opponents": 1,
+            "scenario": "face_3bet",
+            "wetness": 1,
+            "monotone": false,
+            "connected": false,
+            "blockers": [
+              "straight_blocker"
+            ],
+            "opponent_vpip": 0.6266666666666667,
+            "opponent_pfr": 0.30666666666666664,
+            "opponent_hands": 7,
+            "opponent_fold_to_3bet": 0.4800000000000001,
+            "is_limp_pot": false,
+            "is_facing_bet": false
+          },
+          "_fp_predicted": 0.35
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 301,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "raise",
+          "amount": 201,
+          "pot_after": 301,
+          "stack_after": 7923,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 11776,
+            "bots/external_pav_skantbot7_9/bot.py": 7923
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 964,
+          "seat": 0,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "action": "raise",
+          "amount": 763,
+          "pot_after": 964,
+          "stack_after": 11113,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 11113,
+            "bots/external_pav_skantbot7_9/bot.py": 7923
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 1526,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "call",
+          "amount": 562,
+          "pot_after": 1526,
+          "stack_after": 7361,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 11113,
+            "bots/external_pav_skantbot7_9/bot.py": 7361
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "flop",
+          "pot": 1526,
+          "community_cards": [
+            "Td",
+            "6d",
+            "5s"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 2670,
+          "seat": 0,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "action": "raise",
+          "amount": 1144,
+          "pot_after": 2670,
+          "stack_after": 9969,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 9969,
+            "bots/external_pav_skantbot7_9/bot.py": 7361
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 2670,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "fold",
+          "amount": 0,
+          "pot_after": 2670,
+          "stack_after": 7361,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 9969,
+            "bots/external_pav_skantbot7_9/bot.py": 7361
+          }
+        },
+        {
+          "type": "uncontested_win",
+          "street": "flop",
+          "pot": 2670,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "amount": 2670
+        }
+      ],
+      "final_stacks": {
+        "bots/mybot_5_2_2_submit/bot.py": 12639,
+        "bots/external_pav_skantbot7_9/bot.py": 7361
+      }
+    },
+    {
+      "hand_num": 8,
+      "hand_id": "analysis_hu_777_h0008",
+      "type": "hand_complete",
+      "street": "flop",
+      "pot": 787,
+      "community_cards": [
+        "4c",
+        "8h",
+        "2c"
+      ],
+      "winners": [
+        {
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "seat": 0,
+          "amount": 787,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": false,
+      "revealed_cards": {},
+      "hand_strengths": {},
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 225,
+          "_fp_features": {
+            "street": "preflop",
+            "amount": 225,
+            "pot": 150,
+            "owed": 50,
+            "stack": 12589,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.65,
+            "opponent_pfr": 0.35,
+            "opponent_hands": 8,
+            "opponent_fold_to_3bet": 0.43636363636363645,
+            "is_limp_pot": true,
+            "is_facing_bet": true
+          },
+          "_fp_predicted": 0.3625
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 125
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 337,
+          "_fp_features": {
+            "street": "flop",
+            "amount": 337,
+            "pot": 450,
+            "owed": 0,
+            "stack": 12414,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 1,
+            "monotone": false,
+            "connected": false,
+            "blockers": [
+              "straight_blocker"
+            ],
+            "opponent_vpip": 0.65,
+            "opponent_pfr": 0.35,
+            "opponent_hands": 8,
+            "opponent_fold_to_3bet": 0.43636363636363645,
+            "is_limp_pot": true,
+            "is_facing_bet": false
+          },
+          "_fp_predicted": 0.35
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 325,
+          "seat": 0,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "action": "raise",
+          "amount": 225,
+          "pot_after": 325,
+          "stack_after": 12414,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 12414,
+            "bots/external_pav_skantbot7_9/bot.py": 7261
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 450,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "call",
+          "amount": 125,
+          "pot_after": 450,
+          "stack_after": 7136,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 12414,
+            "bots/external_pav_skantbot7_9/bot.py": 7136
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "flop",
+          "pot": 450,
+          "community_cards": [
+            "4c",
+            "8h",
+            "2c"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 450,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "check",
+          "amount": 0,
+          "pot_after": 450,
+          "stack_after": 7136,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 12414,
+            "bots/external_pav_skantbot7_9/bot.py": 7136
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 787,
+          "seat": 0,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "action": "raise",
+          "amount": 337,
+          "pot_after": 787,
+          "stack_after": 12077,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 12077,
+            "bots/external_pav_skantbot7_9/bot.py": 7136
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 787,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "fold",
+          "amount": 0,
+          "pot_after": 787,
+          "stack_after": 7136,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 12077,
+            "bots/external_pav_skantbot7_9/bot.py": 7136
+          }
+        },
+        {
+          "type": "uncontested_win",
+          "street": "flop",
+          "pot": 787,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "amount": 787
+        }
+      ],
+      "final_stacks": {
+        "bots/mybot_5_2_2_submit/bot.py": 12864,
+        "bots/external_pav_skantbot7_9/bot.py": 7136
+      }
+    },
+    {
+      "hand_num": 9,
+      "hand_id": "analysis_hu_777_h0009",
+      "type": "hand_complete",
+      "street": "river",
+      "pot": 20000,
+      "community_cards": [
+        "9d",
+        "Qc",
+        "6d",
+        "Qs",
+        "3d"
+      ],
+      "winners": [
+        {
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "seat": 0,
+          "amount": 14272,
+          "pot_type": "main"
+        },
+        {
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "seat": 0,
+          "amount": 5728,
+          "pot_type": "side"
+        }
+      ],
+      "showdown": true,
+      "revealed_cards": {
+        "bots/mybot_5_2_2_submit/bot.py": [
+          "Kd",
+          "Qd"
+        ],
+        "bots/external_pav_skantbot7_9/bot.py": [
+          "As",
+          "Ks"
+        ]
+      },
+      "hand_strengths": {
+        "bots/mybot_5_2_2_submit/bot.py": "Flush",
+        "bots/external_pav_skantbot7_9/bot.py": "Pair"
+      },
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 201
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 763,
+          "_fp_features": {
+            "street": "preflop",
+            "amount": 763,
+            "pot": 301,
+            "owed": 101,
+            "stack": 12764,
+            "active_opponents": 1,
+            "scenario": "face_open",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.6705882352941177,
+            "opponent_pfr": 0.32941176470588235,
+            "opponent_hands": 9,
+            "opponent_fold_to_3bet": 0.43636363636363645,
+            "is_limp_pot": false,
+            "is_facing_bet": true
+          },
+          "_fp_predicted": 0.4
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 3411
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 7845,
+          "_fp_features": {
+            "street": "preflop",
+            "amount": 7845,
+            "pot": 4174,
+            "owed": 2648,
+            "stack": 12101,
+            "active_opponents": 1,
+            "scenario": "face_4bet_plus",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.6705882352941177,
+            "opponent_pfr": 0.32941176470588235,
+            "opponent_hands": 9,
+            "opponent_fold_to_3bet": 0.43636363636363645,
+            "is_limp_pot": false,
+            "is_facing_bet": true
+          },
+          "_fp_predicted": 0.3649956024626209
+        },
+        {
+          "seat": 1,
+          "action": "all_in",
+          "amount": 7136
+        },
+        {
+          "seat": 0,
+          "action": "all_in",
+          "amount": 5019,
+          "_fp_features": {
+            "street": "flop",
+            "amount": 7490,
+            "pot": 14981,
+            "owed": 0,
+            "stack": 5019,
+            "active_opponents": 1,
+            "scenario": "face_4bet_plus",
+            "wetness": 1,
+            "monotone": false,
+            "connected": false,
+            "blockers": [
+              "straight_blocker"
+            ],
+            "opponent_vpip": 0.6705882352941177,
+            "opponent_pfr": 0.32941176470588235,
+            "opponent_hands": 9,
+            "opponent_fold_to_3bet": 0.43636363636363645,
+            "is_limp_pot": false,
+            "is_facing_bet": false
+          },
+          "_fp_predicted": 0.37
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 301,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "raise",
+          "amount": 201,
+          "pot_after": 301,
+          "stack_after": 6935,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 12764,
+            "bots/external_pav_skantbot7_9/bot.py": 6935
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 964,
+          "seat": 0,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "action": "raise",
+          "amount": 763,
+          "pot_after": 964,
+          "stack_after": 12101,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 12101,
+            "bots/external_pav_skantbot7_9/bot.py": 6935
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 4174,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "raise",
+          "amount": 3411,
+          "pot_after": 4174,
+          "stack_after": 3725,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 12101,
+            "bots/external_pav_skantbot7_9/bot.py": 3725
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 11256,
+          "seat": 0,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "action": "raise",
+          "amount": 7845,
+          "pot_after": 11256,
+          "stack_after": 5019,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 5019,
+            "bots/external_pav_skantbot7_9/bot.py": 3725
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 14981,
+          "seat": 1,
+          "bot_id": "bots/external_pav_skantbot7_9/bot.py",
+          "action": "all_in",
+          "amount": 7136,
+          "pot_after": 14981,
+          "stack_after": 0,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 5019,
+            "bots/external_pav_skantbot7_9/bot.py": 0
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "flop",
+          "pot": 14981,
+          "community_cards": [
+            "9d",
+            "Qc",
+            "6d"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 20000,
+          "seat": 0,
+          "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+          "action": "all_in",
+          "amount": 5019,
+          "pot_after": 20000,
+          "stack_after": 0,
+          "stacks": {
+            "bots/mybot_5_2_2_submit/bot.py": 0,
+            "bots/external_pav_skantbot7_9/bot.py": 0
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "turn",
+          "pot": 20000,
+          "community_cards": [
+            "9d",
+            "Qc",
+            "6d",
+            "Qs"
+          ]
+        },
+        {
+          "type": "showdown",
+          "street": "river",
+          "pot": 20000,
+          "community_cards": [
+            "9d",
+            "Qc",
+            "6d",
+            "Qs",
+            "3d"
+          ],
+          "revealed": {
+            "bots/mybot_5_2_2_submit/bot.py": [
+              "Kd",
+              "Qd"
+            ],
+            "bots/external_pav_skantbot7_9/bot.py": [
+              "As",
+              "Ks"
+            ]
+          },
+          "hand_strengths": {
+            "bots/mybot_5_2_2_submit/bot.py": "Flush",
+            "bots/external_pav_skantbot7_9/bot.py": "Pair"
+          },
+          "winners": [
+            {
+              "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+              "seat": 0,
+              "amount": 14272,
+              "pot_type": "main"
+            },
+            {
+              "bot_id": "bots/mybot_5_2_2_submit/bot.py",
+              "seat": 0,
+              "amount": 5728,
+              "pot_type": "side"
+            }
+          ]
+        }
+      ],
+      "final_stacks": {
+        "bots/mybot_5_2_2_submit/bot.py": 20000,
+        "bots/external_pav_skantbot7_9/bot.py": 0
+      }
+    }
+  ]
+}

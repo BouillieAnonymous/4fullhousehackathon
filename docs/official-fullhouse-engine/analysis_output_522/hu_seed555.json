@@ -1,0 +1,5557 @@
+{
+  "seed": 555,
+  "final_stacks": {
+    "mybot_5_2_2": 20000,
+    "pav_7_9": 0
+  },
+  "chip_delta": {
+    "mybot_5_2_2": 10000,
+    "pav_7_9": -10000
+  },
+  "n_hands": 27,
+  "hands": [
+    {
+      "hand_num": 0,
+      "hand_id": "hu522_555_h0000",
+      "type": "hand_complete",
+      "street": "turn",
+      "pot": 854,
+      "community_cards": [
+        "6c",
+        "2c",
+        "Ts",
+        "Ks"
+      ],
+      "winners": [
+        {
+          "bot_id": "pav_7_9",
+          "seat": 1,
+          "amount": 854,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": false,
+      "revealed_cards": {},
+      "hand_strengths": {},
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 225,
+          "_fp_features": {
+            "street": "preflop",
+            "amount": 225,
+            "pot": 150,
+            "owed": 50,
+            "stack": 9950,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.3,
+            "opponent_pfr": 0.2,
+            "opponent_hands": 0,
+            "opponent_fold_to_3bet": 0.6,
+            "is_limp_pot": true,
+            "is_facing_bet": true
+          },
+          "_fp_predicted": 0.3625
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 125
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 404
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 325,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "raise",
+          "amount": 225,
+          "pot_after": 325,
+          "stack_after": 9775,
+          "stacks": {
+            "mybot_5_2_2": 9775,
+            "pav_7_9": 9900
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 450,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "call",
+          "amount": 125,
+          "pot_after": 450,
+          "stack_after": 9775,
+          "stacks": {
+            "mybot_5_2_2": 9775,
+            "pav_7_9": 9775
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "flop",
+          "pot": 450,
+          "community_cards": [
+            "6c",
+            "2c",
+            "Ts"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 450,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "check",
+          "amount": 0,
+          "pot_after": 450,
+          "stack_after": 9775,
+          "stacks": {
+            "mybot_5_2_2": 9775,
+            "pav_7_9": 9775
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 450,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "check",
+          "amount": 0,
+          "pot_after": 450,
+          "stack_after": 9775,
+          "stacks": {
+            "mybot_5_2_2": 9775,
+            "pav_7_9": 9775
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "turn",
+          "pot": 450,
+          "community_cards": [
+            "6c",
+            "2c",
+            "Ts",
+            "Ks"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "turn",
+          "pot": 854,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "raise",
+          "amount": 404,
+          "pot_after": 854,
+          "stack_after": 9371,
+          "stacks": {
+            "mybot_5_2_2": 9775,
+            "pav_7_9": 9371
+          }
+        },
+        {
+          "type": "action",
+          "street": "turn",
+          "pot": 854,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "fold",
+          "amount": 0,
+          "pot_after": 854,
+          "stack_after": 9775,
+          "stacks": {
+            "mybot_5_2_2": 9775,
+            "pav_7_9": 9371
+          }
+        },
+        {
+          "type": "uncontested_win",
+          "street": "turn",
+          "pot": 854,
+          "bot_id": "pav_7_9",
+          "amount": 854
+        }
+      ],
+      "final_stacks": {
+        "mybot_5_2_2": 9775,
+        "pav_7_9": 10225
+      }
+    },
+    {
+      "hand_num": 1,
+      "hand_id": "hu522_555_h0001",
+      "type": "hand_complete",
+      "street": "flop",
+      "pot": 633,
+      "community_cards": [
+        "Kd",
+        "2h",
+        "Ad"
+      ],
+      "winners": [
+        {
+          "bot_id": "pav_7_9",
+          "seat": 1,
+          "amount": 633,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": false,
+      "revealed_cards": {},
+      "hand_strengths": {},
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 201
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 101
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 231
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 301,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "raise",
+          "amount": 201,
+          "pot_after": 301,
+          "stack_after": 10024,
+          "stacks": {
+            "mybot_5_2_2": 9675,
+            "pav_7_9": 10024
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 402,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "call",
+          "amount": 101,
+          "pot_after": 402,
+          "stack_after": 9574,
+          "stacks": {
+            "mybot_5_2_2": 9574,
+            "pav_7_9": 10024
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "flop",
+          "pot": 402,
+          "community_cards": [
+            "Kd",
+            "2h",
+            "Ad"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 402,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "check",
+          "amount": 0,
+          "pot_after": 402,
+          "stack_after": 9574,
+          "stacks": {
+            "mybot_5_2_2": 9574,
+            "pav_7_9": 10024
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 633,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "raise",
+          "amount": 231,
+          "pot_after": 633,
+          "stack_after": 9793,
+          "stacks": {
+            "mybot_5_2_2": 9574,
+            "pav_7_9": 9793
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 633,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "fold",
+          "amount": 0,
+          "pot_after": 633,
+          "stack_after": 9574,
+          "stacks": {
+            "mybot_5_2_2": 9574,
+            "pav_7_9": 9793
+          }
+        },
+        {
+          "type": "uncontested_win",
+          "street": "flop",
+          "pot": 633,
+          "bot_id": "pav_7_9",
+          "amount": 633
+        }
+      ],
+      "final_stacks": {
+        "mybot_5_2_2": 9574,
+        "pav_7_9": 10426
+      }
+    },
+    {
+      "hand_num": 2,
+      "hand_id": "hu522_555_h0002",
+      "type": "hand_complete",
+      "street": "flop",
+      "pot": 675,
+      "community_cards": [
+        "Ts",
+        "9c",
+        "Ac"
+      ],
+      "winners": [
+        {
+          "bot_id": "mybot_5_2_2",
+          "seat": 0,
+          "amount": 675,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": false,
+      "revealed_cards": {},
+      "hand_strengths": {},
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 225,
+          "_fp_features": {
+            "street": "preflop",
+            "amount": 225,
+            "pot": 150,
+            "owed": 50,
+            "stack": 9524,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.44000000000000006,
+            "opponent_pfr": 0.26,
+            "opponent_hands": 2,
+            "opponent_fold_to_3bet": 0.6000000000000001,
+            "is_limp_pot": true,
+            "is_facing_bet": true
+          },
+          "_fp_predicted": 0.3625
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 125
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 225,
+          "_fp_features": {
+            "street": "flop",
+            "amount": 225,
+            "pot": 450,
+            "owed": 0,
+            "stack": 9349,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 1,
+            "monotone": false,
+            "connected": false,
+            "blockers": [
+              "straight_blocker"
+            ],
+            "opponent_vpip": 0.44000000000000006,
+            "opponent_pfr": 0.26,
+            "opponent_hands": 2,
+            "opponent_fold_to_3bet": 0.6000000000000001,
+            "is_limp_pot": true,
+            "is_facing_bet": false
+          },
+          "_fp_predicted": 0.27
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 325,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "raise",
+          "amount": 225,
+          "pot_after": 325,
+          "stack_after": 9349,
+          "stacks": {
+            "mybot_5_2_2": 9349,
+            "pav_7_9": 10326
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 450,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "call",
+          "amount": 125,
+          "pot_after": 450,
+          "stack_after": 10201,
+          "stacks": {
+            "mybot_5_2_2": 9349,
+            "pav_7_9": 10201
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "flop",
+          "pot": 450,
+          "community_cards": [
+            "Ts",
+            "9c",
+            "Ac"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 450,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "check",
+          "amount": 0,
+          "pot_after": 450,
+          "stack_after": 10201,
+          "stacks": {
+            "mybot_5_2_2": 9349,
+            "pav_7_9": 10201
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 675,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "raise",
+          "amount": 225,
+          "pot_after": 675,
+          "stack_after": 9124,
+          "stacks": {
+            "mybot_5_2_2": 9124,
+            "pav_7_9": 10201
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 675,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "fold",
+          "amount": 0,
+          "pot_after": 675,
+          "stack_after": 10201,
+          "stacks": {
+            "mybot_5_2_2": 9124,
+            "pav_7_9": 10201
+          }
+        },
+        {
+          "type": "uncontested_win",
+          "street": "flop",
+          "pot": 675,
+          "bot_id": "mybot_5_2_2",
+          "amount": 675
+        }
+      ],
+      "final_stacks": {
+        "mybot_5_2_2": 9799,
+        "pav_7_9": 10201
+      }
+    },
+    {
+      "hand_num": 3,
+      "hand_id": "hu522_555_h0003",
+      "type": "hand_complete",
+      "street": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "winners": [
+        {
+          "bot_id": "mybot_5_2_2",
+          "seat": 0,
+          "amount": 150,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": false,
+      "revealed_cards": {},
+      "hand_strengths": {},
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "fold",
+          "amount": 0,
+          "pot_after": 150,
+          "stack_after": 10151,
+          "stacks": {
+            "mybot_5_2_2": 9699,
+            "pav_7_9": 10151
+          }
+        },
+        {
+          "type": "uncontested_win",
+          "street": "preflop",
+          "pot": 150,
+          "bot_id": "mybot_5_2_2",
+          "amount": 150
+        }
+      ],
+      "final_stacks": {
+        "mybot_5_2_2": 9849,
+        "pav_7_9": 10151
+      }
+    },
+    {
+      "hand_num": 4,
+      "hand_id": "hu522_555_h0004",
+      "type": "hand_complete",
+      "street": "river",
+      "pot": 450,
+      "community_cards": [
+        "9c",
+        "Jd",
+        "8c",
+        "8h",
+        "4h"
+      ],
+      "winners": [
+        {
+          "bot_id": "mybot_5_2_2",
+          "seat": 0,
+          "amount": 225,
+          "pot_type": "main"
+        },
+        {
+          "bot_id": "pav_7_9",
+          "seat": 1,
+          "amount": 225,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": true,
+      "revealed_cards": {
+        "mybot_5_2_2": [
+          "2s",
+          "3c"
+        ],
+        "pav_7_9": [
+          "2c",
+          "3s"
+        ]
+      },
+      "hand_strengths": {
+        "mybot_5_2_2": "Pair",
+        "pav_7_9": "Pair"
+      },
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 225,
+          "_fp_features": {
+            "street": "preflop",
+            "amount": 225,
+            "pot": 150,
+            "owed": 50,
+            "stack": 9799,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.45,
+            "opponent_pfr": 0.21666666666666667,
+            "opponent_hands": 4,
+            "opponent_fold_to_3bet": 0.6000000000000001,
+            "is_limp_pot": true,
+            "is_facing_bet": true
+          },
+          "_fp_predicted": 0.3625
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 125
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 325,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "raise",
+          "amount": 225,
+          "pot_after": 325,
+          "stack_after": 9624,
+          "stacks": {
+            "mybot_5_2_2": 9624,
+            "pav_7_9": 10051
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 450,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "call",
+          "amount": 125,
+          "pot_after": 450,
+          "stack_after": 9926,
+          "stacks": {
+            "mybot_5_2_2": 9624,
+            "pav_7_9": 9926
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "flop",
+          "pot": 450,
+          "community_cards": [
+            "9c",
+            "Jd",
+            "8c"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 450,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "check",
+          "amount": 0,
+          "pot_after": 450,
+          "stack_after": 9926,
+          "stacks": {
+            "mybot_5_2_2": 9624,
+            "pav_7_9": 9926
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 450,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "check",
+          "amount": 0,
+          "pot_after": 450,
+          "stack_after": 9624,
+          "stacks": {
+            "mybot_5_2_2": 9624,
+            "pav_7_9": 9926
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "turn",
+          "pot": 450,
+          "community_cards": [
+            "9c",
+            "Jd",
+            "8c",
+            "8h"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "turn",
+          "pot": 450,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "check",
+          "amount": 0,
+          "pot_after": 450,
+          "stack_after": 9926,
+          "stacks": {
+            "mybot_5_2_2": 9624,
+            "pav_7_9": 9926
+          }
+        },
+        {
+          "type": "action",
+          "street": "turn",
+          "pot": 450,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "check",
+          "amount": 0,
+          "pot_after": 450,
+          "stack_after": 9624,
+          "stacks": {
+            "mybot_5_2_2": 9624,
+            "pav_7_9": 9926
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "river",
+          "pot": 450,
+          "community_cards": [
+            "9c",
+            "Jd",
+            "8c",
+            "8h",
+            "4h"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "river",
+          "pot": 450,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "check",
+          "amount": 0,
+          "pot_after": 450,
+          "stack_after": 9926,
+          "stacks": {
+            "mybot_5_2_2": 9624,
+            "pav_7_9": 9926
+          }
+        },
+        {
+          "type": "action",
+          "street": "river",
+          "pot": 450,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "check",
+          "amount": 0,
+          "pot_after": 450,
+          "stack_after": 9624,
+          "stacks": {
+            "mybot_5_2_2": 9624,
+            "pav_7_9": 9926
+          }
+        },
+        {
+          "type": "showdown",
+          "street": "river",
+          "pot": 450,
+          "community_cards": [
+            "9c",
+            "Jd",
+            "8c",
+            "8h",
+            "4h"
+          ],
+          "revealed": {
+            "mybot_5_2_2": [
+              "2s",
+              "3c"
+            ],
+            "pav_7_9": [
+              "2c",
+              "3s"
+            ]
+          },
+          "hand_strengths": {
+            "mybot_5_2_2": "Pair",
+            "pav_7_9": "Pair"
+          },
+          "winners": [
+            {
+              "bot_id": "mybot_5_2_2",
+              "seat": 0,
+              "amount": 225,
+              "pot_type": "main"
+            },
+            {
+              "bot_id": "pav_7_9",
+              "seat": 1,
+              "amount": 225,
+              "pot_type": "main"
+            }
+          ]
+        }
+      ],
+      "final_stacks": {
+        "mybot_5_2_2": 9849,
+        "pav_7_9": 10151
+      }
+    },
+    {
+      "hand_num": 5,
+      "hand_id": "hu522_555_h0005",
+      "type": "hand_complete",
+      "street": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "winners": [
+        {
+          "bot_id": "mybot_5_2_2",
+          "seat": 0,
+          "amount": 150,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": false,
+      "revealed_cards": {},
+      "hand_strengths": {},
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "fold",
+          "amount": 0,
+          "pot_after": 150,
+          "stack_after": 10101,
+          "stacks": {
+            "mybot_5_2_2": 9749,
+            "pav_7_9": 10101
+          }
+        },
+        {
+          "type": "uncontested_win",
+          "street": "preflop",
+          "pot": 150,
+          "bot_id": "mybot_5_2_2",
+          "amount": 150
+        }
+      ],
+      "final_stacks": {
+        "mybot_5_2_2": 9899,
+        "pav_7_9": 10101
+      }
+    },
+    {
+      "hand_num": 6,
+      "hand_id": "hu522_555_h0006",
+      "type": "hand_complete",
+      "street": "flop",
+      "pot": 675,
+      "community_cards": [
+        "7d",
+        "5s",
+        "5c"
+      ],
+      "winners": [
+        {
+          "bot_id": "mybot_5_2_2",
+          "seat": 0,
+          "amount": 675,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": false,
+      "revealed_cards": {},
+      "hand_strengths": {},
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 225,
+          "_fp_features": {
+            "street": "preflop",
+            "amount": 225,
+            "pot": 150,
+            "owed": 50,
+            "stack": 9849,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.4571428571428572,
+            "opponent_pfr": 0.18571428571428572,
+            "opponent_hands": 6,
+            "opponent_fold_to_3bet": 0.6000000000000001,
+            "is_limp_pot": true,
+            "is_facing_bet": true
+          },
+          "_fp_predicted": 0.3625
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 125
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 225,
+          "_fp_features": {
+            "street": "flop",
+            "amount": 225,
+            "pot": 450,
+            "owed": 0,
+            "stack": 9674,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.4571428571428572,
+            "opponent_pfr": 0.18571428571428572,
+            "opponent_hands": 6,
+            "opponent_fold_to_3bet": 0.6000000000000001,
+            "is_limp_pot": true,
+            "is_facing_bet": false
+          },
+          "_fp_predicted": 0.3
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 325,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "raise",
+          "amount": 225,
+          "pot_after": 325,
+          "stack_after": 9674,
+          "stacks": {
+            "mybot_5_2_2": 9674,
+            "pav_7_9": 10001
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 450,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "call",
+          "amount": 125,
+          "pot_after": 450,
+          "stack_after": 9876,
+          "stacks": {
+            "mybot_5_2_2": 9674,
+            "pav_7_9": 9876
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "flop",
+          "pot": 450,
+          "community_cards": [
+            "7d",
+            "5s",
+            "5c"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 450,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "check",
+          "amount": 0,
+          "pot_after": 450,
+          "stack_after": 9876,
+          "stacks": {
+            "mybot_5_2_2": 9674,
+            "pav_7_9": 9876
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 675,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "raise",
+          "amount": 225,
+          "pot_after": 675,
+          "stack_after": 9449,
+          "stacks": {
+            "mybot_5_2_2": 9449,
+            "pav_7_9": 9876
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 675,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "fold",
+          "amount": 0,
+          "pot_after": 675,
+          "stack_after": 9876,
+          "stacks": {
+            "mybot_5_2_2": 9449,
+            "pav_7_9": 9876
+          }
+        },
+        {
+          "type": "uncontested_win",
+          "street": "flop",
+          "pot": 675,
+          "bot_id": "mybot_5_2_2",
+          "amount": 675
+        }
+      ],
+      "final_stacks": {
+        "mybot_5_2_2": 10124,
+        "pav_7_9": 9876
+      }
+    },
+    {
+      "hand_num": 7,
+      "hand_id": "hu522_555_h0007",
+      "type": "hand_complete",
+      "street": "flop",
+      "pot": 2670,
+      "community_cards": [
+        "6h",
+        "3s",
+        "9s"
+      ],
+      "winners": [
+        {
+          "bot_id": "mybot_5_2_2",
+          "seat": 0,
+          "amount": 2670,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": false,
+      "revealed_cards": {},
+      "hand_strengths": {},
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 201
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 763,
+          "_fp_features": {
+            "street": "preflop",
+            "amount": 763,
+            "pot": 301,
+            "owed": 101,
+            "stack": 10024,
+            "active_opponents": 1,
+            "scenario": "face_open",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.49333333333333335,
+            "opponent_pfr": 0.17333333333333334,
+            "opponent_hands": 7,
+            "opponent_fold_to_3bet": 0.6000000000000001,
+            "is_limp_pot": false,
+            "is_facing_bet": true
+          },
+          "_fp_predicted": 0.4
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 562
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 1144,
+          "_fp_features": {
+            "street": "flop",
+            "amount": 1144,
+            "pot": 1526,
+            "owed": 0,
+            "stack": 9361,
+            "active_opponents": 1,
+            "scenario": "face_3bet",
+            "wetness": 1,
+            "monotone": false,
+            "connected": false,
+            "blockers": [
+              "straight_blocker"
+            ],
+            "opponent_vpip": 0.49333333333333335,
+            "opponent_pfr": 0.17333333333333334,
+            "opponent_hands": 7,
+            "opponent_fold_to_3bet": 0.6000000000000001,
+            "is_limp_pot": false,
+            "is_facing_bet": false
+          },
+          "_fp_predicted": 0.35
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 301,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "raise",
+          "amount": 201,
+          "pot_after": 301,
+          "stack_after": 9675,
+          "stacks": {
+            "mybot_5_2_2": 10024,
+            "pav_7_9": 9675
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 964,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "raise",
+          "amount": 763,
+          "pot_after": 964,
+          "stack_after": 9361,
+          "stacks": {
+            "mybot_5_2_2": 9361,
+            "pav_7_9": 9675
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 1526,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "call",
+          "amount": 562,
+          "pot_after": 1526,
+          "stack_after": 9113,
+          "stacks": {
+            "mybot_5_2_2": 9361,
+            "pav_7_9": 9113
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "flop",
+          "pot": 1526,
+          "community_cards": [
+            "6h",
+            "3s",
+            "9s"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 2670,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "raise",
+          "amount": 1144,
+          "pot_after": 2670,
+          "stack_after": 8217,
+          "stacks": {
+            "mybot_5_2_2": 8217,
+            "pav_7_9": 9113
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 2670,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "fold",
+          "amount": 0,
+          "pot_after": 2670,
+          "stack_after": 9113,
+          "stacks": {
+            "mybot_5_2_2": 8217,
+            "pav_7_9": 9113
+          }
+        },
+        {
+          "type": "uncontested_win",
+          "street": "flop",
+          "pot": 2670,
+          "bot_id": "mybot_5_2_2",
+          "amount": 2670
+        }
+      ],
+      "final_stacks": {
+        "mybot_5_2_2": 10887,
+        "pav_7_9": 9113
+      }
+    },
+    {
+      "hand_num": 8,
+      "hand_id": "hu522_555_h0008",
+      "type": "hand_complete",
+      "street": "flop",
+      "pot": 675,
+      "community_cards": [
+        "7s",
+        "4c",
+        "Ah"
+      ],
+      "winners": [
+        {
+          "bot_id": "mybot_5_2_2",
+          "seat": 0,
+          "amount": 675,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": false,
+      "revealed_cards": {},
+      "hand_strengths": {},
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 225,
+          "_fp_features": {
+            "street": "preflop",
+            "amount": 225,
+            "pot": 150,
+            "owed": 50,
+            "stack": 10837,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.525,
+            "opponent_pfr": 0.225,
+            "opponent_hands": 8,
+            "opponent_fold_to_3bet": 0.5333333333333334,
+            "is_limp_pot": true,
+            "is_facing_bet": true
+          },
+          "_fp_predicted": 0.3625
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 125
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 225,
+          "_fp_features": {
+            "street": "flop",
+            "amount": 225,
+            "pot": 450,
+            "owed": 0,
+            "stack": 10662,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [
+              "straight_blocker"
+            ],
+            "opponent_vpip": 0.525,
+            "opponent_pfr": 0.225,
+            "opponent_hands": 8,
+            "opponent_fold_to_3bet": 0.5333333333333334,
+            "is_limp_pot": true,
+            "is_facing_bet": false
+          },
+          "_fp_predicted": 0.3
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 325,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "raise",
+          "amount": 225,
+          "pot_after": 325,
+          "stack_after": 10662,
+          "stacks": {
+            "mybot_5_2_2": 10662,
+            "pav_7_9": 9013
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 450,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "call",
+          "amount": 125,
+          "pot_after": 450,
+          "stack_after": 8888,
+          "stacks": {
+            "mybot_5_2_2": 10662,
+            "pav_7_9": 8888
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "flop",
+          "pot": 450,
+          "community_cards": [
+            "7s",
+            "4c",
+            "Ah"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 450,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "check",
+          "amount": 0,
+          "pot_after": 450,
+          "stack_after": 8888,
+          "stacks": {
+            "mybot_5_2_2": 10662,
+            "pav_7_9": 8888
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 675,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "raise",
+          "amount": 225,
+          "pot_after": 675,
+          "stack_after": 10437,
+          "stacks": {
+            "mybot_5_2_2": 10437,
+            "pav_7_9": 8888
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 675,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "fold",
+          "amount": 0,
+          "pot_after": 675,
+          "stack_after": 8888,
+          "stacks": {
+            "mybot_5_2_2": 10437,
+            "pav_7_9": 8888
+          }
+        },
+        {
+          "type": "uncontested_win",
+          "street": "flop",
+          "pot": 675,
+          "bot_id": "mybot_5_2_2",
+          "amount": 675
+        }
+      ],
+      "final_stacks": {
+        "mybot_5_2_2": 11112,
+        "pav_7_9": 8888
+      }
+    },
+    {
+      "hand_num": 9,
+      "hand_id": "hu522_555_h0009",
+      "type": "hand_complete",
+      "street": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "winners": [
+        {
+          "bot_id": "mybot_5_2_2",
+          "seat": 0,
+          "amount": 150,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": false,
+      "revealed_cards": {},
+      "hand_strengths": {},
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "fold",
+          "amount": 0,
+          "pot_after": 150,
+          "stack_after": 8838,
+          "stacks": {
+            "mybot_5_2_2": 11012,
+            "pav_7_9": 8838
+          }
+        },
+        {
+          "type": "uncontested_win",
+          "street": "preflop",
+          "pot": 150,
+          "bot_id": "mybot_5_2_2",
+          "amount": 150
+        }
+      ],
+      "final_stacks": {
+        "mybot_5_2_2": 11162,
+        "pav_7_9": 8838
+      }
+    },
+    {
+      "hand_num": 10,
+      "hand_id": "hu522_555_h0010",
+      "type": "hand_complete",
+      "street": "preflop",
+      "pot": 381,
+      "community_cards": [],
+      "winners": [
+        {
+          "bot_id": "mybot_5_2_2",
+          "seat": 0,
+          "amount": 381,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": false,
+      "revealed_cards": {},
+      "hand_strengths": {},
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 281,
+          "_fp_features": {
+            "street": "preflop",
+            "amount": 281,
+            "pot": 150,
+            "owed": 50,
+            "stack": 11112,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.5222222222222223,
+            "opponent_pfr": 0.2,
+            "opponent_hands": 10,
+            "opponent_fold_to_3bet": 0.5333333333333334,
+            "is_limp_pot": true,
+            "is_facing_bet": true
+          },
+          "_fp_predicted": 0.3905
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 381,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "raise",
+          "amount": 281,
+          "pot_after": 381,
+          "stack_after": 10881,
+          "stacks": {
+            "mybot_5_2_2": 10881,
+            "pav_7_9": 8738
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 381,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "fold",
+          "amount": 0,
+          "pot_after": 381,
+          "stack_after": 8738,
+          "stacks": {
+            "mybot_5_2_2": 10881,
+            "pav_7_9": 8738
+          }
+        },
+        {
+          "type": "uncontested_win",
+          "street": "preflop",
+          "pot": 381,
+          "bot_id": "mybot_5_2_2",
+          "amount": 381
+        }
+      ],
+      "final_stacks": {
+        "mybot_5_2_2": 11262,
+        "pav_7_9": 8738
+      }
+    },
+    {
+      "hand_num": 11,
+      "hand_id": "hu522_555_h0011",
+      "type": "hand_complete",
+      "street": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "winners": [
+        {
+          "bot_id": "mybot_5_2_2",
+          "seat": 0,
+          "amount": 150,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": false,
+      "revealed_cards": {},
+      "hand_strengths": {},
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "fold",
+          "amount": 0,
+          "pot_after": 150,
+          "stack_after": 8688,
+          "stacks": {
+            "mybot_5_2_2": 11162,
+            "pav_7_9": 8688
+          }
+        },
+        {
+          "type": "uncontested_win",
+          "street": "preflop",
+          "pot": 150,
+          "bot_id": "mybot_5_2_2",
+          "amount": 150
+        }
+      ],
+      "final_stacks": {
+        "mybot_5_2_2": 11312,
+        "pav_7_9": 8688
+      }
+    },
+    {
+      "hand_num": 12,
+      "hand_id": "hu522_555_h0012",
+      "type": "hand_complete",
+      "street": "flop",
+      "pot": 675,
+      "community_cards": [
+        "Ts",
+        "Js",
+        "2h"
+      ],
+      "winners": [
+        {
+          "bot_id": "mybot_5_2_2",
+          "seat": 0,
+          "amount": 675,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": false,
+      "revealed_cards": {},
+      "hand_strengths": {},
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 225,
+          "_fp_features": {
+            "street": "preflop",
+            "amount": 225,
+            "pot": 150,
+            "owed": 50,
+            "stack": 11262,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.47000000000000003,
+            "opponent_pfr": 0.18,
+            "opponent_hands": 12,
+            "opponent_fold_to_3bet": 0.5333333333333334,
+            "is_limp_pot": true,
+            "is_facing_bet": true
+          },
+          "_fp_predicted": 0.3625
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 125
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 225,
+          "_fp_features": {
+            "street": "flop",
+            "amount": 225,
+            "pot": 450,
+            "owed": 0,
+            "stack": 11087,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 1,
+            "monotone": false,
+            "connected": false,
+            "blockers": [
+              "straight_blocker"
+            ],
+            "opponent_vpip": 0.47000000000000003,
+            "opponent_pfr": 0.18,
+            "opponent_hands": 12,
+            "opponent_fold_to_3bet": 0.5333333333333334,
+            "is_limp_pot": true,
+            "is_facing_bet": false
+          },
+          "_fp_predicted": 0.27
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 325,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "raise",
+          "amount": 225,
+          "pot_after": 325,
+          "stack_after": 11087,
+          "stacks": {
+            "mybot_5_2_2": 11087,
+            "pav_7_9": 8588
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 450,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "call",
+          "amount": 125,
+          "pot_after": 450,
+          "stack_after": 8463,
+          "stacks": {
+            "mybot_5_2_2": 11087,
+            "pav_7_9": 8463
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "flop",
+          "pot": 450,
+          "community_cards": [
+            "Ts",
+            "Js",
+            "2h"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 450,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "check",
+          "amount": 0,
+          "pot_after": 450,
+          "stack_after": 8463,
+          "stacks": {
+            "mybot_5_2_2": 11087,
+            "pav_7_9": 8463
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 675,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "raise",
+          "amount": 225,
+          "pot_after": 675,
+          "stack_after": 10862,
+          "stacks": {
+            "mybot_5_2_2": 10862,
+            "pav_7_9": 8463
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 675,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "fold",
+          "amount": 0,
+          "pot_after": 675,
+          "stack_after": 8463,
+          "stacks": {
+            "mybot_5_2_2": 10862,
+            "pav_7_9": 8463
+          }
+        },
+        {
+          "type": "uncontested_win",
+          "street": "flop",
+          "pot": 675,
+          "bot_id": "mybot_5_2_2",
+          "amount": 675
+        }
+      ],
+      "final_stacks": {
+        "mybot_5_2_2": 11537,
+        "pav_7_9": 8463
+      }
+    },
+    {
+      "hand_num": 13,
+      "hand_id": "hu522_555_h0013",
+      "type": "hand_complete",
+      "street": "flop",
+      "pot": 778,
+      "community_cards": [
+        "5s",
+        "Js",
+        "3d"
+      ],
+      "winners": [
+        {
+          "bot_id": "mybot_5_2_2",
+          "seat": 0,
+          "amount": 778,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": false,
+      "revealed_cards": {},
+      "hand_strengths": {},
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 201
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 101
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 376,
+          "_fp_features": {
+            "street": "flop",
+            "amount": 376,
+            "pot": 402,
+            "owed": 0,
+            "stack": 11336,
+            "active_opponents": 1,
+            "scenario": "face_open",
+            "wetness": 1,
+            "monotone": false,
+            "connected": false,
+            "blockers": [
+              "straight_blocker"
+            ],
+            "opponent_vpip": 0.49523809523809526,
+            "opponent_pfr": 0.17142857142857143,
+            "opponent_hands": 13,
+            "opponent_fold_to_3bet": 0.5333333333333334,
+            "is_limp_pot": false,
+            "is_facing_bet": false
+          },
+          "_fp_predicted": 0.35
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 301,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "raise",
+          "amount": 201,
+          "pot_after": 301,
+          "stack_after": 8262,
+          "stacks": {
+            "mybot_5_2_2": 11437,
+            "pav_7_9": 8262
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 402,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "call",
+          "amount": 101,
+          "pot_after": 402,
+          "stack_after": 11336,
+          "stacks": {
+            "mybot_5_2_2": 11336,
+            "pav_7_9": 8262
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "flop",
+          "pot": 402,
+          "community_cards": [
+            "5s",
+            "Js",
+            "3d"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 778,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "raise",
+          "amount": 376,
+          "pot_after": 778,
+          "stack_after": 10960,
+          "stacks": {
+            "mybot_5_2_2": 10960,
+            "pav_7_9": 8262
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 778,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "fold",
+          "amount": 0,
+          "pot_after": 778,
+          "stack_after": 8262,
+          "stacks": {
+            "mybot_5_2_2": 10960,
+            "pav_7_9": 8262
+          }
+        },
+        {
+          "type": "uncontested_win",
+          "street": "flop",
+          "pot": 778,
+          "bot_id": "mybot_5_2_2",
+          "amount": 778
+        }
+      ],
+      "final_stacks": {
+        "mybot_5_2_2": 11738,
+        "pav_7_9": 8262
+      }
+    },
+    {
+      "hand_num": 14,
+      "hand_id": "hu522_555_h0014",
+      "type": "hand_complete",
+      "street": "turn",
+      "pot": 10969,
+      "community_cards": [
+        "6c",
+        "5c",
+        "3d",
+        "Kh"
+      ],
+      "winners": [
+        {
+          "bot_id": "pav_7_9",
+          "seat": 1,
+          "amount": 10969,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": false,
+      "revealed_cards": {},
+      "hand_strengths": {},
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 225,
+          "_fp_features": {
+            "street": "preflop",
+            "amount": 225,
+            "pot": 150,
+            "owed": 50,
+            "stack": 11688,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.5181818181818182,
+            "opponent_pfr": 0.20909090909090908,
+            "opponent_hands": 14,
+            "opponent_fold_to_3bet": 0.5333333333333334,
+            "is_limp_pot": true,
+            "is_facing_bet": true
+          },
+          "_fp_predicted": 0.3625
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 125
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 404
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 808,
+          "_fp_features": {
+            "street": "flop",
+            "amount": 808,
+            "pot": 854,
+            "owed": 404,
+            "stack": 11513,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 2,
+            "monotone": false,
+            "connected": true,
+            "blockers": [
+              "straight_blocker"
+            ],
+            "opponent_vpip": 0.5181818181818182,
+            "opponent_pfr": 0.20909090909090908,
+            "opponent_hands": 14,
+            "opponent_fold_to_3bet": 0.5333333333333334,
+            "is_limp_pot": true,
+            "is_facing_bet": true
+          },
+          "_fp_predicted": 0.29
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 2664
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 1856
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 5191
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 325,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "raise",
+          "amount": 225,
+          "pot_after": 325,
+          "stack_after": 11513,
+          "stacks": {
+            "mybot_5_2_2": 11513,
+            "pav_7_9": 8162
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 450,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "call",
+          "amount": 125,
+          "pot_after": 450,
+          "stack_after": 8037,
+          "stacks": {
+            "mybot_5_2_2": 11513,
+            "pav_7_9": 8037
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "flop",
+          "pot": 450,
+          "community_cards": [
+            "6c",
+            "5c",
+            "3d"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 854,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "raise",
+          "amount": 404,
+          "pot_after": 854,
+          "stack_after": 7633,
+          "stacks": {
+            "mybot_5_2_2": 11513,
+            "pav_7_9": 7633
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 1662,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "raise",
+          "amount": 808,
+          "pot_after": 1662,
+          "stack_after": 10705,
+          "stacks": {
+            "mybot_5_2_2": 10705,
+            "pav_7_9": 7633
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 3922,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "raise",
+          "amount": 2664,
+          "pot_after": 3922,
+          "stack_after": 5373,
+          "stacks": {
+            "mybot_5_2_2": 10705,
+            "pav_7_9": 5373
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 5778,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "call",
+          "amount": 1856,
+          "pot_after": 5778,
+          "stack_after": 8849,
+          "stacks": {
+            "mybot_5_2_2": 8849,
+            "pav_7_9": 5373
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "turn",
+          "pot": 5778,
+          "community_cards": [
+            "6c",
+            "5c",
+            "3d",
+            "Kh"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "turn",
+          "pot": 10969,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "raise",
+          "amount": 5191,
+          "pot_after": 10969,
+          "stack_after": 182,
+          "stacks": {
+            "mybot_5_2_2": 8849,
+            "pav_7_9": 182
+          }
+        },
+        {
+          "type": "action",
+          "street": "turn",
+          "pot": 10969,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "fold",
+          "amount": 0,
+          "pot_after": 10969,
+          "stack_after": 8849,
+          "stacks": {
+            "mybot_5_2_2": 8849,
+            "pav_7_9": 182
+          }
+        },
+        {
+          "type": "uncontested_win",
+          "street": "turn",
+          "pot": 10969,
+          "bot_id": "pav_7_9",
+          "amount": 10969
+        }
+      ],
+      "final_stacks": {
+        "mybot_5_2_2": 8849,
+        "pav_7_9": 11151
+      }
+    },
+    {
+      "hand_num": 15,
+      "hand_id": "hu522_555_h0015",
+      "type": "hand_complete",
+      "street": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "winners": [
+        {
+          "bot_id": "mybot_5_2_2",
+          "seat": 0,
+          "amount": 150,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": false,
+      "revealed_cards": {},
+      "hand_strengths": {},
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "fold",
+          "amount": 0,
+          "pot_after": 150,
+          "stack_after": 11101,
+          "stacks": {
+            "mybot_5_2_2": 8749,
+            "pav_7_9": 11101
+          }
+        },
+        {
+          "type": "uncontested_win",
+          "street": "preflop",
+          "pot": 150,
+          "bot_id": "mybot_5_2_2",
+          "amount": 150
+        }
+      ],
+      "final_stacks": {
+        "mybot_5_2_2": 8899,
+        "pav_7_9": 11101
+      }
+    },
+    {
+      "hand_num": 16,
+      "hand_id": "hu522_555_h0016",
+      "type": "hand_complete",
+      "street": "flop",
+      "pot": 854,
+      "community_cards": [
+        "Th",
+        "Kc",
+        "Ks"
+      ],
+      "winners": [
+        {
+          "bot_id": "pav_7_9",
+          "seat": 1,
+          "amount": 854,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": false,
+      "revealed_cards": {},
+      "hand_strengths": {},
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 225,
+          "_fp_features": {
+            "street": "preflop",
+            "amount": 225,
+            "pot": 150,
+            "owed": 50,
+            "stack": 8849,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.5166666666666667,
+            "opponent_pfr": 0.19166666666666665,
+            "opponent_hands": 16,
+            "opponent_fold_to_3bet": 0.5333333333333334,
+            "is_limp_pot": true,
+            "is_facing_bet": true
+          },
+          "_fp_predicted": 0.3625
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 125
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 404
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 325,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "raise",
+          "amount": 225,
+          "pot_after": 325,
+          "stack_after": 8674,
+          "stacks": {
+            "mybot_5_2_2": 8674,
+            "pav_7_9": 11001
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 450,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "call",
+          "amount": 125,
+          "pot_after": 450,
+          "stack_after": 10876,
+          "stacks": {
+            "mybot_5_2_2": 8674,
+            "pav_7_9": 10876
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "flop",
+          "pot": 450,
+          "community_cards": [
+            "Th",
+            "Kc",
+            "Ks"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 854,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "raise",
+          "amount": 404,
+          "pot_after": 854,
+          "stack_after": 10472,
+          "stacks": {
+            "mybot_5_2_2": 8674,
+            "pav_7_9": 10472
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 854,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "fold",
+          "amount": 0,
+          "pot_after": 854,
+          "stack_after": 8674,
+          "stacks": {
+            "mybot_5_2_2": 8674,
+            "pav_7_9": 10472
+          }
+        },
+        {
+          "type": "uncontested_win",
+          "street": "flop",
+          "pot": 854,
+          "bot_id": "pav_7_9",
+          "amount": 854
+        }
+      ],
+      "final_stacks": {
+        "mybot_5_2_2": 8674,
+        "pav_7_9": 11326
+      }
+    },
+    {
+      "hand_num": 17,
+      "hand_id": "hu522_555_h0017",
+      "type": "hand_complete",
+      "street": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "winners": [
+        {
+          "bot_id": "mybot_5_2_2",
+          "seat": 0,
+          "amount": 150,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": false,
+      "revealed_cards": {},
+      "hand_strengths": {},
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "fold",
+          "amount": 0,
+          "pot_after": 150,
+          "stack_after": 11276,
+          "stacks": {
+            "mybot_5_2_2": 8574,
+            "pav_7_9": 11276
+          }
+        },
+        {
+          "type": "uncontested_win",
+          "street": "preflop",
+          "pot": 150,
+          "bot_id": "mybot_5_2_2",
+          "amount": 150
+        }
+      ],
+      "final_stacks": {
+        "mybot_5_2_2": 8724,
+        "pav_7_9": 11276
+      }
+    },
+    {
+      "hand_num": 18,
+      "hand_id": "hu522_555_h0018",
+      "type": "hand_complete",
+      "street": "flop",
+      "pot": 871,
+      "community_cards": [
+        "7d",
+        "Jd",
+        "3h"
+      ],
+      "winners": [
+        {
+          "bot_id": "mybot_5_2_2",
+          "seat": 0,
+          "amount": 871,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": false,
+      "revealed_cards": {},
+      "hand_strengths": {},
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 225,
+          "_fp_features": {
+            "street": "preflop",
+            "amount": 225,
+            "pot": 150,
+            "owed": 50,
+            "stack": 8674,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.5153846153846154,
+            "opponent_pfr": 0.1769230769230769,
+            "opponent_hands": 18,
+            "opponent_fold_to_3bet": 0.5333333333333334,
+            "is_limp_pot": true,
+            "is_facing_bet": true
+          },
+          "_fp_predicted": 0.3625
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 125
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 421,
+          "_fp_features": {
+            "street": "flop",
+            "amount": 421,
+            "pot": 450,
+            "owed": 0,
+            "stack": 8499,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 1,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.5153846153846154,
+            "opponent_pfr": 0.1769230769230769,
+            "opponent_hands": 18,
+            "opponent_fold_to_3bet": 0.5333333333333334,
+            "is_limp_pot": true,
+            "is_facing_bet": false
+          },
+          "_fp_predicted": 0.35
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 325,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "raise",
+          "amount": 225,
+          "pot_after": 325,
+          "stack_after": 8499,
+          "stacks": {
+            "mybot_5_2_2": 8499,
+            "pav_7_9": 11176
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 450,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "call",
+          "amount": 125,
+          "pot_after": 450,
+          "stack_after": 11051,
+          "stacks": {
+            "mybot_5_2_2": 8499,
+            "pav_7_9": 11051
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "flop",
+          "pot": 450,
+          "community_cards": [
+            "7d",
+            "Jd",
+            "3h"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 450,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "check",
+          "amount": 0,
+          "pot_after": 450,
+          "stack_after": 11051,
+          "stacks": {
+            "mybot_5_2_2": 8499,
+            "pav_7_9": 11051
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 871,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "raise",
+          "amount": 421,
+          "pot_after": 871,
+          "stack_after": 8078,
+          "stacks": {
+            "mybot_5_2_2": 8078,
+            "pav_7_9": 11051
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 871,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "fold",
+          "amount": 0,
+          "pot_after": 871,
+          "stack_after": 11051,
+          "stacks": {
+            "mybot_5_2_2": 8078,
+            "pav_7_9": 11051
+          }
+        },
+        {
+          "type": "uncontested_win",
+          "street": "flop",
+          "pot": 871,
+          "bot_id": "mybot_5_2_2",
+          "amount": 871
+        }
+      ],
+      "final_stacks": {
+        "mybot_5_2_2": 8949,
+        "pav_7_9": 11051
+      }
+    },
+    {
+      "hand_num": 19,
+      "hand_id": "hu522_555_h0019",
+      "type": "hand_complete",
+      "street": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "winners": [
+        {
+          "bot_id": "mybot_5_2_2",
+          "seat": 0,
+          "amount": 150,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": false,
+      "revealed_cards": {},
+      "hand_strengths": {},
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "fold",
+          "amount": 0,
+          "pot_after": 150,
+          "stack_after": 11001,
+          "stacks": {
+            "mybot_5_2_2": 8849,
+            "pav_7_9": 11001
+          }
+        },
+        {
+          "type": "uncontested_win",
+          "street": "preflop",
+          "pot": 150,
+          "bot_id": "mybot_5_2_2",
+          "amount": 150
+        }
+      ],
+      "final_stacks": {
+        "mybot_5_2_2": 8999,
+        "pav_7_9": 11001
+      }
+    },
+    {
+      "hand_num": 20,
+      "hand_id": "hu522_555_h0020",
+      "type": "hand_complete",
+      "street": "river",
+      "pot": 20000,
+      "community_cards": [
+        "Qd",
+        "7s",
+        "7h",
+        "6s",
+        "6c"
+      ],
+      "winners": [
+        {
+          "bot_id": "mybot_5_2_2",
+          "seat": 0,
+          "amount": 8999,
+          "pot_type": "main"
+        },
+        {
+          "bot_id": "pav_7_9",
+          "seat": 1,
+          "amount": 8999,
+          "pot_type": "main"
+        },
+        {
+          "bot_id": "pav_7_9",
+          "seat": 1,
+          "amount": 2002,
+          "pot_type": "side"
+        }
+      ],
+      "showdown": true,
+      "revealed_cards": {
+        "mybot_5_2_2": [
+          "Th",
+          "As"
+        ],
+        "pav_7_9": [
+          "Kc",
+          "Ad"
+        ]
+      },
+      "hand_strengths": {
+        "mybot_5_2_2": "Two Pair",
+        "pav_7_9": "Two Pair"
+      },
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 281,
+          "_fp_features": {
+            "street": "preflop",
+            "amount": 281,
+            "pot": 150,
+            "owed": 50,
+            "stack": 8949,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.5142857142857143,
+            "opponent_pfr": 0.16428571428571428,
+            "opponent_hands": 20,
+            "opponent_fold_to_3bet": 0.5333333333333334,
+            "is_limp_pot": true,
+            "is_facing_bet": true
+          },
+          "_fp_predicted": 0.3905
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 1256
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 3610,
+          "_fp_features": {
+            "street": "preflop",
+            "amount": 3610,
+            "pot": 1537,
+            "owed": 975,
+            "stack": 8718,
+            "active_opponents": 1,
+            "scenario": "face_3bet",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.5142857142857143,
+            "opponent_pfr": 0.16428571428571428,
+            "opponent_hands": 20,
+            "opponent_fold_to_3bet": 0.5333333333333334,
+            "is_limp_pot": false,
+            "is_facing_bet": true
+          },
+          "_fp_predicted": 0.3937101910828026
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 8303
+        },
+        {
+          "seat": 0,
+          "action": "all_in",
+          "amount": 8999,
+          "_fp_features": {
+            "street": "preflop",
+            "amount": 19096,
+            "pot": 11913,
+            "owed": 4693,
+            "stack": 5389,
+            "active_opponents": 1,
+            "scenario": "face_4bet_plus",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.5142857142857143,
+            "opponent_pfr": 0.16428571428571428,
+            "opponent_hands": 20,
+            "opponent_fold_to_3bet": 0.5333333333333334,
+            "is_limp_pot": false,
+            "is_facing_bet": true
+          },
+          "_fp_predicted": 0.2
+        },
+        {
+          "seat": 1,
+          "action": "all_in",
+          "amount": 2698
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 381,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "raise",
+          "amount": 281,
+          "pot_after": 381,
+          "stack_after": 8718,
+          "stacks": {
+            "mybot_5_2_2": 8718,
+            "pav_7_9": 10901
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 1537,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "raise",
+          "amount": 1256,
+          "pot_after": 1537,
+          "stack_after": 9745,
+          "stacks": {
+            "mybot_5_2_2": 8718,
+            "pav_7_9": 9745
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 4866,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "raise",
+          "amount": 3610,
+          "pot_after": 4866,
+          "stack_after": 5389,
+          "stacks": {
+            "mybot_5_2_2": 5389,
+            "pav_7_9": 9745
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 11913,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "raise",
+          "amount": 8303,
+          "pot_after": 11913,
+          "stack_after": 2698,
+          "stacks": {
+            "mybot_5_2_2": 5389,
+            "pav_7_9": 2698
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 17302,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "all_in",
+          "amount": 8999,
+          "pot_after": 17302,
+          "stack_after": 0,
+          "stacks": {
+            "mybot_5_2_2": 0,
+            "pav_7_9": 2698
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "flop",
+          "pot": 17302,
+          "community_cards": [
+            "Qd",
+            "7s",
+            "7h"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 20000,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "all_in",
+          "amount": 2698,
+          "pot_after": 20000,
+          "stack_after": 0,
+          "stacks": {
+            "mybot_5_2_2": 0,
+            "pav_7_9": 0
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "turn",
+          "pot": 20000,
+          "community_cards": [
+            "Qd",
+            "7s",
+            "7h",
+            "6s"
+          ]
+        },
+        {
+          "type": "showdown",
+          "street": "river",
+          "pot": 20000,
+          "community_cards": [
+            "Qd",
+            "7s",
+            "7h",
+            "6s",
+            "6c"
+          ],
+          "revealed": {
+            "mybot_5_2_2": [
+              "Th",
+              "As"
+            ],
+            "pav_7_9": [
+              "Kc",
+              "Ad"
+            ]
+          },
+          "hand_strengths": {
+            "mybot_5_2_2": "Two Pair",
+            "pav_7_9": "Two Pair"
+          },
+          "winners": [
+            {
+              "bot_id": "mybot_5_2_2",
+              "seat": 0,
+              "amount": 8999,
+              "pot_type": "main"
+            },
+            {
+              "bot_id": "pav_7_9",
+              "seat": 1,
+              "amount": 8999,
+              "pot_type": "main"
+            },
+            {
+              "bot_id": "pav_7_9",
+              "seat": 1,
+              "amount": 2002,
+              "pot_type": "side"
+            }
+          ]
+        }
+      ],
+      "final_stacks": {
+        "mybot_5_2_2": 8999,
+        "pav_7_9": 11001
+      }
+    },
+    {
+      "hand_num": 21,
+      "hand_id": "hu522_555_h0021",
+      "type": "hand_complete",
+      "street": "river",
+      "pot": 1526,
+      "community_cards": [
+        "Ts",
+        "Tc",
+        "9d",
+        "Kh",
+        "7d"
+      ],
+      "winners": [
+        {
+          "bot_id": "pav_7_9",
+          "seat": 1,
+          "amount": 1526,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": true,
+      "revealed_cards": {
+        "mybot_5_2_2": [
+          "Js",
+          "2s"
+        ],
+        "pav_7_9": [
+          "2h",
+          "Qh"
+        ]
+      },
+      "hand_strengths": {
+        "mybot_5_2_2": "Pair",
+        "pav_7_9": "Pair"
+      },
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 201
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 763,
+          "_fp_features": {
+            "street": "preflop",
+            "amount": 763,
+            "pot": 301,
+            "owed": 101,
+            "stack": 8899,
+            "active_opponents": 1,
+            "scenario": "face_open",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.5310344827586208,
+            "opponent_pfr": 0.19310344827586207,
+            "opponent_hands": 21,
+            "opponent_fold_to_3bet": 0.4800000000000001,
+            "is_limp_pot": false,
+            "is_facing_bet": true
+          },
+          "_fp_predicted": 0.4
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 562
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 301,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "raise",
+          "amount": 201,
+          "pot_after": 301,
+          "stack_after": 10800,
+          "stacks": {
+            "mybot_5_2_2": 8899,
+            "pav_7_9": 10800
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 964,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "raise",
+          "amount": 763,
+          "pot_after": 964,
+          "stack_after": 8236,
+          "stacks": {
+            "mybot_5_2_2": 8236,
+            "pav_7_9": 10800
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 1526,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "call",
+          "amount": 562,
+          "pot_after": 1526,
+          "stack_after": 10238,
+          "stacks": {
+            "mybot_5_2_2": 8236,
+            "pav_7_9": 10238
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "flop",
+          "pot": 1526,
+          "community_cards": [
+            "Ts",
+            "Tc",
+            "9d"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 1526,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "check",
+          "amount": 0,
+          "pot_after": 1526,
+          "stack_after": 8236,
+          "stacks": {
+            "mybot_5_2_2": 8236,
+            "pav_7_9": 10238
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 1526,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "check",
+          "amount": 0,
+          "pot_after": 1526,
+          "stack_after": 10238,
+          "stacks": {
+            "mybot_5_2_2": 8236,
+            "pav_7_9": 10238
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "turn",
+          "pot": 1526,
+          "community_cards": [
+            "Ts",
+            "Tc",
+            "9d",
+            "Kh"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "turn",
+          "pot": 1526,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "check",
+          "amount": 0,
+          "pot_after": 1526,
+          "stack_after": 8236,
+          "stacks": {
+            "mybot_5_2_2": 8236,
+            "pav_7_9": 10238
+          }
+        },
+        {
+          "type": "action",
+          "street": "turn",
+          "pot": 1526,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "check",
+          "amount": 0,
+          "pot_after": 1526,
+          "stack_after": 10238,
+          "stacks": {
+            "mybot_5_2_2": 8236,
+            "pav_7_9": 10238
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "river",
+          "pot": 1526,
+          "community_cards": [
+            "Ts",
+            "Tc",
+            "9d",
+            "Kh",
+            "7d"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "river",
+          "pot": 1526,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "check",
+          "amount": 0,
+          "pot_after": 1526,
+          "stack_after": 8236,
+          "stacks": {
+            "mybot_5_2_2": 8236,
+            "pav_7_9": 10238
+          }
+        },
+        {
+          "type": "action",
+          "street": "river",
+          "pot": 1526,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "check",
+          "amount": 0,
+          "pot_after": 1526,
+          "stack_after": 10238,
+          "stacks": {
+            "mybot_5_2_2": 8236,
+            "pav_7_9": 10238
+          }
+        },
+        {
+          "type": "showdown",
+          "street": "river",
+          "pot": 1526,
+          "community_cards": [
+            "Ts",
+            "Tc",
+            "9d",
+            "Kh",
+            "7d"
+          ],
+          "revealed": {
+            "mybot_5_2_2": [
+              "Js",
+              "2s"
+            ],
+            "pav_7_9": [
+              "2h",
+              "Qh"
+            ]
+          },
+          "hand_strengths": {
+            "mybot_5_2_2": "Pair",
+            "pav_7_9": "Pair"
+          },
+          "winners": [
+            {
+              "bot_id": "pav_7_9",
+              "seat": 1,
+              "amount": 1526,
+              "pot_type": "main"
+            }
+          ]
+        }
+      ],
+      "final_stacks": {
+        "mybot_5_2_2": 8236,
+        "pav_7_9": 11764
+      }
+    },
+    {
+      "hand_num": 22,
+      "hand_id": "hu522_555_h0022",
+      "type": "hand_complete",
+      "street": "flop",
+      "pot": 675,
+      "community_cards": [
+        "6d",
+        "Kd",
+        "2s"
+      ],
+      "winners": [
+        {
+          "bot_id": "mybot_5_2_2",
+          "seat": 0,
+          "amount": 675,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": false,
+      "revealed_cards": {},
+      "hand_strengths": {},
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 225,
+          "_fp_features": {
+            "street": "preflop",
+            "amount": 225,
+            "pot": 150,
+            "owed": 50,
+            "stack": 8186,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.5466666666666666,
+            "opponent_pfr": 0.22,
+            "opponent_hands": 22,
+            "opponent_fold_to_3bet": 0.43636363636363645,
+            "is_limp_pot": true,
+            "is_facing_bet": true
+          },
+          "_fp_predicted": 0.3625
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 125
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 225,
+          "_fp_features": {
+            "street": "flop",
+            "amount": 225,
+            "pot": 450,
+            "owed": 0,
+            "stack": 8011,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 1,
+            "monotone": false,
+            "connected": false,
+            "blockers": [
+              "straight_blocker"
+            ],
+            "opponent_vpip": 0.5466666666666666,
+            "opponent_pfr": 0.22,
+            "opponent_hands": 22,
+            "opponent_fold_to_3bet": 0.43636363636363645,
+            "is_limp_pot": true,
+            "is_facing_bet": false
+          },
+          "_fp_predicted": 0.27
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 325,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "raise",
+          "amount": 225,
+          "pot_after": 325,
+          "stack_after": 8011,
+          "stacks": {
+            "mybot_5_2_2": 8011,
+            "pav_7_9": 11664
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 450,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "call",
+          "amount": 125,
+          "pot_after": 450,
+          "stack_after": 11539,
+          "stacks": {
+            "mybot_5_2_2": 8011,
+            "pav_7_9": 11539
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "flop",
+          "pot": 450,
+          "community_cards": [
+            "6d",
+            "Kd",
+            "2s"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 450,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "check",
+          "amount": 0,
+          "pot_after": 450,
+          "stack_after": 11539,
+          "stacks": {
+            "mybot_5_2_2": 8011,
+            "pav_7_9": 11539
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 675,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "raise",
+          "amount": 225,
+          "pot_after": 675,
+          "stack_after": 7786,
+          "stacks": {
+            "mybot_5_2_2": 7786,
+            "pav_7_9": 11539
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 675,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "fold",
+          "amount": 0,
+          "pot_after": 675,
+          "stack_after": 11539,
+          "stacks": {
+            "mybot_5_2_2": 7786,
+            "pav_7_9": 11539
+          }
+        },
+        {
+          "type": "uncontested_win",
+          "street": "flop",
+          "pot": 675,
+          "bot_id": "mybot_5_2_2",
+          "amount": 675
+        }
+      ],
+      "final_stacks": {
+        "mybot_5_2_2": 8461,
+        "pav_7_9": 11539
+      }
+    },
+    {
+      "hand_num": 23,
+      "hand_id": "hu522_555_h0023",
+      "type": "hand_complete",
+      "street": "flop",
+      "pot": 2289,
+      "community_cards": [
+        "7d",
+        "4s",
+        "Ts"
+      ],
+      "winners": [
+        {
+          "bot_id": "mybot_5_2_2",
+          "seat": 0,
+          "amount": 2289,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": false,
+      "revealed_cards": {},
+      "hand_strengths": {},
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 201
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 763,
+          "_fp_features": {
+            "street": "preflop",
+            "amount": 763,
+            "pot": 301,
+            "owed": 101,
+            "stack": 8361,
+            "active_opponents": 1,
+            "scenario": "face_open",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.5612903225806452,
+            "opponent_pfr": 0.2129032258064516,
+            "opponent_hands": 23,
+            "opponent_fold_to_3bet": 0.43636363636363645,
+            "is_limp_pot": false,
+            "is_facing_bet": true
+          },
+          "_fp_predicted": 0.4
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 562
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 763,
+          "_fp_features": {
+            "street": "flop",
+            "amount": 763,
+            "pot": 1526,
+            "owed": 0,
+            "stack": 7698,
+            "active_opponents": 1,
+            "scenario": "face_3bet",
+            "wetness": 1,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.5612903225806452,
+            "opponent_pfr": 0.2129032258064516,
+            "opponent_hands": 23,
+            "opponent_fold_to_3bet": 0.43636363636363645,
+            "is_limp_pot": false,
+            "is_facing_bet": false
+          },
+          "_fp_predicted": 0.27
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 301,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "raise",
+          "amount": 201,
+          "pot_after": 301,
+          "stack_after": 11338,
+          "stacks": {
+            "mybot_5_2_2": 8361,
+            "pav_7_9": 11338
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 964,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "raise",
+          "amount": 763,
+          "pot_after": 964,
+          "stack_after": 7698,
+          "stacks": {
+            "mybot_5_2_2": 7698,
+            "pav_7_9": 11338
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 1526,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "call",
+          "amount": 562,
+          "pot_after": 1526,
+          "stack_after": 10776,
+          "stacks": {
+            "mybot_5_2_2": 7698,
+            "pav_7_9": 10776
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "flop",
+          "pot": 1526,
+          "community_cards": [
+            "7d",
+            "4s",
+            "Ts"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 2289,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "raise",
+          "amount": 763,
+          "pot_after": 2289,
+          "stack_after": 6935,
+          "stacks": {
+            "mybot_5_2_2": 6935,
+            "pav_7_9": 10776
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 2289,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "fold",
+          "amount": 0,
+          "pot_after": 2289,
+          "stack_after": 10776,
+          "stacks": {
+            "mybot_5_2_2": 6935,
+            "pav_7_9": 10776
+          }
+        },
+        {
+          "type": "uncontested_win",
+          "street": "flop",
+          "pot": 2289,
+          "bot_id": "mybot_5_2_2",
+          "amount": 2289
+        }
+      ],
+      "final_stacks": {
+        "mybot_5_2_2": 9224,
+        "pav_7_9": 10776
+      }
+    },
+    {
+      "hand_num": 24,
+      "hand_id": "hu522_555_h0024",
+      "type": "hand_complete",
+      "street": "flop",
+      "pot": 675,
+      "community_cards": [
+        "4h",
+        "As",
+        "5d"
+      ],
+      "winners": [
+        {
+          "bot_id": "mybot_5_2_2",
+          "seat": 0,
+          "amount": 675,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": false,
+      "revealed_cards": {},
+      "hand_strengths": {},
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 225,
+          "_fp_features": {
+            "street": "preflop",
+            "amount": 225,
+            "pot": 150,
+            "owed": 50,
+            "stack": 9174,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.575,
+            "opponent_pfr": 0.2375,
+            "opponent_hands": 24,
+            "opponent_fold_to_3bet": 0.4000000000000001,
+            "is_limp_pot": true,
+            "is_facing_bet": true
+          },
+          "_fp_predicted": 0.3625
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 125
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 225,
+          "_fp_features": {
+            "street": "flop",
+            "amount": 225,
+            "pot": 450,
+            "owed": 0,
+            "stack": 8999,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [
+              "straight_blocker"
+            ],
+            "opponent_vpip": 0.575,
+            "opponent_pfr": 0.2375,
+            "opponent_hands": 24,
+            "opponent_fold_to_3bet": 0.4000000000000001,
+            "is_limp_pot": true,
+            "is_facing_bet": false
+          },
+          "_fp_predicted": 0.3
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 325,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "raise",
+          "amount": 225,
+          "pot_after": 325,
+          "stack_after": 8999,
+          "stacks": {
+            "mybot_5_2_2": 8999,
+            "pav_7_9": 10676
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 450,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "call",
+          "amount": 125,
+          "pot_after": 450,
+          "stack_after": 10551,
+          "stacks": {
+            "mybot_5_2_2": 8999,
+            "pav_7_9": 10551
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "flop",
+          "pot": 450,
+          "community_cards": [
+            "4h",
+            "As",
+            "5d"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 450,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "check",
+          "amount": 0,
+          "pot_after": 450,
+          "stack_after": 10551,
+          "stacks": {
+            "mybot_5_2_2": 8999,
+            "pav_7_9": 10551
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 675,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "raise",
+          "amount": 225,
+          "pot_after": 675,
+          "stack_after": 8774,
+          "stacks": {
+            "mybot_5_2_2": 8774,
+            "pav_7_9": 10551
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 675,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "fold",
+          "amount": 0,
+          "pot_after": 675,
+          "stack_after": 10551,
+          "stacks": {
+            "mybot_5_2_2": 8774,
+            "pav_7_9": 10551
+          }
+        },
+        {
+          "type": "uncontested_win",
+          "street": "flop",
+          "pot": 675,
+          "bot_id": "mybot_5_2_2",
+          "amount": 675
+        }
+      ],
+      "final_stacks": {
+        "mybot_5_2_2": 9449,
+        "pav_7_9": 10551
+      }
+    },
+    {
+      "hand_num": 25,
+      "hand_id": "hu522_555_h0025",
+      "type": "hand_complete",
+      "street": "flop",
+      "pot": 2670,
+      "community_cards": [
+        "6s",
+        "Ad",
+        "Td"
+      ],
+      "winners": [
+        {
+          "bot_id": "mybot_5_2_2",
+          "seat": 0,
+          "amount": 2670,
+          "pot_type": "main"
+        }
+      ],
+      "showdown": false,
+      "revealed_cards": {},
+      "hand_strengths": {},
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 201
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 763,
+          "_fp_features": {
+            "street": "preflop",
+            "amount": 763,
+            "pot": 301,
+            "owed": 101,
+            "stack": 9349,
+            "active_opponents": 1,
+            "scenario": "face_open",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.5878787878787879,
+            "opponent_pfr": 0.2303030303030303,
+            "opponent_hands": 25,
+            "opponent_fold_to_3bet": 0.4000000000000001,
+            "is_limp_pot": false,
+            "is_facing_bet": true
+          },
+          "_fp_predicted": 0.4
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 562
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 1144,
+          "_fp_features": {
+            "street": "flop",
+            "amount": 1144,
+            "pot": 1526,
+            "owed": 0,
+            "stack": 8686,
+            "active_opponents": 1,
+            "scenario": "face_3bet",
+            "wetness": 1,
+            "monotone": false,
+            "connected": false,
+            "blockers": [
+              "straight_blocker"
+            ],
+            "opponent_vpip": 0.5878787878787879,
+            "opponent_pfr": 0.2303030303030303,
+            "opponent_hands": 25,
+            "opponent_fold_to_3bet": 0.4000000000000001,
+            "is_limp_pot": false,
+            "is_facing_bet": false
+          },
+          "_fp_predicted": 0.35
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 301,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "raise",
+          "amount": 201,
+          "pot_after": 301,
+          "stack_after": 10350,
+          "stacks": {
+            "mybot_5_2_2": 9349,
+            "pav_7_9": 10350
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 964,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "raise",
+          "amount": 763,
+          "pot_after": 964,
+          "stack_after": 8686,
+          "stacks": {
+            "mybot_5_2_2": 8686,
+            "pav_7_9": 10350
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 1526,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "call",
+          "amount": 562,
+          "pot_after": 1526,
+          "stack_after": 9788,
+          "stacks": {
+            "mybot_5_2_2": 8686,
+            "pav_7_9": 9788
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "flop",
+          "pot": 1526,
+          "community_cards": [
+            "6s",
+            "Ad",
+            "Td"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 2670,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "raise",
+          "amount": 1144,
+          "pot_after": 2670,
+          "stack_after": 7542,
+          "stacks": {
+            "mybot_5_2_2": 7542,
+            "pav_7_9": 9788
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 2670,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "fold",
+          "amount": 0,
+          "pot_after": 2670,
+          "stack_after": 9788,
+          "stacks": {
+            "mybot_5_2_2": 7542,
+            "pav_7_9": 9788
+          }
+        },
+        {
+          "type": "uncontested_win",
+          "street": "flop",
+          "pot": 2670,
+          "bot_id": "mybot_5_2_2",
+          "amount": 2670
+        }
+      ],
+      "final_stacks": {
+        "mybot_5_2_2": 10212,
+        "pav_7_9": 9788
+      }
+    },
+    {
+      "hand_num": 26,
+      "hand_id": "hu522_555_h0026",
+      "type": "hand_complete",
+      "street": "river",
+      "pot": 20000,
+      "community_cards": [
+        "6s",
+        "5c",
+        "Kd",
+        "Ad",
+        "7d"
+      ],
+      "winners": [
+        {
+          "bot_id": "mybot_5_2_2",
+          "seat": 0,
+          "amount": 19576,
+          "pot_type": "main"
+        },
+        {
+          "bot_id": "mybot_5_2_2",
+          "seat": 0,
+          "amount": 424,
+          "pot_type": "side"
+        }
+      ],
+      "showdown": true,
+      "revealed_cards": {
+        "mybot_5_2_2": [
+          "7s",
+          "6d"
+        ],
+        "pav_7_9": [
+          "Ks",
+          "9h"
+        ]
+      },
+      "hand_strengths": {
+        "mybot_5_2_2": "Two Pair",
+        "pav_7_9": "Pair"
+      },
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 225,
+          "_fp_features": {
+            "street": "preflop",
+            "amount": 225,
+            "pot": 150,
+            "owed": 50,
+            "stack": 10162,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [],
+            "opponent_vpip": 0.6,
+            "opponent_pfr": 0.2529411764705882,
+            "opponent_hands": 26,
+            "opponent_fold_to_3bet": 0.3692307692307693,
+            "is_limp_pot": true,
+            "is_facing_bet": true
+          },
+          "_fp_predicted": 0.3625
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 125
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 404
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 808,
+          "_fp_features": {
+            "street": "flop",
+            "amount": 808,
+            "pot": 854,
+            "owed": 404,
+            "stack": 9987,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 0,
+            "monotone": false,
+            "connected": false,
+            "blockers": [
+              "straight_blocker"
+            ],
+            "opponent_vpip": 0.6,
+            "opponent_pfr": 0.2529411764705882,
+            "opponent_hands": 26,
+            "opponent_fold_to_3bet": 0.3692307692307693,
+            "is_limp_pot": true,
+            "is_facing_bet": true
+          },
+          "_fp_predicted": 0.35
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 404
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 826,
+          "_fp_features": {
+            "street": "turn",
+            "amount": 826,
+            "pot": 2066,
+            "owed": 0,
+            "stack": 9179,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 1,
+            "monotone": false,
+            "connected": false,
+            "blockers": [
+              "straight_blocker"
+            ],
+            "opponent_vpip": 0.6,
+            "opponent_pfr": 0.2529411764705882,
+            "opponent_hands": 26,
+            "opponent_fold_to_3bet": 0.3692307692307693,
+            "is_limp_pot": true,
+            "is_facing_bet": false
+          },
+          "_fp_predicted": 0.14
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 826
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "all_in",
+          "amount": 8353,
+          "_fp_features": {
+            "street": "river",
+            "amount": 0,
+            "pot": 3718,
+            "owed": 0,
+            "stack": 8353,
+            "active_opponents": 1,
+            "scenario": "open",
+            "wetness": 3,
+            "monotone": true,
+            "connected": true,
+            "blockers": [
+              "weak_flush_blocker",
+              "straight_blocker"
+            ],
+            "opponent_vpip": 0.6,
+            "opponent_pfr": 0.2529411764705882,
+            "opponent_hands": 26,
+            "opponent_fold_to_3bet": 0.3692307692307693,
+            "is_limp_pot": true,
+            "is_facing_bet": false
+          },
+          "_fp_predicted": 0.09999999999999999
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 8353
+        }
+      ],
+      "events": [
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "type": "blind",
+          "street": "preflop",
+          "pot": 150,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "type": "street_start",
+          "street": "preflop",
+          "pot": 150,
+          "community_cards": []
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 325,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "raise",
+          "amount": 225,
+          "pot_after": 325,
+          "stack_after": 9987,
+          "stacks": {
+            "mybot_5_2_2": 9987,
+            "pav_7_9": 9688
+          }
+        },
+        {
+          "type": "action",
+          "street": "preflop",
+          "pot": 450,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "call",
+          "amount": 125,
+          "pot_after": 450,
+          "stack_after": 9563,
+          "stacks": {
+            "mybot_5_2_2": 9987,
+            "pav_7_9": 9563
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "flop",
+          "pot": 450,
+          "community_cards": [
+            "6s",
+            "5c",
+            "Kd"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 854,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "raise",
+          "amount": 404,
+          "pot_after": 854,
+          "stack_after": 9159,
+          "stacks": {
+            "mybot_5_2_2": 9987,
+            "pav_7_9": 9159
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 1662,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "raise",
+          "amount": 808,
+          "pot_after": 1662,
+          "stack_after": 9179,
+          "stacks": {
+            "mybot_5_2_2": 9179,
+            "pav_7_9": 9159
+          }
+        },
+        {
+          "type": "action",
+          "street": "flop",
+          "pot": 2066,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "call",
+          "amount": 404,
+          "pot_after": 2066,
+          "stack_after": 8755,
+          "stacks": {
+            "mybot_5_2_2": 9179,
+            "pav_7_9": 8755
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "turn",
+          "pot": 2066,
+          "community_cards": [
+            "6s",
+            "5c",
+            "Kd",
+            "Ad"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "turn",
+          "pot": 2066,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "check",
+          "amount": 0,
+          "pot_after": 2066,
+          "stack_after": 8755,
+          "stacks": {
+            "mybot_5_2_2": 9179,
+            "pav_7_9": 8755
+          }
+        },
+        {
+          "type": "action",
+          "street": "turn",
+          "pot": 2892,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "raise",
+          "amount": 826,
+          "pot_after": 2892,
+          "stack_after": 8353,
+          "stacks": {
+            "mybot_5_2_2": 8353,
+            "pav_7_9": 8755
+          }
+        },
+        {
+          "type": "action",
+          "street": "turn",
+          "pot": 3718,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "call",
+          "amount": 826,
+          "pot_after": 3718,
+          "stack_after": 7929,
+          "stacks": {
+            "mybot_5_2_2": 8353,
+            "pav_7_9": 7929
+          }
+        },
+        {
+          "type": "street_start",
+          "street": "river",
+          "pot": 3718,
+          "community_cards": [
+            "6s",
+            "5c",
+            "Kd",
+            "Ad",
+            "7d"
+          ]
+        },
+        {
+          "type": "action",
+          "street": "river",
+          "pot": 3718,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "check",
+          "amount": 0,
+          "pot_after": 3718,
+          "stack_after": 7929,
+          "stacks": {
+            "mybot_5_2_2": 8353,
+            "pav_7_9": 7929
+          }
+        },
+        {
+          "type": "action",
+          "street": "river",
+          "pot": 12071,
+          "seat": 0,
+          "bot_id": "mybot_5_2_2",
+          "action": "all_in",
+          "amount": 8353,
+          "pot_after": 12071,
+          "stack_after": 0,
+          "stacks": {
+            "mybot_5_2_2": 0,
+            "pav_7_9": 7929
+          }
+        },
+        {
+          "type": "action",
+          "street": "river",
+          "pot": 20000,
+          "seat": 1,
+          "bot_id": "pav_7_9",
+          "action": "call",
+          "amount": 7929,
+          "pot_after": 20000,
+          "stack_after": 0,
+          "stacks": {
+            "mybot_5_2_2": 0,
+            "pav_7_9": 0
+          }
+        },
+        {
+          "type": "showdown",
+          "street": "river",
+          "pot": 20000,
+          "community_cards": [
+            "6s",
+            "5c",
+            "Kd",
+            "Ad",
+            "7d"
+          ],
+          "revealed": {
+            "mybot_5_2_2": [
+              "7s",
+              "6d"
+            ],
+            "pav_7_9": [
+              "Ks",
+              "9h"
+            ]
+          },
+          "hand_strengths": {
+            "mybot_5_2_2": "Two Pair",
+            "pav_7_9": "Pair"
+          },
+          "winners": [
+            {
+              "bot_id": "mybot_5_2_2",
+              "seat": 0,
+              "amount": 19576,
+              "pot_type": "main"
+            },
+            {
+              "bot_id": "mybot_5_2_2",
+              "seat": 0,
+              "amount": 424,
+              "pot_type": "side"
+            }
+          ]
+        }
+      ],
+      "final_stacks": {
+        "mybot_5_2_2": 20000,
+        "pav_7_9": 0
+      }
+    }
+  ]
+}
