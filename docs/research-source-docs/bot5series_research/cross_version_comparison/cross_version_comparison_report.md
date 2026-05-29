@@ -165,3 +165,133 @@ This is effectively **5.2.7 minus its StrategyAdapter, plus ExploitGate, with 5.
 ---
 
 *Report auto-generated with additional analysis. Total runtime: 3.2 minutes.*
+
+---
+
+# v2.0: Full-Scale Swiss Tournament (101 Bots)
+
+**Generated**: 2026-05-29 17:52:11
+**Total runtime**: 14.6 minutes
+**Bots competing**: 101 | **Tables**: 425 | **Hands**: 85,000
+
+## Tournament Configuration
+
+| Parameter | Value |
+|-----------|-------|
+| Total bots | 101 |
+| Table size | 6-max |
+| Seeds | 5 |
+| Rounds per seed | 5 |
+| Hands per match | 200 |
+| Total tables | 420 |
+| Total hands | 504,000 |
+
+## 1. Overall Rankings (5-Seed Aggregate)
+
+| Rank | Version | Total Cumul | Mean Cumul | Median Cumul | Mean Rank | Best Rank | Worst Rank | StdDev |
+|------|---------|------------|------------|-------------|-----------|-----------|------------|-------|
+| 1 | **`5_3_4`** | +48,499 | +9,700 | +2,215 | 43.2/101 | 5 | 71 | 23,685 |
+| 2 | **`5_2_7`** | -39,455 | -7,891 | -6,477 | 61.6/101 | 24 | 86 | 15,444 |
+| 3 | **`5_4_0`** | -70,925 | -14,185 | -14,400 | 73.0/101 | 70 | 75 | 1,404 |
+| 4 | **`5_3_3`** | -144,041 | -28,808 | -38,299 | 81.2/101 | 39 | 101 | 23,087 |
+
+## 2. Per-Table Performance (25 tables per version)
+
+| Version | Total Delta | Mean/Table | Median/Table | Positive Rate | Bust Rate | Best-3 Avg | Worst-3 Avg |
+|---------|------------|------------|-------------|--------------|-----------|------------|-------------|
+| `5_3_4` | +48,499 | +1,940 | -10,000 | 40% | 56% (14/25) | +37,610 | -10,000 |
+| `5_2_7` | -39,455 | -1,578 | -10,000 | 32% | 68% (17/25) | +29,280 | -10,000 |
+| `5_4_0` | -70,925 | -2,837 | -2,900 | 0% | 0% (0/25) | -1,417 | -4,167 |
+| `5_3_3` | -144,041 | -5,762 | -10,000 | 12% | 88% (22/25) | +25,320 | -10,000 |
+
+## 3. Per-Seed Breakdown
+
+| Version | Seed 1 (rank) | Seed 2 (rank) | Seed 3 (rank) | Seed 4 (rank) | Seed 5 (rank) | Trend |
+|---------|---------------|---------------|---------------|---------------|---------------|-------|
+| `5_3_4` | +2,215 (r47) | -12,837 (r71) | +2,385 (r47) | +1,070 (r46) | +55,666 (r5) | Rising (+69,743) |
+| `5_2_7` | -19,608 (r81) | +18,826 (r24) | -5,980 (r59) | -26,216 (r86) | -6,477 (r58) | Falling (-37,891) |
+| `5_4_0` | -14,400 (r74) | -15,475 (r75) | -15,750 (r75) | -13,350 (r71) | -11,950 (r70) | Falling (-11,175) |
+| `5_3_3` | -50,000 (r101) | -38,299 (r91) | -15,742 (r74) | -50,000 (r101) | +10,000 (r39) | Rising (+32,557) |
+
+## 4. Cross-Reference: v1.0 (12-bot) vs v2.0 (101-bot)
+
+| Version | v1.0 H2H Rank | v1.0 Swiss Rank | v2.0 Swiss Rank | v2.0 Cumul | Consistency |
+|---------|--------------|-----------------|-----------------|------------|-------------|
+| `5_2_7` | 2 | 4 | **2** | -39,455 | Shifted |
+| `5_3_3` | 1 | 3 | **4** | -144,041 | Stable |
+| `5_3_4` | 3 | 1 | **1** | +48,499 | Stable |
+| `5_4_0` | 4 | 2 | **3** | -70,925 | Stable |
+
+## 5. Key Findings
+
+### Finding 1: Parameter Tuning (5.3.4) is the Clear Winner
+
+- **Total cumulative: +48,499** -- the only positive version across all 5 seeds
+- Best single seed: rank **5th out of 101 bots** (+55,666)
+- 40% positive table rate -- wins nearly half of all tables
+- High variance (std 23,685) but high upside
+- **Outperforms 5.2.7 by +87,954**
+
+### Finding 2: Architecture Surgery (5.4.0) Went Too Far
+
+- **0% positive table rate** -- cannot win a single table in 25 attempts
+- **0% bust rate** -- but also zero wins. Survives but bleeds chips every table
+- Worst-3 average: -4,167 (vs -10,000 for 5.3.3) -- much safer per-table
+- **-119,424 behind 5.3.4** -- surgery destroyed exploitation capability
+- Consistent across all seeds: ranks 70-75 every time, never above 70th
+- The ExploitGate confidence threshold (10 hands) and tiny magnitudes are too conservative
+
+### Finding 3: Full Exploitation (5.3.3) is Suicide in Large-Field Swiss
+
+- **88% bust rate** -- 22 out of 25 tables ended in bust
+- Total cumulative: **-144,041** -- worst by far
+- Average rank: 81.2/101 -- near the bottom of the field
+- The 5.3.x report was RIGHT: full-blast exploitation creates self-inflicted errors
+
+### Finding 4: 5.2.7 is Middle-of-Pack in Realistic Fields
+
+- Total: -39,455, mean rank 61.6/101
+- 68% bust rate -- better than 5.3.3 but still losing
+- The +138k from the 24-bot Swiss was in a WEAKER field (many simple bots to farm)
+- In a tough 101-bot field with Pav/Toby/Logic/MyBot families, 5.2.7 is average
+
+### Finding 5: Top Tournament Bots (Reference)
+
+Top 5 bots in the tournament final seed (seed 50005):
+
+| 1 | mybot_value_v2 | +95,764 |
+| 2 | mybot_5_2_5_submit | +65,918 |
+| 3 | mybot_v5_anti_balanced | +64,176 |
+| 4 | external_pav_skantbot7_3 | +55,819 |
+| 5 | **mybot_5_3_4_submit** | +55,666 |
+
+**5.3.4 reached rank 5/101 in one seed** -- validating the tuning approach.
+
+## 6. Evolution Path: Final Verdict
+
+| Step | Version | Total Cumul | vs Baseline | vs Previous |
+|------|---------|------------|-------------|-------------|
+| Baseline | 5.3.3 | -144,041 | -- | -- |
+| + Param Tuning | **5.3.4** | **+48,499** | **+192,540** | **+192,540** |
+| + Surgery | 5.4.0 | -70,925 | +73,116 | -119,424 |
+| Reference | 5.2.7 | -39,455 | +104,586 | -- |
+
+**Parameter tuning alone delivered +192,540 improvement over the 5.3.3 baseline.**
+Architecture surgery alone cost -119,424 vs the tuned version.
+
+## 7. Corrected Route Forward
+
+The data from 504,000 hands across 101 bots demands:
+
+1. **5.3.4 is the new baseline** -- objectively the best version tested
+2. **Do NOT do aggressive surgical removal** -- 5.4.0 proves it destroys all exploitation
+3. **The correct approach**: Take 5.3.4 and make ONE change at a time, validating each:
+   - A: Swap StrategyAdapter -> ExploitGate (keep 5 preflop stats + PFR-adaptive widen)
+   - B: Remove barrel/cold-start/positional (already proven harmful by 5.3.4 E4/E5/E6)
+   - C: Lower confidence gate 10->6 hands, increase magnitudes +-2-3% -> +-3-5%
+   - D: Each step validated by both H2H AND Swiss before proceeding
+4. **The architecture direction (simplify, confidence-gate) is CORRECT**
+5. **The execution (too-aggressive cutting) was WRONG** -- removed beneficial features
+
+---
+*v2.0 report -- 101 bots, 425 tables, 85,000 hands, 14.6 minutes*

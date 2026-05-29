@@ -171,8 +171,11 @@ def run_massive_swiss(all_bots):
                 # Progress indicator
                 if total_tables % 20 == 0:
                     elapsed = time.time() - t0
-                    print(f"  [{total_tables} tables, {elapsed/60:.1f} min] "
-                          f"tracked bots: {' | '.join(f'{v.replace(\"mybot_\",\"\").replace(\"_submit\",\"\"):8s} cum={cumulative.get(v,0):+6d}' for v in TRACKED)}")
+                    parts = []
+                    for v in TRACKED:
+                        vs = v.replace("mybot_", "").replace("_submit", "")
+                        parts.append(f"{vs}:{cumulative.get(v,0):+d}")
+                    print(f"  [{total_tables} tables, {elapsed/60:.1f} min] {' | '.join(parts)}")
 
         # End of seed: record final standings
         ranks = {b: r + 1 for r, b in enumerate(sorted(cumulative, key=lambda b: cumulative[b], reverse=True))}
@@ -266,9 +269,10 @@ def generate_v2_report(all_bots, working_count, broken_count, results, metrics, 
     lines.append("")
     lines.append(f"| Parameter | Value |")
     lines.append(f"|-----------|-------|")
-    lines.append(f"| Total bots discovered | {working_count + broken_count} |")
+    broken_n = len(broken_count) if isinstance(broken_count, list) else broken_count
+    lines.append(f"| Total bots discovered | {working_count + broken_n} |")
     lines.append(f"| Working bots | {working_count} |")
-    lines.append(f"| Broken bots | {broken_count} |")
+    lines.append(f"| Broken bots | {broken_n} |")
     lines.append(f"| Table size | {TABLE_SIZE}-max |")
     lines.append(f"| Seeds | {N_SEEDS} |")
     lines.append(f"| Rounds per seed | {N_ROUNDS} |")
@@ -278,11 +282,14 @@ def generate_v2_report(all_bots, working_count, broken_count, results, metrics, 
     lines.append("")
 
     # ── Broken bots ──
-    if broken_count > 0:
-        lines.append(f"### Excluded Bots ({broken_count})")
+    if broken_count and len(broken_count) > 0:
+        lines.append(f"### Broken Bots ({len(broken_count)})")
         lines.append("")
-        for name, err in broken_count if isinstance(broken_count, list) else []:
-            lines.append(f"- `{name}`: {err}")
+        for item in broken_count[:10]:
+            if isinstance(item, tuple):
+                lines.append(f"- `{item[0]}`: {item[1]}")
+            else:
+                lines.append(f"- `{item}`")
         lines.append("")
 
     # ── Main Results Table ──
