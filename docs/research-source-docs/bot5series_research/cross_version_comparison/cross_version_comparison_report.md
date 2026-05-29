@@ -295,3 +295,177 @@ The data from 504,000 hands across 101 bots demands:
 
 ---
 *v2.0 report -- 101 bots, 425 tables, 85,000 hands, 14.6 minutes*
+---
+
+# v2.1: Full Tournament Rankings (All 101 Bots)
+
+**Seeds**: 3 | **Rounds**: 3 | **Tables**: 153 | **Hands**: 30,600
+**Runtime**: 5.4 min
+
+## Full Aggregate Rankings (3-Seed Total)
+
+| Rank | Bot | Family | Total Cumul | Mean Cumul | Mean Rank | Best | Worst | Seeds |
+|------|-----|--------|------------|------------|-----------|------|-------|-------|
+| 1 | `mybot_anti_balanced_v1` | MyBot other | +155,124 | +51,708 | 11.0 | 1 | 29 | 3 |
+| 2 | `mybot_range_v2` | MyBot other | +131,703 | +43,901 | 4.0 | 2 | 6 | 3 |
+| 3 | `mybot` | Other | +82,713 | +27,571 | 14.3 | 6 | 22 | 3 |
+| 4 | `mybot_anti_balanced_v2` | MyBot other | +80,907 | +26,969 | 20.0 | 2 | 43 | 3 |
+| 5 | `mybot_exploit_v2` | MyBot other | +77,622 | +25,874 | 17.0 | 3 | 34 | 3 |
+| 6 | `external_pav_skantbot3` | Pav | +73,062 | +24,354 | 31.7 | 1 | 75 | 3 |
+| 7 | `external_pav_skantbot2` | Pav | +72,014 | +24,005 | 18.7 | 5 | 33 | 3 |
+| 8 | `external_toby_position_exploiter` | Toby | +68,394 | +22,798 | 23.0 | 3 | 43 | 3 |
+| 9 | `external_toby_stack_pressure` | Toby | +63,824 | +21,275 | 16.7 | 8 | 26 | 3 |
+| 10 | `external_pav_skantbot6_phase6_baseline` | Pav | +63,552 | +21,184 | 22.7 | 4 | 39 | 3 |
+| 11 | `mybot_4_2` | MyBot legacy | +62,662 | +20,887 | 25.3 | 2 | 37 | 3 |
+| 12 | `mybot_v_final_b` | MyBot v-series | +59,923 | +19,974 | 19.0 | 14 | 27 | 3 |
+| 13 | `mybot_4_0_framework` | MyBot legacy | +54,093 | +18,031 | 25.7 | 8 | 50 | 3 |
+| 14 | `mybot_range_light_v3` | MyBot other | +51,517 | +17,172 | 29.7 | 5 | 61 | 3 |
+| 15 | `mybot_5_3_2_submit` | MyBot 5.x | +50,682 | +16,894 | 23.7 | 13 | 33 | 3 |
+| 16 | `mybot_v_final` | MyBot v-series | +50,446 | +16,815 | 26.0 | 7 | 49 | 3 |
+| 17 | `external_pav_skantbot6` | Pav | +47,973 | +15,991 | 28.0 | 5 | 45 | 3 |
+| 18 | `mybot_v5_anti_balanced` | MyBot v-series | +45,972 | +15,324 | 26.7 | 9 | 36 | 3 |
+| 19 | `mybot_v_final_c` | MyBot v-series | +45,692 | +15,231 | 25.3 | 17 | 41 | 3 |
+| 20 | `external_pav_skantbot6_phase1` | Pav | +37,985 | +12,662 | 33.7 | 10 | 47 | 3 |
+| 21 | `external_pav_skantbot7` | Pav | +37,273 | +12,424 | 34.7 | 7 | 51 | 3 |
+| 22 | `mybot_3_0_hybrid_c_veto_tuned` | MyBot legacy | +31,842 | +10,614 | 34.0 | 12 | 46 | 3 |
+| 23 | `mybot_balanced_exploit_v3` | MyBot other | +31,399 | +10,466 | 40.3 | 4 | 72 | 3 |
+| 24 | `mybot_v5_low_variance` | MyBot v-series | +30,666 | +10,222 | 33.3 | 13 | 56 | 3 |
+| 25 | `external_pav_skantbot7_1` | Pav | +30,598 | +10,199 | 37.0 | 7 | 69 | 3 |
+| 26 | `mybot_5_2_4_submit` | MyBot 5.x | +29,815 | +9,938 | 45.3 | 1 | 99 | 3 |
+| 27 | `mybot_3_0_hybrid_a` | MyBot legacy | +29,767 | +9,922 | 34.7 | 19 | 53 | 3 |
+| 28 | `mybot_5_3_0_submit` | MyBot 5.x | +27,686 | +9,229 | 35.3 | 22 | 57 | 3 |
+| 29 | `logic_pot_odds` | Logic | +27,549 | +9,183 | 37.0 | 9 | 91 | 3 |
+| 30 | `logic_bluff` | Logic | +17,096 | +5,699 | 41.0 | 20 | 75 | 3 |
+| 31 | `external_pav_skantbot7_4` | Pav | +15,991 | +5,330 | 43.7 | 8 | 65 | 3 |
+| 32 | `mybot_5_2_8_submit` | MyBot 5.x | +15,505 | +5,168 | 45.0 | 6 | 97 | 3 |
+| 33 | `mybot_5_2_7_submit` | MyBot 5.x | +14,248 | +4,749 | 46.7 | 9 | 80 | 3 | **<<<**
+| 34 | `mybot_3_0_hybrid_c` | MyBot legacy | +13,556 | +4,519 | 39.3 | 23 | 63 | 3 |
+| 35 | `mybot_v_final_a` | MyBot v-series | +12,845 | +4,282 | 42.7 | 13 | 77 | 3 |
+| 36 | `mybot_v3_core` | MyBot v-series | +11,428 | +3,809 | 43.3 | 15 | 76 | 3 |
+| 37 | `external_toby_tight_aggressive` | Toby | +10,402 | +3,467 | 44.3 | 12 | 91 | 3 |
+| 38 | `mybot_final_drawdiscipline_v1` | MyBot other | +10,279 | +3,426 | 46.3 | 20 | 60 | 3 |
+| 39 | `mybot_3_0_observer_c` | MyBot legacy | +9,305 | +3,102 | 43.0 | 30 | 60 | 3 |
+| 40 | `logic_position` | Logic | +7,995 | +2,665 | 42.7 | 21 | 67 | 3 |
+| 41 | `mybot_final_pressure_v1` | MyBot other | +7,501 | +2,500 | 47.7 | 14 | 81 | 3 |
+| 42 | `mybot_5_2_6a_submit` | MyBot 5.x | +6,840 | +2,280 | 47.7 | 17 | 100 | 3 |
+| 43 | `external_pav_skantbot` | Pav | +5,800 | +1,933 | 41.3 | 12 | 83 | 3 |
+| 44 | `external_pav_skantbot6_phase4_baseline` | Pav | +5,081 | +1,694 | 46.7 | 17 | 70 | 3 |
+| 45 | `mybot_4_3` | MyBot legacy | +4,862 | +1,621 | 45.7 | 25 | 78 | 3 |
+| 46 | `mybot_5_2_submit` | MyBot 5.x | +3,987 | +1,329 | 47.7 | 21 | 98 | 3 |
+| 47 | `external_pav_skantbot7_5` | Pav | +3,319 | +1,106 | 44.7 | 10 | 84 | 3 |
+| 48 | `mybot_5_2_6b_submit` | MyBot 5.x | +3,083 | +1,028 | 49.7 | 11 | 100 | 3 |
+| 49 | `external_pav_skantbot4` | Pav | +2,797 | +932 | 47.7 | 36 | 66 | 3 |
+| 50 | `mybot_v4_high_ev_guarded` | MyBot v-series | +1,455 | +485 | 48.0 | 33 | 76 | 3 |
+| 51 | `mybot_stable_v4` | MyBot other | +601 | +200 | 48.3 | 27 | 64 | 3 |
+| 52 | `mybot_3_0_guarded_c` | MyBot legacy | -199 | -66 | 46.3 | 28 | 80 | 3 |
+| 53 | `logic_range` | Logic | -1,580 | -527 | 51.3 | 29 | 74 | 3 |
+| 54 | `sunzhengkaibot` | Other | -3,711 | -1,237 | 51.7 | 42 | 58 | 3 |
+| 55 | `logic_balanced` | Logic | -5,065 | -1,688 | 52.3 | 49 | 55 | 3 |
+| 56 | `template` | Other | -5,264 | -1,755 | 52.3 | 49 | 58 | 3 |
+| 57 | `mybot_4_1` | MyBot legacy | -6,116 | -2,039 | 53.7 | 18 | 76 | 3 |
+| 58 | `shark` | Other | -7,142 | -2,381 | 53.7 | 42 | 71 | 3 |
+| 59 | `logic_texture` | Logic | -7,221 | -2,407 | 53.3 | 38 | 74 | 3 |
+| 60 | `external_toby_loose_aggressive` | Toby | -8,418 | -2,806 | 53.3 | 10 | 89 | 3 |
+| 61 | `external_pav_skantbot7_8` | Pav | -12,855 | -4,285 | 56.0 | 44 | 79 | 3 |
+| 62 | `mybot_final_potcontrol_v1` | MyBot other | -13,608 | -4,536 | 56.7 | 28 | 78 | 3 |
+| 63 | `mybot_3_0_hybrid_b` | MyBot legacy | -15,817 | -5,272 | 59.0 | 41 | 77 | 3 |
+| 64 | `mybot_value_risk_v3` | MyBot v-series | -15,964 | -5,321 | 60.0 | 47 | 83 | 3 |
+| 65 | `mybot_balanced_v2` | MyBot other | -16,055 | -5,352 | 57.0 | 30 | 101 | 3 |
+| 66 | `external_pav_skantbot6_phase5_baseline` | Pav | -18,650 | -6,217 | 60.7 | 31 | 79 | 3 |
+| 67 | `mybot_value_v2` | MyBot v-series | -19,460 | -6,487 | 58.3 | 37 | 73 | 3 |
+| 68 | `external_pav_skantbot7_6` | Pav | -21,210 | -7,070 | 61.3 | 42 | 79 | 3 |
+| 69 | `logic_value` | Logic | -21,539 | -7,180 | 60.0 | 56 | 62 | 3 |
+| 70 | `logic_exploit` | Logic | -22,096 | -7,365 | 63.0 | 47 | 74 | 3 |
+| 71 | `mybot_risk_v2` | MyBot other | -23,176 | -7,725 | 63.3 | 16 | 101 | 3 |
+| 72 | `logic_risk` | Logic | -23,786 | -7,929 | 61.3 | 59 | 63 | 3 |
+| 73 | `mybot_2_2` | MyBot legacy | -27,014 | -9,005 | 64.3 | 60 | 68 | 3 |
+| 74 | `logic_tuning` | Logic | -29,150 | -9,717 | 65.3 | 52 | 75 | 3 |
+| 75 | `external_toby_pure_pot_odds` | Toby | -30,000 | -10,000 | 64.3 | 11 | 92 | 3 |
+| 76 | `mybot_v5_candidate` | MyBot v-series | -30,586 | -10,195 | 67.7 | 55 | 77 | 3 |
+| 77 | `ref_bot_2` | Other | -31,178 | -10,393 | 66.7 | 61 | 72 | 3 |
+| 78 | `external_toby_tight_passive` | Toby | -32,867 | -10,956 | 66.3 | 52 | 83 | 3 |
+| 79 | `mybot_5_3_3_submit` | MyBot 5.x | -34,371 | -11,457 | 69.0 | 24 | 99 | 3 | **<<<**
+| 80 | `mybot_5_4_0_submit` | MyBot 5.x | -34,950 | -11,650 | 68.7 | 66 | 70 | 3 | **<<<**
+| 81 | `external_pav_skantbot7_3` | Pav | -39,700 | -13,233 | 70.3 | 54 | 84 | 3 |
+| 82 | `mybot_5_3_4_submit` | MyBot 5.x | -42,475 | -14,158 | 74.0 | 21 | 101 | 3 | **<<<**
+| 83 | `external_toby_random_bot` | Toby | -42,649 | -14,216 | 67.3 | 20 | 93 | 3 |
+| 84 | `external_pav_skantbot7_7` | Pav | -42,780 | -14,260 | 69.0 | 54 | 85 | 3 |
+| 85 | `mybot_5_3_1_submit` | MyBot 5.x | -45,324 | -15,108 | 72.7 | 56 | 81 | 3 |
+| 86 | `mybot_2_0` | MyBot legacy | -46,770 | -15,590 | 70.7 | 24 | 95 | 3 |
+| 87 | `mybot_5_2_1_submit` | MyBot 5.x | -48,205 | -16,068 | 72.3 | 26 | 96 | 3 |
+| 88 | `external_toby_loose_passive` | Toby | -55,537 | -18,512 | 73.3 | 43 | 90 | 3 |
+| 89 | `mathematician` | Other | -57,389 | -19,130 | 78.0 | 66 | 86 | 3 |
+| 90 | `external_toby_trap_slow_player` | Toby | -58,482 | -19,494 | 76.0 | 46 | 92 | 3 |
+| 91 | `mybot_5_2_3_submit` | MyBot 5.x | -61,782 | -20,594 | 82.7 | 52 | 98 | 3 |
+| 92 | `mybot_2_1` | MyBot legacy | -63,225 | -21,075 | 81.0 | 78 | 85 | 3 |
+| 93 | `mybot_5_2_2_submit` | MyBot 5.x | -64,286 | -21,429 | 82.7 | 69 | 97 | 3 |
+| 94 | `mybot_5_2_5_submit` | MyBot 5.x | -64,481 | -21,494 | 84.0 | 57 | 99 | 3 |
+| 95 | `external_toby_bluff_heavy` | Toby | -65,666 | -21,889 | 77.7 | 57 | 88 | 3 |
+| 96 | `external_pav_skantbot7_9` | Pav | -72,610 | -24,203 | 81.3 | 71 | 87 | 3 |
+| 97 | `mybot_5_1_submit` | MyBot 5.x | -86,022 | -28,674 | 92.3 | 85 | 97 | 3 |
+| 98 | `aggressor` | Other | -90,000 | -30,000 | 85.0 | 82 | 87 | 3 |
+| 99 | `external_toby_master` | Toby | -90,000 | -30,000 | 89.3 | 88 | 91 | 3 |
+| 100 | `logic_random` | Logic | -90,000 | -30,000 | 93.0 | 92 | 94 | 3 |
+| 101 | `mybot_5_0_submit` | MyBot 5.x | -90,000 | -30,000 | 94.7 | 94 | 96 | 3 |
+
+## Tracked Versions Detail
+
+| Version | Total | Mean | Mean Rank | Best | Worst | Per-Seed Cums | Per-Seed Ranks |
+|---------|-------|------|-----------|------|-------|---------------|----------------|
+| `5_2_7` | +14,248 | +4,749 | 46.7 | 9 | 80 | -16,177, +30,258, +167 | 80, 9, 51 |
+| `5_3_3` | -34,371 | -11,457 | 69.0 | 24 | 99 | -20,601, +16,230, -30,000 | 84, 24, 99 |
+| `5_3_4` | -42,475 | -14,158 | 74.0 | 21 | 101 | +17,525, -30,000, -30,000 | 21, 101, 100 |
+| `5_4_0` | -34,950 | -11,650 | 68.7 | 66 | 70 | -12,150, -12,500, -10,300 | 70, 70, 66 |
+
+## Performance by Bot Family
+
+| Family | Bots | Total Cumul | Avg/Bot | Best Bot | Best Cumul |
+|--------|------|------------|---------|----------|------------|
+| Logic | 11 | -147,797 | -13,436 | `logic_pot_odds` | +27,549 |
+| MyBot 5.x | 18 | -420,050 | -23,336 | `mybot_5_3_2_submit` | +50,682 |
+| MyBot legacy | 13 | +46,946 | +3,611 | `mybot_4_2` | +62,662 |
+| MyBot other | 12 | +493,814 | +41,151 | `mybot_anti_balanced_v1` | +155,124 |
+| MyBot v-series | 11 | +192,417 | +17,492 | `mybot_v_final_b` | +59,923 |
+| Other | 7 | -111,971 | -15,996 | `mybot` | +82,713 |
+| Pav | 18 | +187,640 | +10,424 | `external_pav_skantbot3` | +73,062 |
+| Toby | 11 | -240,999 | -21,909 | `external_toby_position_exploit` | +68,394 |
+
+## Top 20 Bots (Aggregate)
+
+| Rank | Bot | Family | Total Cumul | Mean Rank |
+|------|-----|--------|------------|-----------|
+| 1 | `mybot_anti_balanced_v1` | MyBot other | +155,124 | 11.0 |
+| 2 | `mybot_range_v2` | MyBot other | +131,703 | 4.0 |
+| 3 | `mybot` | Other | +82,713 | 14.3 |
+| 4 | `mybot_anti_balanced_v2` | MyBot other | +80,907 | 20.0 |
+| 5 | `mybot_exploit_v2` | MyBot other | +77,622 | 17.0 |
+| 6 | `external_pav_skantbot3` | Pav | +73,062 | 31.7 |
+| 7 | `external_pav_skantbot2` | Pav | +72,014 | 18.7 |
+| 8 | `external_toby_position_exploiter` | Toby | +68,394 | 23.0 |
+| 9 | `external_toby_stack_pressure` | Toby | +63,824 | 16.7 |
+| 10 | `external_pav_skantbot6_phase6_baseline` | Pav | +63,552 | 22.7 |
+| 11 | `mybot_4_2` | MyBot legacy | +62,662 | 25.3 |
+| 12 | `mybot_v_final_b` | MyBot v-series | +59,923 | 19.0 |
+| 13 | `mybot_4_0_framework` | MyBot legacy | +54,093 | 25.7 |
+| 14 | `mybot_range_light_v3` | MyBot other | +51,517 | 29.7 |
+| 15 | `mybot_5_3_2_submit` | MyBot 5.x | +50,682 | 23.7 |
+| 16 | `mybot_v_final` | MyBot v-series | +50,446 | 26.0 |
+| 17 | `external_pav_skantbot6` | Pav | +47,973 | 28.0 |
+| 18 | `mybot_v5_anti_balanced` | MyBot v-series | +45,972 | 26.7 |
+| 19 | `mybot_v_final_c` | MyBot v-series | +45,692 | 25.3 |
+| 20 | `external_pav_skantbot6_phase1` | Pav | +37,985 | 33.7 |
+
+## Bottom 10 Bots
+
+| Rank | Bot | Total Cumul | Mean Rank |
+|------|-----|------------|-----------|
+| 92 | `mybot_2_1` | -63,225 | 81.0 |
+| 93 | `mybot_5_2_2_submit` | -64,286 | 82.7 |
+| 94 | `mybot_5_2_5_submit` | -64,481 | 84.0 |
+| 95 | `external_toby_bluff_heavy` | -65,666 | 77.7 |
+| 96 | `external_pav_skantbot7_9` | -72,610 | 81.3 |
+| 97 | `mybot_5_1_submit` | -86,022 | 92.3 |
+| 98 | `aggressor` | -90,000 | 85.0 |
+| 99 | `external_toby_master` | -90,000 | 89.3 |
+| 100 | `logic_random` | -90,000 | 93.0 |
+| 101 | `mybot_5_0_submit` | -90,000 | 94.7 |
