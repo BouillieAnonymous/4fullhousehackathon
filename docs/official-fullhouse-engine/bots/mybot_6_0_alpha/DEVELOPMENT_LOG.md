@@ -547,3 +547,129 @@ def decide(state: dict) -> dict:
 2. `H2H vs logic_balanced + logic_position` (无漏洞测试)
 3. `H2H vs anti_balanced_v1` (对标#1)
 4. `12-bot Swiss` (多人桌)
+
+---
+
+## Appendix B: 101-Bot Swiss Validation Results (2026-05-29)
+
+### Tournament Configuration
+
+| Parameter | Value |
+|-----------|-------|
+| Total bots | 103 |
+| Table size | 6-max |
+| Seeds | 3 |
+| Rounds per seed | 3 |
+| Hands per match | 200 |
+| Total tables | 153 |
+| Total hands | 183,600 |
+| Runtime | 4.4 minutes |
+
+### Tracked Versions: Overall Results
+
+| Version | Total Cumul | Mean Cumul | Mean Rank | Best Rank | Pos Rate | Bust Rate | Per-Seed Cumuls |
+|---------|------------|------------|-----------|-----------|----------|-----------|-----------------|
+| **6.0 Alpha** | **-29,900** | -9,967 | **66.0**/103 | 57 | **0%** | **0% (0/9)** | -12,650, -11,650, -5,600 |
+| anti_balanced_v1 (#1 ref) | **+112,718** | +37,573 | 13.0/103 | 2 | 78% | 11% (1/9) | +68,050, +25,038, +19,630 |
+| range_v2 (#2 ref) | +10,646 | +3,549 | 45.7/103 | 25 | 44% | 56% (5/9) | +11,983, +18,508, -19,845 |
+| 5.2.7 (5.x ref) | -11,007 | -3,669 | 54.7/103 | 22 | 33% | 56% (5/9) | -5,397, -22,907, +17,297 |
+
+### 6.0 Alpha Per-Table Detail (9 tables, 0 busts)
+
+| Seed | Round | Table | Delta | Status |
+|------|-------|-------|-------|--------|
+| 52001 | 1 | 2 | -3,600 | Loss |
+| 52001 | 2 | 2 | -4,950 | Loss |
+| 52001 | 3 | 2 | -4,100 | Loss |
+| 52002 | 1 | 1 | -5,950 | Loss |
+| 52002 | 2 | 2 | -1,650 | Loss |
+| 52002 | 3 | 1 | -4,050 | Loss |
+| 52003 | 1 | 2 | -2,000 | Loss |
+| 52003 | 2 | 2 | -1,500 | Loss |
+| 52003 | 3 | 2 | -2,100 | Loss |
+
+**Every single table is a loss.** Range: -1,500 to -5,950. Consistent, predictable, but never winning.
+
+### Full 103-Bot Rankings (Top 30 + 6.0 Alpha position)
+
+| Rank | Bot | Total Cumul | Mean Rank | Family |
+|------|-----|------------|-----------|--------|
+| 1 | mybot_value_risk_v3 | +135,931 | 16.3 | MyBot v-series |
+| 2 | **mybot_anti_balanced_v1** | **+112,718** | 13.0 | MyBot other |
+| 3 | mybot_5_2_4_submit | +111,239 | 11.0 | MyBot 5.x |
+| 4 | mybot | +99,656 | 18.0 | Reference |
+| 5 | mybot_3_0_hybrid_a | +86,478 | 16.3 | MyBot legacy |
+| ... | ... | ... | ... | ... |
+| **76** | **mybot_6_0_alpha** | **-29,900** | **66.0** | **MyBot 6.x** |
+
+### Per-Family Performance
+
+| Family | Bots | Total Cumul | Avg/Bot | Best Bot |
+|--------|------|------------|---------|----------|
+| MyBot other | 12 | +284,447 | +23,704 | anti_balanced_v1 (+112,718) |
+| Pav | 18 | +412,142 | +22,897 | pav_skantbot2 (+83,256) |
+| MyBot v-series | 11 | +210,822 | +19,166 | value_risk_v3 (+135,931) |
+| MyBot legacy | 13 | +70,180 | +5,398 | 3_0_hybrid_a (+86,478) |
+| MyBot 5.x | 18 | -220,947 | -12,275 | 5_2_4_submit (+111,239) |
+| Reference | 7 | -123,617 | -17,660 | mybot (+99,656) |
+| Logic | 11 | -205,285 | -18,662 | logic_position (+31,231) |
+| **MyBot 6.x** | **2** | **-57,900** | **-28,950** | **6.0 Alpha (-29,900)** |
+| Toby | 11 | -369,842 | -33,622 | toby_trap_slow (+37,056) |
+
+### 6.0 Alpha vs Reference Versions: Direct Comparison
+
+| Metric | 6.0 Alpha | anti_balanced_v1 | range_v2 | 5.2.7 |
+|--------|-----------|-----------------|----------|-------|
+| Total cumulative | -29,900 | **+112,718** | +10,646 | -11,007 |
+| Mean rank | 66.0 | **13.0** | 45.7 | 54.7 |
+| Positive table rate | 0% | **78%** | 44% | 33% |
+| Bust rate | **0%** | 11% | 56% | 56% |
+| Best single seed | -5,600 (r57) | **+68,050 (r2)** | +18,508 (r25) | +17,297 (r22) |
+| Worst single seed | -12,650 (r75) | +19,630 (r19) | **-19,845 (r81)** | -22,907 (r85) |
+| Consistency (std) | **3,884** | 26,571 | 20,390 | 19,984 |
+| Lines of code | **1,926** | 703 | 627 | 4,364 |
+
+### Critical Analysis
+
+#### 1. 6.0 Alpha is the most consistent bot tested — but consistently LOSING
+
+- **0% bust rate** across all 9 tables and 3 seeds. This is unique among all tracked versions.
+- **0% positive table rate** — literally cannot win a single table.
+- Every table is a controlled loss between -1,500 and -5,950.
+- StdDev of 3,884 is the lowest — the bot is predictable, just predictably negative.
+
+#### 2. The exploitation layer is too conservative
+
+The data reveals the same problem as 5.4.0: the confidence gate (8 hands) combined with tiny exploitation magnitudes (+-2-7% pot) means the bot plays near-pure GTO for most of every match. Pure GTO without exploitation can't generate wins against a diverse 103-bot field.
+
+anti_balanced_v1 crushes with +112k because its exploitation adjustments are:
+- **Immediate**: no confidence gate — all adjustments activate from hand 1
+- **Aggressive**: value_bonus of +0.07 pot, call_margin shifts of +-0.02-0.08
+- **Direct**: inline threshold modifications, not a separate overlay layer
+
+#### 3. What 6.0 Alpha got RIGHT
+
+- **Architecture simplicity**: 1,926 lines vs 5.2.7's 4,364. The modular-but-minimal design works.
+- **Zero busts**: The GTO baseline successfully prevents catastrophic losses.
+- **No errors**: 0 sandbox errors across 153 tables. The code is clean.
+- **Consistency**: The bot behaves predictably — no wild swings between +10k and -10k.
+
+#### 4. What needs to change
+
+| Issue | Current | Target | Evidence |
+|-------|---------|--------|----------|
+| Confidence gate | 8 hands minimum | **Remove gate entirely** — activate from hand 1 | anti_balanced_v1 has no gate and is #1 |
+| Exploitation magnitudes | +-2-7% pot | **+-5-10% pot** | anti_balanced_v1 uses +7% value bonus, +-2-8% call margin |
+| Exploitation integration | Separate overlay layer | **Inline threshold modifications** | anti_balanced_v1 modifies thresholds directly in decision code |
+| PFR-adaptive widen | Preflop only | **Keep, verify it's working** | 5.2.7 MVP, unclear if active in 6.0 |
+
+### Bottom Line
+
+**The GTO-first architecture is correct. The exploitation layer is too timid.** The fix is not architectural — it's parameter tuning and integration depth. Specifically:
+
+1. Remove the 8-hand confidence gate → activate exploitation immediately
+2. Increase magnitudes to match anti_balanced_v1's levels (+-5-10% pot)
+3. Integrate exploitation directly into decision thresholds (not as a separate post-processing step)
+
+The target is clear: anti_balanced_v1's +112k with only 703 lines. 6.0 Alpha has a better GTO foundation (charts + formula postflop) but needs anti_balanced_v1's aggression in exploitation.
+
