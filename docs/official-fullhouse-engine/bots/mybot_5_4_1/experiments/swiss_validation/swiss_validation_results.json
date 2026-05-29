@@ -1,0 +1,53 @@
+{
+  "candidate": "mybot_5_3_4_submit",
+  "pool": [
+    "logic_balanced",
+    "logic_position",
+    "external_pav_skantbot7_9",
+    "external_pav_skantbot7_8",
+    "mybot_5_3_3_submit",
+    "mybot_5_2_7_submit",
+    "mybot_v5_candidate",
+    "mybot_v_final_c",
+    "mybot_3_0_atlas_c",
+    "external_toby_master",
+    "shark"
+  ],
+  "config": {
+    "seeds": 3,
+    "rounds": 3,
+    "hands": 200,
+    "table_size": 6
+  },
+  "results": {
+    "total_delta": -35333,
+    "mean_delta": -3925.8888888888887,
+    "positive_rate": 0.3333333333333333,
+    "bust_count": 4,
+    "avg_rank": 8.0,
+    "avg_cumulative": -11777.666666666666,
+    "final_ranks": [
+      12,
+      7,
+      5
+    ],
+    "final_cumulatives": [
+      -30000,
+      -3752,
+      -1581
+    ],
+    "all_match_deltas": [
+      -10000,
+      -10000,
+      -10000,
+      3261,
+      997,
+      -8010,
+      -10000,
+      -1660,
+      10079
+    ],
+    "tables_played": 9,
+    "elapsed_minutes": 0.7998677531878153
+  }
+}
