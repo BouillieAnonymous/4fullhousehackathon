@@ -177,7 +177,8 @@ def main():
     print("=" * 70)
     print("STRONG-FIELD SWISS RESULTS")
     print("=" * 70)
-    print(f"\n{'Version':20s} {'Total':>+8s} {'Mean':>+7s} {'Rank':>6s} {'Pos':>5s} {'Busts':>6s} {'Cumulatives'}")
+    header = f"{'Version':20s} {'Total':>8s} {'Mean':>7s} {'Rank':>6s} {'Pos':>5s} {'Busts':>6s} {'Cumulatives'}"
+    print(f"\n{header}")
     print("-" * 80)
 
     td = results["tracked"]

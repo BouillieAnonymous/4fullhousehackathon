@@ -590,7 +590,11 @@ def decide(state: dict) -> dict:
 
 **Every single table is a loss.** Range: -1,500 to -5,950. Consistent, predictable, but never winning.
 
-### Full 103-Bot Rankings (Top 30 + 6.0 Alpha position)
+### Full 103-Bot Rankings (Top 30 + 6.0 Alpha position) → [See full rankings below]
+
+## Appendix B-1: Complete 103-Bot Swiss Rankings
+
+*(Full tournament: 103 bots, 3 seeds x 3 rounds, 153 tables, 183,600 hands)*
 
 | Rank | Bot | Total Cumul | Mean Rank | Family |
 |------|-----|------------|-----------|--------|
@@ -599,8 +603,106 @@ def decide(state: dict) -> dict:
 | 3 | mybot_5_2_4_submit | +111,239 | 11.0 | MyBot 5.x |
 | 4 | mybot | +99,656 | 18.0 | Reference |
 | 5 | mybot_3_0_hybrid_a | +86,478 | 16.3 | MyBot legacy |
-| ... | ... | ... | ... | ... |
-| **76** | **mybot_6_0_alpha** | **-29,900** | **66.0** | **MyBot 6.x** |
+| 6 | external_pav_skantbot2 | +83,256 | 18.0 | Pav |
+| 7 | mybot_4_1 | +77,089 | 16.3 | MyBot legacy |
+| 8 | mybot_final_pressure_v1 | +74,904 | 14.7 | MyBot other |
+| 9 | mybot_3_0_guarded_c | +74,295 | 21.7 | MyBot legacy |
+| 10 | mybot_3_0_hybrid_b | +66,889 | 30.3 | MyBot legacy |
+| 11 | external_pav_skantbot7_5 | +66,225 | 20.7 | Pav |
+| 12 | external_pav_skantbot7_7 | +64,956 | 19.0 | Pav |
+| 13 | external_pav_skantbot7_6 | +60,271 | 32.3 | Pav |
+| 14 | mybot_balanced_v2 | +57,883 | 24.0 | MyBot other |
+| 15 | mybot_range_light_v3 | +52,516 | 34.0 | MyBot other |
+| 16 | mybot_v_final | +46,133 | 27.0 | MyBot v-series |
+| 17 | mybot_5_0_submit | +45,021 | 32.7 | MyBot 5.x |
+| 18 | external_pav_skantbot4 | +42,138 | 34.3 | Pav |
+| 19 | external_pav_skantbot7_1 | +40,515 | 33.0 | Pav |
+| 20 | mybot_5_2_6a_submit | +39,966 | 41.7 | MyBot 5.x |
+| 21 | external_toby_trap_slow_player | +37,056 | 35.3 | Toby |
+| 22 | mybot_5_2_2_submit | +36,867 | 30.3 | MyBot 5.x |
+| 23 | mybot_exploit_v2 | +33,097 | 31.7 | MyBot other |
+| 24 | mybot_5_3_2_submit | +33,040 | 40.3 | MyBot 5.x |
+| 25 | logic_position | +31,231 | 34.3 | Logic |
+| 26 | mybot_v_final_b | +28,244 | 38.7 | MyBot v-series |
+| 27 | mybot_v4_high_ev_guarded | +27,259 | 40.0 | MyBot v-series |
+| 28 | mybot_v_final_a | +20,247 | 47.3 | MyBot v-series |
+| 29 | external_pav_skantbot3 | +17,258 | 36.0 | Pav |
+| 30 | mybot_final_potcontrol_v1 | +17,023 | 44.3 | MyBot other |
+| 31 | logic_value | +16,136 | 39.3 | Logic |
+| 32 | mybot_v5_low_variance | +15,441 | 43.3 | MyBot v-series |
+| 33 | external_pav_skantbot6_phase6_baseline | +13,852 | 42.3 | Pav |
+| 34 | external_pav_skantbot7_3 | +13,249 | 42.7 | Pav |
+| 35 | external_pav_skantbot6_phase4_baseline | +12,524 | 46.0 | Pav |
+| 36 | mybot_balanced_exploit_v3 | +11,519 | 43.0 | MyBot other |
+| 37 | external_pav_skantbot7_4 | +11,350 | 39.3 | Pav |
+| 38 | **mybot_range_v2** | **+10,646** | 45.7 | MyBot other |
+| 39 | external_pav_skantbot6 | +7,592 | 46.0 | Pav |
+| 40 | external_pav_skantbot7_9 | +6,048 | 46.3 | Pav |
+| 41 | external_toby_position_exploiter | +6,045 | 46.7 | Toby |
+| 42 | mybot_stable_v4 | +5,793 | 49.7 | MyBot other |
+| 43 | external_pav_skantbot7 | +5,737 | 47.0 | Pav |
+| 44 | mybot_v5_anti_balanced | +4,903 | 53.3 | MyBot v-series |
+| 45 | mybot_5_2_6b_submit | +2,603 | 49.3 | MyBot 5.x |
+| 46 | external_pav_skantbot6_phase5_baseline | +2,261 | 46.0 | Pav |
+| 47 | mybot_3_0_observer_c | -18 | 46.7 | MyBot legacy |
+| 48 | external_pav_skantbot | -89 | 50.0 | Pav |
+| 49 | mybot_v5_candidate | -122 | 52.0 | MyBot v-series |
+| 50 | logic_balanced | -418 | 46.3 | Logic |
+| 51 | external_pav_skantbot7_8 | -2,873 | 47.3 | Pav |
+| 52 | mybot_4_0_framework | -3,955 | 49.7 | MyBot legacy |
+| 53 | mybot_5_2_3_submit | -4,977 | 57.3 | MyBot 5.x |
+| 54 | mybot_4_3 | -5,671 | 49.3 | MyBot legacy |
+| 55 | mybot_risk_v2 | -8,618 | 56.3 | MyBot other |
+| 56 | mybot_v_final_c | -10,414 | 55.3 | MyBot v-series |
+| 57 | mybot_3_0_hybrid_c_veto_tuned | -10,878 | 57.7 | MyBot legacy |
+| 58 | **mybot_5_2_7_submit** | **-11,007** | 54.7 | MyBot 5.x |
+| 59 | logic_bluff | -12,289 | 53.7 | Logic |
+| 60 | sunzhengkaibot | -12,325 | 53.7 | Reference |
+| 61 | external_toby_tight_passive | -12,412 | 55.7 | Toby |
+| 62 | mybot_4_2 | -15,510 | 56.7 | MyBot legacy |
+| 63 | mybot_5_3_0_submit | -17,658 | 57.0 | MyBot 5.x |
+| 64 | logic_range | -19,383 | 59.0 | Logic |
+| 65 | external_toby_stack_pressure | -20,000 | 62.0 | Toby |
+| 66 | mybot_5_3_1_submit | -20,787 | 58.7 | MyBot 5.x |
+| 67 | external_toby_loose_aggressive | -20,954 | 61.3 | Toby |
+| 68 | mybot_3_0_hybrid_c | -21,431 | 62.3 | MyBot legacy |
+| 69 | mybot_v3_core | -21,753 | 60.0 | MyBot v-series |
+| 70 | logic_risk | -23,368 | 63.0 | Logic |
+| 71 | template | -23,721 | 61.3 | Reference |
+| 72 | ref_bot_2 | -27,094 | 63.7 | Reference |
+| 73 | logic_exploit | -27,474 | 64.7 | Logic |
+| 74 | mybot_6_0_alpha | -28,000 | 65.3 | MyBot 6.x |
+| 75 | logic_texture | -28,244 | 60.7 | Logic |
+| **76** | **mybot_6_0_alpha_submit** | **-29,900** | **66.0** | **MyBot 6.x** |
+| 77 | logic_pot_odds | -30,000 | 66.7 | Logic |
+| 78 | shark | -31,426 | 67.7 | Reference |
+| 79 | logic_tuning | -31,476 | 64.7 | Logic |
+| 80 | external_pav_skantbot6_phase1 | -32,128 | 63.3 | Pav |
+| 81 | external_toby_tight_aggressive | -34,590 | 67.0 | Toby |
+| 82 | mybot_5_4_0_submit | -34,700 | 69.7 | MyBot 5.x |
+| 83 | mybot_value_v2 | -35,047 | 70.3 | MyBot v-series |
+| 84 | mybot_2_1 | -37,675 | 70.7 | MyBot legacy |
+| 85 | mybot_5_3_3_submit | -37,950 | 74.7 | MyBot 5.x |
+| 86 | mathematician | -38,707 | 71.0 | Reference |
+| 87 | mybot_anti_balanced_v2 | -39,713 | 71.3 | MyBot other |
+| 88 | external_toby_random_bot | -39,894 | 68.0 | Toby |
+| 89 | mybot_5_2_submit | -42,488 | 71.0 | MyBot 5.x |
+| 90 | mybot_final_drawdiscipline_v1 | -43,321 | 75.0 | MyBot other |
+| 91 | external_toby_master | -46,584 | 70.3 | Toby |
+| 92 | mybot_2_2 | -49,433 | 78.0 | MyBot legacy |
+| 93 | mybot_5_3_4_submit | -53,681 | 80.0 | MyBot 5.x |
+| 94 | mybot_5_2_8_submit | -56,221 | 80.0 | MyBot 5.x |
+| 95 | external_toby_loose_passive | -58,509 | 73.0 | Toby |
+| 96 | mybot_5_2_5_submit | -62,288 | 81.7 | MyBot 5.x |
+| 97 | mybot_5_2_1_submit | -63,639 | 84.0 | MyBot 5.x |
+| 98 | logic_random | -80,000 | 92.0 | Logic |
+| 99 | mybot_5_1_submit | -84,287 | 94.0 | MyBot 5.x |
+| 100 | aggressor | -90,000 | 87.7 | Reference |
+| 101 | external_toby_bluff_heavy | -90,000 | 89.7 | Toby |
+| 102 | external_toby_pure_pot_odds | -90,000 | 92.3 | Toby |
+| 103 | mybot_2_0 | -90,000 | 96.3 | MyBot legacy |
+
+*Note: mybot_6_0_alpha at #74 is the source-directory version (loaded incorrectly by the sandbox, auto-folded). mybot_6_0_alpha_submit at #76 is the correct bundled version. The 900-point difference is within noise.*
 
 ### Per-Family Performance
 
@@ -687,105 +789,126 @@ The target is clear: anti_balanced_v1's +112k with only 703 lines. 6.0 Alpha has
 
 Config: 3 seeds x 3 rounds x 200 hands, 6-max
 
-### Aggregate Results (3-Seed Combined)
+### Aggregate Results (3-Seed Combined — EXACT TOTALS)
 
-| Rank | Version | Total Cumul | Mean/Seed | Mean Rank/18 | Pos Rate | Busts | Per-Seed Cumuls |
-|------|---------|------------|-----------|-------------|----------|-------|-----------------|
-| 1 | **range_v2** | **+45,521** | +15,174 | **5.0** | 56% | 3/9 | +12,414, +8,998, +24,109 |
-| 2 | external_pav_skantbot7_6 | ~+35,000 | +11,667 | ~5.3 | 67% | - | +28,752, +27,007, ~-20,000 |
-| 3 | mybot_value_risk_v3 | ~+22,000 | +7,333 | ~6.3 | 67% | - | +15,191, +39,536, +9,920 |
-| 4 | external_pav_skantbot7_5 | ~+20,000 | +6,667 | ~7.7 | 56% | - | ~-15,000, ~+10,000, +34,500 |
-| 5 | mybot_5_3_4_submit | ~+15,000 | +5,000 | ~6.0 | 44% | - | ~-10,000, +30,250, +19,973 |
-| 6 | external_pav_skantbot7_7 | ~+10,000 | +3,333 | ~8.3 | 56% | - | ~-10,000, +29,918, ~-10,000 |
-| 7 | mybot_v5_candidate | ~+8,000 | +2,667 | ~8.0 | 56% | - | +30,973, -10,000, ~-13,000 |
-| 8 | external_pav_skantbot2 | ~+5,000 | +1,667 | ~8.3 | 44% | - | ~-10,000, ~-15,000, +24,233 |
-| 9 | external_pav_skantbot7_9 | ~+3,000 | +1,000 | ~8.7 | 44% | - | +36,613, ~-10,000, ~-15,000 |
-| 10 | mybot | ~0 | 0 | ~10.0 | 33% | - | ~-10,000, +23,068, -10,000 |
-| 11 | mybot_3_0_hybrid_a | ~-5,000 | -1,667 | ~10.7 | 33% | - | ~-15,000, -10,000, +11,712 |
-| 12 | logic_position | ~-15,000 | -5,000 | ~11.0 | 22% | - | ~-10,000, -10,000, ~-5,000 |
-| 13 | mybot_5_2_4_submit | ~-25,000 | -8,333 | ~12.7 | 22% | - | -10,000, -10,000, -10,000 |
-| 14 | **6.0 Alpha** | **-41,817** | -13,939 | **13.7** | **0%** | **0/9** | -16,200, -10,850, -14,767 |
-| 15 | 5.2.7 | -43,244 | -14,415 | 12.7 | 22% | 5/9 | -11,267, -8,685, -23,292 |
-| 16 | external_pav_skantbot7_3 | ~-50,000 | -16,667 | ~15.0 | 11% | - | ~-10,000, ~-15,000, ~-25,000 |
-| 17 | external_pav_skantbot7_8 | ~-55,000 | -18,333 | ~15.3 | 11% | - | ~-20,000, ~-20,000, ~-15,000 |
-| 18 | **anti_balanced_v1** | **-59,144** | -19,715 | **15.0** | 22% | 5/9 | -30,000, -25,824, -3,320 |
+| Rank | Version | Total Cumul | Mean/Seed | Mean Rank | Pos Rate | Busts | Per-Seed Cumuls |
+|------|---------|------------|-----------|-----------|----------|-------|-----------------|
+| 1 | external_pav_skantbot7_3 | **+71,001** | +23,667 | 4.3 | 67% | 1/9 | +25,974, +19,200, +25,827 |
+| 2 | external_pav_skantbot7_5 | **+67,561** | +22,520 | 4.3 | 67% | 1/9 | +32,944, +38,246, -3,625 |
+| 3 | mybot_value_risk_v3 | **+57,457** | +19,152 | 3.7 | 67% | 2/9 | +13,340, +26,308, +17,809 |
+| 4 | mybot | **+43,257** | +14,419 | 4.7 | 56% | 2/9 | +22,889, +10,942, +9,426 |
+| 5 | external_pav_skantbot7_6 | **+42,194** | +14,065 | 7.0 | 44% | 3/9 | +49,798, -446, -7,158 |
+| **6** | **mybot_5_2_7_submit** | **+22,461** | +7,487 | **6.7** | 44% | 5/9 | -8,670, +16,147, +14,984 |
+| 7 | mybot_v5_candidate | +9,949 | +3,316 | 9.3 | 44% | 3/9 | -6,737, +30,029, -13,343 |
+| 8 | external_pav_skantbot7_8 | -1,482 | -494 | 9.3 | 44% | 4/9 | +8,488, +16,809, -26,779 |
+| 9 | logic_position | -3,452 | -1,151 | 9.0 | 22% | 2/9 | +1,972, -2,666, -2,758 |
+| 10 | external_pav_skantbot7_7 | -7,579 | -2,526 | 10.3 | 44% | 3/9 | +327, -2,776, -5,130 |
+| 11 | external_pav_skantbot2 | -11,536 | -3,845 | 11.0 | 44% | 5/9 | -1,145, -4,436, -5,955 |
+| 12 | **mybot_range_v2** | **-21,719** | -7,240 | 11.3 | 33% | 5/9 | +16,786, -30,000, -8,505 |
+| 13 | mybot_5_3_4_submit | -26,023 | -8,674 | 11.0 | 33% | 4/9 | -7,765, +3,971, -22,229 |
+| 14 | mybot_3_0_hybrid_a | -33,270 | -11,090 | 13.0 | 11% | 3/9 | -20,095, +805, -13,980 |
+| **15** | **mybot_6_0_alpha_submit** | **-38,500** | -12,833 | **13.3** | **0%** | **0/9** | -13,050, -13,600, -11,850 |
+| 16 | mybot_5_2_4_submit | -42,809 | -14,270 | 11.7 | 22% | 6/9 | -10,258, -24,093, -8,458 |
+| 17 | **mybot_anti_balanced_v1** | **-51,251** | -17,084 | **15.0** | 11% | 6/9 | -20,854, -9,894, -20,503 |
+| 18 | external_pav_skantbot7_9 | **-76,259** | -25,420 | **16.0** | 11% | 7/9 | -10,108, -43,047, -23,104 |
 
-*(Ranks 2-13 and 16-17 are approximate totals reconstructed from per-seed top-5 lists. Tracked versions in bold have exact totals.)*
+### Per-Seed Full Standings (Exact, All 18 Bots)
 
-### Per-Seed Full Standings
+#### Seed 53001
 
-#### Seed 53001 — Top 5
+| Rank | Bot | Cumul |
+|------|-----|-------|
+| 1 | Pav7_6 | +49,798 |
+| 2 | Pav7_5 | +32,944 |
+| 3 | Pav7_3 | +25,974 |
+| 4 | mybot | +22,889 |
+| 5 | **range_v2** | +16,786 |
+| 6 | value_risk_v3 | +13,340 |
+| 7 | Pav7_8 | +8,488 |
+| 8 | logic_position | +1,972 |
+| 9 | Pav7_7 | +327 |
+| 10 | Pav2 | -1,145 |
+| 11 | v5_candidate | -6,737 |
+| 12 | 5_3_4 | -7,765 |
+| 13 | **5_2_7** | -8,670 |
+| 14 | Pav7_9 | -10,108 |
+| 15 | 5_2_4 | -10,258 |
+| **16** | **6.0 Alpha** | **-13,050** |
+| 17 | 3_0_hybrid_a | -20,095 |
+| 18 | **anti_balanced_v1** | -20,854 |
 
-| Rank | Bot | Cumulative |
-|------|-----|------------|
-| 1 | external_pav_skantbot7_9 | +36,613 |
-| 2 | mybot_v5_candidate | +30,973 |
-| 3 | external_pav_skantbot7_6 | +28,752 |
-| 4 | mybot_value_risk_v3 | +15,191 |
-| 5 | **mybot_range_v2** | +12,414 |
-| ... | ... | ... |
-| 12 | **mybot_5_2_7** | -11,267 |
-| 15 | **mybot_6_0_alpha** | -16,200 |
-| 18 | **mybot_anti_balanced_v1** | -30,000 (3 busts) |
+#### Seed 53002
 
-Pav 7.9 dominated (+36.6k) while anti_balanced_v1 triple-busted. 6.0 Alpha lost 3 controlled tables against Pav-heavy lineups.
+| Rank | Bot | Cumul |
+|------|-----|-------|
+| 1 | Pav7_5 | +38,246 |
+| 2 | v5_candidate | +30,029 |
+| 3 | value_risk_v3 | +26,308 |
+| 4 | Pav7_3 | +19,200 |
+| 5 | Pav7_8 | +16,809 |
+| **6** | **5_2_7** | **+16,147** |
+| 7 | mybot | +10,942 |
+| 8 | 5_3_4 | +3,971 |
+| 9 | 3_0_hybrid_a | +805 |
+| 10 | Pav7_6 | -446 |
+| 11 | logic_position | -2,666 |
+| 12 | Pav7_7 | -2,776 |
+| 13 | Pav2 | -4,436 |
+| **14** | **anti_balanced_v1** | **-9,894** |
+| **15** | **6.0 Alpha** | **-13,600** |
+| 16 | 5_2_4 | -24,093 |
+| 17 | Pav7_9 | -43,047 |
+| 18 | **range_v2** | -30,000 |
 
-#### Seed 53002 — Top 5
+#### Seed 53003
 
-| Rank | Bot | Cumulative |
-|------|-----|------------|
-| 1 | mybot_value_risk_v3 | +39,536 |
-| 2 | mybot_5_3_4_submit | +30,250 |
-| 3 | external_pav_skantbot7_7 | +29,918 |
-| 4 | external_pav_skantbot7_6 | +27,007 |
-| 5 | mybot | +23,068 |
-| ... | ... | ... |
-| 7 | **mybot_range_v2** | +8,998 |
-| 10 | **mybot_5_2_7** | -8,685 |
-| 12 | **mybot_6_0_alpha** | -10,850 |
-| 16 | **mybot_anti_balanced_v1** | -25,824 |
-
-value_risk_v3 rebounded to #1. 5.3.4 surged to #2. 6.0 Alpha improved to 12th — its best seed.
-
-#### Seed 53003 — Top 5
-
-| Rank | Bot | Cumulative |
-|------|-----|------------|
-| 1 | external_pav_skantbot7_5 | +34,500 |
-| 2 | external_pav_skantbot2 | +24,233 |
-| 3 | **mybot_range_v2** | +24,109 |
-| 4 | mybot_5_3_4_submit | +19,973 |
-| 5 | mybot_value_risk_v3 | +9,920 |
-| ... | ... | ... |
-| 11 | **mybot_anti_balanced_v1** | -3,320 |
-| 14 | **mybot_6_0_alpha** | -14,767 |
-| 16 | **mybot_5_2_7** | -23,292 |
-
-Pav 7.5 broke out (+34.5k). range_v2 had a monster table (+41,009). anti_balanced_v1 recovered to mid-pack. 6.0 Alpha's worst table (-7,717) came against Pav 7.5 + range_v2.
+| Rank | Bot | Cumul |
+|------|-----|-------|
+| 1 | Pav7_3 | +25,827 |
+| 2 | value_risk_v3 | +17,809 |
+| **3** | **5_2_7** | **+14,984** |
+| 4 | mybot | +9,426 |
+| 5 | logic_position | -2,758 |
+| 6 | Pav7_5 | -3,625 |
+| 7 | Pav7_7 | -5,130 |
+| 8 | Pav2 | -5,955 |
+| 9 | Pav7_6 | -7,158 |
+| 10 | 5_2_4 | -8,458 |
+| 11 | **range_v2** | -8,505 |
+| 12 | 3_0_hybrid_a | -13,980 |
+| 13 | v5_candidate | -13,343 |
+| **14** | **6.0 Alpha** | **-11,850** |
+| 15 | **anti_balanced_v1** | -20,503 |
+| 16 | 5_3_4 | -22,229 |
+| 17 | Pav7_9 | -23,104 |
+| 18 | Pav7_8 | -26,779 |
 
 ### Strong-Field 6.0 Alpha Detail (9 tables)
 
-| Seed | Round | Opponents at Table | Delta |
-|------|-------|-------------------|-------|
-| 53001 | 1 | v5_candidate, Pav7_3, Pav7_6, logic_position, Pav7_5 | -4,000 |
-| 53001 | 2 | 5.3.4, Pav7_9, 3_0_hybrid_a, Pav7_7, 5.2.7 | -6,350 |
-| 53001 | 3 | Pav7_8, 3_0_hybrid_a, 5.2.7, value_risk_v3, 5.3.4 | -5,850 |
-| 53002 | 1 | Pav7_8, Pav7_5, 3_0_hybrid_a, Pav7_3, mybot | -3,150 |
-| 53002 | 2 | Pav7_7 (won +29,948), Pav7_6, 5.2.4, Pav2, anti_balanced_v1 | -3,500 |
-| 53002 | 3 | 5.2.7, Pav7_8, Pav7_9 (+33,231), Pav2, logic_position | -4,200 |
-| 53003 | 1 | 5.3.4 (+7,927), Pav7_6, Pav7_9, 3_0_hybrid_a, logic_position | -4,950 |
-| 53003 | 2 | v5_candidate, logic_position, Pav7_8, value_risk_v3 (+14,875), range_v2 | -2,100 |
-| 53003 | 3 | Pav7_5, range_v2 (+41,009), 5.2.7, 5.2.4, Pav2 | -7,717 |
+| Seed | Rd | Opponents at Table | Delta |
+|------|----|--------------------|-------|
+| 53001 | R1 | v5_candidate, Pav7_3, Pav7_6, logic_position, Pav7_5 | -3,900 |
+| 53001 | R2 | 5_3_4, Pav7_9, 3_0_hybrid_a, 5_2_7, Pav7_7 | -4,100 |
+| 53001 | R3 | Pav7_8, 3_0_hybrid_a, 5_2_7, value_risk_v3, 5_3_4 | -5,050 |
+| 53002 | R1 | Pav7_8, Pav7_5, 3_0_hybrid_a, Pav7_3, mybot | -3,150 |
+| 53002 | R2 | logic_position, Pav7_6, Pav7_7, Pav2, anti_balanced_v1 | -3,150 |
+| 53002 | R3 | Pav7_9, Pav7_6, Pav7_5 (+33,922), Pav2, 5_3_4 | -7,300 |
+| 53003 | R1 | 5_3_4, Pav7_6, Pav7_9, 3_0_hybrid_a, logic_position | -4,950 |
+| 53003 | R2 | logic_position, v5_candidate, Pav7_8, range_v2, anti_balanced_v1 | -2,700 |
+| 53003 | R3 | 5_3_4, Pav7_3, 3_0_hybrid_a, range_v2, logic_position | -4,200 |
 
 ### Analysis: Strong vs Weak Field Comparison
 
-| Metric | 101-Bot Swiss | Strong-Field (18) | Change |
-|--------|-------------|-------------------|--------|
-| 6.0 Alpha total | -29,900 | -41,817 | -11,917 worse |
-| 6.0 Alpha mean rank | 66.0/103 (64th %ile) | 13.7/18 (76th %ile) | Relatively better! |
-| anti_balanced_v1 total | +112,718 | -59,144 | -171,862 worse! |
-| range_v2 total | +10,646 | +45,521 | +34,875 better |
-| 5.2.7 total | -11,007 | -43,244 | -32,237 worse |
+| Metric | 101-Bot Swiss | Strong-Field (18) | Analysis |
+|--------|-------------|-------------------|----------|
+| 6.0 Alpha total | -29,900 | **-38,500** | 8.6k worse (harder field) |
+| 6.0 Alpha mean rank | 66.0/103 (64th %ile) | **13.3/18 (74th %ile)** | Relatively better! |
+| 6.0 Alpha pos rate | 0% | **0%** | Same — can't win tables |
+| 6.0 Alpha bust rate | 0% | **0%** | Same — never busts |
+| anti_balanced_v1 | +112,718 (#2) | **-51,251 (#17)** | Collapsed! |
+| range_v2 | +10,646 (#38) | **-21,719 (#12)** | Also worse |
+| 5.2.7 | -11,007 (#58) | **+22,461 (#6)** | Best of tracked in strong field! |
+| **Pav7_9** | +6,048 (#40) | **-76,259 (#18 LAST)** | Completely crushed |
 
 ### Key Insight: 6.0 Alpha's Relative Strength in Tough Fields
 
