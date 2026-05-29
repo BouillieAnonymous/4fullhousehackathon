@@ -1,0 +1,433 @@
+{
+  "experiment": "E1",
+  "title": "E1: strategy_adjustment Global Scale",
+  "results": [
+    {
+      "value": 0.0,
+      "label": "0.00",
+      "opponent_results": [
+        {
+          "opponent": "logic_balanced",
+          "deltas": [
+            -10000,
+            10000,
+            861
+          ],
+          "total": 861,
+          "mean": 287.0,
+          "wins": 2,
+          "losses": 1
+        },
+        {
+          "opponent": "logic_position",
+          "deltas": [
+            -10000,
+            266,
+            -10000
+          ],
+          "total": -19734,
+          "mean": -6578.0,
+          "wins": 1,
+          "losses": 2
+        },
+        {
+          "opponent": "external_pav_skantbot7_9",
+          "deltas": [
+            -10000,
+            -10000,
+            -10000
+          ],
+          "total": -30000,
+          "mean": -10000.0,
+          "wins": 0,
+          "losses": 3
+        },
+        {
+          "opponent": "shark",
+          "deltas": [
+            10000,
+            10000,
+            7660
+          ],
+          "total": 27660,
+          "mean": 9220.0,
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "opponent": "mybot_v5_candidate",
+          "deltas": [
+            10000,
+            4174,
+            10000
+          ],
+          "total": 24174,
+          "mean": 8058.0,
+          "wins": 3,
+          "losses": 0
+        }
+      ],
+      "total_delta": 2961,
+      "mean_delta": 197.4,
+      "wins": 9,
+      "losses": 6,
+      "win_rate": 0.6
+    },
+    {
+      "value": 0.05,
+      "label": "0.05",
+      "opponent_results": [
+        {
+          "opponent": "logic_balanced",
+          "deltas": [
+            -10000,
+            10000,
+            861
+          ],
+          "total": 861,
+          "mean": 287.0,
+          "wins": 2,
+          "losses": 1
+        },
+        {
+          "opponent": "logic_position",
+          "deltas": [
+            -10000,
+            691,
+            -10000
+          ],
+          "total": -19309,
+          "mean": -6436.333333333333,
+          "wins": 1,
+          "losses": 2
+        },
+        {
+          "opponent": "external_pav_skantbot7_9",
+          "deltas": [
+            -10000,
+            -10000,
+            -10000
+          ],
+          "total": -30000,
+          "mean": -10000.0,
+          "wins": 0,
+          "losses": 3
+        },
+        {
+          "opponent": "shark",
+          "deltas": [
+            10000,
+            10000,
+            10000
+          ],
+          "total": 30000,
+          "mean": 10000.0,
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "opponent": "mybot_v5_candidate",
+          "deltas": [
+            10000,
+            2330,
+            10000
+          ],
+          "total": 22330,
+          "mean": 7443.333333333333,
+          "wins": 3,
+          "losses": 0
+        }
+      ],
+      "total_delta": 3882,
+      "mean_delta": 258.8,
+      "wins": 9,
+      "losses": 6,
+      "win_rate": 0.6
+    },
+    {
+      "value": 0.1,
+      "label": "0.10",
+      "opponent_results": [
+        {
+          "opponent": "logic_balanced",
+          "deltas": [
+            -10000,
+            10000,
+            861
+          ],
+          "total": 861,
+          "mean": 287.0,
+          "wins": 2,
+          "losses": 1
+        },
+        {
+          "opponent": "logic_position",
+          "deltas": [
+            -10000,
+            915,
+            -10000
+          ],
+          "total": -19085,
+          "mean": -6361.666666666667,
+          "wins": 1,
+          "losses": 2
+        },
+        {
+          "opponent": "external_pav_skantbot7_9",
+          "deltas": [
+            -10000,
+            -10000,
+            -10000
+          ],
+          "total": -30000,
+          "mean": -10000.0,
+          "wins": 0,
+          "losses": 3
+        },
+        {
+          "opponent": "shark",
+          "deltas": [
+            10000,
+            10000,
+            10000
+          ],
+          "total": 30000,
+          "mean": 10000.0,
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "opponent": "mybot_v5_candidate",
+          "deltas": [
+            10000,
+            10000,
+            10000
+          ],
+          "total": 30000,
+          "mean": 10000.0,
+          "wins": 3,
+          "losses": 0
+        }
+      ],
+      "total_delta": 11776,
+      "mean_delta": 785.0666666666667,
+      "wins": 9,
+      "losses": 6,
+      "win_rate": 0.6
+    },
+    {
+      "value": 0.2,
+      "label": "0.20",
+      "opponent_results": [
+        {
+          "opponent": "logic_balanced",
+          "deltas": [
+            -10000,
+            10000,
+            861
+          ],
+          "total": 861,
+          "mean": 287.0,
+          "wins": 2,
+          "losses": 1
+        },
+        {
+          "opponent": "logic_position",
+          "deltas": [
+            -10000,
+            931,
+            -10000
+          ],
+          "total": -19069,
+          "mean": -6356.333333333333,
+          "wins": 1,
+          "losses": 2
+        },
+        {
+          "opponent": "external_pav_skantbot7_9",
+          "deltas": [
+            -10000,
+            -10000,
+            -10000
+          ],
+          "total": -30000,
+          "mean": -10000.0,
+          "wins": 0,
+          "losses": 3
+        },
+        {
+          "opponent": "shark",
+          "deltas": [
+            10000,
+            10000,
+            10000
+          ],
+          "total": 30000,
+          "mean": 10000.0,
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "opponent": "mybot_v5_candidate",
+          "deltas": [
+            10000,
+            3,
+            10000
+          ],
+          "total": 20003,
+          "mean": 6667.666666666667,
+          "wins": 3,
+          "losses": 0
+        }
+      ],
+      "total_delta": 1795,
+      "mean_delta": 119.66666666666667,
+      "wins": 9,
+      "losses": 6,
+      "win_rate": 0.6
+    },
+    {
+      "value": 0.5,
+      "label": "0.50",
+      "opponent_results": [
+        {
+          "opponent": "logic_balanced",
+          "deltas": [
+            -10000,
+            10000,
+            861
+          ],
+          "total": 861,
+          "mean": 287.0,
+          "wins": 2,
+          "losses": 1
+        },
+        {
+          "opponent": "logic_position",
+          "deltas": [
+            -10000,
+            10000,
+            -10000
+          ],
+          "total": -10000,
+          "mean": -3333.3333333333335,
+          "wins": 1,
+          "losses": 2
+        },
+        {
+          "opponent": "external_pav_skantbot7_9",
+          "deltas": [
+            -10000,
+            -10000,
+            -10000
+          ],
+          "total": -30000,
+          "mean": -10000.0,
+          "wins": 0,
+          "losses": 3
+        },
+        {
+          "opponent": "shark",
+          "deltas": [
+            10000,
+            9452,
+            10000
+          ],
+          "total": 29452,
+          "mean": 9817.333333333334,
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "opponent": "mybot_v5_candidate",
+          "deltas": [
+            10000,
+            10000,
+            10000
+          ],
+          "total": 30000,
+          "mean": 10000.0,
+          "wins": 3,
+          "losses": 0
+        }
+      ],
+      "total_delta": 20313,
+      "mean_delta": 1354.2,
+      "wins": 9,
+      "losses": 6,
+      "win_rate": 0.6
+    },
+    {
+      "value": 1.0,
+      "label": "1.00",
+      "opponent_results": [
+        {
+          "opponent": "logic_balanced",
+          "deltas": [
+            -10000,
+            10000,
+            861
+          ],
+          "total": 861,
+          "mean": 287.0,
+          "wins": 2,
+          "losses": 1
+        },
+        {
+          "opponent": "logic_position",
+          "deltas": [
+            -10000,
+            -2640,
+            -10000
+          ],
+          "total": -22640,
+          "mean": -7546.666666666667,
+          "wins": 0,
+          "losses": 3
+        },
+        {
+          "opponent": "external_pav_skantbot7_9",
+          "deltas": [
+            -10000,
+            -10000,
+            -10000
+          ],
+          "total": -30000,
+          "mean": -10000.0,
+          "wins": 0,
+          "losses": 3
+        },
+        {
+          "opponent": "shark",
+          "deltas": [
+            10000,
+            10000,
+            10000
+          ],
+          "total": 30000,
+          "mean": 10000.0,
+          "wins": 3,
+          "losses": 0
+        },
+        {
+          "opponent": "mybot_v5_candidate",
+          "deltas": [
+            10000,
+            5234,
+            -8780
+          ],
+          "total": 6454,
+          "mean": 2151.3333333333335,
+          "wins": 2,
+          "losses": 1
+        }
+      ],
+      "total_delta": -15325,
+      "mean_delta": -1021.6666666666666,
+      "wins": 7,
+      "losses": 8,
+      "win_rate": 0.4666666666666667
+    }
+  ],
+  "elapsed_s": 156.8017542362213
+}
