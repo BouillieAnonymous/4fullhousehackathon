@@ -1,0 +1,750 @@
+{
+  "candidate": "mybot_5_3_0_submit",
+  "h2h_results": [
+    {
+      "opponent": "external_pav_skantbot7_9",
+      "label": "Pav7.9",
+      "total_delta": -110000,
+      "mean_delta": -7333.333333333333,
+      "wins": 2,
+      "losses": 13,
+      "draws": 0,
+      "win_rate": 0.13333333333333333,
+      "best": 10000,
+      "worst": -10000,
+      "results": [
+        {
+          "seed": 42,
+          "target_delta": -10000,
+          "opp_delta": 10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 3.3
+        },
+        {
+          "seed": 111,
+          "target_delta": -10000,
+          "opp_delta": 10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 0.5
+        },
+        {
+          "seed": 123,
+          "target_delta": -10000,
+          "opp_delta": 10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 1.1
+        },
+        {
+          "seed": 222,
+          "target_delta": -10000,
+          "opp_delta": 10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 0.7
+        },
+        {
+          "seed": 333,
+          "target_delta": -10000,
+          "opp_delta": 10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 2.7
+        },
+        {
+          "seed": 444,
+          "target_delta": -10000,
+          "opp_delta": 10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 0.6
+        },
+        {
+          "seed": 555,
+          "target_delta": 10000,
+          "opp_delta": -10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 0.7
+        },
+        {
+          "seed": 777,
+          "target_delta": -10000,
+          "opp_delta": 10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 3.6
+        },
+        {
+          "seed": 888,
+          "target_delta": -10000,
+          "opp_delta": 10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 0.6
+        },
+        {
+          "seed": 999,
+          "target_delta": -10000,
+          "opp_delta": 10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 1.7
+        },
+        {
+          "seed": 1122,
+          "target_delta": -10000,
+          "opp_delta": 10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 1.7
+        },
+        {
+          "seed": 2233,
+          "target_delta": -10000,
+          "opp_delta": 10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 1.7
+        },
+        {
+          "seed": 3344,
+          "target_delta": -10000,
+          "opp_delta": 10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 0.9
+        },
+        {
+          "seed": 4455,
+          "target_delta": 10000,
+          "opp_delta": -10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 0.4
+        },
+        {
+          "seed": 5566,
+          "target_delta": -10000,
+          "opp_delta": 10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 2.1
+        }
+      ]
+    },
+    {
+      "opponent": "external_pav_skantbot7_8",
+      "label": "Pav7.8",
+      "total_delta": -30000,
+      "mean_delta": -6000.0,
+      "wins": 1,
+      "losses": 4,
+      "draws": 0,
+      "win_rate": 0.2,
+      "best": 10000,
+      "worst": -10000,
+      "results": [
+        {
+          "seed": 8001,
+          "target_delta": 10000,
+          "opp_delta": -10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 1.4
+        },
+        {
+          "seed": 8002,
+          "target_delta": -10000,
+          "opp_delta": 10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 2.3
+        },
+        {
+          "seed": 8003,
+          "target_delta": -10000,
+          "opp_delta": 10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 1.0
+        },
+        {
+          "seed": 8004,
+          "target_delta": -10000,
+          "opp_delta": 10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 1.6
+        },
+        {
+          "seed": 8005,
+          "target_delta": -10000,
+          "opp_delta": 10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 1.6
+        }
+      ]
+    },
+    {
+      "opponent": "mybot_3_0_atlas_c",
+      "label": "AtlasC",
+      "total_delta": 10000,
+      "mean_delta": 2000.0,
+      "wins": 3,
+      "losses": 2,
+      "draws": 0,
+      "win_rate": 0.6,
+      "best": 10000,
+      "worst": -10000,
+      "results": [
+        {
+          "seed": 8001,
+          "target_delta": 10000,
+          "opp_delta": -10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 0.2
+        },
+        {
+          "seed": 8002,
+          "target_delta": 10000,
+          "opp_delta": -10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 1.3
+        },
+        {
+          "seed": 8003,
+          "target_delta": -10000,
+          "opp_delta": 10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 0.4
+        },
+        {
+          "seed": 8004,
+          "target_delta": -10000,
+          "opp_delta": 10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 3.5
+        },
+        {
+          "seed": 8005,
+          "target_delta": 10000,
+          "opp_delta": -10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 0.9
+        }
+      ]
+    },
+    {
+      "opponent": "shark",
+      "label": "shark",
+      "total_delta": 50000,
+      "mean_delta": 10000.0,
+      "wins": 5,
+      "losses": 0,
+      "draws": 0,
+      "win_rate": 1.0,
+      "best": 10000,
+      "worst": 10000,
+      "results": [
+        {
+          "seed": 8001,
+          "target_delta": 10000,
+          "opp_delta": -10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 1.1
+        },
+        {
+          "seed": 8002,
+          "target_delta": 10000,
+          "opp_delta": -10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 1.5
+        },
+        {
+          "seed": 8003,
+          "target_delta": 10000,
+          "opp_delta": -10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 1.8
+        },
+        {
+          "seed": 8004,
+          "target_delta": 10000,
+          "opp_delta": -10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 3.9
+        },
+        {
+          "seed": 8005,
+          "target_delta": 10000,
+          "opp_delta": -10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 2.8
+        }
+      ]
+    },
+    {
+      "opponent": "mybot_2_1",
+      "label": "mybot_2_1",
+      "total_delta": 44871,
+      "mean_delta": 8974.2,
+      "wins": 5,
+      "losses": 0,
+      "draws": 0,
+      "win_rate": 1.0,
+      "best": 10000,
+      "worst": 4871,
+      "results": [
+        {
+          "seed": 8001,
+          "target_delta": 10000,
+          "opp_delta": -10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 1.9
+        },
+        {
+          "seed": 8002,
+          "target_delta": 10000,
+          "opp_delta": -10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 3.4
+        },
+        {
+          "seed": 8003,
+          "target_delta": 10000,
+          "opp_delta": -10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 2.2
+        },
+        {
+          "seed": 8004,
+          "target_delta": 4871,
+          "opp_delta": -4871,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 4.1
+        },
+        {
+          "seed": 8005,
+          "target_delta": 10000,
+          "opp_delta": -10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 2.0
+        }
+      ]
+    },
+    {
+      "opponent": "mybot_v_final_c",
+      "label": "mybot_v_final_c",
+      "total_delta": 10000,
+      "mean_delta": 2000.0,
+      "wins": 3,
+      "losses": 2,
+      "draws": 0,
+      "win_rate": 0.6,
+      "best": 10000,
+      "worst": -10000,
+      "results": [
+        {
+          "seed": 8001,
+          "target_delta": 10000,
+          "opp_delta": -10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 0.2
+        },
+        {
+          "seed": 8002,
+          "target_delta": 10000,
+          "opp_delta": -10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 1.6
+        },
+        {
+          "seed": 8003,
+          "target_delta": -10000,
+          "opp_delta": 10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 0.6
+        },
+        {
+          "seed": 8004,
+          "target_delta": -10000,
+          "opp_delta": 10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 2.5
+        },
+        {
+          "seed": 8005,
+          "target_delta": 10000,
+          "opp_delta": -10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 1.4
+        }
+      ]
+    },
+    {
+      "opponent": "mybot_5_2_8",
+      "label": "mybot_5_2_8",
+      "total_delta": 50000,
+      "mean_delta": 10000.0,
+      "wins": 5,
+      "losses": 0,
+      "draws": 0,
+      "win_rate": 1.0,
+      "best": 10000,
+      "worst": 10000,
+      "results": [
+        {
+          "seed": 8001,
+          "target_delta": 10000,
+          "opp_delta": -10000,
+          "target_errors": 0,
+          "opp_errors": 132,
+          "run_error": null,
+          "elapsed_s": 0.6
+        },
+        {
+          "seed": 8002,
+          "target_delta": 10000,
+          "opp_delta": -10000,
+          "target_errors": 0,
+          "opp_errors": 135,
+          "run_error": null,
+          "elapsed_s": 0.6
+        },
+        {
+          "seed": 8003,
+          "target_delta": 10000,
+          "opp_delta": -10000,
+          "target_errors": 0,
+          "opp_errors": 133,
+          "run_error": null,
+          "elapsed_s": 0.6
+        },
+        {
+          "seed": 8004,
+          "target_delta": 10000,
+          "opp_delta": -10000,
+          "target_errors": 0,
+          "opp_errors": 132,
+          "run_error": null,
+          "elapsed_s": 0.6
+        },
+        {
+          "seed": 8005,
+          "target_delta": 10000,
+          "opp_delta": -10000,
+          "target_errors": 0,
+          "opp_errors": 135,
+          "run_error": null,
+          "elapsed_s": 0.6
+        }
+      ]
+    },
+    {
+      "opponent": "logic_balanced",
+      "label": "logic_balanced",
+      "total_delta": -32290,
+      "mean_delta": -6458.0,
+      "wins": 1,
+      "losses": 4,
+      "draws": 0,
+      "win_rate": 0.2,
+      "best": 2886,
+      "worst": -10000,
+      "results": [
+        {
+          "seed": 8001,
+          "target_delta": -5176,
+          "opp_delta": 5176,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 2.4
+        },
+        {
+          "seed": 8002,
+          "target_delta": 2886,
+          "opp_delta": -2886,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 2.1
+        },
+        {
+          "seed": 8003,
+          "target_delta": -10000,
+          "opp_delta": 10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 0.2
+        },
+        {
+          "seed": 8004,
+          "target_delta": -10000,
+          "opp_delta": 10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 1.5
+        },
+        {
+          "seed": 8005,
+          "target_delta": -10000,
+          "opp_delta": 10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 0.6
+        }
+      ]
+    },
+    {
+      "opponent": "logic_exploit",
+      "label": "logic_exploit",
+      "total_delta": 41121,
+      "mean_delta": 8224.2,
+      "wins": 5,
+      "losses": 0,
+      "draws": 0,
+      "win_rate": 1.0,
+      "best": 10000,
+      "worst": 1121,
+      "results": [
+        {
+          "seed": 8001,
+          "target_delta": 10000,
+          "opp_delta": -10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 2.5
+        },
+        {
+          "seed": 8002,
+          "target_delta": 10000,
+          "opp_delta": -10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 1.7
+        },
+        {
+          "seed": 8003,
+          "target_delta": 10000,
+          "opp_delta": -10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 2.3
+        },
+        {
+          "seed": 8004,
+          "target_delta": 1121,
+          "opp_delta": -1121,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 3.8
+        },
+        {
+          "seed": 8005,
+          "target_delta": 10000,
+          "opp_delta": -10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 1.4
+        }
+      ]
+    },
+    {
+      "opponent": "external_toby_master",
+      "label": "external_toby_master",
+      "total_delta": 10000,
+      "mean_delta": 2000.0,
+      "wins": 3,
+      "losses": 2,
+      "draws": 0,
+      "win_rate": 0.6,
+      "best": 10000,
+      "worst": -10000,
+      "results": [
+        {
+          "seed": 8001,
+          "target_delta": 10000,
+          "opp_delta": -10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 1.6
+        },
+        {
+          "seed": 8002,
+          "target_delta": 10000,
+          "opp_delta": -10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 0.9
+        },
+        {
+          "seed": 8003,
+          "target_delta": -10000,
+          "opp_delta": 10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 0.2
+        },
+        {
+          "seed": 8004,
+          "target_delta": -10000,
+          "opp_delta": 10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 0.2
+        },
+        {
+          "seed": 8005,
+          "target_delta": 10000,
+          "opp_delta": -10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 0.4
+        }
+      ]
+    },
+    {
+      "opponent": "mybot_5_2_6b_submit",
+      "label": "mybot_5_2_6b_submit",
+      "total_delta": -10000,
+      "mean_delta": -2000.0,
+      "wins": 2,
+      "losses": 3,
+      "draws": 0,
+      "win_rate": 0.4,
+      "best": 10000,
+      "worst": -10000,
+      "results": [
+        {
+          "seed": 8001,
+          "target_delta": 10000,
+          "opp_delta": -10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 0.7
+        },
+        {
+          "seed": 8002,
+          "target_delta": -10000,
+          "opp_delta": 10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 1.2
+        },
+        {
+          "seed": 8003,
+          "target_delta": -10000,
+          "opp_delta": 10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 0.3
+        },
+        {
+          "seed": 8004,
+          "target_delta": -10000,
+          "opp_delta": 10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 1.1
+        },
+        {
+          "seed": 8005,
+          "target_delta": 10000,
+          "opp_delta": -10000,
+          "target_errors": 0,
+          "opp_errors": 0,
+          "run_error": null,
+          "elapsed_s": 0.5
+        }
+      ]
+    }
+  ],
+  "aggregate": {
+    "total_delta": 33702,
+    "total_wins": 35,
+    "total_losses": 30,
+    "total_matches": 65
+  }
+}

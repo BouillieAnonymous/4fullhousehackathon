@@ -1,0 +1,28 @@
+{
+  "candidate": "mybot_5_4_0_submit",
+  "total_delta": -26250,
+  "mean_delta": -3281.25,
+  "positive_rate": 0.0,
+  "busts": 0,
+  "avg_rank": 8.666666666666666,
+  "ranks": [
+    6,
+    9,
+    11
+  ],
+  "cumulatives": [
+    -4700,
+    -9450,
+    -12100
+  ],
+  "all_deltas": [
+    -1500,
+    -3200,
+    -3250,
+    -4350,
+    -1850,
+    -4100,
+    -4850,
+    -3150
+  ]
+}
