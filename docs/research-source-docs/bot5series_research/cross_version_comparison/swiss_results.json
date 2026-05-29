@@ -1,0 +1,62 @@
+{
+  "mybot_5_2_7_submit": {
+    "total_cumulative": -47866,
+    "mean_cumulative": -15955.333333333334,
+    "mean_rank": 10.0,
+    "cumulatives": [
+      -16969,
+      -15379,
+      -15518
+    ],
+    "ranks": [
+      11,
+      11,
+      8
+    ]
+  },
+  "mybot_5_3_3_submit": {
+    "total_cumulative": -42377,
+    "mean_cumulative": -14125.666666666666,
+    "mean_rank": 8.666666666666666,
+    "cumulatives": [
+      -12265,
+      -28580,
+      -1532
+    ],
+    "ranks": [
+      10,
+      12,
+      4
+    ]
+  },
+  "mybot_5_3_4_submit": {
+    "total_cumulative": 22187,
+    "mean_cumulative": 7395.666666666667,
+    "mean_rank": 5.333333333333333,
+    "cumulatives": [
+      -30000,
+      17801,
+      34386
+    ],
+    "ranks": [
+      12,
+      2,
+      2
+    ]
+  },
+  "mybot_5_4_0_submit": {
+    "total_cumulative": -35075,
+    "mean_cumulative": -11691.666666666666,
+    "mean_rank": 9.0,
+    "cumulatives": [
+      -9050,
+      -10325,
+      -15700
+    ],
+    "ranks": [
+      9,
+      9,
+      9
+    ]
+  }
+}
