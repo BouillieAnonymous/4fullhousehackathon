@@ -3,6 +3,10 @@
 5.3.0: Expanded from 5 preflop-only stats to 11 stats including postflop dimensions.
 Ports pav7.9's BehaviouralProfile: texture-aware fold-to-cbet, barrel folds,
 donk/check_raise tracking, re-raise frequency, bet sizing, WTSD strength.
+
+5.3.3: Per-position VPIP/PFR tracking. LP = CO+BTN (steal positions),
+EP = UTG+MP+Blinds. Detects position-exploitative opponents where
+LP PFR >> EP PFR.
 """
 
 from collections import defaultdict
@@ -70,6 +74,16 @@ class OpponentProfile:
         self.bet_size_pcts: list = []
         self.showdown_ranks: list = []
 
+        # 5.3.3: Per-position VPIP/PFR (LP = CO+BTN steal positions)
+        self.lp_vpip_obs = 0
+        self.lp_vpip_pos = 0
+        self.lp_pfr_obs = 0
+        self.lp_pfr_pos = 0
+        self.ep_vpip_obs = 0
+        self.ep_vpip_pos = 0
+        self.ep_pfr_obs = 0
+        self.ep_pfr_pos = 0
+
     @property
     def aggression_factor(self) -> float:
         if self.postflop_calls == 0:
@@ -101,6 +115,30 @@ class OpponentProfile:
         if self.faced_bet_postflop == 0:
             return 0.0
         return self.raised_when_faced_postflop / self.faced_bet_postflop
+
+    # 5.3.3: Per-position PFR (Laplace-smoothed)
+    @property
+    def lp_pfr(self) -> float:
+        return (self.lp_pfr_pos + 2.0) / max(self.lp_pfr_obs + 10.0, 1)
+
+    @property
+    def ep_pfr(self) -> float:
+        return (self.ep_pfr_pos + 2.0) / max(self.ep_pfr_obs + 10.0, 1)
+
+    @property
+    def lp_vpip(self) -> float:
+        return (self.lp_vpip_pos + 3.0) / max(self.lp_vpip_obs + 10.0, 1)
+
+    @property
+    def ep_vpip(self) -> float:
+        return (self.ep_vpip_pos + 3.0) / max(self.ep_vpip_obs + 10.0, 1)
+
+    @property
+    def is_positional(self) -> bool:
+        """True if LP PFR is significantly higher than EP PFR (>=0.15 gap)."""
+        if self.lp_pfr_obs < 3 or self.ep_pfr_obs < 3:
+            return False
+        return (self.lp_pfr - self.ep_pfr) >= 0.15
 
     def stat(self, name: str) -> float:
         alpha, beta = self.PRIORS[name]
@@ -146,6 +184,12 @@ class OpponentProfile:
             "avg_bet_size": self.mean_bet_pct_pot,
             "wtsd_strength": self.wtsd_strength,
             "hands": self.hands_observed,
+            # 5.3.3: Per-position stats
+            "lp_pfr": self.lp_pfr,
+            "ep_pfr": self.ep_pfr,
+            "lp_vpip": self.lp_vpip,
+            "ep_vpip": self.ep_vpip,
+            "is_positional": self.is_positional,
         }
 
     def confidence(self) -> str:
@@ -267,6 +311,13 @@ class OpponentModel:
         # Per-opponent: track whether we've already incremented hands_observed
         hands_counted: set = set()
 
+        # 5.3.3: Detect dealer seat from blind posts for per-position tracking.
+        # SB = (dealer + 1) % n, BB = (dealer + 2) % n.
+        n_players = len({e.get("bot_id") for e in entries if e.get("bot_id")})
+        if n_players < 2:
+            n_players = 6
+        dealer_seat = _detect_dealer(entries, n_players)
+
         for entry in entries:
             bot_id = entry.get("bot_id")
             action = entry.get("action")
@@ -314,6 +365,24 @@ class OpponentModel:
                         last_bettor = bot_id
                     else:
                         profile.observe("pfr", False)
+
+                    # 5.3.3: Per-position VPIP/PFR tracking
+                    seat = entry.get("seat")
+                    is_lp = _is_late_position(seat, dealer_seat, n_players)
+                    if is_lp:
+                        profile.lp_vpip_obs += 1
+                        if action != "fold":
+                            profile.lp_vpip_pos += 1
+                        profile.lp_pfr_obs += 1
+                        if action in ("raise", "all_in"):
+                            profile.lp_pfr_pos += 1
+                    else:
+                        profile.ep_vpip_obs += 1
+                        if action != "fold":
+                            profile.ep_vpip_pos += 1
+                        profile.ep_pfr_obs += 1
+                        if action in ("raise", "all_in"):
+                            profile.ep_pfr_pos += 1
                     # fold_to_open / threebet at first_rc == 1
                     # (raise count handling: we detect from action context)
                 else:
@@ -470,3 +539,27 @@ def _parse_hand_number(hand_id):
         return int(marker[1])
     except ValueError:
         return None
+
+
+# 5.3.3: Position helpers for per-position stat tracking.
+# LP = CO and BTN (steal positions). EP = UTG, MP, Blinds.
+# In standard 6-max seat order: 0=BTN, 1=SB, 2=BB, 3=UTG, 4=MP, 5=CO
+# LP seats relative to dealer: dealer_seat (BTN) and (dealer_seat - 1 + n) % n (CO)
+
+def _detect_dealer(entries: list, n_players: int) -> int:
+    """Detect dealer seat from small blind post. SB = (dealer + 1) % n."""
+    for entry in entries:
+        if entry.get("action") == "small_blind":
+            sb_seat = entry.get("seat")
+            if sb_seat is not None:
+                return (sb_seat - 1 + n_players) % n_players
+    return 0  # fallback: assume dealer at seat 0
+
+
+def _is_late_position(seat, dealer_seat: int, n_players: int) -> bool:
+    """True if seat is CO or BTN (late/steal position)."""
+    if seat is None:
+        return False
+    btn = dealer_seat
+    co = (dealer_seat - 1 + n_players) % n_players
+    return seat in (btn, co)

@@ -40,9 +40,10 @@ class Config:
     # with frequency multipliers. When False, uses legacy fixed frequencies.
     enable_mixed_preflop: bool = True
     # Scenario tightness: 1.0 = GTO chart, >1 = wider/looser, <1 = tighter
+    # Tuned: rfi=1.0 (GTO), 3bet=0.73 (Pav tighter), 4bet=1.24 (Pav wider)
     rfi_tightness: float = 1.0
-    threebet_tightness: float = 1.0
-    fourbet_tightness: float = 1.0
+    threebet_tightness: float = 0.73
+    fourbet_tightness: float = 1.24
     # Per-position aggression multipliers
     pos_aggression_lj: float = 1.0
     pos_aggression_hj: float = 1.0

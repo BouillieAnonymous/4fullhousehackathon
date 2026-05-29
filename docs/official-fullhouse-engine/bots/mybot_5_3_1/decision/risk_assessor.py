@@ -54,9 +54,15 @@ class RiskAssessor:
 
             cfg = self.cfg
 
+            # 5.3.2: Detect balanced/regular opponents (no clear leak) and
+            # reduce risk penalties. Over-folding against opponents who don't
+            # bluff enough to punish it is purely -EV.
+            is_balanced = self._is_balanced_opponent(opponent_signals)
+            risk_scale = cfg.balanced_risk_factor if is_balanced else 1.0
+
             # Compute penalty/bonus components (gated by ablation switches)
-            variance_pen = self._variance_penalty(ev, situation, hero_features) if cfg.enable_variance_penalty else 0.0
-            bust_pen = self._bust_penalty(ev, situation) if cfg.enable_bust_penalty else 0.0
+            variance_pen = (self._variance_penalty(ev, situation, hero_features) * risk_scale) if cfg.enable_variance_penalty else 0.0
+            bust_pen = (self._bust_penalty(ev, situation) * risk_scale) if cfg.enable_bust_penalty else 0.0
             uncertainty_pen = self._uncertainty_penalty(ev, opponent_signals,
                                                          range_confidence, profile_confidence,
                                                          hero_features) if cfg.enable_uncertainty_penalty else 0.0
@@ -202,6 +208,34 @@ class RiskAssessor:
             return self.cfg.recovery_bonus * sit.pot_bb * BIG_BLIND
 
         return 0.0
+
+    @staticmethod
+    def _is_balanced_opponent(signals: dict) -> bool:
+        """5.3.2: Detect opponents with no clear exploitable profile.
+
+        An opponent is "balanced" if their stats fall within normal ranges
+        (VPIP 0.18-0.38, PFR 0.10-0.30, moderate aggression). These
+        opponents have no obvious leak — exploitative adjustments add
+        noise without edge, so we reduce risk penalties against them.
+        """
+        vpip = signals.get("vpip", 0.30)
+        pfr = signals.get("pfr", 0.20)
+        aggr = signals.get("postflop_aggression", 1.0)
+
+        # Within normal ranges → balanced
+        vpip_normal = 0.18 <= vpip <= 0.38
+        pfr_normal = 0.10 <= pfr <= 0.30
+        aggr_normal = 0.6 <= aggr <= 1.6
+
+        # Not an extreme type
+        is_extreme = (
+            (vpip > 0.52 and pfr > 0.40)  # maniac
+            or (vpip < 0.18 and pfr < 0.10)  # nit
+            or (pfr >= 0.42)  # aggressive
+            or (vpip >= 0.48 and pfr <= 0.20)  # station
+        )
+
+        return vpip_normal and pfr_normal and aggr_normal and not is_extreme
 
     def _risk_fraction(self, ev: ActionEvaluation, sit: MatchSituation) -> float:
         """What fraction of effective stack is at risk?"""

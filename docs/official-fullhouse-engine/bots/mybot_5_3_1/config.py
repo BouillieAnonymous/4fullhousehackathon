@@ -128,6 +128,11 @@ class Config:
     enable_hard_intercept_lead_protect: bool = False
     enable_hard_intercept_v2b_bluff: bool = False   # not yet wired in risk_assessor
 
+    # 5.3.2: Balanced opponent risk reduction
+    # When opponent is regular/balanced (no clear leak), halve risk penalties
+    # to avoid over-folding against opponents who don't bluff enough to justify them.
+    balanced_risk_factor: float = 0.50
+
     # Variance penalty
     variance_penalty_factor: float = 0.08
     large_pot_threshold_pct: float = 0.40

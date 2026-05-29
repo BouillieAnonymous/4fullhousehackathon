@@ -58,6 +58,15 @@ class StrategyAdapter:
 
         style = self._classify(signals)
 
+        # 5.3.3: Positional opponent counter-strategy.
+        # Detected when LP_PFR >> EP_PFR (>=0.15 gap). This means the
+        # opponent opens wide from LP (steal) and tight from EP (value).
+        # Counter: treat their LP opens as weak (defend wider), EP opens
+        # as genuinely strong (fold more readily).
+        if signals.get("is_positional"):
+            for ev in evaluations:
+                self._vs_positional(ev, signals)
+
         # 5.3.2: Barrel-folder exploit — only against opponents with
         # identifiable postflop fold leaks (wide VPIP but high fold-to-X).
         # Skip for "regular" and "unknown" to avoid noise.
@@ -76,6 +85,27 @@ class StrategyAdapter:
             self._adjust_single(ev, style, signals, ctx)
 
         return evaluations
+
+    # ── 5.3.3: Positional opponent counter-strategy ──────────────────
+    def _vs_positional(self, ev: ActionEvaluation, signals: dict):
+        """Counter position-exploitative opponents.
+
+        Positional opponents open wide from LP (steal) and tight from EP.
+        Counter: widen defense against their LP opens (they're weak),
+        tighten against EP opens (genuinely strong).
+        """
+        # Widen call range: positional opponents' LP opens are wider than
+        # average, so marginal calls are more +EV. Reduce the effective
+        # call penalty to call ~8% wider.
+        if ev.action_type == "call":
+            ev.strategy_adjustment += 0.03
+            ev.reasons.append("positional_defend_wider")
+
+        # Increase raise sizing against positional opponents: they fold
+        # more from EP, so larger sizing earns more folds from weak LP hands.
+        if ev.action_type == "raise" and ev.amount > 0 and ev.equity < 0.45:
+            ev._fold_mult = getattr(ev, '_fold_mult', 1.0) * 1.15
+            ev.reasons.append("positional_bluff_wider")
 
     def _adjust_single(self, ev: ActionEvaluation, style: str, signals: dict, ctx):
         """Apply style-specific adjustments to one evaluation."""

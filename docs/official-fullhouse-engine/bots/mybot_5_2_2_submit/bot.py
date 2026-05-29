@@ -81,18 +81,18 @@ class Config:
     nit_pfr_threshold: float = 0.10
 
     # --- Risk assessor ---
-    # 5.2.2: Risk ablation switches — set False to disable a penalty/intercept
+    # 5.2.2: Risk ablation switches — Experiment F: Pav-style light risk
     enable_variance_penalty: bool = True
     enable_bust_penalty: bool = True
-    enable_uncertainty_penalty: bool = True
-    enable_multiway_penalty: bool = True
-    enable_lead_protection: bool = True
-    enable_recovery_bonus: bool = True
-    enable_hard_intercept_shove_cap: bool = True
-    enable_hard_intercept_river_bluff: bool = True
-    enable_hard_intercept_multiway_raise: bool = True
-    enable_hard_intercept_low_confidence: bool = True
-    enable_hard_intercept_lead_protect: bool = True
+    enable_uncertainty_penalty: bool = False
+    enable_multiway_penalty: bool = False
+    enable_lead_protection: bool = False
+    enable_recovery_bonus: bool = False
+    enable_hard_intercept_shove_cap: bool = False
+    enable_hard_intercept_river_bluff: bool = False
+    enable_hard_intercept_multiway_raise: bool = False
+    enable_hard_intercept_low_confidence: bool = False
+    enable_hard_intercept_lead_protect: bool = False
 
     # Variance penalty
     variance_penalty_factor: float = 0.08

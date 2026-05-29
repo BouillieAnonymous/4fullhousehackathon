@@ -40,7 +40,9 @@ class StrategyAdapter:
               ctx, situation=None) -> List[ActionEvaluation]:
         """Apply strategy adjustments to all evaluations.
 
-        5.3.0: Added river MDF/V2B, barrel-exploit, cold-start, standing.
+        5.3.2: "regular" opponents skip exploitative adjustments entirely.
+        Barrel exploit now gated on VPIP width to avoid bluffing into
+        legitimately tight players.
         """
         hands = signals.get("hands", 0)
 
@@ -56,12 +58,18 @@ class StrategyAdapter:
 
         style = self._classify(signals)
 
-        # 5.3.0: Barrel-folder exploit — applies even to "unknown" opponents
-        # because these are based on specific observed postflop stats
-        for ev in evaluations:
-            self._barrel_exploit(ev, signals)
+        # 5.3.2: Barrel-folder exploit — only against opponents with
+        # identifiable postflop fold leaks (wide VPIP but high fold-to-X).
+        # Skip for "regular" and "unknown" to avoid noise.
+        if style not in ("regular", "unknown"):
+            for ev in evaluations:
+                self._barrel_exploit(ev, signals)
 
-        if style == "unknown":
+        # 5.3.2: "regular" = balanced/no clear leak → skip style adjustments.
+        # Applying exploitation to an unexploitable opponent adds noise,
+        # which is purely -EV. Universal features (standing, cold-start,
+        # aggression-call-widen) still apply.
+        if style in ("unknown", "regular"):
             return evaluations
 
         for ev in evaluations:
@@ -133,31 +141,42 @@ class StrategyAdapter:
 
     # ── 5.3.0: Barrel-folder exploit ───────────────────────────────
     def _barrel_exploit(self, ev: ActionEvaluation, signals: dict):
-        """Adjust bluff/raise freq based on opponent's postflop fold patterns."""
+        """Adjust bluff/raise freq based on opponent's postflop fold patterns.
+
+        5.3.2: Gated on VPIP width. A tight player (VPIP < 0.30) who folds
+        to cbets is playing correctly from EP — don't bluff them more.
+        Only exploit wide-VPIP opponents who see many flops then fold often.
+        """
         if ev.action_type != "raise":
             return
 
+        vpip = signals.get("vpip", 0.30)
         fold_to_cbet = signals.get("fold_to_cbet", 0.50)
         fold_to_2barrel = signals.get("fold_to_2nd_barrel", 0.50)
         fold_to_3barrel = signals.get("fold_to_3rd_barrel", 0.40)
         wtsd = signals.get("wtsd_strength", 0.50)
 
-        # High folder vs cbet → bluff more
-        if fold_to_cbet > 0.60:
+        # 5.3.2: Only exploit cbet folders if they're loose enough
+        # that folding to cbets is a genuine leak (wide flop range → over-fold).
+        is_loose = vpip > 0.30
+
+        # High folder vs cbet + loose → bluff more
+        if is_loose and fold_to_cbet > 0.60:
             ev._fold_mult = getattr(ev, '_fold_mult', 1.0) * (1.0 + self.cfg.k_bluff_vs_cbet_folder)
             ev.reasons.append("exploit_cbet_folder")
 
-        # High folder vs 2nd barrel → bluff more on turn
-        if fold_to_2barrel > 0.55:
+        # High folder vs 2nd barrel + loose → bluff more on turn
+        if is_loose and fold_to_2barrel > 0.55:
             ev._fold_mult = getattr(ev, '_fold_mult', 1.0) * (1.0 + self.cfg.k_bluff_vs_2barrel_folder)
 
-        # High folder vs 3rd barrel → bluff more on river
-        if fold_to_3barrel > 0.55:
+        # High folder vs 3rd barrel + loose → bluff more on river
+        if is_loose and fold_to_3barrel > 0.55:
             ev._fold_mult = getattr(ev, '_fold_mult', 1.0) * (1.0 + self.cfg.k_bluff_vs_3barrel_folder)
 
-        # High WTSD strength → reduce bluffing
+        # High WTSD strength → reduce bluffing (any opponent type)
         if wtsd > 0.60:
             ev._fold_mult = getattr(ev, '_fold_mult', 1.0) * (1.0 - self.cfg.k_bluff_vs_wtsd)
+            ev.reasons.append("exploit_high_wtsd")
             ev.reasons.append("exploit_high_wtsd")
 
     # ── 5.3.0: Cold-start caution ──────────────────────────────────
