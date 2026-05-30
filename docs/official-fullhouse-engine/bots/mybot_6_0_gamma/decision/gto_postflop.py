@@ -43,25 +43,24 @@ def _compute_exploit(opponent, cfg):
     if opponent is None:
         return e
 
+    # ── Step 4: dynamic intensity — data less → exploit less ──
+    intensity = opponent.intensity  # 0→1 gradient, min(1.0, total/40)
+
     # ── anti_balanced_v1 exact logic ──
-    # _loose_aggro: aggression >= 0.42 or allin_rate >= 0.08
     if opponent.is_loose_aggro:
-        e["call_margin_delta"] += 0.045
-        e["disable_bluff"] = True  # anti_balanced_v1 disables bluff vs loose_aggro
+        e["call_margin_delta"] += 0.045 * intensity
+        e["disable_bluff"] = True  # disable bluff regardless of intensity
 
-    # _passive: aggression <= 0.15
     if opponent.is_passive:
-        e["call_margin_delta"] += 0.035  # harder to call — they only bet strong
+        e["call_margin_delta"] += 0.035 * intensity
 
-    # _calling_station: call_rate >= 0.38 and fold_rate <= 0.24
     if opponent.is_calling_station:
-        e["value_bonus"] += 0.07
-        e["disable_bluff"] = True  # anti_balanced_v1 disables bluff vs calling_station
+        e["value_bonus"] += 0.07 * intensity
+        e["disable_bluff"] = True
 
-    # _overfold: fold_rate >= 0.42 and call_rate <= 0.30
     if opponent.is_overfolder:
-        e["value_bonus"] += 0.04
-        e["call_margin_delta"] -= 0.015  # easier to call vs overfolder
+        e["value_bonus"] += 0.04 * intensity
+        e["call_margin_delta"] -= 0.015 * intensity
 
     # Clamp to anti_balanced_v1 ranges
     e["call_margin_delta"] = max(-0.02, min(0.08, e["call_margin_delta"]))
