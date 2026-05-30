@@ -213,6 +213,9 @@ def extract_params(label, board, wetness_cat):
                         elif "FOLD" in a:
                             fold_pct_50 = resp_agg[i] / resp_total * 100
 
+    # Compute implied call_margin from per-hand solver strategy
+    implied_margin = compute_call_margin_from_result(result_path, board)
+
     return {
         "label": label,
         "wetness_cat": wetness_cat,
@@ -223,7 +226,139 @@ def extract_params(label, board, wetness_cat):
         "ip_bet_after_check_pct": round(ip_bet_pct, 1),
         "oop_call_vs_50pct_bet": round(call_pct_50, 1),
         "oop_fold_vs_50pct_bet": round(fold_pct_50, 1),
+        "implied_call_margin": implied_margin,  # solver-implied equity threshold
     }
+
+
+def compute_call_margin_from_result(result_path, board_str):
+    """Reverse-engineer call_margin from solver per-hand strategy.
+
+    The solver tells us which hands call/fold vs a bet. We compute the
+    equity of each hand vs IP's betting range on this board, then find
+    the equity threshold where call% matches the solver frequency.
+
+    Returns: implied_call_margin (float), or None if computation fails.
+    """
+    try:
+        import eval7
+    except ImportError:
+        return None
+
+    with open(result_path) as f:
+        data = json.load(f)
+
+    # Parse board
+    board_cards = [eval7.Card(c.strip()) for c in board_str.split(",")]
+
+    # Navigate to "OOP facing IP 50% bet" node
+    check_node = data.get("childrens", {}).get("CHECK", {})
+    if not check_node:
+        return None
+    bet_node = check_node.get("childrens", {}).get("BET 50.000000", {})
+    if not bet_node:
+        return None
+
+    strategy = bet_node.get("strategy", {}).get("strategy", {})
+    actions = bet_node.get("strategy", {}).get("actions", [])
+    if not strategy or not actions:
+        return None
+
+    # Build deck excluding board
+    RANKS = "23456789TJQKA"
+    SUITS = "shdc"
+    full_deck = [eval7.Card(r + s) for r in RANKS for s in SUITS]
+    deck = [c for c in full_deck if c not in board_cards]
+
+    # For each hand combo, determine if solver says CALL or FOLD
+    call_hands = []
+    fold_hands = []
+    call_idx = next((i for i, a in enumerate(actions) if "CALL" in a), 0)
+    fold_idx = next((i for i, a in enumerate(actions) if "FOLD" in a), 1)
+
+    for hand_str, probs in strategy.items():
+        if len(hand_str) != 4:
+            continue
+        try:
+            c1 = eval7.Card(hand_str[:2])
+            c2 = eval7.Card(hand_str[2:])
+        except Exception:
+            continue
+        if c1 in board_cards or c2 in board_cards:
+            continue
+        call_prob = probs[call_idx] if call_idx < len(probs) else 0
+        fold_prob = probs[fold_idx] if fold_idx < len(probs) else 0
+        if call_prob > 0.5:
+            call_hands.append((c1, c2))
+        elif fold_prob > 0.5:
+            fold_hands.append((c1, c2))
+
+    if not call_hands or not fold_hands:
+        return None
+
+    # Compute equity of each hand vs random opponent on this board
+    # This is a rough estimate; ideally we'd equity vs IP's betting range
+    call_equities = []
+    for h1, h2 in call_hands:
+        hero = [h1, h2]
+        # Monte Carlo vs random opponent hand + random runout
+        wins = 0
+        n = 50  # quick estimate
+        available = [c for c in deck if c not in hero]
+        for _ in range(n):
+            # Random opponent hand
+            idx = hash(str(hero) + str(_)) % len(available)
+            opp = [available[idx], available[(idx + 1) % len(available)]]
+            # Complete board
+            used = set(board_cards + hero + opp)
+            remaining = [c for c in deck if c not in used]
+            runout = remaining[:5 - len(board_cards)] if len(board_cards) < 5 else []
+            hero_score = eval7.evaluate(hero + board_cards + runout)
+            opp_score = eval7.evaluate(opp + board_cards + runout)
+            if hero_score > opp_score:
+                wins += 1
+            elif hero_score == opp_score:
+                wins += 0.5
+        call_equities.append(wins / n)
+
+    fold_equities = []
+    for h1, h2 in fold_hands:
+        hero = [h1, h2]
+        wins = 0
+        n = 50
+        available = [c for c in deck if c not in hero]
+        for i in range(n):
+            idx = hash(str(hero) + str(i)) % len(available)
+            opp = [available[idx], available[(idx + 1) % len(available)]]
+            used = set(board_cards + hero + opp)
+            remaining = [c for c in deck if c not in used]
+            runout = remaining[:5 - len(board_cards)] if len(board_cards) < 5 else []
+            hero_score = eval7.evaluate(hero + board_cards + runout)
+            opp_score = eval7.evaluate(opp + board_cards + runout)
+            if hero_score > opp_score:
+                wins += 1
+            elif hero_score == opp_score:
+                wins += 0.5
+        fold_equities.append(wins / n)
+
+    if not call_equities or not fold_equities:
+        return None
+
+    # The call_margin is the gap between call/fold equity threshold
+    # GTO divides hands at a specific equity level
+    avg_call_eq = sum(call_equities) / len(call_equities)
+    avg_fold_eq = sum(fold_equities) / len(fold_equities)
+
+    # The threshold is roughly (min_call_eq + max_fold_eq) / 2
+    min_call = min(call_equities)
+    max_fold = max(fold_equities)
+    threshold = (min_call + max_fold) / 2
+
+    # pot_odds for half-pot bet: bet/(pot+bet+bet) = 50/(100+50+50) = 0.25
+    pot_odds = 0.25
+    # call_margin = how much extra equity beyond pot_odds is needed
+    call_margin = threshold - pot_odds
+
+    return round(call_margin, 3)
 
 
 def aggregate_by_wetness(params_list):
