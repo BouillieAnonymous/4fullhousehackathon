@@ -897,6 +897,38 @@ Config: 3 seeds x 3 rounds x 200 hands, 6-max
 | 53003 | R2 | logic_position, v5_candidate, Pav7_8, range_v2, anti_balanced_v1 | -2,700 |
 | 53003 | R3 | 5_3_4, Pav7_3, 3_0_hybrid_a, range_v2, logic_position | -4,200 |
 
+### Cross-Reference: Strong-Field vs Big-Pool (101-Bot) Performance
+
+*Each bot's rank and cumulative from the 103-bot Swiss alongside its strong-field result. "Shift" = big-pool rank minus strong-field rank (positive means bot performs better in strong field).*
+
+| Rk(S) | Bot | Strong Cumul | Big Rk | Big Cumul | Big MeanR | Shift | Notes |
+|-------|-----|-------------|--------|----------|-----------|-------|-------|
+| 1 | Pav7_3 | +71,001 | 34 | +13,249 | 42.7 | **+33** | Monster in strong, mid in big |
+| 2 | Pav7_5 | +67,561 | 11 | +66,225 | 20.7 | +9 | Consistent elite |
+| 3 | value_risk_v3 | +57,457 | **1** | +135,931 | 16.3 | -2 | #1 in both formats |
+| 4 | mybot | +43,257 | 4 | +99,656 | 18.0 | 0 | Stable elite |
+| 5 | Pav7_6 | +42,194 | 13 | +60,271 | 32.3 | +8 | Consistent strong |
+| **6** | **5_2_7** | **+22,461** | **58** | **-11,007** | **54.7** | **+52** | **Biggest positive shift!** |
+| 7 | v5_candidate | +9,949 | 49 | -122 | 52.0 | +42 | Strong-field specialist |
+| 8 | Pav7_8 | -1,482 | 51 | -2,873 | 47.3 | +43 | Big positive shift |
+| 9 | logic_position | -3,452 | 25 | +31,231 | 34.3 | +16 | Moderate shift |
+| 10 | Pav7_7 | -7,579 | 12 | +64,956 | 19.0 | -2 | Consistent |
+| 11 | Pav2 | -11,536 | 6 | +83,256 | 18.0 | -5 | Slight decline |
+| 12 | **range_v2** | **-21,719** | **38** | **+10,646** | **45.7** | **+26** | Big positive shift |
+| 13 | 5_3_4 | -26,023 | 93 | -53,681 | 80.0 | **+80** | Extreme shift (weak in big!) |
+| 14 | 3_0_hybrid_a | -33,270 | 5 | +86,478 | 16.3 | -9 | Slight decline |
+| **15** | **6.0 Alpha** | **-38,500** | **76** | **-29,900** | **66.0** | **+61** | **Major positive shift** |
+| 16 | 5_2_4 | -42,809 | 3 | +111,239 | 11.0 | -13 | Moderate decline |
+| 17 | **anti_balanced_v1** | **-51,251** | **2** | **+112,718** | **13.0** | **-15** | **Moderate decline** |
+| 18 | Pav7_9 | -76,259 | 40 | +6,048 | 46.3 | +22 | Big positive shift |
+
+**Key shift patterns:**
+- **5_2_7 (+52)**: Mediocre in big field (#58, -11k) → elite in strong field (#6, +22k). GTO charts + PFR widen work against tough opponents.
+- **6.0 Alpha (+61)**: Below-average in big field (#76) → mid-pack in strong (#15). GTO baseline validated.
+- **5_3_4 (+80)**: Near-bottom in big (#93, -53k) → mid-pack in strong (#13, -26k). Extreme format sensitivity.
+- **anti_balanced_v1 (-15)**: Elite in big (#2, +112k) → bottom in strong (#17, -51k). Exploitation fails against Pav-level opponents.
+- **Pav7_9 (+22)**: Mid in big (#40, +6k) → DEAD LAST in strong (#18, -76k). Cannot handle elite competition.
+
 ### Analysis: Strong vs Weak Field Comparison
 
 | Metric | 101-Bot Swiss | Strong-Field (18) | Analysis |
