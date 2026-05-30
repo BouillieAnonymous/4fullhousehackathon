@@ -1,13 +1,68 @@
 # MyBot 6.0 Gamma 开发计划
 
-> 日期: 2026-05-30 | 父版本: 6.0 Beta
+> 日期: 2026-05-30 | 父版本: 6.0 Beta (-23,950 弱场, -41,000 强场, 0爆冷)
 > 设计: 结合 anti_balanced_v1 (#1, +155k) + Pav 8 系列 + 求解器校准
 
 ---
 
-## 一、架构设计
+## 一、Step 1: GTO 图表选型 ✅ 已完成
 
-### 1.1 三阶段管道
+### 1.1 测试设计
+
+用 Beta 底盘（original 图表）vs Pav 7.9（PokerCoaching 求解器图表），跑 H2H 和交叉对比。
+
+### 1.2 结果
+
+**Beta(original) vs Pav7.9(PokerCoaching) 直接 H2H:**
+| 种子 | Beta 净胜 |
+|------|----------|
+| 9001 | **-10,000** (爆冷) |
+| 9002 | **-10,000** (爆冷) |
+| 9003 | **-10,000** (爆冷) |
+
+3-0 完败。original 图表在 Pav 面前毫无招架之力。
+
+**两者分别对共同对手:**
+| 对手 | Beta(original) | Pav79(PokerCoaching) | 差距 | 胜者 |
+|------|---------------|---------------------|------|------|
+| shark | -1,050 | **+20,000** | -21,050 | PokerCoaching |
+| logic_balanced | -5,150 | **+12,509** | -17,659 | PokerCoaching |
+| logic_position | -12,200 | **+3,188** | -15,388 | PokerCoaching |
+| anti_balanced_v1 | -4,150 | **+8,557** | -12,707 | PokerCoaching |
+| toby_loose_aggr | -20,000 | **+0** | -20,000 | PokerCoaching |
+
+**5/5 全胜。** PokerCoaching 求解器图表在每一个对手上都碾压 original 手工图表。
+
+### 1.3 结论
+
+**Gamma 必须使用 PokerCoaching 翻前图表。** 不需要做 selection 或 A/B——直接替换。Pav 7.9 的 `RFI_FREQS`、`THREEBET_FREQS`、`THREEBET_CALL_FREQS` 等已在 `external_pav_skantbot7_9/bot.py` 中，直接移植即可。
+
+---
+
+## 二、5 步总览
+
+| Step | 内容 | 开发 | 调参 | 预期弱场 | 预期强场 |
+|------|------|------|------|---------|---------|
+| 1 | GTO图表选型 | 已完成 | 0 | — | — |
+| 2 | Gamma 骨架移植 | 1.5h | 0 | -15k~-20k | -35k~-40k |
+| 3 | 求解器校准翻后 | 0.5h + 35min机时 | 0 | -12k~-17k | -30k~-35k |
+| 4 | intensity 动态强度 | 0.3h | 2min | -8k~-12k | -28k~-33k |
+| 5 | 弱场收割策略 | 2h | 20min | **-3k~+8k** | -28k~-33k |
+| 合计 | | ~5h | ~25min | | |
+
+分步说明:
+
+- **Step 1-2 确定架构下限**（骨架正确，零调参）
+- **Step 3-4 提升决策精度**（求解器给准确 baseline，intensity 防过拟合）
+- **Step 5 拉高弱场上限**（翻前自适应 + 弱场专项剥削）
+
+---
+
+## 三、Step 2: Gamma 骨架移植
+
+**目标**: 用 anti_balanced_v1 的精确值跑通新架构。翻前图表用 PokerCoaching。
+
+### 3.1 架构设计
 
 ```
 Phase 1: 对手扫描 (anti_balanced_v1 风格)
@@ -17,205 +72,164 @@ Phase 1: 对手扫描 (anti_balanced_v1 风格)
   - 无持久化, 无贝叶斯先验, 无dedup bug
 
 Phase 2: GTO 基线
-  - 翻前: GTO图表驱动 (5.2.7, PokerCoaching来源)
-  - 翻后: 公式驱动 (anti_balanced_v1 精确逻辑)
+  - 翻前: PokerCoaching 求解器图表
+  - 翻后: anti_balanced_v1 公式
 
 Phase 3: 内联剥削
   - 4离散标志 → 修改决策阈值
-  - call_margin = baseline + exploit_delta × intensity
-  - bet_size = baseline × (1 + value_bonus × intensity)
+  - call_margin += anti_balanced_v1 delta
+  - bet_size += anti_balanced_v1 value_bonus
 ```
 
-### 1.2 与 Beta 的核心差异
+### 3.2 改动清单
 
-| 层 | Beta | Gamma | 理由 |
-|----|------|-------|------|
-| 统计 | 持久化 OpponentModel (dedup逻辑) | 每决策重扫 match_action_log | anti_balanced_v1 #1 验证 |
-| 分类 | 4离散标志 | 4离散标志 + 动态强度 | 数据越少越保守 |
-| 调整 | Δ值(固定) | Δ值 × intensity | Step 2 加入 |
+| 文件 | 改动 | 说明 |
+|------|------|------|
+| `core/actions.py` | **重写** | 替换为 PokerCoaching 图表 (从 Pav7.9 移植) |
+| `models/opponent.py` | **重写** | scan_opponent + scan_primary (anti_balanced_v1 风格) |
+| `bot.py` | **轻改** | 删除持久化模型, 替换为扫描 |
+| `config.py` | 改名 | bot_name → GAMMA |
+| `decision/gto_postflop.py` | 不变 | 保持 anti_balanced_v1 逻辑 |
+| `decision/gto_preflop.py` | **轻改** | 适配 PokerCoaching 图表接口 |
+| 其他文件 | 不变 | |
+
+### 3.3 验证
+
+- 编译 + 沙箱 0 错误
+- H2H vs shark: ≥ Beta 水平
+- 12-bot Swiss: ≥ Beta (-23,950), 0 爆冷
 
 ---
 
-## 二、分步实施（3步，总计 ~3.5小时, 调参 ~20分钟）
+## 四、Step 3: 求解器校准翻后
 
-| Step | 内容 | 开发 | 调参 | 预期弱场 | 预期强场 |
-|------|------|------|------|---------|---------|
-| 1 | 骨架移植 | 1h | 0 | -15k~-20k | -35k~-40k |
-| 2 | 动态强度 | 0.5h | 2min | -10k~-15k | -30k~-35k |
-| 3 | 翻前自适应 | 1.5h | 15min | **-5k~+5k** | -30k~-35k |
-| 合计 | | ~3.5h | ~20min | | |
+**目标**: 用 TexasSolver 校准翻后公式参数，替换手工常数。
 
-### Step 1: 骨架移植（预计 1小时, 零调参）
+### 4.1 校准内容
 
-**目标**: 用 anti_balanced_v1 的精确值跑通新架构。
+| 参数 | 当前(手工) | 校准后 |
+|------|-----------|--------|
+| call_margin | 0.035 | 牌面依赖 (dry/medium/wet) |
+| cbet 频率 | 固定 54% | 牌面依赖 |
+| IP 防守加成 | 无 | solver 推导 |
+| 价值下注大小 | 0.78+0.09*wet | solver 精确值 |
 
-**改动清单**:
+### 4.2 实施
 
-1. `models/opponent.py` — 重写
-   - 删除 OpponentModel (持久化类)
-   - 新建 `scan_opponent(state, bot_id)` — 扫描 match_action_log
-   - 新建 `scan_primary(state, hero_seat, hero_id)` — 找主对手
-   - OpponentProfile 保持相同接口 (is_loose_aggro 等4标志)
+运行 `solver_external/calibrate_postflop.py`（13场景, ~35分钟机时），输出 `calibrated_params.json`。将聚合参数写入 `gto_postflop.py`。
 
-2. `bot.py` — 轻改
-   - 删除 `OPPONENT_MODEL = OpponentModel(CFG)` 全局单例
-   - 删除 `OPPONENT_MODEL.refresh(ctx)` 
-   - 替换为 `opponent_id, opponent = scan_primary(state, ...)`
-   - 其余管道不变
-
-3. `config.py` — bot_name → MYBOT_6_0_GAMMA
-
-4. `decision/gto_postflop.py` — 不加 intensity (Step 1 intensity=1.0)
-
-**验证标准**:
-- 编译通过, 沙箱0错误
-- H2H vs shark: 至少和 Beta 持平 (-550/200手)
-- 12-bot Swiss: 至少和 Beta 持平 (-23,950)
-
-**参数**: 全部来自 anti_balanced_v1, 零新增参数。
+**注意**: 求解器校准只改 baseline 常数，不动 exploit delta。所以 Step 2 的剥削逻辑在 Step 3 后仍然有效。
 
 ---
 
-### Step 2: 动态强度（预计 30分钟, 调参2分钟）
+## 五、Step 4: intensity 动态强度
 
-**目标**: 在 Step 1 基础上加入 intensity 系数。
+**目标**: 数据越少，剥削越保守。
 
-**改动清单**:
-
-1. `models/opponent.py` — OpponentProfile 已有 `intensity` 属性
-   ```python
-   @property
-   def intensity(self):
-       return min(1.0, self.total / 40.0)  # N=40 为候选值
-   ```
-
-2. `decision/gto_postflop.py` — exploit deltas × intensity
-   ```python
-   # 原来:
-   e["call_margin_delta"] += 0.045
-   # 改为:
-   e["call_margin_delta"] += 0.045 * opponent.intensity
-   ```
-
-**调参**: 只调 intensity 分母 N
-- 候选值: 20 / 30 / 40 / 50
-- 每轮12-bot Swiss × 30秒 × 3种子 = ~30秒/候选
-- 4候选 = 2分钟机时
-
-**验证标准**:
-- 12-bot Swiss 排名 ≥ Step 1
-- 弱场 + 强场双重验证
-
-### Step 3: 对手自适应的翻前紧度（预计1.5小时, 调参15分钟）
-
-**目标**: 解决 GTO 图表在弱场太紧、需要自适应放权的问题。
-
-**问题根因**:
-
-```
-弱场: 对手 BB 不防守 → 应该比 GTO 更松地开池
-      GTO 图表说 54s 在 BTN 开 35% → 实际应该开 80%
-      
-强场: 对手 BB 是 Pav → 应该严格按 GTO
-      GTO 图表 35% 刚好
-```
-
-**方案**: `rfi_tightness` 根据对手强度自适应。
+### 5.1 实现
 
 ```python
-# config.py 新增
-RFI_TIGHTNESS_WEAK = 1.30   # 弱对手 → 比 GTO 松 30%
-RFI_TIGHTNESS_STRONG = 1.0  # 强对手 → 严格 GTO
+# models/opponent.py
+@property
+def intensity(self):
+    return min(1.0, self.total / 40.0)
 
-# decision/gto_preflop.py 改动
+# decision/gto_postflop.py
+e["call_margin_delta"] += 0.045 * opponent.intensity  # 原来无 intensity
+```
+
+### 5.2 调参
+
+只调分母 N。候选 20/30/40/50，4轮 12-bot Swiss = 2分钟。
+
+---
+
+## 六、Step 5: 弱场收割策略
+
+**目标**: 拉高弱场上限，同时不影响强场稳定。
+
+### 6.1 核心思路
+
+弱场的对手有大量明确漏洞，GTO 图表太紧会错失 +EV。但完全换公式又会在强场被反制。解决方案: **翻前紧度根据对手自适应**。
+
+### 6.2 实现
+
+```python
 def adaptive_tightness(opponent):
     """对手越弱, 开池越松"""
     if opponent is None or opponent.total < 8:
-        return 1.0  # 无数据 → GTO
+        return 1.0           # 无数据 → GTO
     if opponent.is_calling_station or opponent.is_passive:
-        return 1.30  # 弱对手 → 放宽 30%
-    if opponent.is_loose_aggro:
-        return 1.0   # 松凶 → 保持 GTO (他们会在翻后犯错)
+        return 1.30          # 弱 → 放宽 30%
     if opponent.is_overfolder:
-        return 1.20  # 过度弃牌 → 放宽 20% (可以偷)
-    return 1.0
+        return 1.20          # 过度弃牌 → 放宽 20%
+    if opponent.is_loose_aggro:
+        return 1.0           # 松凶 → GTO (翻后会犯错)
+    return 1.0               # 未知 → GTO
 
-# 在 chart lookup 后:
+# gto_preflop.py:
 eff_freq = base_freq * adaptive_tightness(opponent)
 ```
 
-**为什么比分立式更安全**: 不是彻底换成公式翻前——只是把 GTO 图表的 `tightness` 系数从固定 1.0 变成对手自适应的 1.0~1.30。图表结构不动，只调松紧度。
+### 6.3 调参
 
-**调参**: 2个参数
-- `RFI_TIGHTNESS_WEAK`: 试 1.15 / 1.30 / 1.45
-- 触发门槛 (哪些标志算"弱对手"): calling_station + passive 已定，可加 overfold
-- 3候选 × 12-bot Swiss 30秒 = ~2分钟
+2 个参数: `RFI_TIGHTNESS_WEAK` (试 1.15/1.30/1.45), 触发标志组合。~15 分钟。
 
-**预期效果**:
-- 弱场: Gamma Step 2 的 -10k 有望进一步提到 **-5k ~ +5k**
-- 强场: 因为弱标志在强场不触发, tightness 仍为 1.0, 不影响
-- 爆冷率: 不影响——开池松不代表翻后瞎打, GTO 翻后仍在
+### 6.4 预期
+
+- 弱场: -8k~-12k → **-3k~+8k**（翻前多偷弱盲注的 EV）
+- 强场: 不受影响（强敌不触发弱标志，tightness 保持 1.0）
+- 爆冷率: 不变（翻前松不影响翻后纪律）
+
+### 6.5 长期扩展方向
+
+Pav 在弱场能 +200k 收割的原因不止翻前。后续可以加:
+- 对过度弃牌者增加翻后 cbet 频率
+- 对跟注站在河牌加大价值下注（超出当前 +0.10）
+- 对被动对手在翻牌圈自动小注偷取
+
+但这些增加复杂度——当前 priority 是先让 Gamma 骨架跑通并稳定。
 
 ---
 
-## 三、调用关系图
+## 七、调用关系图
 
 ```
 decide(state)
   │
-  ├─ DecisionContext.from_state(state, cfg)     # 解析引擎状态
+  ├─ DecisionContext.from_state(state, cfg)
   │
-  ├─ scan_primary(state, hero_seat, hero_id)    # 扫描对手 (新增)
+  ├─ scan_primary(state, hero_seat, hero_id)     # Step 2 新增
   │   └─ scan_opponent(state, bot_id)
-  │       └─ 遍历 match_action_log
-  │           ├─ raises/calls/folds/allins += 1
-  │           └─ VPIP/PFR机会 += 1 (翻前首次行动)
-  │       └─ 返回 OpponentProfile (4标志 + intensity)
+  │       └─ 遍历 match_action_log → OpponentProfile
+  │           ├─ raises/calls/folds/allins (全街)
+  │           ├─ VPIP/PFR (翻前首次)
+  │           └─ 4离散标志 + intensity
   │
-  ├─ gto_preflop(ctx, opponent, cfg)            # GTO翻前 (不变)
-  │   └─ PFR自适应跟注 (5.2.7 MVP)
+  ├─ gto_preflop(ctx, opponent, cfg)
+  │   ├─ PokerCoaching 图表 (Step 1 替换)
+  │   ├─ PFR自适应跟注 (5.2.7 MVP)
+  │   └─ adaptive_tightness(opponent) (Step 5)
   │
-  ├─ gto_postflop(ctx, opponent, cfg)           # GTO翻后 (加intensity)
+  ├─ gto_postflop(ctx, opponent, cfg)
+  │   ├─ solver 校准 baseline (Step 3)
   │   └─ _compute_exploit(opponent, cfg)
-  │       └─ 4标志 → call_margin_delta, value_bonus
-  │       └─ × opponent.intensity (Step 2 新增)
-  │   └─ _facing_bet / _initiating
-  │       └─ 阈值 = baseline + exploit_delta
+  │       └─ anti_balanced_v1 delta × intensity (Step 2+4)
   │
-  └─ _legalize(action, ctx)                     # 合法化 (不变)
+  └─ _legalize(action, ctx)
 ```
 
 ---
 
-## 四、文件清单
+## 八、与 anti_balanced_v1 的差距分析
 
-| 文件 | 改动 | 说明 |
-|------|------|------|
-| `models/opponent.py` | **重写** | scan_opponent + scan_primary |
-| `bot.py` | **轻改** | 删除持久化模型, 替换为扫描 |
-| `config.py` | 改名 | bot_name → GAMMA |
-| `decision/gto_postflop.py` | Step2轻改 | exploit × intensity |
-| `decision/gto_preflop.py` | 不变 | 仍然用 opponent.pfr 等 |
-| `core/context.py` | 不变 | |
-| `core/actions.py` | 不变 | |
-| `models/equity.py` | 不变 | |
-| `models/hand.py` | 不变 | |
-| `bundle.py` | 不变 | |
+| 维度 | anti_balanced_v1 | Gamma 最终 | 差距 |
+|------|-----------------|-----------|------|
+| 翻前 | 公式 | PokerCoaching图表 + 自适应紧度 | 接近，弱场略输 |
+| 翻后基线 | 公式（手工参数） | 求解器校准 | Gamma 更精确 |
+| 剥削 | 固定幅度 | × intensity 渐变 | Gamma 更安全 |
+| 爆冷率 | 有爆冷 | **0 爆冷** | Gamma 优势 |
+| 弱场总分 | +155k (大池 #1) | -3k~+8k (预估) | 差距在翻前灵活度 |
+| 强场总分 | +18k (#5) | -28k~-33k (预估) | 差距在整体剥削深度 |
 
-**总改动量**: 1个文件重写 (~120行), 1个文件轻改 (~10行), 1个文件改名。
-
----
-
-## 五、预期表现
-
-基于 anti_balanced_v1 (#1, +155k) 和 Beta (-23,950) 的数据:
-
-| 阶段 | 弱场(12-bot) 预估 | 强场(20-bot) 预估 | 爆冷率 |
-|------|-----------------|-----------------|--------|
-| Beta (当前) | -23,950 | -41,000 | 0% |
-| Gamma Step 1 | **-15,000 ~ -20,000** | -35,000 ~ -40,000 | 0% |
-| Gamma Step 2 | **-10,000 ~ -15,000** | -30,000 ~ -35,000 | 0% |
-| Gamma Step 3 | **-5,000 ~ +5,000** | -30,000 ~ -35,000 | 0% |
-| anti_balanced_v1 | +29,182 | +18,543 | 有爆冷 |
-
-**Step 3 的翻前自适应让弱场接近转正，而强场不受影响（强敌不触发弱标志）。** Gamma 保持 0 爆冷，这是 anti_balanced_v1 做不到的。
+**Gamma 不可能在弱场追平 anti_balanced_v1**——它的 GTO 图表底盘限制了弱场天花板。但它提供 anti_balanced_v1 没有的零爆冷保证，在需要生存的赛制中更有价值。
