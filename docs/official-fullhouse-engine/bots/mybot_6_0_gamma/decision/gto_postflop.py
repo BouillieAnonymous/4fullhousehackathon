@@ -164,6 +164,24 @@ def _initiating(ctx, equity, made, draw, value, wetness, pos, opps, street, expl
     val_bonus = exploit["value_bonus"]
     disable_bluff = exploit["disable_bluff"]
 
+    # ── Step 3: Solver-calibrated cbet gating ──
+    # 13 scenarios calibrated: dry=20%, wet=34%, medium=15%, paired=17%, monotone=17%
+    if street == "flop" and ctx.is_preflop_aggressor and not disable_bluff:
+        if wetness <= 1:
+            cbet_pct = 20   # dry: mostly check (solver: 80% check)
+        elif wetness == 2:
+            cbet_pct = 34   # wet: bet more for protection
+        else:
+            cbet_pct = 35
+        if not _rng_pass(ctx.state, cbet_pct):
+            return {"action": "check"}
+
+    # ── Step 3: Solver-calibrated IP aggression ──
+    # IP bets ~83% when OOP checks (range capping exploit)
+    if street in ("flop", "turn") and pos > 0.50 and not disable_bluff and equity >= 0.28:
+        if wetness <= 1 and _rng_pass(ctx.state, 45):
+            return _raise_or_check(ctx, _bet_size(ctx, 0.33))
+
     # Strong value — anti_balanced_v1: value_bonus on strong/medium only
     if made >= 5 or equity >= 0.75:
         return _raise_or_check(ctx, _bet_size(ctx, 0.74 + 0.10 * wetness + val_bonus))

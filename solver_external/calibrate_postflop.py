@@ -44,20 +44,18 @@ SCENARIOS = [
     ("mono_KsJs2s", "Ks,Js,2s", "monotone"),
 ]
 
-# BTN opening range (~25% of hands, frequency-weighted)
+# BTN opening range — tight for fast solver convergence (~100 combos)
 IP_RANGE = (
-    "AA:1.0,KK:1.0,QQ:1.0,JJ:1.0,TT:1.0,99:0.8,88:0.5,77:0.3,66:0.2,55:0.15,"
-    "AKs:1.0,AQs:1.0,AJs:1.0,ATs:0.8,A9s:0.4,A8s:0.2,A5s:0.6,A4s:0.3,"
-    "KQs:1.0,KJs:0.8,KTs:0.6,QJs:0.7,QTs:0.4,JTs:0.7,T9s:0.4,98s:0.3,87s:0.2,"
-    "AKo:1.0,AQo:0.9,AJo:0.6,ATo:0.3,KQo:0.8,KJo:0.5,QJo:0.2"
+    "AA:1.0,KK:1.0,QQ:1.0,JJ:1.0,TT:0.8,99:0.5,88:0.3,"
+    "AKs:1.0,AQs:0.8,AJs:0.5,ATs:0.3,KQs:0.7,KJs:0.4,"
+    "AKo:1.0,AQo:0.6,AJo:0.3,KQo:0.5"
 )
 
-# BB defense range — keep it tight for solver speed
+# BB defense range — tight for fast solver convergence
 OOP_RANGE = (
-    "AA:0.6,KK:0.4,QQ:1.0,JJ:0.8,TT:0.6,99:0.4,88:0.3,77:0.2,"
-    "AKs:1.0,AQs:0.8,AJs:0.6,ATs:0.4,A9s:0.2,A5s:0.4,"
-    "KQs:0.8,KJs:0.6,KTs:0.4,QJs:0.5,JTs:0.5,T9s:0.3,98s:0.2,"
-    "AKo:0.8,AQo:0.5,AJo:0.3,KQo:0.5"
+    "AA:0.6,KK:0.4,QQ:1.0,JJ:0.8,TT:0.6,99:0.4,"
+    "AKs:1.0,AQs:0.8,AJs:0.5,ATs:0.3,KQs:0.8,"
+    "AKo:0.8,AQo:0.5,KQo:0.4"
 )
 
 # Solver config template
@@ -85,8 +83,8 @@ set_allin_threshold 0.67
 set_raise_limit 3
 build_tree
 set_thread_num 8
-set_accuracy 0.5
-set_max_iteration 200
+set_accuracy 1.0
+set_max_iteration 100
 set_print_interval 20
 set_use_isomorphism 1
 start_solve

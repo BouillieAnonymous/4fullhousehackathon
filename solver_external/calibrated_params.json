@@ -1,0 +1,211 @@
+{
+  "generated": "2026-05-30T16:05:34.049471",
+  "scenarios_run": 13,
+  "scenarios_successful": 13,
+  "total_elapsed_minutes": 30.9,
+  "per_scenario": [
+    {
+      "label": "dry_K72r",
+      "wetness_cat": "dry",
+      "board": "Kd,7h,2s",
+      "oop_check_pct": 85.4,
+      "oop_bet_pct": 14.6,
+      "oop_avg_bet_pot_pct": 56.4,
+      "ip_bet_after_check_pct": 77.3,
+      "oop_call_vs_50pct_bet": 65.0,
+      "oop_fold_vs_50pct_bet": 33.5,
+      "implied_call_margin": 0.17
+    },
+    {
+      "label": "dry_Q53r",
+      "wetness_cat": "dry",
+      "board": "Qd,5h,3s",
+      "oop_check_pct": 70.2,
+      "oop_bet_pct": 29.8,
+      "oop_avg_bet_pot_pct": 57.0,
+      "ip_bet_after_check_pct": 77.0,
+      "oop_call_vs_50pct_bet": 70.3,
+      "oop_fold_vs_50pct_bet": 28.9,
+      "implied_call_margin": 0.045
+    },
+    {
+      "label": "dry_J84r",
+      "wetness_cat": "dry",
+      "board": "Jd,8h,4s",
+      "oop_check_pct": 85.1,
+      "oop_bet_pct": 14.9,
+      "oop_avg_bet_pot_pct": 58.4,
+      "ip_bet_after_check_pct": 95.0,
+      "oop_call_vs_50pct_bet": 54.5,
+      "oop_fold_vs_50pct_bet": 43.6,
+      "implied_call_margin": -0.145
+    },
+    {
+      "label": "med_T84r",
+      "wetness_cat": "medium",
+      "board": "Td,8h,4s",
+      "oop_check_pct": 94.7,
+      "oop_bet_pct": 5.3,
+      "oop_avg_bet_pot_pct": 60.1,
+      "ip_bet_after_check_pct": 92.9,
+      "oop_call_vs_50pct_bet": 66.7,
+      "oop_fold_vs_50pct_bet": 32.3,
+      "implied_call_margin": -0.145
+    },
+    {
+      "label": "med_963r",
+      "wetness_cat": "medium",
+      "board": "9d,6h,3s",
+      "oop_check_pct": 92.0,
+      "oop_bet_pct": 8.0,
+      "oop_avg_bet_pot_pct": 63.0,
+      "ip_bet_after_check_pct": 88.3,
+      "oop_call_vs_50pct_bet": 66.7,
+      "oop_fold_vs_50pct_bet": 31.3,
+      "implied_call_margin": -0.155
+    },
+    {
+      "label": "med_Q75r",
+      "wetness_cat": "medium",
+      "board": "Qd,7h,5s",
+      "oop_check_pct": 69.2,
+      "oop_bet_pct": 30.8,
+      "oop_avg_bet_pot_pct": 57.2,
+      "ip_bet_after_check_pct": 76.2,
+      "oop_call_vs_50pct_bet": 70.5,
+      "oop_fold_vs_50pct_bet": 28.9,
+      "implied_call_margin": 0.065
+    },
+    {
+      "label": "wet_JT9ss",
+      "wetness_cat": "wet",
+      "board": "Jd,Td,9s",
+      "oop_check_pct": 52.5,
+      "oop_bet_pct": 47.5,
+      "oop_avg_bet_pot_pct": 56.1,
+      "ip_bet_after_check_pct": 79.3,
+      "oop_call_vs_50pct_bet": 64.9,
+      "oop_fold_vs_50pct_bet": 23.2,
+      "implied_call_margin": 0.07
+    },
+    {
+      "label": "wet_QJ8ss",
+      "wetness_cat": "wet",
+      "board": "Qd,Jd,8s",
+      "oop_check_pct": 66.5,
+      "oop_bet_pct": 33.5,
+      "oop_avg_bet_pot_pct": 61.5,
+      "ip_bet_after_check_pct": 91.2,
+      "oop_call_vs_50pct_bet": 67.2,
+      "oop_fold_vs_50pct_bet": 23.2,
+      "implied_call_margin": 0.09
+    },
+    {
+      "label": "wet_T98ss",
+      "wetness_cat": "wet",
+      "board": "Td,9d,8s",
+      "oop_check_pct": 78.6,
+      "oop_bet_pct": 21.4,
+      "oop_avg_bet_pot_pct": 55.6,
+      "ip_bet_after_check_pct": 73.6,
+      "oop_call_vs_50pct_bet": 50.7,
+      "oop_fold_vs_50pct_bet": 37.0,
+      "implied_call_margin": -0.16
+    },
+    {
+      "label": "paired_QQ5r",
+      "wetness_cat": "paired",
+      "board": "Qd,Qh,5s",
+      "oop_check_pct": 68.0,
+      "oop_bet_pct": 32.0,
+      "oop_avg_bet_pot_pct": 60.4,
+      "ip_bet_after_check_pct": 62.3,
+      "oop_call_vs_50pct_bet": 71.7,
+      "oop_fold_vs_50pct_bet": 28.3,
+      "implied_call_margin": -0.105
+    },
+    {
+      "label": "paired_T44r",
+      "wetness_cat": "paired",
+      "board": "Td,4h,4s",
+      "oop_check_pct": 97.6,
+      "oop_bet_pct": 2.4,
+      "oop_avg_bet_pot_pct": 61.2,
+      "ip_bet_after_check_pct": 83.0,
+      "oop_call_vs_50pct_bet": 67.4,
+      "oop_fold_vs_50pct_bet": 31.6,
+      "implied_call_margin": -0.125
+    },
+    {
+      "label": "mono_As8s3s",
+      "wetness_cat": "monotone",
+      "board": "As,8s,3s",
+      "oop_check_pct": 79.0,
+      "oop_bet_pct": 21.0,
+      "oop_avg_bet_pot_pct": 53.9,
+      "ip_bet_after_check_pct": 57.8,
+      "oop_call_vs_50pct_bet": 62.0,
+      "oop_fold_vs_50pct_bet": 26.4,
+      "implied_call_margin": 0.09
+    },
+    {
+      "label": "mono_KsJs2s",
+      "wetness_cat": "monotone",
+      "board": "Ks,Js,2s",
+      "oop_check_pct": 87.1,
+      "oop_bet_pct": 12.9,
+      "oop_avg_bet_pot_pct": 57.9,
+      "ip_bet_after_check_pct": 76.4,
+      "oop_call_vs_50pct_bet": 68.0,
+      "oop_fold_vs_50pct_bet": 21.8,
+      "implied_call_margin": 0.135
+    }
+  ],
+  "aggregated_by_wetness": {
+    "dry": {
+      "oop_check_pct": 80.2,
+      "oop_bet_pct": 19.8,
+      "oop_avg_bet_pot_pct": 57.3,
+      "ip_bet_after_check_pct": 83.1,
+      "oop_call_vs_50pct_bet": 63.3,
+      "oop_fold_vs_50pct_bet": 35.3,
+      "implied_call_margin": 0.0
+    },
+    "medium": {
+      "oop_check_pct": 85.3,
+      "oop_bet_pct": 14.7,
+      "oop_avg_bet_pot_pct": 60.1,
+      "ip_bet_after_check_pct": 85.8,
+      "oop_call_vs_50pct_bet": 68.0,
+      "oop_fold_vs_50pct_bet": 30.8,
+      "implied_call_margin": -0.1
+    },
+    "wet": {
+      "oop_check_pct": 65.9,
+      "oop_bet_pct": 34.1,
+      "oop_avg_bet_pot_pct": 57.7,
+      "ip_bet_after_check_pct": 81.4,
+      "oop_call_vs_50pct_bet": 60.9,
+      "oop_fold_vs_50pct_bet": 27.8,
+      "implied_call_margin": 0.0
+    },
+    "paired": {
+      "oop_check_pct": 82.8,
+      "oop_bet_pct": 17.2,
+      "oop_avg_bet_pot_pct": 60.8,
+      "ip_bet_after_check_pct": 72.7,
+      "oop_call_vs_50pct_bet": 69.6,
+      "oop_fold_vs_50pct_bet": 30.0,
+      "implied_call_margin": -0.1
+    },
+    "monotone": {
+      "oop_check_pct": 83.0,
+      "oop_bet_pct": 16.9,
+      "oop_avg_bet_pot_pct": 55.9,
+      "ip_bet_after_check_pct": 67.1,
+      "oop_call_vs_50pct_bet": 65.0,
+      "oop_fold_vs_50pct_bet": 24.1,
+      "implied_call_margin": 0.1
+    }
+  }
+}
