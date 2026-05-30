@@ -899,35 +899,51 @@ Config: 3 seeds x 3 rounds x 200 hands, 6-max
 
 ### Cross-Reference: Strong-Field vs Big-Pool (101-Bot) Performance
 
-*Each bot's rank and cumulative from the 103-bot Swiss alongside its strong-field result. "Shift" = big-pool rank minus strong-field rank (positive means bot performs better in strong field).*
+*Rankings shown as percentiles (%ile) and cumulative chips. "Shift" = strong-field %ile minus big-pool %ile (positive = relatively better in strong field).*
 
-| Rk(S) | Bot | Strong Cumul | Big Rk | Big Cumul | Big MeanR | Shift | Notes |
-|-------|-----|-------------|--------|----------|-----------|-------|-------|
-| 1 | Pav7_3 | +71,001 | 34 | +13,249 | 42.7 | **+33** | Monster in strong, mid in big |
-| 2 | Pav7_5 | +67,561 | 11 | +66,225 | 20.7 | +9 | Consistent elite |
-| 3 | value_risk_v3 | +57,457 | **1** | +135,931 | 16.3 | -2 | #1 in both formats |
-| 4 | mybot | +43,257 | 4 | +99,656 | 18.0 | 0 | Stable elite |
-| 5 | Pav7_6 | +42,194 | 13 | +60,271 | 32.3 | +8 | Consistent strong |
-| **6** | **5_2_7** | **+22,461** | **58** | **-11,007** | **54.7** | **+52** | **Biggest positive shift!** |
-| 7 | v5_candidate | +9,949 | 49 | -122 | 52.0 | +42 | Strong-field specialist |
-| 8 | Pav7_8 | -1,482 | 51 | -2,873 | 47.3 | +43 | Big positive shift |
-| 9 | logic_position | -3,452 | 25 | +31,231 | 34.3 | +16 | Moderate shift |
-| 10 | Pav7_7 | -7,579 | 12 | +64,956 | 19.0 | -2 | Consistent |
-| 11 | Pav2 | -11,536 | 6 | +83,256 | 18.0 | -5 | Slight decline |
-| 12 | **range_v2** | **-21,719** | **38** | **+10,646** | **45.7** | **+26** | Big positive shift |
-| 13 | 5_3_4 | -26,023 | 93 | -53,681 | 80.0 | **+80** | Extreme shift (weak in big!) |
-| 14 | 3_0_hybrid_a | -33,270 | 5 | +86,478 | 16.3 | -9 | Slight decline |
-| **15** | **6.0 Alpha** | **-38,500** | **76** | **-29,900** | **66.0** | **+61** | **Major positive shift** |
-| 16 | 5_2_4 | -42,809 | 3 | +111,239 | 11.0 | -13 | Moderate decline |
-| 17 | **anti_balanced_v1** | **-51,251** | **2** | **+112,718** | **13.0** | **-15** | **Moderate decline** |
-| 18 | Pav7_9 | -76,259 | 40 | +6,048 | 46.3 | +22 | Big positive shift |
+| Rk(S) | Bot | Strong Cumul | Strong %ile | Big Cumul | Big %ile | %ile Shift | Notes |
+|-------|-----|-------------|------------|----------|---------|------------|-------|
+| 1 | Pav7_3 | +71,001 | **Top 6%** | +13,249 | Top 33% | **+28** | Monster in strong, mid in big |
+| 2 | Pav7_5 | +67,561 | **Top 11%** | +66,225 | Top 11% | 0 | Consistent elite |
+| 3 | value_risk_v3 | +57,457 | **Top 17%** | +135,931 | **Top 1%** | -16 | #1 big, top-tier strong |
+| 4 | mybot | +43,257 | **Top 22%** | +99,656 | Top 4% | -18 | Elite both formats |
+| 5 | Pav7_6 | +42,194 | **Top 28%** | +60,271 | Top 13% | -15 | Consistent strong |
+| **6** | **5_2_7** | **+22,461** | **Top 33%** | **-11,007** | **Bottom 44%** | **+10** | **GTO shines in tough field** |
+| 7 | v5_candidate | +9,949 | Top 39% | -122 | Bottom 48% | +9 | Strong-field specialist |
+| 8 | Pav7_8 | -1,482 | Top 44% | -2,873 | Bottom 50% | +5 | Slight positive shift |
+| 9 | logic_position | -3,452 | Bottom 50% | +31,231 | Top 24% | -26 | Struggles in elite field |
+| 10 | Pav7_7 | -7,579 | Bottom 44% | +64,956 | Top 12% | -32 | Major decline in strong |
+| 11 | Pav2 | -11,536 | Bottom 39% | +83,256 | Top 6% | -33 | Big-pool elite, strong-field weak |
+| 12 | **range_v2** | **-21,719** | **Bottom 33%** | **+10,646** | **Top 37%** | **+4** | Slight positive shift |
+| 13 | 5_3_4 | -26,023 | Bottom 28% | -53,681 | Bottom 10% | **+18** | Massive improvement |
+| 14 | 3_0_hybrid_a | -33,270 | Bottom 22% | +86,478 | Top 5% | -27 | Big decline in strong |
+| **15** | **6.0 Alpha** | **-38,500** | **Bottom 17%** | **-29,900** | **Bottom 26%** | **+9** | **GTO baseline validated** |
+| 16 | 5_2_4 | -42,809 | Bottom 11% | +111,239 | Top 3% | -13 | Elite in big, weak in strong |
+| 17 | **anti_balanced_v1** | **-51,251** | **Bottom 6%** | **+112,718** | **Top 2%** | **-15** | **Exploitation fails vs elite** |
+| 18 | Pav7_9 | -76,259 | **Last** | +6,048 | Top 39% | **-22** | **Cannot handle elite competition** |
 
-**Key shift patterns:**
-- **5_2_7 (+52)**: Mediocre in big field (#58, -11k) → elite in strong field (#6, +22k). GTO charts + PFR widen work against tough opponents.
-- **6.0 Alpha (+61)**: Below-average in big field (#76) → mid-pack in strong (#15). GTO baseline validated.
-- **5_3_4 (+80)**: Near-bottom in big (#93, -53k) → mid-pack in strong (#13, -26k). Extreme format sensitivity.
-- **anti_balanced_v1 (-15)**: Elite in big (#2, +112k) → bottom in strong (#17, -51k). Exploitation fails against Pav-level opponents.
-- **Pav7_9 (+22)**: Mid in big (#40, +6k) → DEAD LAST in strong (#18, -76k). Cannot handle elite competition.
+**Shift patterns (sorted by %ile shift):**
+
+| Bot | Big %ile | Strong %ile | Shift | Meaning |
+|-----|---------|------------|-------|---------|
+| Pav7_3 | Top 33% | Top 6% | **+28** | Much better in strong field |
+| 5_3_4 | Bottom 10% | Bottom 28% | **+18** | Much better in strong field |
+| **5_2_7** | Bottom 44% | Top 33% | **+10** | Better in strong field |
+| v5_candidate | Bottom 48% | Top 39% | +9 | Better in strong field |
+| **6.0 Alpha** | Bottom 26% | Bottom 17% | **+9** | Slightly better in strong field |
+| Pav7_8 | Bottom 50% | Top 44% | +5 | Slightly better in strong field |
+| **range_v2** | Top 37% | Bottom 33% | +4 | Similar both fields |
+| Pav7_5 | Top 11% | Top 11% | 0 | Identical |
+| mybot | Top 4% | Top 22% | -18 | Worse in strong field |
+| Pav7_6 | Top 13% | Top 28% | -15 | Worse in strong field |
+| **anti_balanced_v1** | Top 2% | Bottom 6% | **-15** | Much worse in strong field |
+| 5_2_4 | Top 3% | Bottom 11% | -13 | Much worse in strong field |
+| value_risk_v3 | Top 1% | Top 17% | -16 | Worse in strong field |
+| Pav7_9 | Top 39% | Last | **-22** | Catastrophic decline |
+| 3_0_hybrid_a | Top 5% | Bottom 22% | -27 | Major decline |
+| Pav7_7 | Top 12% | Bottom 44% | -32 | Major decline |
+| Pav2 | Top 6% | Bottom 39% | -33 | Major decline |
+| logic_position | Top 24% | Bottom 50% | -26 | Major decline |
 
 ### Analysis: Strong vs Weak Field Comparison
 
