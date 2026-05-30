@@ -22,6 +22,10 @@ def decide(ctx, opponent, cfg: Config):
 
     is_short = stack_bb < 15
 
+    # ── Step 5: Adaptive preflop tightness ──
+    # Weak opponents → widen (tightness > 1.0). No data → GTO (1.0).
+    tightness = _adaptive_tightness(opponent)
+
     # ── HU Branch ──
     if n_active == 2 and cfg.enable_hu_specialized_ranges:
         return _hu_decide(ctx, hand, pos, stack_bb, cfg, hand_id, rng_val, is_short, opponent)
@@ -30,6 +34,7 @@ def decide(ctx, opponent, cfg: Config):
     if scenario == "open":
         base_freq = _act._lookup(_act.RFI_FREQS.get(pos, {}), hand)
         eff_freq = _act._effective_freq(base_freq, pos, "open", stack_bb, n_active, cfg)
+        eff_freq = min(1.0, eff_freq * tightness)  # Step 5: adaptive widen
 
         if is_short:
             if base_freq > 0:
@@ -194,3 +199,22 @@ def _opponent_position(ctx):
         3: {0: "BTN", 1: "SB", 2: "BB"},
     }
     return labels.get(min(n, 6), {}).get(offset, "LJ")
+
+
+def _adaptive_tightness(opponent) -> float:
+    """Step 5: Widen preflop ranges against weak opponents.
+
+    Returns tightness multiplier: >1.0 = wider than GTO, 1.0 = GTO.
+    Only activates when opponent shows clear weakness signals.
+    """
+    if opponent is None or opponent.total < 8:
+        return 1.0       # No data → strict GTO
+    if opponent.is_calling_station:
+        return 1.30      # Station calls too wide → steal more blinds
+    if opponent.is_passive:
+        return 1.25      # Passive folds too much → open wider
+    if opponent.is_overfolder:
+        return 1.20      # Overfolder → open wider, they'll fold
+    if opponent.is_loose_aggro:
+        return 1.0       # LAG → stay GTO, they'll 3bet
+    return 1.0           # Unknown/regular → GTO
