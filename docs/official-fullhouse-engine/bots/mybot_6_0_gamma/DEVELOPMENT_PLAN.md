@@ -36,7 +36,14 @@ Phase 3: 内联剥削
 
 ---
 
-## 二、分步实施
+## 二、分步实施（3步，总计 ~3.5小时, 调参 ~20分钟）
+
+| Step | 内容 | 开发 | 调参 | 预期弱场 | 预期强场 |
+|------|------|------|------|---------|---------|
+| 1 | 骨架移植 | 1h | 0 | -15k~-20k | -35k~-40k |
+| 2 | 动态强度 | 0.5h | 2min | -10k~-15k | -30k~-35k |
+| 3 | 翻前自适应 | 1.5h | 15min | **-5k~+5k** | -30k~-35k |
+| 合计 | | ~3.5h | ~20min | | |
 
 ### Step 1: 骨架移植（预计 1小时, 零调参）
 
@@ -99,6 +106,56 @@ Phase 3: 内联剥削
 - 12-bot Swiss 排名 ≥ Step 1
 - 弱场 + 强场双重验证
 
+### Step 3: 对手自适应的翻前紧度（预计1.5小时, 调参15分钟）
+
+**目标**: 解决 GTO 图表在弱场太紧、需要自适应放权的问题。
+
+**问题根因**:
+
+```
+弱场: 对手 BB 不防守 → 应该比 GTO 更松地开池
+      GTO 图表说 54s 在 BTN 开 35% → 实际应该开 80%
+      
+强场: 对手 BB 是 Pav → 应该严格按 GTO
+      GTO 图表 35% 刚好
+```
+
+**方案**: `rfi_tightness` 根据对手强度自适应。
+
+```python
+# config.py 新增
+RFI_TIGHTNESS_WEAK = 1.30   # 弱对手 → 比 GTO 松 30%
+RFI_TIGHTNESS_STRONG = 1.0  # 强对手 → 严格 GTO
+
+# decision/gto_preflop.py 改动
+def adaptive_tightness(opponent):
+    """对手越弱, 开池越松"""
+    if opponent is None or opponent.total < 8:
+        return 1.0  # 无数据 → GTO
+    if opponent.is_calling_station or opponent.is_passive:
+        return 1.30  # 弱对手 → 放宽 30%
+    if opponent.is_loose_aggro:
+        return 1.0   # 松凶 → 保持 GTO (他们会在翻后犯错)
+    if opponent.is_overfolder:
+        return 1.20  # 过度弃牌 → 放宽 20% (可以偷)
+    return 1.0
+
+# 在 chart lookup 后:
+eff_freq = base_freq * adaptive_tightness(opponent)
+```
+
+**为什么比分立式更安全**: 不是彻底换成公式翻前——只是把 GTO 图表的 `tightness` 系数从固定 1.0 变成对手自适应的 1.0~1.30。图表结构不动，只调松紧度。
+
+**调参**: 2个参数
+- `RFI_TIGHTNESS_WEAK`: 试 1.15 / 1.30 / 1.45
+- 触发门槛 (哪些标志算"弱对手"): calling_station + passive 已定，可加 overfold
+- 3候选 × 12-bot Swiss 30秒 = ~2分钟
+
+**预期效果**:
+- 弱场: Gamma Step 2 的 -10k 有望进一步提到 **-5k ~ +5k**
+- 强场: 因为弱标志在强场不触发, tightness 仍为 1.0, 不影响
+- 爆冷率: 不影响——开池松不代表翻后瞎打, GTO 翻后仍在
+
 ---
 
 ## 三、调用关系图
@@ -158,6 +215,7 @@ decide(state)
 | Beta (当前) | -23,950 | -41,000 | 0% |
 | Gamma Step 1 | **-15,000 ~ -20,000** | -35,000 ~ -40,000 | 0% |
 | Gamma Step 2 | **-10,000 ~ -15,000** | -30,000 ~ -35,000 | 0% |
+| Gamma Step 3 | **-5,000 ~ +5,000** | -30,000 ~ -35,000 | 0% |
 | anti_balanced_v1 | +29,182 | +18,543 | 有爆冷 |
 
-**Gamma 不可能达到 anti_balanced_v1 的弱场成绩** — 因为 anti_balanced_v1 用公式翻前，弱场中更灵活。但 Gamma 保持 GTO 图表翻前 + 0爆冷的安全底线，这是 anti_balanced_v1 没有的。
+**Step 3 的翻前自适应让弱场接近转正，而强场不受影响（强敌不触发弱标志）。** Gamma 保持 0 爆冷，这是 anti_balanced_v1 做不到的。
