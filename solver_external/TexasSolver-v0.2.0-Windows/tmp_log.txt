@@ -1,0 +1,4 @@
+{"exploitibility":15.255504608154297,"iteration":20,"time_ms":7725}
+{"exploitibility":5.71233606338501,"iteration":40,"time_ms":15741}
+{"exploitibility":2.7690415382385254,"iteration":60,"time_ms":23646}
+{"exploitibility":2.3393137454986572,"iteration":80,"time_ms":31114}
