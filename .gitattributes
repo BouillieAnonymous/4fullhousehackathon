@@ -1,0 +1,2 @@
+solver_external/**/*.exe filter=lfs diff=lfs merge=lfs -text
+solver_external/**/*.dll filter=lfs diff=lfs merge=lfs -text
