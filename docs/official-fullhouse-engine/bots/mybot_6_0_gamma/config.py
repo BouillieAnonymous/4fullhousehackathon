@@ -62,6 +62,7 @@ class Config:
     exploit_bluff_bonus_overfold: float = 0.05   # was 0.03 — bluff more vs overfolders
     exploit_pfr_call_widen_max: float = 1.50
     exploit_pfr_call_widen_min: float = 0.70
+    exploit_global_scale: float = 2.0  # Step 6: amplify deltas for tighter GTO preflop
 
     # === HU Specialization ===
     enable_hu_specialized_ranges: bool = True

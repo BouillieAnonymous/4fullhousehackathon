@@ -62,9 +62,14 @@ def _compute_exploit(opponent, cfg):
         e["value_bonus"] += 0.04 * intensity
         e["call_margin_delta"] -= 0.015 * intensity
 
-    # Clamp to anti_balanced_v1 ranges
-    e["call_margin_delta"] = max(-0.02, min(0.08, e["call_margin_delta"]))
-    e["value_bonus"] = min(0.10, e["value_bonus"])
+    # Step 6: global scale to compensate for tighter GTO preflop
+    scale = cfg.exploit_global_scale
+    e["call_margin_delta"] *= scale
+    e["value_bonus"] *= scale
+
+    # Clamp — ceiling raised by scale
+    e["call_margin_delta"] = max(-0.04, min(0.16, e["call_margin_delta"]))
+    e["value_bonus"] = min(0.20, e["value_bonus"])
 
     return e
 
