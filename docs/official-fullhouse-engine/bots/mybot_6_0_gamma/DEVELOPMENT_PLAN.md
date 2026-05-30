@@ -7,35 +7,48 @@
 
 ## 一、Step 1: GTO 图表选型 ✅ 已完成
 
-### 1.1 测试设计
+### 1.1 第一次测试（错误方法）
 
-用 Beta 底盘（original 图表）vs Pav 7.9（PokerCoaching 求解器图表），跑 H2H 和交叉对比。
+用 Beta（original 图表）vs Pav 7.9（PokerCoaching 图表）直接对比。Pav79 5-0 碾压。
 
-### 1.2 结果
+**问题**: 两个 bot 的翻后引擎、剥削深度完全不同——测的是整个 bot，不是图表。
 
-**Beta(original) vs Pav7.9(PokerCoaching) 直接 H2H:**
-| 种子 | Beta 净胜 |
-|------|----------|
-| 9001 | **-10,000** (爆冷) |
-| 9002 | **-10,000** (爆冷) |
-| 9003 | **-10,000** (爆冷) |
+### 1.2 第二次测试（正确方法）
 
-3-0 完败。original 图表在 Pav 面前毫无招架之力。
+构建两个完全相同的 Beta 变体，**只换翻前图表**：
 
-**两者分别对共同对手:**
-| 对手 | Beta(original) | Pav79(PokerCoaching) | 差距 | 胜者 |
-|------|---------------|---------------------|------|------|
-| shark | -1,050 | **+20,000** | -21,050 | PokerCoaching |
-| logic_balanced | -5,150 | **+12,509** | -17,659 | PokerCoaching |
-| logic_position | -12,200 | **+3,188** | -15,388 | PokerCoaching |
-| anti_balanced_v1 | -4,150 | **+8,557** | -12,707 | PokerCoaching |
-| toby_loose_aggr | -20,000 | **+0** | -20,000 | PokerCoaching |
+```
+ChartTest_original: Beta框架 + 5.2.7手工图表（混合频率）
+ChartTest_pav:      Beta框架 + PokerCoaching求解器图表（纯策略）
+```
 
-**5/5 全胜。** PokerCoaching 求解器图表在每一个对手上都碾压 original 手工图表。
+**同框架直接 H2H:**
+| 种子 | pav vs original |
+|------|----------------|
+| 9001 | **+0 (平)** |
+| 9002 | **+0 (平)** |
+| 9003 | **+0 (平)** |
+
+完全打平——两个图表在 Beta 框架下表现相同。
+
+**同框架分别对共同对手:**
+| 对手 | original | PokerCoaching | 差距 | 胜者 |
+|------|----------|--------------|------|------|
+| shark | -1,050 | -1,050 | +0 | TIE |
+| logic_balanced | **-5,550** | -7,350 | -1,800 | original |
+| logic_position | **-12,200** | -13,800 | -1,600 | original |
+| anti_balanced_v1 | **-4,150** | -4,950 | -800 | original |
+| toby_loose_aggr | -20,000 | -20,000 | +0 | TIE |
+
+**original 3-0-2 略胜，差距 -4,200。**
 
 ### 1.3 结论
 
-**Gamma 必须使用 PokerCoaching 翻前图表。** 不需要做 selection 或 A/B——直接替换。Pav 7.9 的 `RFI_FREQS`、`THREEBET_FREQS`、`THREEBET_CALL_FREQS` 等已在 `external_pav_skantbot7_9/bot.py` 中，直接移植即可。
+**同框架下 original 图表略优于 PokerCoaching。** 原因：5.2.7 图表有混合频率（77在LJ开0.80），配合 tightness 缩放管线效果好；PokerCoaching 图表是纯策略（全部1.0），tightness 缩放对其没有区分度。
+
+第一次测试中 Pav79 的碾压来自其**翻后引擎和剥削深度**，不是图表。
+
+**Gamma 保留 original 图表。** 后面有求解器了再考虑重新生成带混合频率的图表。
 
 ---
 
@@ -72,7 +85,7 @@ Phase 1: 对手扫描 (anti_balanced_v1 风格)
   - 无持久化, 无贝叶斯先验, 无dedup bug
 
 Phase 2: GTO 基线
-  - 翻前: PokerCoaching 求解器图表
+  - 翻前: 5.2.7 original 图表（混合频率，同框架对比验证优于 PokerCoaching 纯策略）
   - 翻后: anti_balanced_v1 公式
 
 Phase 3: 内联剥削
@@ -85,7 +98,7 @@ Phase 3: 内联剥削
 
 | 文件 | 改动 | 说明 |
 |------|------|------|
-| `core/actions.py` | **重写** | 替换为 PokerCoaching 图表 (从 Pav7.9 移植) |
+| `core/actions.py` | 不变 | 保留 original 5.2.7 混合频率图表 |
 | `models/opponent.py` | **重写** | scan_opponent + scan_primary (anti_balanced_v1 风格) |
 | `bot.py` | **轻改** | 删除持久化模型, 替换为扫描 |
 | `config.py` | 改名 | bot_name → GAMMA |
@@ -207,7 +220,7 @@ decide(state)
   │           └─ 4离散标志 + intensity
   │
   ├─ gto_preflop(ctx, opponent, cfg)
-  │   ├─ PokerCoaching 图表 (Step 1 替换)
+  │   ├─ original 5.2.7 图表（混合频率，Step 1 验证优于纯策略）
   │   ├─ PFR自适应跟注 (5.2.7 MVP)
   │   └─ adaptive_tightness(opponent) (Step 5)
   │
