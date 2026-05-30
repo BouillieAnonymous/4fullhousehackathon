@@ -66,13 +66,13 @@ anti_balanced_v1: 无GTO图表 + 公式翻后 + 激进剥削 → 大池#2
 
 ```bash
 # 交互模式：逐位置粘贴PioSOLVER文本
-python parse_piosolver.py
+python tools/parse_piosolver.py
 
 # 解析单个字符串
-python parse_piosolver.py --parse "AA:1.0,KK:1.0,QQ:0.8,AKs:0.7"
+python tools/parse_piosolver.py --parse "AA:1.0,KK:1.0,QQ:0.8,AKs:0.7"
 
 # 从JSON批量生成
-python parse_piosolver.py --input gto_charts_raw.json
+python tools/parse_piosolver.py --input gto_charts_raw.json
 ```
 
 支持的图表类型：
