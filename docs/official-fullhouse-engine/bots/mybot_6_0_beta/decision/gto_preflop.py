@@ -2,14 +2,33 @@
 
 Chart-driven mixed-frequency preflop with PFR-adaptive call widen.
 Ported from 5.2.7 — the one proven-valuable module from the 5.x series.
+
+Chart source: config.chart_source
+  "original" = 5.2.7 hand-crafted with mixed frequencies (default)
+  "pav"     = PokerCoaching GTO from Pav skantbot (binary solver ranges)
 """
 
 from config import Config
-import core.actions as _act
+import core.actions as _actions_module
+
+# Lazy init — will be set by decide()
+_act = None
+
+
+def _init_charts(cfg: Config):
+    """Initialize chart module based on config."""
+    global _act
+    if _act is not None:
+        return
+    if getattr(cfg, 'chart_source', 'original') == 'pav':
+        import core.charts_pav as _act
+    else:
+        _act = _actions_module
 
 
 def decide(ctx, opponent, cfg: Config):
     """GTO preflop decision. Returns action dict."""
+    _init_charts(cfg)
     hand = ctx.hand_key
     pos = ctx.position
     scenario = ctx.scenario

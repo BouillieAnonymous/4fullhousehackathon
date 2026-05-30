@@ -17,7 +17,10 @@ class Config:
     big_blind: int = 100
     starting_stack: int = 10000
 
-    # === GTO Preflop Charts (from 5.2.7, proven effective) ===
+    # === GTO Preflop Charts ===
+    # "original" = 5.2.7 hand-crafted with mixed frequencies (default)
+    # "pav"     = PokerCoaching GTO from Pav skantbot (binary solver ranges)
+    chart_source: str = "original"
     rfi_tightness: float = 1.0
     threebet_tightness: float = 0.73
     fourbet_tightness: float = 1.24
