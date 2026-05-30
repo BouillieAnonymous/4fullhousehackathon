@@ -1,0 +1,811 @@
+{
+  "aggregate_rankings": [
+    {
+      "bot": "external_pav_skantbot7_8",
+      "family": "Pav",
+      "total_cumulative": 112367,
+      "mean_cumulative": 37455.666666666664,
+      "mean_rank": 2.0,
+      "best_rank": 1,
+      "worst_rank": 3,
+      "cums": [
+        42528,
+        45627,
+        24212
+      ],
+      "ranks": [
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "bot": "external_pav_skantbot7_7",
+      "family": "Pav",
+      "total_cumulative": 37216,
+      "mean_cumulative": 12405.333333333334,
+      "mean_rank": 4.666666666666667,
+      "best_rank": 4,
+      "worst_rank": 5,
+      "cums": [
+        11066,
+        11983,
+        14167
+      ],
+      "ranks": [
+        4,
+        5,
+        5
+      ]
+    },
+    {
+      "bot": "mybot",
+      "family": "Reference",
+      "total_cumulative": 37194,
+      "mean_cumulative": 12398.0,
+      "mean_rank": 7.666666666666667,
+      "best_rank": 1,
+      "worst_rank": 17,
+      "cums": [
+        5359,
+        -23174,
+        55009
+      ],
+      "ranks": [
+        5,
+        17,
+        1
+      ]
+    },
+    {
+      "bot": "mybot_range_v2",
+      "family": "MyBot other",
+      "total_cumulative": 29001,
+      "mean_cumulative": 9667.0,
+      "mean_rank": 7.333333333333333,
+      "best_rank": 2,
+      "worst_rank": 11,
+      "cums": [
+        -2589,
+        39691,
+        -8101
+      ],
+      "ranks": [
+        11,
+        2,
+        9
+      ]
+    },
+    {
+      "bot": "mybot_anti_balanced_v1",
+      "family": "MyBot other",
+      "total_cumulative": 20136,
+      "mean_cumulative": 6712.0,
+      "mean_rank": 7.0,
+      "best_rank": 2,
+      "worst_rank": 12,
+      "cums": [
+        3219,
+        -10685,
+        27602
+      ],
+      "ranks": [
+        7,
+        12,
+        2
+      ]
+    },
+    {
+      "bot": "external_pav_skantbot7_3",
+      "family": "Pav",
+      "total_cumulative": 15227,
+      "mean_cumulative": 5075.666666666667,
+      "mean_rank": 9.333333333333334,
+      "best_rank": 1,
+      "worst_rank": 18,
+      "cums": [
+        51017,
+        -5790,
+        -30000
+      ],
+      "ranks": [
+        1,
+        9,
+        18
+      ]
+    },
+    {
+      "bot": "external_pav_skantbot7_5",
+      "family": "Pav",
+      "total_cumulative": 9112,
+      "mean_cumulative": 3037.3333333333335,
+      "mean_rank": 8.666666666666666,
+      "best_rank": 4,
+      "worst_rank": 14,
+      "cums": [
+        -13821,
+        24519,
+        -1586
+      ],
+      "ranks": [
+        14,
+        4,
+        8
+      ]
+    },
+    {
+      "bot": "mybot_5_2_4_submit",
+      "family": "MyBot 5.x",
+      "total_cumulative": -336,
+      "mean_cumulative": -112.0,
+      "mean_rank": 7.666666666666667,
+      "best_rank": 6,
+      "worst_rank": 10,
+      "cums": [
+        -319,
+        155,
+        -172
+      ],
+      "ranks": [
+        10,
+        6,
+        7
+      ]
+    },
+    {
+      "bot": "external_pav_skantbot7_6",
+      "family": "Pav",
+      "total_cumulative": -9076,
+      "mean_cumulative": -3025.3333333333335,
+      "mean_rank": 9.333333333333334,
+      "best_rank": 6,
+      "worst_rank": 16,
+      "cums": [
+        5242,
+        -20294,
+        5976
+      ],
+      "ranks": [
+        6,
+        16,
+        6
+      ]
+    },
+    {
+      "bot": "external_pav_skantbot7_9",
+      "family": "Pav",
+      "total_cumulative": -12029,
+      "mean_cumulative": -4009.6666666666665,
+      "mean_rank": 11.333333333333334,
+      "best_rank": 3,
+      "worst_rank": 17,
+      "cums": [
+        -30000,
+        29598,
+        -11627
+      ],
+      "ranks": [
+        17,
+        3,
+        14
+      ]
+    },
+    {
+      "bot": "logic_position",
+      "family": "Reference",
+      "total_cumulative": -20388,
+      "mean_cumulative": -6796.0,
+      "mean_rank": 11.333333333333334,
+      "best_rank": 8,
+      "worst_rank": 15,
+      "cums": [
+        1256,
+        -8703,
+        -12941
+      ],
+      "ranks": [
+        8,
+        11,
+        15
+      ]
+    },
+    {
+      "bot": "external_pav_skantbot2",
+      "family": "Pav",
+      "total_cumulative": -23756,
+      "mean_cumulative": -7918.666666666667,
+      "mean_rank": 12.666666666666666,
+      "best_rank": 4,
+      "worst_rank": 18,
+      "cums": [
+        -19537,
+        -24120,
+        19901
+      ],
+      "ranks": [
+        16,
+        18,
+        4
+      ]
+    },
+    {
+      "bot": "mybot_value_risk_v3",
+      "family": "MyBot v-series",
+      "total_cumulative": -24513,
+      "mean_cumulative": -8171.0,
+      "mean_rank": 11.333333333333334,
+      "best_rank": 3,
+      "worst_rank": 17,
+      "cums": [
+        15373,
+        -15029,
+        -24857
+      ],
+      "ranks": [
+        3,
+        14,
+        17
+      ]
+    },
+    {
+      "bot": "mybot_6_0_beta_submit",
+      "family": "MyBot 6.x",
+      "total_cumulative": -28600,
+      "mean_cumulative": -9533.333333333334,
+      "mean_rank": 12.0,
+      "best_rank": 10,
+      "worst_rank": 13,
+      "cums": [
+        -10250,
+        -6950,
+        -11400
+      ],
+      "ranks": [
+        13,
+        10,
+        13
+      ]
+    },
+    {
+      "bot": "mybot_6_0_alpha_submit",
+      "family": "MyBot 6.x",
+      "total_cumulative": -29600,
+      "mean_cumulative": -9866.666666666666,
+      "mean_rank": 11.666666666666666,
+      "best_rank": 10,
+      "worst_rank": 13,
+      "cums": [
+        -9350,
+        -11350,
+        -8900
+      ],
+      "ranks": [
+        12,
+        13,
+        10
+      ]
+    },
+    {
+      "bot": "mybot_3_0_hybrid_a",
+      "family": "MyBot legacy",
+      "total_cumulative": -31055,
+      "mean_cumulative": -10351.666666666666,
+      "mean_rank": 11.666666666666666,
+      "best_rank": 9,
+      "worst_rank": 15,
+      "cums": [
+        28,
+        -20286,
+        -10797
+      ],
+      "ranks": [
+        9,
+        15,
+        11
+      ]
+    },
+    {
+      "bot": "mybot_v5_candidate",
+      "family": "MyBot v-series",
+      "total_cumulative": -36998,
+      "mean_cumulative": -12332.666666666666,
+      "mean_rank": 13.0,
+      "best_rank": 8,
+      "worst_rank": 16,
+      "cums": [
+        -19222,
+        -2666,
+        -15110
+      ],
+      "ranks": [
+        15,
+        8,
+        16
+      ]
+    },
+    {
+      "bot": "mybot_5_2_7_submit",
+      "family": "MyBot 5.x",
+      "total_cumulative": -43902,
+      "mean_cumulative": -14634.0,
+      "mean_rank": 12.333333333333334,
+      "best_rank": 7,
+      "worst_rank": 18,
+      "cums": [
+        -30000,
+        -2526,
+        -11376
+      ],
+      "ranks": [
+        18,
+        7,
+        12
+      ]
+    }
+  ],
+  "seed_standings": [
+    {
+      "seed": 55001,
+      "standings": [
+        [
+          "external_pav_skantbot7_3",
+          51017,
+          1,
+          "Pav"
+        ],
+        [
+          "external_pav_skantbot7_8",
+          42528,
+          2,
+          "Pav"
+        ],
+        [
+          "mybot_value_risk_v3",
+          15373,
+          3,
+          "MyBot v-series"
+        ],
+        [
+          "external_pav_skantbot7_7",
+          11066,
+          4,
+          "Pav"
+        ],
+        [
+          "mybot",
+          5359,
+          5,
+          "Reference"
+        ],
+        [
+          "external_pav_skantbot7_6",
+          5242,
+          6,
+          "Pav"
+        ],
+        [
+          "mybot_anti_balanced_v1",
+          3219,
+          7,
+          "MyBot other"
+        ],
+        [
+          "logic_position",
+          1256,
+          8,
+          "Reference"
+        ],
+        [
+          "mybot_3_0_hybrid_a",
+          28,
+          9,
+          "MyBot legacy"
+        ],
+        [
+          "mybot_5_2_4_submit",
+          -319,
+          10,
+          "MyBot 5.x"
+        ],
+        [
+          "mybot_range_v2",
+          -2589,
+          11,
+          "MyBot other"
+        ],
+        [
+          "mybot_6_0_alpha_submit",
+          -9350,
+          12,
+          "MyBot 6.x"
+        ],
+        [
+          "mybot_6_0_beta_submit",
+          -10250,
+          13,
+          "MyBot 6.x"
+        ],
+        [
+          "external_pav_skantbot7_5",
+          -13821,
+          14,
+          "Pav"
+        ],
+        [
+          "mybot_v5_candidate",
+          -19222,
+          15,
+          "MyBot v-series"
+        ],
+        [
+          "external_pav_skantbot2",
+          -19537,
+          16,
+          "Pav"
+        ],
+        [
+          "external_pav_skantbot7_9",
+          -30000,
+          17,
+          "Pav"
+        ],
+        [
+          "mybot_5_2_7_submit",
+          -30000,
+          18,
+          "MyBot 5.x"
+        ]
+      ]
+    },
+    {
+      "seed": 55002,
+      "standings": [
+        [
+          "external_pav_skantbot7_8",
+          45627,
+          1,
+          "Pav"
+        ],
+        [
+          "mybot_range_v2",
+          39691,
+          2,
+          "MyBot other"
+        ],
+        [
+          "external_pav_skantbot7_9",
+          29598,
+          3,
+          "Pav"
+        ],
+        [
+          "external_pav_skantbot7_5",
+          24519,
+          4,
+          "Pav"
+        ],
+        [
+          "external_pav_skantbot7_7",
+          11983,
+          5,
+          "Pav"
+        ],
+        [
+          "mybot_5_2_4_submit",
+          155,
+          6,
+          "MyBot 5.x"
+        ],
+        [
+          "mybot_5_2_7_submit",
+          -2526,
+          7,
+          "MyBot 5.x"
+        ],
+        [
+          "mybot_v5_candidate",
+          -2666,
+          8,
+          "MyBot v-series"
+        ],
+        [
+          "external_pav_skantbot7_3",
+          -5790,
+          9,
+          "Pav"
+        ],
+        [
+          "mybot_6_0_beta_submit",
+          -6950,
+          10,
+          "MyBot 6.x"
+        ],
+        [
+          "logic_position",
+          -8703,
+          11,
+          "Reference"
+        ],
+        [
+          "mybot_anti_balanced_v1",
+          -10685,
+          12,
+          "MyBot other"
+        ],
+        [
+          "mybot_6_0_alpha_submit",
+          -11350,
+          13,
+          "MyBot 6.x"
+        ],
+        [
+          "mybot_value_risk_v3",
+          -15029,
+          14,
+          "MyBot v-series"
+        ],
+        [
+          "mybot_3_0_hybrid_a",
+          -20286,
+          15,
+          "MyBot legacy"
+        ],
+        [
+          "external_pav_skantbot7_6",
+          -20294,
+          16,
+          "Pav"
+        ],
+        [
+          "mybot",
+          -23174,
+          17,
+          "Reference"
+        ],
+        [
+          "external_pav_skantbot2",
+          -24120,
+          18,
+          "Pav"
+        ]
+      ]
+    },
+    {
+      "seed": 55003,
+      "standings": [
+        [
+          "mybot",
+          55009,
+          1,
+          "Reference"
+        ],
+        [
+          "mybot_anti_balanced_v1",
+          27602,
+          2,
+          "MyBot other"
+        ],
+        [
+          "external_pav_skantbot7_8",
+          24212,
+          3,
+          "Pav"
+        ],
+        [
+          "external_pav_skantbot2",
+          19901,
+          4,
+          "Pav"
+        ],
+        [
+          "external_pav_skantbot7_7",
+          14167,
+          5,
+          "Pav"
+        ],
+        [
+          "external_pav_skantbot7_6",
+          5976,
+          6,
+          "Pav"
+        ],
+        [
+          "mybot_5_2_4_submit",
+          -172,
+          7,
+          "MyBot 5.x"
+        ],
+        [
+          "external_pav_skantbot7_5",
+          -1586,
+          8,
+          "Pav"
+        ],
+        [
+          "mybot_range_v2",
+          -8101,
+          9,
+          "MyBot other"
+        ],
+        [
+          "mybot_6_0_alpha_submit",
+          -8900,
+          10,
+          "MyBot 6.x"
+        ],
+        [
+          "mybot_3_0_hybrid_a",
+          -10797,
+          11,
+          "MyBot legacy"
+        ],
+        [
+          "mybot_5_2_7_submit",
+          -11376,
+          12,
+          "MyBot 5.x"
+        ],
+        [
+          "mybot_6_0_beta_submit",
+          -11400,
+          13,
+          "MyBot 6.x"
+        ],
+        [
+          "external_pav_skantbot7_9",
+          -11627,
+          14,
+          "Pav"
+        ],
+        [
+          "logic_position",
+          -12941,
+          15,
+          "Reference"
+        ],
+        [
+          "mybot_v5_candidate",
+          -15110,
+          16,
+          "MyBot v-series"
+        ],
+        [
+          "mybot_value_risk_v3",
+          -24857,
+          17,
+          "MyBot v-series"
+        ],
+        [
+          "external_pav_skantbot7_3",
+          -30000,
+          18,
+          "Pav"
+        ]
+      ]
+    }
+  ],
+  "total_tables": 27,
+  "elapsed_minutes": 0.9324483871459961,
+  "tracked": {
+    "mybot_6_0_alpha_submit": {
+      "cums": [
+        -9350,
+        -11350,
+        -8900
+      ],
+      "ranks": [
+        12,
+        13,
+        10
+      ],
+      "tables": [
+        -2750,
+        -3900,
+        -2700,
+        -3950,
+        -4000,
+        -3400,
+        -4250,
+        -3300,
+        -1350
+      ],
+      "busts": 0
+    },
+    "mybot_6_0_beta_submit": {
+      "cums": [
+        -10250,
+        -6950,
+        -11400
+      ],
+      "ranks": [
+        13,
+        10,
+        13
+      ],
+      "tables": [
+        -4150,
+        -2650,
+        -3450,
+        -1300,
+        -3500,
+        -2150,
+        -3500,
+        -2350,
+        -5550
+      ],
+      "busts": 0
+    },
+    "mybot_anti_balanced_v1": {
+      "cums": [
+        3219,
+        -10685,
+        27602
+      ],
+      "ranks": [
+        7,
+        12,
+        2
+      ],
+      "tables": [
+        15192,
+        -10000,
+        -1973,
+        9315,
+        -10000,
+        -10000,
+        -10000,
+        27347,
+        10255
+      ],
+      "busts": 4
+    },
+    "mybot_5_2_7_submit": {
+      "cums": [
+        -30000,
+        -2526,
+        -11376
+      ],
+      "ranks": [
+        18,
+        7,
+        12
+      ],
+      "tables": [
+        -10000,
+        -10000,
+        -10000,
+        -10000,
+        17474,
+        -10000,
+        8624,
+        -10000,
+        -10000
+      ],
+      "busts": 7
+    },
+    "mybot_range_v2": {
+      "cums": [
+        -2589,
+        39691,
+        -8101
+      ],
+      "ranks": [
+        11,
+        2,
+        9
+      ],
+      "tables": [
+        -10000,
+        8970,
+        -1559,
+        29128,
+        13453,
+        -2890,
+        11899,
+        -10000,
+        -10000
+      ],
+      "busts": 3
+    }
+  }
+}
