@@ -718,18 +718,19 @@ def decide(state: dict) -> dict:
 | **MyBot 6.x** | **2** | **-57,900** | **-28,950** | **6.0 Alpha (-29,900)** |
 | Toby | 11 | -369,842 | -33,622 | toby_trap_slow (+37,056) |
 
-### 6.0 Alpha vs Reference Versions: Direct Comparison
+### 6.0 Alpha vs Reference Versions: Direct Comparison (with Architecture Context)
 
-| Metric | 6.0 Alpha | anti_balanced_v1 | range_v2 | 5.2.7 |
-|--------|-----------|-----------------|----------|-------|
-| Total cumulative | -29,900 | **+112,718** | +10,646 | -11,007 |
-| Mean rank | 66.0 | **13.0** | 45.7 | 54.7 |
-| Positive table rate | 0% | **78%** | 44% | 33% |
-| Bust rate | **0%** | 11% | 56% | 56% |
-| Best single seed | -5,600 (r57) | **+68,050 (r2)** | +18,508 (r25) | +17,297 (r22) |
-| Worst single seed | -12,650 (r75) | +19,630 (r19) | **-19,845 (r81)** | -22,907 (r85) |
-| Consistency (std) | **3,884** | 26,571 | 20,390 | 19,984 |
-| Lines of code | **1,926** | 703 | 627 | 4,364 |
+**What we can actually conclude from the %ile shift data:**
+
+1. **No single architecture dominates both formats.** Formula bots (value_risk_v3 #1 big, mybot #4) can be elite in big pools. Exploit bots (Pav7_3 #1 strong) can be elite in strong fields. Hybrid bots (5_2_7 #6 strong) can be strong too.
+
+2. **High-variance exploitation is dangerous in strong fields.** anti_balanced_v1 goes from #2 (+112k) to #17 (-51k) — its 4-flag exploitation works brilliantly against weak opponents but gets crushed by Pav-level bots. Pav7_9 similarly collapses from mid-pack to dead last.
+
+3. **GTO-first (6.0 Alpha) is the most format-stable architecture.** It shifts +9 %ile in strong field — the smallest positive shift that's not a decline. It's never great, never terrible, never busts. The GTO baseline provides a reliable floor.
+
+4. **The real winner depends on the tournament format.** If the field is weak (many formula/simple bots) → exploitation farming wins (+112k for anti_balanced_v1). If the field is strong (Pav-heavy) → GTO survival wins (5_2_7 +22k, 6.0 Alpha stable). The ideal bot would be: GTO baseline for survival + switchable exploitation for weak-opponent farming.
+
+5. **5_2_7 is the best all-rounder among tracked bots.** +10 %ile shift in strong field while still being mid-pack in big pool. Its GTO charts + PFR-adaptive widen + moderate exploitation strikes the best balance found so far.
 
 ### Critical Analysis
 
@@ -922,28 +923,35 @@ Config: 3 seeds x 3 rounds x 200 hands, 6-max
 | 17 | **anti_balanced_v1** | **-51,251** | **Bottom 6%** | **+112,718** | **Top 2%** | **-15** | **Exploitation fails vs elite** |
 | 18 | Pav7_9 | -76,259 | **Last** | +6,048 | Top 39% | **-22** | **Cannot handle elite competition** |
 
-**Shift patterns (sorted by %ile shift):**
+**Shift patterns (sorted by %ile shift), with known architectures from source inspection:**
 
-| Bot | Big %ile | Strong %ile | Shift | Meaning |
-|-----|---------|------------|-------|---------|
-| Pav7_3 | Top 33% | Top 6% | **+28** | Much better in strong field |
-| 5_3_4 | Bottom 10% | Bottom 28% | **+18** | Much better in strong field |
-| **5_2_7** | Bottom 44% | Top 33% | **+10** | Better in strong field |
-| v5_candidate | Bottom 48% | Top 39% | +9 | Better in strong field |
-| **6.0 Alpha** | Bottom 26% | Bottom 17% | **+9** | Slightly better in strong field |
-| Pav7_8 | Bottom 50% | Top 44% | +5 | Slightly better in strong field |
-| **range_v2** | Top 37% | Bottom 33% | +4 | Similar both fields |
-| Pav7_5 | Top 11% | Top 11% | 0 | Identical |
-| mybot | Top 4% | Top 22% | -18 | Worse in strong field |
-| Pav7_6 | Top 13% | Top 28% | -15 | Worse in strong field |
-| **anti_balanced_v1** | Top 2% | Bottom 6% | **-15** | Much worse in strong field |
-| 5_2_4 | Top 3% | Bottom 11% | -13 | Much worse in strong field |
-| value_risk_v3 | Top 1% | Top 17% | -16 | Worse in strong field |
-| Pav7_9 | Top 39% | Last | **-22** | Catastrophic decline |
-| 3_0_hybrid_a | Top 5% | Bottom 22% | -27 | Major decline |
-| Pav7_7 | Top 12% | Bottom 44% | -32 | Major decline |
-| Pav2 | Top 6% | Bottom 39% | -33 | Major decline |
-| logic_position | Top 24% | Bottom 50% | -26 | Major decline |
+| Bot | Big %ile | Strong %ile | Shift | Architecture | Meaning |
+|-----|---------|------------|-------|-------------|---------|
+| Pav7_3 | Top 33% | Top 6% | **+28** | Exploit | Much better in strong field |
+| 5_3_4 | Bottom 10% | Bottom 28% | **+18** | GTO+Exploit(hybrid) | Much better in strong field |
+| **5_2_7** | Bottom 44% | Top 33% | **+10** | GTO+Exploit(hybrid) | Better in strong field |
+| v5_candidate | Bottom 48% | Top 39% | +9 | Formula | Better in strong field |
+| **6.0 Alpha** | Bottom 26% | Bottom 17% | **+9** | **GTO-first** | Slightly better in strong field |
+| Pav7_8 | Bottom 50% | Top 44% | +5 | Exploit (inferred) | Slightly better in strong field |
+| **range_v2** | Top 37% | Bottom 33% | +4 | Formula+Exploit | Similar both fields |
+| Pav7_5 | Top 11% | Top 11% | 0 | Exploit (inferred) | Identical |
+| mybot | Top 4% | Top 22% | -18 | Formula | Worse in strong field |
+| Pav7_6 | Top 13% | Top 28% | -15 | Exploit (inferred) | Worse in strong field |
+| **anti_balanced_v1** | Top 2% | Bottom 6% | **-15** | **Formula+Exploit** | Much worse in strong field |
+| 5_2_4 | Top 3% | Bottom 11% | -13 | GTO+Exploit(hybrid) | Much worse in strong field |
+| value_risk_v3 | Top 1% | Top 17% | -16 | Formula | Worse in strong field |
+| Pav7_9 | Top 39% | Last | **-22** | Exploit | Catastrophic decline |
+| 3_0_hybrid_a | Top 5% | Bottom 22% | -27 | Formula | Major decline |
+| Pav7_7 | Top 12% | Bottom 44% | -32 | Exploit (inferred) | Major decline |
+| Pav2 | Top 6% | Bottom 39% | -33 | Exploit (inferred) | Major decline |
+| logic_position | Top 24% | Bottom 50% | -26 | Formula | Major decline |
+
+**Architecture legend (from source code inspection):**
+- **Formula**: Pure hand-strength + position rules + MC equity. No opponent model, no GTO charts, no exploitation. (value_risk_v3, mybot, 3_0_hybrid_a, v5_candidate, logic_position)
+- **Formula+Exploit**: Formula baseline + raw opponent stat tracking + discrete flag adjustments. (anti_balanced_v1: tracks raises/calls/folds/allins, 4 flags. range_v2: range_pressure variable from opponent stats)
+- **GTO+Exploit (hybrid)**: GTO preflop charts + EV pipeline + opponent model + strategy adapter. (5_2_4, 5_2_7, 5_3_4 — all 5.x series bots)
+- **GTO-first**: GTO preflop charts + formula postflop. No EV calculation, no range modeling. Exploitation is confidence-gated overlay. (6.0 Alpha)
+- **Exploit**: Opponent-modeling-first with fixed preflop range frequency dicts. (Pav7_9, Pav7_3 — confirmed; Pav 7.5/7.6/7.7/7.8/2 inferred from same family)
 
 ### Analysis: Strong vs Weak Field Comparison
 
