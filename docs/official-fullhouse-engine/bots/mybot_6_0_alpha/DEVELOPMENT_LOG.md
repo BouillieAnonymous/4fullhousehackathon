@@ -1,603 +1,134 @@
-# MyBot 6.0 Alpha Development Log
+# MyBot 6.0 Alpha 开发文档
 
-> Created: 2026-05-29 | Architecture: GTO-first + confidence-gated exploitation
-> Based on: cross-version testing v1.0-v2.1 (504,000 hands, 101 bots)
+> 创建日期: 2026-05-29 | 架构: GTO优先 + 置信度门控剥削
+> 数据基础: 跨版本测试 v1.0-v2.1 (504,000手, 101个bot)
 
-## Architecture Design
+---
 
-Three-phase decision pipeline:
+## 一、架构设计
 
-```
-Phase 1: GTO Baseline (always active)
-  - Chart-driven preflop (5.2.7 proven GTO charts)
-  - Formula-driven postflop (anti_balanced_v1 proven logic, #1 at +155k)
-  
-Phase 2: Silent Stat Collection (always active, non-interfering)
-  - Full opponent tracking from match_action_log
-  - ~20 dimensions tracked (preflop, postflop, texture-aware, positional)
-  - Raw counts only — no Bayesian priors
-  
-Phase 3: Exploit Overlay (activates when hands >= 8)
-  - 4 discrete flags from anti_balanced_v1 (loose_aggro, passive, calling_station, overfolder)
-  - Small threshold modifications (+-2-7% pot)
-  - PFR-adaptive call widen from 5.2.7 (MVP feature)
-```
-
-## Key Design Decisions
-
-| Decision | Rationale | Evidence |
-|----------|-----------|----------|
-| No EV calculation | #1 #2 bots don't compute EV | anti_balanced_v1 +155k, range_v2 +132k |
-| No range modeling | #1 #2 bots don't model ranges | CurrentHandRangeUpdater contributed 0 measurable benefit |
-| No risk penalties | #1 #2 bots have zero risk penalties | 5.4.0 proved removing them improves consistency |
-| Discrete flags > continuous variables | anti_balanced_v1 beats range_v2 by 23k | Direct head-to-head evidence |
-| GTO charts for preflop | Only 5.2.7 feature proven valuable | PFR-adaptive widen alone was +30k |
-| Formula for postflop | anti_balanced_v1's exact logic | #1 in 101-bot rankings |
-| 8-hand confidence threshold | anti_balanced_v1's exact threshold | Proven by #1 bot |
-| Full stat tracking | Collect now, use later | Future-proofing for new exploit strategies |
-
-## Module Structure
+### 三阶段决策管道
 
 ```
-mybot_6_0_alpha/          (~1,900 lines bundled)
-├── config.py             (60 lines) — proven parameters only
-├── bot.py                (80 lines) — pipeline orchestration
+Phase 1: GTO基线 (始终运行)
+  - 翻前: GTO图表驱动 (移植自5.2.7, 被证明有效的唯一5.x特性)
+  - 翻后: 公式驱动 (移植自anti_balanced_v1, 101-bot排名第1, +155k)
+
+Phase 2: 静默统计收集 (始终运行, 不干预决策)
+  - 从match_action_log全量追踪对手数据
+  - ~20个维度 (翻前/翻后/牌面纹理感知/按位置)
+  - 纯原始计数 — 无贝叶斯先验
+
+Phase 3: 剥削覆盖层 (对手手数 >= 8时激活)
+  - 4个离散标志 (来自anti_balanced_v1: 松凶/被动/跟注站/过度弃牌)
+  - 小幅度阈值修改 (±2-7% pot)
+  - PFR自适应跟注扩展 (来自5.2.7的MVP特性)
+```
+
+### 七个关键设计决策
+
+| 决策 | 理由 | 证据 |
+|------|------|------|
+| 不计算EV | 第1第2名bot都不计算EV | anti_balanced_v1 +155k, range_v2 +132k |
+| 不建模对手范围 | 第1第2名bot都不建模范围 | CurrentHandRangeUpdater贡献了0可测量收益 |
+| 零风险惩罚 | 第1第2名bot都没有风险惩罚 | 5.4.0证明去掉风险惩罚提高了一致性 |
+| 离散标志 > 连续变量 | anti_balanced_v1比range_v2多赢23k | 直接H2H证据 |
+| GTO图表用于翻前 | 5.2.7唯一被证明有价值的特性 | PFR自适应扩展一项就贡献了+30k |
+| 公式用于翻后 | anti_balanced_v1的精确逻辑 | 101-bot排名第1 |
+| 8手置信度门槛 | anti_balanced_v1的精确阈值 | 被第1名bot验证 |
+| 全量统计追踪 | 现在收集, 以后使用 | 为未来新剥削策略预留 |
+
+### 模块结构
+
+```
+mybot_6_0_alpha/          (~1,900行打包后)
+├── config.py             (60行) — 仅保留验证过的参数
+├── bot.py                (80行) — 管道编排
 ├── core/
-│   ├── context.py        (160 lines) — state parsing
-│   ├── actions.py        (260 lines) — GTO charts + action constructors
-│   └── situation.py      (40 lines) — match situation
+│   ├── context.py        (160行) — 状态解析
+│   ├── actions.py        (260行) — GTO图表 + 动作构造器
+│   └── situation.py      (40行) — 比赛情境
 ├── models/
-│   ├── opponent.py       (220 lines) — full-stat tracking
-│   ├── equity.py         (90 lines) — eval7 MC estimation
-│   └── hand.py           (180 lines) — hand evaluation
+│   ├── opponent.py       (220行) — 全量统计追踪
+│   ├── equity.py         (90行) — eval7 MC权益估算
+│   └── hand.py           (180行) — 手牌评估
 ├── decision/
-│   ├── gto_preflop.py    (190 lines) — chart-driven preflop
-│   ├── gto_postflop.py   (210 lines) — formula-driven postflop
-│   └── exploit.py        (60 lines) — discrete flag overlay
-└── bundle.py             (80 lines) — submission bundler
+│   ├── gto_preflop.py    (190行) — 图表驱动翻前
+│   ├── gto_postflop.py   (210行) — 公式驱动翻后
+│   └── exploit.py        (60行) — 离散标志覆盖层
+└── bundle.py             (80行) — 提交打包器
 ```
 
-Total: ~1,900 lines bundled (vs 5.3.3: 5,352, vs 5.4.0: 4,373)
+总计: ~1,900行打包后 (5.3.3: 5,352行, 5.4.0: 4,373行)
 
-## Removed vs 5.x Series
+### 与5.x系列对比: 明确移除的特性
 
-Explicitly NOT included (all proven harmful or unnecessary):
+以下均为已被证明有害或不必要的特性:
 
-- ❌ EV calculation pipeline (ActionEVEngine: 483 lines)
-- ❌ Range modeling (RangePreflopModel + CurrentHandRangeUpdater: 1,216 lines)
-- ❌ Risk penalties (8 types: variance, bust, uncertainty, multiway, lead_protection, recovery, 6 hard intercepts)
-- ❌ StrategyAdapter style classification (5-class system)
-- ❌ Barrel exploit parameters (Pav 7.9 port, proven harmful in mixed pools)
-- ❌ Cold start caution (proven noise by 5.3.4 ablation E5)
-- ❌ River MDF/V2B decision layer (never validated for mixed pools)
-- ❌ Positional counter-strategy (proven harmful by 5.3.4 ablation E6)
-- ❌ Match standing perception
-- ❌ Re-raise frequency blending
-- ❌ Postflop Bayesian stats (never converge in 200-hand matches)
-- ❌ Per-position stat tracking (sample size too small)
-- ❌ Fold model ML predictions (5.2.7 submit proved code-model mismatch risk)
-- ❌ Hero hand blocker analysis (interesting but unproven)
-- ❌ Decision tracing/diagnostics
+- ❌ EV计算管道 (ActionEVEngine: 483行)
+- ❌ 范围建模 (RangePreflopModel + CurrentHandRangeUpdater: 1,216行)
+- ❌ 风险惩罚 (8种: 方差/爆冷/不确定性/多人/领先保护/恢复/6种硬拦截)
+- ❌ StrategyAdapter风格分类 (5类系统)
+- ❌ Barrel exploit参数 (Pav 7.9移植, 混合池中被证明有害)
+- ❌ 冷启动谨慎 (5.3.4消融E5证明是噪声)
+- ❌ River MDF/V2B决策层 (从未在混合池中验证)
+- ❌ 按位置反制策略 (5.3.4消融E6证明有害)
+- ❌ 比赛排名感知
+- ❌ Re-raise频率混合
+- ❌ 翻后贝叶斯统计 (200手比赛中从不收敛)
+- ❌ 按位置统计追踪 (样本量太小)
+- ❌ Fold model ML预测 (5.2.7 submit证明了代码-模型不匹配风险)
+- ❌ Hero手牌阻挡牌分析 (有趣但未经验证)
+- ❌ 决策追踪/诊断
 
-## Baseline Test Results (2026-05-29)
+---
 
-H2H vs shark (3 seeds x 200 hands):
+## 二、基线测试 (2026-05-29)
+
+H2H vs shark (3种子 x 200手):
 - Seed 9001: -450 (0 errors)
 - Seed 9002: -600 (0 errors)
 - Seed 9003: -600 (0 errors)
-- **Average: -550 per 200 hands**
-- **Errors: 0**
+- **平均: -550 per 200手**
+- **错误: 0**
 
-The GTO baseline is slightly negative vs shark in 1v1. This is expected:
-- Pure GTO has a small edge that accumulates slowly
-- The exploitation overlay activates after 8 hands but adjustments are conservative (+-2-7%)
-- Shark is an aggressive/bluffy opponent — GTO defends correctly but doesn't exploit shark's massive leaks without the overlay having enough data
+纯GTO基线在1v1中对shark略微落后。这是预期行为——GTO有微小的正期望但累积缓慢, 而剥削覆盖层在8手后才激活且调整幅度保守。
 
-The real test is Swiss format where:
-1. Multiple opponents provide more stat collection opportunities
-2. Bust avoidance (no risk penalties) compounds over rounds
-3. Selective exploitation can target specific weak opponents
-
-## Next Steps
-
-1. Run 12-bot Swiss mini-tournament (3 seeds x 3 rounds)
-2. Run 101-bot full-scale Swiss (3 seeds x 3 rounds)
-3. Compare vs anti_balanced_v1, range_v2, 5.2.7
-4. Tune exploitation magnitudes based on Swiss results
+真正的考验在Swiss赛制中:
+1. 多个对手提供更多统计收集机会
+2. 零爆冷率在Swiss中随时间复利
+3. 选择性剥削可以针对特定弱对手
 
 ---
 
-## Appendix A: Architecture Design Plan (from plan mode)
+## 三、101-Bot Swiss 验证结果 (2026-05-29)
 
-# MyBot 6.0 架构设计文档（修订版：模块化 + 全量追踪）
+### 比赛配置
 
-## 背景
+| 参数 | 值 |
+|------|-----|
+| 总bot数 | 103 |
+| 桌型 | 6-max |
+| 种子数 | 3 |
+| 每种子轮数 | 3 |
+| 每场手数 | 200 |
+| 总桌数 | 153 |
+| 总手数 | 183,600 |
+| 运行时间 | 4.4分钟 |
 
-经过三轮大规模 Swiss 测试（v1.0 → v2.0 101-bot 5种子 → v2.1 101-bot 3种子完整排名），数据明确：
+### 追踪版本总览
 
-| Bot | 101-bot 排名 | 行数 | 架构 |
-|-----|-------------|------|------|
-| mybot_anti_balanced_v1 | **#1 (+155k)** | 703 | 单文件，4个离散标志 |
-| mybot_range_v2 | **#2 (+132k)** | 627 | 单文件，1个连续压力变量 |
-| mybot_5_2_7 | #47 (+14k) | 4,364 | 模块化管���，GTO图表 |
-
-**赢家规律**：GTO基线 + 离散剥削标志 + 不建模范围/不计算EV/不惩罚风险。
-
-**但单文件的代价**：anti_balanced_v1 和 range_v2 的对手追踪非常简陋——只有 raises/calls/folds/allins 四个计数，没有区分翻前翻后、没有位置信息、没有贝叶斯平滑。如果需要一个更全面的对手画像（比如后续要加新的剥削策略），单文件架构很难扩展。
-
-**用户选择**：保留模块化架构（便于扩展），但核心决策逻辑用前两名验证过的简单方案。
-
----
-
-## 核心设计理念
-
-```
-Phase 1: GTO基线（始终运行，决策基础）
-   ↓
-Phase 2: 全量统计收集（始终运行，静默不干预）
-   ↓
-Phase 3: 剥削覆盖层（对手手数 >= 8 时激活，修改GTO决策的阈值）
-```
-
-### 三条硬约束
-
-1. **GTO基线永远不被绕过**——剥削层只能修改阈值参数，不能替换决策逻辑
-2. **统计收集与决策解耦**——追踪器不参与决策，只提供数据
-3. **每步剥削调整必须回答"对手露了什么漏洞，我改了什么，幅度多大"**
-
----
-
-## 模块结构
-
-```
-mybot_6_0_alpha/
-├── config.py          — 所有可调参数(~80行)
-├── bot.py             — decide()入口 + 管道编排(~100行)
-├── core/
-│   ├── context.py     — 状态解析，单数据源(~150行)
-│   ├── actions.py     — 候选动作生成 + GTO翻前图表(~250行)
-│   └── situation.py   — 比赛情境(筹码位置/淘汰压力)(~80行)
-├── models/
-│   ├── opponent.py    — 对手追踪器(全量统计收集)(~200行)
-│   ├── equity.py      — eval7 MC权益计算(~80行)
-│   └── hand.py        — 手牌评估(成牌/听牌/价值/纹理)(~120行)
-├── decision/
-│   ├── gto_preflop.py — GTO翻前决策(图表+混合频率)(~150行)
-│   ├── gto_postflop.py— GTO翻后决策(权益+纹理+位置)(~180行)
-│   └── exploit.py     — 剥削覆盖层(离散标志+阈值修改)(~80行)
-└── bundle.py          — 打包脚本
-```
-
-总行数目标：~1,500（远小于5.2.7的4,364，但保留了模块化结构）
-
----
-
-## 各模块详细设计
-
-### 1. config.py — 只保留验证过的参数
-
-```python
-@dataclass(frozen=True)
-class Config:
-    bot_name = "MYBOT_6_0_ALPHA"
-    
-    # === GTO翻前图表参数(从5.2.7继承) ===
-    rfi_tightness: float = 1.0
-    threebet_tightness: float = 0.73
-    fourbet_tightness: float = 1.24
-    open_size_bb: float = 2.25
-    threebet_size_ip: float = 3.70
-    threebet_size_oop: float = 4.10
-    cbet_frequency: float = 0.54
-    
-    # === MC模拟 ===
-    sims_flop: int = 72
-    sims_turn: int = 88
-    sims_river: int = 96
-    
-    # === 对手追踪 ===
-    min_hands_for_exploit: int = 8
-    
-    # === 剥削标志阈值 (anti_balanced_v1的精确值) ===
-    exploit_loose_aggro_aggr: float = 0.42
-    exploit_passive_aggr: float = 0.15
-    exploit_station_call: float = 0.38
-    exploit_station_fold: float = 0.24
-    exploit_overfold_fold: float = 0.42
-    exploit_overfold_call: float = 0.30
-    
-    # === 剥削幅度 ===
-    exploit_call_margin_loose: float = +0.02
-    exploit_call_margin_passive: float = -0.02
-    exploit_value_bonus_station: float = +0.07
-    exploit_bluff_bonus_overfold: float = +0.03
-    exploit_pfr_call_widen_max: float = 1.50
-    exploit_pfr_call_widen_min: float = 0.70
-```
-
-### 2. models/opponent.py — 全量追踪
-
-追踪尽可能多的信息，即使当前剥削层只用其中一部分。后续加新策略时数据已经在了。
-
-```python
-class OpponentProfile:
-    """全量对手画像。当前剥削层只用前7个字段，其余为后续扩展预留。"""
-    
-    # ── 当前使用的 (anti_balanced_v1的4维 + 5.2.7的3维) ──
-    hands: int = 0              # 观测手数
-    pf_raises: int = 0          # 翻前加注次数(含all_in)
-    pf_calls: int = 0           # 翻前跟注次数
-    pf_folds: int = 0           # 翻前弃牌次数
-    pf_allins: int = 0          # 翻前全下次数(独立计数)
-    
-    # ── 5.2.7贝叶斯统计 (PFR自适应跟注需要) ──
-    vpip_opps: int = 0          # VPIP机会(翻前第一次行动)
-    vpip_active: int = 0        # VPIP主动(非弃牌)
-    pfr_opps: int = 0           # PFR机会
-    pfr_active: int = 0         # PFR主动(加注)
-    threebet_opps: int = 0      # 3bet机会(面对开池)
-    threebet_active: int = 0    # 3bet主动
-    fold_to_open_opps: int = 0  # 面对开池弃牌机会
-    fold_to_open_active: int = 0
-    fold_to_3bet_opps: int = 0  # 面对3bet弃牌机会
-    fold_to_3bet_active: int = 0
-    
-    # ── 翻后追踪 (当前不用，后续扩展) ──
-    postflop_actions: int = 0   # 翻后总行动数
-    postflop_bets: int = 0      # 翻后下注/加注
-    postflop_calls: int = 0     # 翻后跟注
-    postflop_folds: int = 0     # 翻后弃牌
-    postflop_allins: int = 0    # 翻后全下
-    
-    # ── 牌面纹理感知的翻后统计 (当前不用，后续扩展) ──
-    faced_cbet_dry: int = 0     # 面对干燥牌面cbet
-    fold_to_cbet_dry: int = 0
-    faced_cbet_wet: int = 0     # 面对湿润牌面cbet
-    fold_to_cbet_wet: int = 0
-    faced_donk: int = 0         # 面对donk bet
-    fold_to_donk: int = 0
-    
-    # ── 按位置追踪 (当前不用，但不影响收敛时可能有用) ──
-    lp_actions: int = 0         # 后位(CO/BTN)行动数
-    lp_raises: int = 0
-    ep_actions: int = 0         # 前位(UTG/MP/盲注)行动数
-    ep_raises: int = 0
-    
-    # ── 聚合属性 ──
-    @property
-    def pf_total(self):
-        return self.pf_raises + self.pf_calls + self.pf_folds
-    
-    @property
-    def aggression(self):
-        return (self.pf_raises + self.pf_allins) / max(1, self.pf_total)
-    
-    @property
-    def call_rate(self):
-        return self.pf_calls / max(1, self.pf_total)
-    
-    @property
-    def fold_rate(self):
-        return self.pf_folds / max(1, self.pf_total)
-    
-    @property
-    def allin_rate(self):
-        return self.pf_allins / max(1, self.pf_total)
-    
-    @property
-    def vpip(self):
-        return self.vpip_active / max(1, self.vpip_opps)
-    
-    @property
-    def pfr(self):
-        return self.pfr_active / max(1, self.pfr_opps)
-    
-    @property
-    def threebet(self):
-        return self.threebet_active / max(1, self.threebet_opps)
-    
-    @property
-    def fold_to_open(self):
-        return self.fold_to_open_active / max(1, self.fold_to_open_opps)
-    
-    @property
-    def fold_to_3bet(self):
-        return self.fold_to_3bet_active / max(1, self.fold_to_3bet_opps)
-    
-    @property
-    def confidence(self):
-        return min(1.0, self.hands / 20.0)
-    
-    # ── 4个离散标志 (anti_balanced_v1的精确逻辑) ──
-    @property
-    def is_loose_aggro(self):
-        return self.pf_total >= 8 and (
-            self.aggression >= 0.42 or self.allin_rate >= 0.08
-        )
-    
-    @property
-    def is_passive(self):
-        return self.pf_total >= 8 and self.aggression <= 0.15
-    
-    @property
-    def is_calling_station(self):
-        return self.pf_total >= 8 and (
-            self.call_rate >= 0.38 and self.fold_rate <= 0.24
-        )
-    
-    @property
-    def is_overfolder(self):
-        return self.pf_total >= 8 and (
-            self.fold_rate >= 0.42 and self.call_rate <= 0.30
-        )
-```
-
-**追踪逻辑**：在 `OpponentModel.refresh(ctx)` 中，扫描 `match_action_log` 中的新完成手牌，按 bot_id 分组更新。
-
-- 翻前第一次行动 → VPIP/PFR机会
-- 翻前面对开池弃牌 → fold_to_open机会
-- 翻前面对3bet弃牌 → fold_to_3bet机会
-- 翻后第一次面对下注 → faced_cbet机会 (根据牌面纹理分类)
-- 翻后任何行动 → postflop_actions计数
-- 按位置分桶 → lp/ep计数
-
-### 3. decision/gto_preflop.py — 图表驱动
-
-从5.2.7移植GTO翻前图表和混合频率管道。核心逻辑：
-
-```python
-def decide(ctx, opponent, cfg, rng):
-    """GTO翻前决策。返回动作dict。"""
-    hand = hand_key(ctx.cards)
-    pos = ctx.position
-    scenario = ctx.scenario
-    
-    if scenario == "open":
-        freq = rfi_freq(pos, hand)
-        freq = apply_tightness(freq, pos, ctx.stack_bb, cfg)
-        if rng_pass(rng, freq):
-            return raise_to(int(cfg.big_blind * cfg.open_size_bb))
-        return fold_or_check(ctx)
-    
-    elif scenario == "face_open":
-        opp_pos = get_opponent_position(ctx)
-        call_freq = call_vs_open(pos, opp_pos, hand)
-        threebet_freq = threebet_freqs(pos, opp_pos, hand)
-        
-        # PFR自适应扩展 (剥削层在此介入)
-        call_freq = apply_pfr_widen(call_freq, opponent, cfg)
-        
-        if rng_pass(rng, threebet_freq):
-            mult = cfg.threebet_size_ip if in_position(pos) else cfg.threebet_size_oop
-            return raise_to(int(ctx.current_bet * mult))
-        if rng_pass(rng, call_freq):
-            return call_action()
-        return fold_or_check(ctx)
-    
-    # ... face_3bet, face_4bet_plus, HU branches
-```
-
-### 4. decision/gto_postflop.py — 公式驱动
-
-不计算EV，不建模对手范围。直接用MC权益+牌面分析做阈值判断。
-
-```python
-def decide(ctx, cfg):
-    """GTO翻后决策。anti_balanced_v1风格的阈值判断。"""
-    equity = mc_estimate(ctx, cfg)
-    made = made_rank(ctx)
-    draw = draw_score(ctx)
-    value = value_grade(ctx, made)
-    wetness = board_wetness(ctx.board)
-    pos = position_score(ctx)
-    opps = live_opponents(ctx)
-    
-    if ctx.owed > 0:
-        return _facing_bet(ctx, equity, made, draw, value, wetness, pos, opps)
-    else:
-        return _initiating(ctx, equity, made, draw, value, wetness, pos, opps)
-```
-
-内部实现完全遵循 anti_balanced_v1 的精确逻辑（fragile_made, thin_showdown, underpair_to_board, 防御性弃牌, 价值加注, 听牌半诈唬, 诈唬位置）。
-
-### 5. decision/exploit.py — 离散标志覆盖
-
-```python
-def apply(action, ctx, opponent, cfg):
-    """在GTO动作之上应用剥削调整。
-    
-    只在对手数据足够时激活(>=8手)。
-    只修改GTO动作的参数(大小/阈值), 不替换动作类型。
-    """
-    if opponent.pf_total < cfg.min_hands_for_exploit:
-        return action  # Phase 1: 静默收集
-    
-    # ── 翻前: PFR自适应跟注扩展 ──
-    if ctx.street == "preflop" and action["action"] == "call":
-        if opponent.pfr_opps > 0:
-            pfr = opponent.pfr
-            if pfr > 0.25:  # 对手开池比GTO宽
-                widen = min(cfg.exploit_pfr_call_widen_max, 1.0 + (pfr - 0.25))
-                # 放宽跟注范围 —— 在外层实现了
-            elif pfr < 0.12:  # 对手只加注强牌
-                tighten = max(cfg.exploit_pfr_call_widen_min, 0.70)
-                # 收紧跟注范围
-    
-    # ── 翻后: 4个离散标志 ──
-    if ctx.street != "preflop":
-        equity = getattr(action, '_equity', 0.5)
-        
-        if opponent.is_calling_station:
-            if action["action"] == "raise" and equity > 0.55:
-                action["amount"] = int(action["amount"] * (1.0 + cfg.exploit_value_bonus_station))
-            elif action["action"] == "raise" and equity < 0.35:
-                return fold_or_check(ctx)
-        
-        if opponent.is_loose_aggro:
-            if action["action"] == "call" and _is_marginal(ctx, equity):
-                return fold_action()
-        
-        if opponent.is_overfolder:
-            if action["action"] in ("check", "fold") and _bluff_spot(ctx):
-                return raise_action(int(ctx.pot * 0.35))
-        
-        if opponent.is_passive and ctx.owed > 0:
-            if action["action"] == "call" and _is_marginal(ctx, equity):
-                return fold_action()
-    
-    return action
-```
-
-### 6. bot.py — 管道编排
-
-```python
-CFG = Config()
-OPPONENT_MODEL = OpponentModel(CFG)
-
-def decide(state: dict) -> dict:
-    try:
-        if state.get("type") == "warmup":
-            return {"action": "check"}
-        
-        # Phase 1: 解析
-        ctx = DecisionContext.from_state(state, CFG)
-        
-        # Phase 2: 静默收集对手统计
-        OPPONENT_MODEL.refresh(ctx)
-        opponent = OPPONENT_MODEL.get_primary_profile(ctx)
-        
-        # Phase 3: GTO基线决策
-        if ctx.street == "preflop":
-            rng_val = deterministic_rng(state)
-            action = gto_preflop_decide(ctx, opponent, CFG, rng_val)
-        else:
-            action = gto_postflop_decide(ctx, CFG)
-        
-        # Phase 4: 剥削覆盖
-        action = exploit_apply(action, ctx, opponent, CFG)
-        
-        # Phase 5: 合法化
-        return legalize(action, ctx)
-        
-    except Exception:
-        return {"action": "check"} if state.get("can_check") else {"action": "fold"}
-```
-
----
-
-## 关键设计决策
-
-| # | 决策 | 理由 |
-|---|------|------|
-| 1 | **模块化但极简** | 保留5.2.7的模块清晰度, 但每个模块不超过200行 |
-| 2 | **不计算EV, 不建模对手范围** | #1 #2都不做, 5.2.7做了但排名47 |
-| 3 | **离散标志 > 连续变量 > 风格分类** | #1的离散标志(+155k) > #2的连续压力(+132k) > 5.2.7的风格分类(+14k) |
-| 4 | **GTO图表翻前 + 公式翻后** | 图表翻前是5.2.7唯一被证明有价值的特性。翻后用公式就够了 |
-| 5 | **全量追踪, 按需使用** | 追踪尽可能多的统计量。当前剥削层只用7个, 后续加新策略时数据已在 |
-| 6 | **8手置信度门槛** | #1的精确阈值 |
-| 7 | **零风险惩罚** | #1 #2都没有。通过位置/压力/纹理隐式管理 |
-
----
-
-## 与5.2.7/5.4.0的关键差异
-
-| 模块 | 5.2.7 | 5.4.0 | 6.0 | 理由 |
-|------|-------|-------|-----|------|
-| 对手统计 | 5维贝叶斯 | 2维原始计数 | **全量原始计数**(~20维) | 追踪但不全用 |
-| 剥削方式 | 5类风格分类 | 4布尔标记(±2-3%) | **4离散标志**(±2-7%) | 从#1精确移植 |
-| EV计算 | 完整EV管道 | 无 | **无** | #1 #2都不计算EV |
-| 范围建模 | 863行范围更新器 | 无 | **无** | #1 #2都不建模 |
-| 风险惩罚 | 方差+爆冷 | bust_only | **零** | #1 #2都没有 |
-| 翻前 | GTO图表 | GTO图表 | **GTO图表** | 5.2.7的MVP |
-| 翻后 | EV管道 | ExploitGate | **公式阈值** | #1的精确算法 |
-| 架构 | 17文件 | 17文件 | **~10文件** | 减模块, 不减清晰度 |
-
----
-
-## 实施计划
-
-### Step 1: mybot_6_0_alpha — GTO骨架
-- 创建目录结构, 写config.py
-- 实现 core/context.py (状态解析)
-- 实现 models/equity.py (MC权益)
-- 实现 models/hand.py (手牌评估)
-- 实现 decision/gto_preflop.py (图表移植)
-- 实现 decision/gto_postflop.py (公式移植)
-- 实现 bot.py (管道编排)
-- **验证**: 纯GTO应稳定击败shark
-
-### Step 2: 对手追踪 + 剥削覆盖
-- 实现 models/opponent.py (全量追踪)
-- 实现 decision/exploit.py (4标志覆盖)
-- 接入bot.py管道
-- **验证**: H2H应击败5.2.7
-
-### Step 3: 完整验证
-- 12-bot Swiss mini-tournament
-- 101-bot Swiss (3种子x3轮)
-- 对比 anti_balanced_v1, range_v2, 5.2.7
-- **目标**: 101-bot排名前30
-
----
-
-## 验证标准
-
-每步跑:
-1. `H2H vs shark` (基础)
-2. `H2H vs logic_balanced + logic_position` (无漏洞测试)
-3. `H2H vs anti_balanced_v1` (对标#1)
-4. `12-bot Swiss` (多人桌)
-
----
-
-## Appendix B: 101-Bot Swiss Validation Results (2026-05-29)
-
-### Tournament Configuration
-
-| Parameter | Value |
-|-----------|-------|
-| Total bots | 103 |
-| Table size | 6-max |
-| Seeds | 3 |
-| Rounds per seed | 3 |
-| Hands per match | 200 |
-| Total tables | 153 |
-| Total hands | 183,600 |
-| Runtime | 4.4 minutes |
-
-### Tracked Versions: Overall Results
-
-| Version | Total Cumul | Mean Cumul | Mean Rank | Best Rank | Pos Rate | Bust Rate | Per-Seed Cumuls |
-|---------|------------|------------|-----------|-----------|----------|-----------|-----------------|
+| 版本 | 总累计 | 均累计 | 均排名 | 最佳 | 胜率 | 爆率 | 每种子累计 |
+|------|--------|--------|--------|------|------|------|-----------|
 | **6.0 Alpha** | **-29,900** | -9,967 | **66.0**/103 | 57 | **0%** | **0% (0/9)** | -12,650, -11,650, -5,600 |
-| anti_balanced_v1 (#1 ref) | **+112,718** | +37,573 | 13.0/103 | 2 | 78% | 11% (1/9) | +68,050, +25,038, +19,630 |
-| range_v2 (#2 ref) | +10,646 | +3,549 | 45.7/103 | 25 | 44% | 56% (5/9) | +11,983, +18,508, -19,845 |
-| 5.2.7 (5.x ref) | -11,007 | -3,669 | 54.7/103 | 22 | 33% | 56% (5/9) | -5,397, -22,907, +17,297 |
+| anti_balanced_v1 (对标#1) | **+112,718** | +37,573 | 13.0/103 | 2 | 78% | 11% (1/9) | +68,050, +25,038, +19,630 |
+| range_v2 (对标#2) | +10,646 | +3,549 | 45.7/103 | 25 | 44% | 56% (5/9) | +11,983, +18,508, -19,845 |
+| 5.2.7 (5.x对标) | -11,007 | -3,669 | 54.7/103 | 22 | 33% | 56% (5/9) | -5,397, -22,907, +17,297 |
 
-### 6.0 Alpha Per-Table Detail (9 tables, 0 busts)
+### 完整103-Bot排名
 
-| Seed | Round | Table | Delta | Status |
-|------|-------|-------|-------|--------|
-| 52001 | 1 | 2 | -3,600 | Loss |
-| 52001 | 2 | 2 | -4,950 | Loss |
-| 52001 | 3 | 2 | -4,100 | Loss |
-| 52002 | 1 | 1 | -5,950 | Loss |
-| 52002 | 2 | 2 | -1,650 | Loss |
-| 52002 | 3 | 1 | -4,050 | Loss |
-| 52003 | 1 | 2 | -2,000 | Loss |
-| 52003 | 2 | 2 | -1,500 | Loss |
-| 52003 | 3 | 2 | -2,100 | Loss |
-
-**Every single table is a loss.** Range: -1,500 to -5,950. Consistent, predictable, but never winning.
-
-### Full 103-Bot Rankings (Top 30 + 6.0 Alpha position) → [See full rankings below]
-
-## Appendix B-1: Complete 103-Bot Swiss Rankings
-
-*(Full tournament: 103 bots, 3 seeds x 3 rounds, 153 tables, 183,600 hands)*
-
-| Rank | Bot | Total Cumul | Mean Rank | Family |
-|------|-----|------------|-----------|--------|
+| 排名 | Bot | 总累计 | 均排名 | 家族 |
+|------|-----|--------|--------|------|
 | 1 | mybot_value_risk_v3 | +135,931 | 16.3 | MyBot v-series |
 | 2 | **mybot_anti_balanced_v1** | **+112,718** | 13.0 | MyBot other |
 | 3 | mybot_5_2_4_submit | +111,239 | 11.0 | MyBot 5.x |
@@ -702,12 +233,12 @@ def decide(state: dict) -> dict:
 | 102 | external_toby_pure_pot_odds | -90,000 | 92.3 | Toby |
 | 103 | mybot_2_0 | -90,000 | 96.3 | MyBot legacy |
 
-*Note: mybot_6_0_alpha at #74 is the source-directory version (loaded incorrectly by the sandbox, auto-folded). mybot_6_0_alpha_submit at #76 is the correct bundled version. The 900-point difference is within noise.*
+*注: mybot_6_0_alpha (#74) 是源码目录版本(被sandbox错误加载, 自动弃牌)。mybot_6_0_alpha_submit (#76) 是正确的打包版本。900点的差异在噪声范围内。*
 
-### Per-Family Performance
+### 按家族汇总
 
-| Family | Bots | Total Cumul | Avg/Bot | Best Bot |
-|--------|------|------------|---------|----------|
+| 家族 | Bot数 | 总累计 | 均/Bot | 最佳Bot |
+|------|-------|--------|--------|---------|
 | MyBot other | 12 | +284,447 | +23,704 | anti_balanced_v1 (+112,718) |
 | Pav | 18 | +412,142 | +22,897 | pav_skantbot2 (+83,256) |
 | MyBot v-series | 11 | +210,822 | +19,166 | value_risk_v3 (+135,931) |
@@ -718,175 +249,150 @@ def decide(state: dict) -> dict:
 | **MyBot 6.x** | **2** | **-57,900** | **-28,950** | **6.0 Alpha (-29,900)** |
 | Toby | 11 | -369,842 | -33,622 | toby_trap_slow (+37,056) |
 
-### 6.0 Alpha vs Reference Versions: Direct Comparison (with Architecture Context)
+### 大池Swiss核心分析
 
-**What we can actually conclude from the %ile shift data:**
+**1. 6.0 Alpha是最一致的bot — 但是一致地输**
 
-1. **No single architecture dominates both formats.** Formula bots (value_risk_v3 #1 big, mybot #4) can be elite in big pools. Exploit bots (Pav7_3 #1 strong) can be elite in strong fields. Hybrid bots (5_2_7 #6 strong) can be strong too.
+- **0%爆率** 在全部9桌和3种子中。在所有追踪版本中这是唯一的。
+- **0%胜率** — 字面上赢不了任何一张桌子。
+- 每桌都是-1,500到-5,950之间的可控损失。
+- StdDev为3,884是最低的 — bot是可预测的, 只是预测地是负的。
 
-2. **High-variance exploitation is dangerous in strong fields.** anti_balanced_v1 goes from #2 (+112k) to #17 (-51k) — its 4-flag exploitation works brilliantly against weak opponents but gets crushed by Pav-level bots. Pav7_9 similarly collapses from mid-pack to dead last.
+**2. 剥削层太保守了**
 
-3. **GTO-first (6.0 Alpha) is the most format-stable architecture.** It shifts +9 %ile in strong field — the smallest positive shift that's not a decline. It's never great, never terrible, never busts. The GTO baseline provides a reliable floor.
+与5.4.0相同的问题: 置信度门槛(8手)加上极小的剥削幅度(±2-7% pot)意味着bot在每局的大部分时间里都在打接近纯GTO。纯GTO没有足够的攻击力在103-bot的多样化场中产生胜利。
 
-4. **The real winner depends on the tournament format.** If the field is weak (many formula/simple bots) → exploitation farming wins (+112k for anti_balanced_v1). If the field is strong (Pav-heavy) → GTO survival wins (5_2_7 +22k, 6.0 Alpha stable). The ideal bot would be: GTO baseline for survival + switchable exploitation for weak-opponent farming.
+anti_balanced_v1碾压+112k因为它的剥削调整是:
+- **即时**: 无置信度门槛 — 所有调整从第1手就激活
+- **激进**: value_bonus为+0.07 pot, call_margin偏移为±0.02-0.08
+- **直接**: 内联阈值修改, 不是独立的后处理层
 
-5. **5_2_7 is the best all-rounder among tracked bots.** +10 %ile shift in strong field while still being mid-pack in big pool. Its GTO charts + PFR-adaptive widen + moderate exploitation strikes the best balance found so far.
+**3. 6.0 Alpha做对了什么**
 
-### Critical Analysis
+- **架构简洁**: 1,926行 vs 5.2.7的4,364行。模块化但极简的设计是有效的。
+- **零爆冷**: GTO基线成功防止了灾难性损失。
+- **零错误**: 跨153桌0 sandbox错误。代码干净。
+- **一致性**: bot行为可预测 — 没有+10k和-10k之间的剧烈波动。
 
-#### 1. 6.0 Alpha is the most consistent bot tested — but consistently LOSING
+**4. 结论**
 
-- **0% bust rate** across all 9 tables and 3 seeds. This is unique among all tracked versions.
-- **0% positive table rate** — literally cannot win a single table.
-- Every table is a controlled loss between -1,500 and -5,950.
-- StdDev of 3,884 is the lowest — the bot is predictable, just predictably negative.
+GTO优先架构是正确的。剥削层太怂了。修复不是架构层面的 — 而是参数调优和集成深度。具体来说:
 
-#### 2. The exploitation layer is too conservative
+1. 去掉8手置信度门槛 → 从第1手就激活剥削
+2. 增大剥削幅度到anti_balanced_v1的水平(±5-10% pot)
+3. 将剥削直接集成到决策阈值中(不是作为后处理步骤)
 
-The data reveals the same problem as 5.4.0: the confidence gate (8 hands) combined with tiny exploitation magnitudes (+-2-7% pot) means the bot plays near-pure GTO for most of every match. Pure GTO without exploitation can't generate wins against a diverse 103-bot field.
-
-anti_balanced_v1 crushes with +112k because its exploitation adjustments are:
-- **Immediate**: no confidence gate — all adjustments activate from hand 1
-- **Aggressive**: value_bonus of +0.07 pot, call_margin shifts of +-0.02-0.08
-- **Direct**: inline threshold modifications, not a separate overlay layer
-
-#### 3. What 6.0 Alpha got RIGHT
-
-- **Architecture simplicity**: 1,926 lines vs 5.2.7's 4,364. The modular-but-minimal design works.
-- **Zero busts**: The GTO baseline successfully prevents catastrophic losses.
-- **No errors**: 0 sandbox errors across 153 tables. The code is clean.
-- **Consistency**: The bot behaves predictably — no wild swings between +10k and -10k.
-
-#### 4. What needs to change
-
-| Issue | Current | Target | Evidence |
-|-------|---------|--------|----------|
-| Confidence gate | 8 hands minimum | **Remove gate entirely** — activate from hand 1 | anti_balanced_v1 has no gate and is #1 |
-| Exploitation magnitudes | +-2-7% pot | **+-5-10% pot** | anti_balanced_v1 uses +7% value bonus, +-2-8% call margin |
-| Exploitation integration | Separate overlay layer | **Inline threshold modifications** | anti_balanced_v1 modifies thresholds directly in decision code |
-| PFR-adaptive widen | Preflop only | **Keep, verify it's working** | 5.2.7 MVP, unclear if active in 6.0 |
-
-### Bottom Line
-
-**The GTO-first architecture is correct. The exploitation layer is too timid.** The fix is not architectural — it's parameter tuning and integration depth. Specifically:
-
-1. Remove the 8-hand confidence gate → activate exploitation immediately
-2. Increase magnitudes to match anti_balanced_v1's levels (+-5-10% pot)
-3. Integrate exploitation directly into decision thresholds (not as a separate post-processing step)
-
-The target is clear: anti_balanced_v1's +112k with only 703 lines. 6.0 Alpha has a better GTO foundation (charts + formula postflop) but needs anti_balanced_v1's aggression in exploitation.
+目标很明确: anti_balanced_v1只用703行就拿下了+112k。6.0 Alpha有更好的GTO基础(图表+公式翻后), 但需要anti_balanced_v1的剥削侵略性。
 
 ---
 
-## Appendix C: Strong-Field Swiss Results (2026-05-29)
+## 四、强场Swiss验证结果 (2026-05-29)
 
-### Pool: 18 bots — top Swiss performers + Pav family
+### 比赛池: 18个bot — 大池顶尖表现者 + Pav家族
 
-| Category | Bots |
-|----------|------|
-| Top 5 Swiss | mybot_value_risk_v3 (#1), anti_balanced_v1 (#2), 5_2_4_submit (#3), mybot (#4), 3_0_hybrid_a (#5) |
-| Pav family | Pav 7.9, 7.8, 7.7, 7.6, 7.5, 7.3, Pav 2 |
-| References | range_v2, 5.2.7, v5_candidate, 5.3.4, logic_position |
+| 类别 | Bot |
+|------|-----|
+| 大池Top 5 | mybot_value_risk_v3 (#1), anti_balanced_v1 (#2), 5_2_4_submit (#3), mybot (#4), 3_0_hybrid_a (#5) |
+| Pav家族 | Pav 7.9, 7.8, 7.7, 7.6, 7.5, 7.3, Pav 2 |
+| 对标bot | range_v2, 5.2.7, v5_candidate, 5.3.4, logic_position |
 
-Config: 3 seeds x 3 rounds x 200 hands, 6-max
+配置: 3种子 x 3轮 x 200手, 6-max
 
-### Aggregate Results (3-Seed Combined — EXACT TOTALS)
+### 聚合排名 (3种子合计 — 精确总计)
 
-| Rank | Version | Total Cumul | Mean/Seed | Mean Rank | Pos Rate | Busts | Per-Seed Cumuls |
-|------|---------|------------|-----------|-----------|----------|-------|-----------------|
-| 1 | external_pav_skantbot7_3 | **+71,001** | +23,667 | 4.3 | 67% | 1/9 | +25,974, +19,200, +25,827 |
-| 2 | external_pav_skantbot7_5 | **+67,561** | +22,520 | 4.3 | 67% | 1/9 | +32,944, +38,246, -3,625 |
-| 3 | mybot_value_risk_v3 | **+57,457** | +19,152 | 3.7 | 67% | 2/9 | +13,340, +26,308, +17,809 |
+| 排名 | Bot | 总累计 | 均/种子 | 均排名 | 胜率 | 爆率 | 每种子累计 |
+|------|-----|--------|---------|--------|------|------|-----------|
+| 1 | Pav7_3 | **+71,001** | +23,667 | 4.3 | 67% | 1/9 | +25,974, +19,200, +25,827 |
+| 2 | Pav7_5 | **+67,561** | +22,520 | 4.3 | 67% | 1/9 | +32,944, +38,246, -3,625 |
+| 3 | value_risk_v3 | **+57,457** | +19,152 | 3.7 | 67% | 2/9 | +13,340, +26,308, +17,809 |
 | 4 | mybot | **+43,257** | +14,419 | 4.7 | 56% | 2/9 | +22,889, +10,942, +9,426 |
-| 5 | external_pav_skantbot7_6 | **+42,194** | +14,065 | 7.0 | 44% | 3/9 | +49,798, -446, -7,158 |
-| **6** | **mybot_5_2_7_submit** | **+22,461** | +7,487 | **6.7** | 44% | 5/9 | -8,670, +16,147, +14,984 |
-| 7 | mybot_v5_candidate | +9,949 | +3,316 | 9.3 | 44% | 3/9 | -6,737, +30,029, -13,343 |
-| 8 | external_pav_skantbot7_8 | -1,482 | -494 | 9.3 | 44% | 4/9 | +8,488, +16,809, -26,779 |
+| 5 | Pav7_6 | **+42,194** | +14,065 | 7.0 | 44% | 3/9 | +49,798, -446, -7,158 |
+| **6** | **5_2_7** | **+22,461** | +7,487 | **6.7** | 44% | 5/9 | -8,670, +16,147, +14,984 |
+| 7 | v5_candidate | +9,949 | +3,316 | 9.3 | 44% | 3/9 | -6,737, +30,029, -13,343 |
+| 8 | Pav7_8 | -1,482 | -494 | 9.3 | 44% | 4/9 | +8,488, +16,809, -26,779 |
 | 9 | logic_position | -3,452 | -1,151 | 9.0 | 22% | 2/9 | +1,972, -2,666, -2,758 |
-| 10 | external_pav_skantbot7_7 | -7,579 | -2,526 | 10.3 | 44% | 3/9 | +327, -2,776, -5,130 |
-| 11 | external_pav_skantbot2 | -11,536 | -3,845 | 11.0 | 44% | 5/9 | -1,145, -4,436, -5,955 |
-| 12 | **mybot_range_v2** | **-21,719** | -7,240 | 11.3 | 33% | 5/9 | +16,786, -30,000, -8,505 |
-| 13 | mybot_5_3_4_submit | -26,023 | -8,674 | 11.0 | 33% | 4/9 | -7,765, +3,971, -22,229 |
-| 14 | mybot_3_0_hybrid_a | -33,270 | -11,090 | 13.0 | 11% | 3/9 | -20,095, +805, -13,980 |
-| **15** | **mybot_6_0_alpha_submit** | **-38,500** | -12,833 | **13.3** | **0%** | **0/9** | -13,050, -13,600, -11,850 |
-| 16 | mybot_5_2_4_submit | -42,809 | -14,270 | 11.7 | 22% | 6/9 | -10,258, -24,093, -8,458 |
-| 17 | **mybot_anti_balanced_v1** | **-51,251** | -17,084 | **15.0** | 11% | 6/9 | -20,854, -9,894, -20,503 |
-| 18 | external_pav_skantbot7_9 | **-76,259** | -25,420 | **16.0** | 11% | 7/9 | -10,108, -43,047, -23,104 |
+| 10 | Pav7_7 | -7,579 | -2,526 | 10.3 | 44% | 3/9 | +327, -2,776, -5,130 |
+| 11 | Pav2 | -11,536 | -3,845 | 11.0 | 44% | 5/9 | -1,145, -4,436, -5,955 |
+| 12 | **range_v2** | **-21,719** | -7,240 | 11.3 | 33% | 5/9 | +16,786, -30,000, -8,505 |
+| 13 | 5_3_4 | -26,023 | -8,674 | 11.0 | 33% | 4/9 | -7,765, +3,971, -22,229 |
+| 14 | 3_0_hybrid_a | -33,270 | -11,090 | 13.0 | 11% | 3/9 | -20,095, +805, -13,980 |
+| **15** | **6.0 Alpha** | **-38,500** | -12,833 | **13.3** | **0%** | **0/9** | -13,050, -13,600, -11,850 |
+| 16 | 5_2_4 | -42,809 | -14,270 | 11.7 | 22% | 6/9 | -10,258, -24,093, -8,458 |
+| 17 | **anti_balanced_v1** | **-51,251** | -17,084 | **15.0** | 11% | 6/9 | -20,854, -9,894, -20,503 |
+| 18 | Pav7_9 | **-76,259** | -25,420 | **16.0** | 11% | 7/9 | -10,108, -43,047, -23,104 |
 
-### Per-Seed Full Standings (Exact, All 18 Bots)
+### 交叉引用: 强场 vs 大池(101-Bot)表现
 
-#### Seed 53001
+*排名以百分位数(%ile)和累计筹码显示。"偏移" = 强场%ile减去大池%ile (正数表示在强场中相对更好)。架构标签来自源码检查。*
 
-| Rank | Bot | Cumul |
-|------|-----|-------|
-| 1 | Pav7_6 | +49,798 |
-| 2 | Pav7_5 | +32,944 |
-| 3 | Pav7_3 | +25,974 |
-| 4 | mybot | +22,889 |
-| 5 | **range_v2** | +16,786 |
-| 6 | value_risk_v3 | +13,340 |
-| 7 | Pav7_8 | +8,488 |
-| 8 | logic_position | +1,972 |
-| 9 | Pav7_7 | +327 |
-| 10 | Pav2 | -1,145 |
-| 11 | v5_candidate | -6,737 |
-| 12 | 5_3_4 | -7,765 |
-| 13 | **5_2_7** | -8,670 |
-| 14 | Pav7_9 | -10,108 |
-| 15 | 5_2_4 | -10,258 |
-| **16** | **6.0 Alpha** | **-13,050** |
-| 17 | 3_0_hybrid_a | -20,095 |
-| 18 | **anti_balanced_v1** | -20,854 |
+| 强场排名 | Bot | 强场累计 | 强场%ile | 大池累计 | 大池%ile | %ile偏移 | 架构 |
+|---------|-----|---------|---------|---------|---------|---------|------|
+| 1 | Pav7_3 | +71,001 | **前6%** | +13,249 | 前33% | **+28** | 剥削型 |
+| 2 | Pav7_5 | +67,561 | **前11%** | +66,225 | 前11% | 0 | 剥削型(推断) |
+| 3 | value_risk_v3 | +57,457 | **前17%** | +135,931 | **前1%** | -16 | 公式型 |
+| 4 | mybot | +43,257 | **前22%** | +99,656 | 前4% | -18 | 公式型 |
+| 5 | Pav7_6 | +42,194 | **前28%** | +60,271 | 前13% | -15 | 剥削型(推断) |
+| **6** | **5_2_7** | **+22,461** | **前33%** | **-11,007** | **后44%** | **+10** | **GTO+剥削混合** |
+| 7 | v5_candidate | +9,949 | 前39% | -122 | 后48% | +9 | 公式型 |
+| 8 | Pav7_8 | -1,482 | 前44% | -2,873 | 后50% | +5 | 剥削型(推断) |
+| 9 | logic_position | -3,452 | 后50% | +31,231 | 前24% | -26 | 公式型 |
+| 10 | Pav7_7 | -7,579 | 后44% | +64,956 | 前12% | -32 | 剥削型(推断) |
+| 11 | Pav2 | -11,536 | 后39% | +83,256 | 前6% | -33 | 剥削型(推断) |
+| 12 | **range_v2** | **-21,719** | **后33%** | **+10,646** | **前37%** | **+4** | **公式+剥削** |
+| 13 | 5_3_4 | -26,023 | 后28% | -53,681 | 后10% | **+18** | GTO+剥削混合 |
+| 14 | 3_0_hybrid_a | -33,270 | 后22% | +86,478 | 前5% | -27 | 公式型 |
+| **15** | **6.0 Alpha** | **-38,500** | **后17%** | **-29,900** | **后26%** | **+9** | **GTO优先** |
+| 16 | 5_2_4 | -42,809 | 后11% | +111,239 | 前3% | -13 | GTO+剥削混合 |
+| 17 | **anti_balanced_v1** | **-51,251** | **后6%** | **+112,718** | **前2%** | **-15** | **公式+剥削** |
+| 18 | Pav7_9 | -76,259 | **垫底** | +6,048 | 前39% | **-22** | 剥削型 |
 
-#### Seed 53002
+**架构图例 (来自源码检查):**
+- **公式型**: 纯手牌强度 + 位置规则 + MC权益。无对手模型, 无GTO图表, 无剥削。(value_risk_v3, mybot, 3_0_hybrid_a, v5_candidate, logic_position)
+- **公式+剥削**: 公式基线 + 原始对手统计追踪 + 离散标志调整。(anti_balanced_v1: 追踪加注/跟注/弃牌/全下, 4个标志。range_v2: 从对手统计推导range_pressure变量)
+- **GTO+剥削混合**: GTO翻前图表 + EV管道 + 对手模型 + 策略适配器。(5_2_4, 5_2_7, 5_3_4 — 全部是5.x系列bot)
+- **GTO优先**: GTO翻前图表 + 公式翻后。无EV计算, 无范围建模。剥削为置信度门控覆盖层。(6.0 Alpha)
+- **剥削型**: 对手建模优先, 配合固定翻前范围频率字典。(Pav7_9, Pav7_3 — 已确认; Pav 7.5/7.6/7.7/7.8/2 从同家族推断)
 
-| Rank | Bot | Cumul |
-|------|-----|-------|
-| 1 | Pav7_5 | +38,246 |
-| 2 | v5_candidate | +30,029 |
-| 3 | value_risk_v3 | +26,308 |
-| 4 | Pav7_3 | +19,200 |
-| 5 | Pav7_8 | +16,809 |
-| **6** | **5_2_7** | **+16,147** |
-| 7 | mybot | +10,942 |
-| 8 | 5_3_4 | +3,971 |
-| 9 | 3_0_hybrid_a | +805 |
-| 10 | Pav7_6 | -446 |
-| 11 | logic_position | -2,666 |
-| 12 | Pav7_7 | -2,776 |
-| 13 | Pav2 | -4,436 |
-| **14** | **anti_balanced_v1** | **-9,894** |
-| **15** | **6.0 Alpha** | **-13,600** |
-| 16 | 5_2_4 | -24,093 |
-| 17 | Pav7_9 | -43,047 |
-| 18 | **range_v2** | -30,000 |
+### %ile偏移排序分析
 
-#### Seed 53003
+| Bot | 大池%ile | 强场%ile | 偏移 | 架构 | 含义 |
+|-----|---------|---------|------|------|------|
+| Pav7_3 | 前33% | 前6% | **+28** | 剥削型 | 强场大幅改善 |
+| 5_3_4 | 后10% | 后28% | **+18** | GTO+剥削混合 | 强场大幅改善 |
+| **5_2_7** | 后44% | 前33% | **+10** | GTO+剥削混合 | 强场中改善 |
+| v5_candidate | 后48% | 前39% | +9 | 公式型 | 强场中改善 |
+| **6.0 Alpha** | 后26% | 后17% | **+9** | **GTO优先** | 强场中略微改善 |
+| Pav7_8 | 后50% | 前44% | +5 | 剥削型(推断) | 强场中略微改善 |
+| **range_v2** | 前37% | 后33% | +4 | 公式+剥削 | 两种场相似 |
+| Pav7_5 | 前11% | 前11% | 0 | 剥削型(推断) | 完全一致 |
+| mybot | 前4% | 前22% | -18 | 公式型 | 强场中变差 |
+| Pav7_6 | 前13% | 前28% | -15 | 剥削型(推断) | 强场中变差 |
+| **anti_balanced_v1** | 前2% | 后6% | **-15** | **公式+剥削** | 强场中大幅变差 |
+| 5_2_4 | 前3% | 后11% | -13 | GTO+剥削混合 | 强场中大幅变差 |
+| value_risk_v3 | 前1% | 前17% | -16 | 公式型 | 强场中变差 |
+| Pav7_9 | 前39% | 垫底 | **-22** | 剥削型 | 灾难性下降 |
+| 3_0_hybrid_a | 前5% | 后22% | -27 | 公式型 | 大幅下降 |
+| Pav7_7 | 前12% | 后44% | -32 | 剥削型(推断) | 大幅下降 |
+| Pav2 | 前6% | 后39% | -33 | 剥削型(推断) | 大幅下降 |
+| logic_position | 前24% | 后50% | -26 | 公式型 | 大幅下降 |
 
-| Rank | Bot | Cumul |
-|------|-----|-------|
-| 1 | Pav7_3 | +25,827 |
-| 2 | value_risk_v3 | +17,809 |
-| **3** | **5_2_7** | **+14,984** |
-| 4 | mybot | +9,426 |
-| 5 | logic_position | -2,758 |
-| 6 | Pav7_5 | -3,625 |
-| 7 | Pav7_7 | -5,130 |
-| 8 | Pav2 | -5,955 |
-| 9 | Pav7_6 | -7,158 |
-| 10 | 5_2_4 | -8,458 |
-| 11 | **range_v2** | -8,505 |
-| 12 | 3_0_hybrid_a | -13,980 |
-| 13 | v5_candidate | -13,343 |
-| **14** | **6.0 Alpha** | **-11,850** |
-| 15 | **anti_balanced_v1** | -20,503 |
-| 16 | 5_3_4 | -22,229 |
-| 17 | Pav7_9 | -23,104 |
-| 18 | Pav7_8 | -26,779 |
+### 实际结论 (基于已知架构)
 
-### Strong-Field 6.0 Alpha Detail (9 tables)
+查看源码后, 之前"GTO架构在强场获胜"的简单总结是不准确的。实际情况是:
 
-| Seed | Rd | Opponents at Table | Delta |
+1. **没有单一架构统治两种赛制。** 公式型bot (value_risk_v3大池#1, mybot #4) 可以在弱场登顶。剥削型bot (Pav7_3强场#1) 可以在强场登顶。混合型bot (5_2_7强场#6) 也可以在强场表现强劲。
+
+2. **高方差剥削在强场中很危险。** anti_balanced_v1从#2 (+112k) 跌到#17 (-51k) — 其4标志剥削在对抗弱对手时表现出色, 但在Pav级别对手面前被碾压。Pav7_9同样从中游跌到垫底。
+
+3. **GTO优先 (6.0 Alpha) 是格式最稳定的架构。** 强场中+9 %ile的偏移 — 是所有非下降偏移中最小的。它从不优秀, 从不糟糕, 从不爆冷。GTO基线提供了可靠的下限。
+
+4. **真正的赢家取决于比赛赛制。** 如果对手场弱(很多公式/简单bot) → 剥削收割获胜 (anti_balanced_v1 +112k)。如果对手场强(Pav为主) → GTO生存获胜 (5_2_7 +22k, 6.0 Alpha 稳定)。理想的bot应该是: GTO基线用于生存 + 可切换的剥削用于收割弱对手。
+
+5. **5_2_7是追踪bot中的最佳全能选手。** 强场中+10 %ile偏移, 同时在大池中保持中游。其GTO图表 + PFR自适应扩展 + 适度剥削达到了目前发现的最佳平衡。
+
+### 6.0 Alpha 强场逐桌明细 (9桌)
+
+| 种子 | 轮 | 同桌对手 | Delta |
 |------|----|--------------------|-------|
 | 53001 | R1 | v5_candidate, Pav7_3, Pav7_6, logic_position, Pav7_5 | -3,900 |
 | 53001 | R2 | 5_3_4, Pav7_9, 3_0_hybrid_a, 5_2_7, Pav7_7 | -4,100 |
@@ -898,80 +404,31 @@ Config: 3 seeds x 3 rounds x 200 hands, 6-max
 | 53003 | R2 | logic_position, v5_candidate, Pav7_8, range_v2, anti_balanced_v1 | -2,700 |
 | 53003 | R3 | 5_3_4, Pav7_3, 3_0_hybrid_a, range_v2, logic_position | -4,200 |
 
-### Cross-Reference: Strong-Field vs Big-Pool (101-Bot) Performance
+### 大池 vs 强场对比
 
-*Rankings shown as percentiles (%ile) and cumulative chips. "Shift" = strong-field %ile minus big-pool %ile (positive = relatively better in strong field).*
+| 指标 | 101-Bot 大池 | 强场(18) | 分析 |
+|------|-------------|----------|------|
+| 6.0 Alpha 总计 | -29,900 | **-38,500** | 绝对值更差8.6k (对手更强) |
+| 6.0 Alpha 均排名 | 66.0/103 (64%ile) | **13.3/18 (74%ile)** | 相对反而更好! |
+| 6.0 Alpha 胜率 | 0% | **0%** | 相同 — 赢不了桌子 |
+| 6.0 Alpha 爆率 | 0% | **0%** | 相同 — 从不爆冷 |
+| anti_balanced_v1 | +112,718 (#2) | **-51,251 (#17)** | 崩溃! |
+| range_v2 | +10,646 (#38) | **-21,719 (#12)** | 也变差 |
+| 5.2.7 | -11,007 (#58) | **+22,461 (#6)** | 强场追踪最佳! |
+| Pav7_9 | +6,048 (#40) | **-76,259 (#18垫底)** | 完全被碾压 |
 
-| Rk(S) | Bot | Strong Cumul | Strong %ile | Big Cumul | Big %ile | %ile Shift | Notes |
-|-------|-----|-------------|------------|----------|---------|------------|-------|
-| 1 | Pav7_3 | +71,001 | **Top 6%** | +13,249 | Top 33% | **+28** | Monster in strong, mid in big |
-| 2 | Pav7_5 | +67,561 | **Top 11%** | +66,225 | Top 11% | 0 | Consistent elite |
-| 3 | value_risk_v3 | +57,457 | **Top 17%** | +135,931 | **Top 1%** | -16 | #1 big, top-tier strong |
-| 4 | mybot | +43,257 | **Top 22%** | +99,656 | Top 4% | -18 | Elite both formats |
-| 5 | Pav7_6 | +42,194 | **Top 28%** | +60,271 | Top 13% | -15 | Consistent strong |
-| **6** | **5_2_7** | **+22,461** | **Top 33%** | **-11,007** | **Bottom 44%** | **+10** | **GTO shines in tough field** |
-| 7 | v5_candidate | +9,949 | Top 39% | -122 | Bottom 48% | +9 | Strong-field specialist |
-| 8 | Pav7_8 | -1,482 | Top 44% | -2,873 | Bottom 50% | +5 | Slight positive shift |
-| 9 | logic_position | -3,452 | Bottom 50% | +31,231 | Top 24% | -26 | Struggles in elite field |
-| 10 | Pav7_7 | -7,579 | Bottom 44% | +64,956 | Top 12% | -32 | Major decline in strong |
-| 11 | Pav2 | -11,536 | Bottom 39% | +83,256 | Top 6% | -33 | Big-pool elite, strong-field weak |
-| 12 | **range_v2** | **-21,719** | **Bottom 33%** | **+10,646** | **Top 37%** | **+4** | Slight positive shift |
-| 13 | 5_3_4 | -26,023 | Bottom 28% | -53,681 | Bottom 10% | **+18** | Massive improvement |
-| 14 | 3_0_hybrid_a | -33,270 | Bottom 22% | +86,478 | Top 5% | -27 | Big decline in strong |
-| **15** | **6.0 Alpha** | **-38,500** | **Bottom 17%** | **-29,900** | **Bottom 26%** | **+9** | **GTO baseline validated** |
-| 16 | 5_2_4 | -42,809 | Bottom 11% | +111,239 | Top 3% | -13 | Elite in big, weak in strong |
-| 17 | **anti_balanced_v1** | **-51,251** | **Bottom 6%** | **+112,718** | **Top 2%** | **-15** | **Exploitation fails vs elite** |
-| 18 | Pav7_9 | -76,259 | **Last** | +6,048 | Top 39% | **-22** | **Cannot handle elite competition** |
+---
 
-**Shift patterns (sorted by %ile shift), with known architectures from source inspection:**
+## 五、下一步计划
 
-| Bot | Big %ile | Strong %ile | Shift | Architecture | Meaning |
-|-----|---------|------------|-------|-------------|---------|
-| Pav7_3 | Top 33% | Top 6% | **+28** | Exploit | Much better in strong field |
-| 5_3_4 | Bottom 10% | Bottom 28% | **+18** | GTO+Exploit(hybrid) | Much better in strong field |
-| **5_2_7** | Bottom 44% | Top 33% | **+10** | GTO+Exploit(hybrid) | Better in strong field |
-| v5_candidate | Bottom 48% | Top 39% | +9 | Formula | Better in strong field |
-| **6.0 Alpha** | Bottom 26% | Bottom 17% | **+9** | **GTO-first** | Slightly better in strong field |
-| Pav7_8 | Bottom 50% | Top 44% | +5 | Exploit (inferred) | Slightly better in strong field |
-| **range_v2** | Top 37% | Bottom 33% | +4 | Formula+Exploit | Similar both fields |
-| Pav7_5 | Top 11% | Top 11% | 0 | Exploit (inferred) | Identical |
-| mybot | Top 4% | Top 22% | -18 | Formula | Worse in strong field |
-| Pav7_6 | Top 13% | Top 28% | -15 | Exploit (inferred) | Worse in strong field |
-| **anti_balanced_v1** | Top 2% | Bottom 6% | **-15** | **Formula+Exploit** | Much worse in strong field |
-| 5_2_4 | Top 3% | Bottom 11% | -13 | GTO+Exploit(hybrid) | Much worse in strong field |
-| value_risk_v3 | Top 1% | Top 17% | -16 | Formula | Worse in strong field |
-| Pav7_9 | Top 39% | Last | **-22** | Exploit | Catastrophic decline |
-| 3_0_hybrid_a | Top 5% | Bottom 22% | -27 | Formula | Major decline |
-| Pav7_7 | Top 12% | Bottom 44% | -32 | Exploit (inferred) | Major decline |
-| Pav2 | Top 6% | Bottom 39% | -33 | Exploit (inferred) | Major decline |
-| logic_position | Top 24% | Bottom 50% | -26 | Formula | Major decline |
+基于两组Swiss数据的明确指引:
 
-**Architecture legend (from source code inspection):**
-- **Formula**: Pure hand-strength + position rules + MC equity. No opponent model, no GTO charts, no exploitation. (value_risk_v3, mybot, 3_0_hybrid_a, v5_candidate, logic_position)
-- **Formula+Exploit**: Formula baseline + raw opponent stat tracking + discrete flag adjustments. (anti_balanced_v1: tracks raises/calls/folds/allins, 4 flags. range_v2: range_pressure variable from opponent stats)
-- **GTO+Exploit (hybrid)**: GTO preflop charts + EV pipeline + opponent model + strategy adapter. (5_2_4, 5_2_7, 5_3_4 — all 5.x series bots)
-- **GTO-first**: GTO preflop charts + formula postflop. No EV calculation, no range modeling. Exploitation is confidence-gated overlay. (6.0 Alpha)
-- **Exploit**: Opponent-modeling-first with fixed preflop range frequency dicts. (Pav7_9, Pav7_3 — confirmed; Pav 7.5/7.6/7.7/7.8/2 inferred from same family)
+1. **去掉8手置信度门槛** — anti_balanced_v1没有门槛, 它是第1名
+2. **增大剥削幅度** — 从±2-7% pot 提升到 anti_balanced_v1的水平 (±5-10% pot)
+3. **剥削直接集成到决策阈值中** — 不要后处理覆盖层, 要像anti_balanced_v1那样内联修改
+4. **保持GTO翻前图表 + 公式翻后** — 这是6.0 Alpha的核心优势
+5. **目标是** 弱场前50 + 强场前10
 
-### Analysis: Strong vs Weak Field Comparison
+---
 
-| Metric | 101-Bot Swiss | Strong-Field (18) | Analysis |
-|--------|-------------|-------------------|----------|
-| 6.0 Alpha total | -29,900 | **-38,500** | 8.6k worse (harder field) |
-| 6.0 Alpha mean rank | 66.0/103 (64th %ile) | **13.3/18 (74th %ile)** | Relatively better! |
-| 6.0 Alpha pos rate | 0% | **0%** | Same — can't win tables |
-| 6.0 Alpha bust rate | 0% | **0%** | Same — never busts |
-| anti_balanced_v1 | +112,718 (#2) | **-51,251 (#17)** | Collapsed! |
-| range_v2 | +10,646 (#38) | **-21,719 (#12)** | Also worse |
-| 5.2.7 | -11,007 (#58) | **+22,461 (#6)** | Best of tracked in strong field! |
-| **Pav7_9** | +6,048 (#40) | **-76,259 (#18 LAST)** | Completely crushed |
-
-### Key Insight: 6.0 Alpha's Relative Strength in Tough Fields
-
-In the 103-bot field, 6.0 Alpha ranked at the 64th percentile (66/103). In the strong 18-bot field, it ranks at the 76th percentile (13.7/18). **The bot performs relatively BETTER against strong opponents than weak ones.**
-
-This confirms the GTO baseline is working: GTO strategies maintain their equity against strong opponents, while exploitative strategies (like anti_balanced_v1) get crushed when their exploitation heuristics fail against sophisticated opponents.
-
-anti_balanced_v1 went from #2 (+112k) in 103-bot to LAST PLACE (-59k) in strong-field. Its exploitation flags don't work against Pav-level opponents. 6.0 Alpha's GTO baseline, while never winning big, also never gets exploited.
-
-**The GTO-first architecture is validated for tournament play.** The remaining gap is in exploitation magnitude against weak opponents (where anti_balanced_v1 farms +112k and we can't generate wins).
+*开发文档结束。完整架构设计见上方各节。Swiss原始数据见 experiments/swiss_validation/ 和 experiments/swiss_strong/。*
