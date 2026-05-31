@@ -11,6 +11,7 @@ Every research or test run that produces quantitative results MUST be recorded a
 
 ## Index
 
+- [2026-05-31: Bot 7.2 (v4_stack_throttle_v1) Build and Smoke](2026-05-31-bot-7-2-v4-stack-throttle-build-and-smoke.md) — mild stack-depth throttle on v4 baseline; Phase A 8-seed smoke vs v4/Bot 7.1/v3/Pav 7.8/Pav 7.9. Phase A failed (7/8 busts, mean -3,724.75), Phase B skipped.
 - [2026-05-31: Qualifier-Format Confirmation Matrix](2026-05-31-qualifier-format-confirmation-matrix.md) — 3-field × 20-seed × 400-hand qualifier-format matrix: Bot 7.0 v4 vs Bot 7.1 vs v3 across Pav ladder / mixed finalist / weak proxy fields.
 - [2026-05-31: Bot 7.0 Submission Package](2026-05-31-bot-7-0-submission-package.md) — primary submission candidate `提交/7.0-value-risk-v4/`: byte-for-byte copy, SHA-256 verified, zip payload constructed and validated. Bot 7.0 v4.
 - [2026-05-31: Bot 7.1 Direction — Bust-Cause Profiling](2026-05-31-bot-7-1-direction-bust-profile.md) — scoped bust-cause profiling pass across v3/drawdisc_v1/Bot 7.0; code-inspection + 2-seed per-hand probe; recommends postflop stack/pot risk control and call/jam caps as single mechanism for Bot 7.1.
