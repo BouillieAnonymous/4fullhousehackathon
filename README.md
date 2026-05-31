@@ -10,7 +10,44 @@ Fullhouse Hackathon No-Limit Texas Hold'em Python bot 研发仓库。
 29-bot Swiss 排名 #3 (+77,955)，101-bot Swiss 排名 #2 (+112,718)。
 详见 `docs/research-source-docs/final_swiss_report.md`
 
-## 研发路线
+## 技术路线全景
+
+```
+v3 系列 (2026-05 初)          v4/v5 系列              5.x 系列                 6.0 系列
+规则引擎 + 手牌公式           框架化 + 基线收敛        GTO 图表 + EV 管道       GTO 优先 + 轻量剥削
+                                                   
+mybot_3_0_atlas_c            mybot_4_0_framework     mybot_5_0 (基线)         mybot_6_0_alpha ← 最优
+mybot_3_0_hybrid_a           mybot_4_1               mybot_5_2_1 (+78k)       mybot_6_0_beta
+mybot_3_0_guarded_c          mybot_4_2               mybot_5_2_7 (+157k)      mybot_6_0_gamma
+mybot_3_0_observer_c         mybot_4_3               mybot_5_3_3 (-30k)       
+                              mybot_stable_v4         mybot_5_4_0 (-35k)       
+                              mybot_v5_candidate      mybot_5_4_1
+                              mybot_v_final / _a/b/c
+                              
+特点:                        特点:                    特点:                    特点:
+- 纯规则 + eval7 MC         - 模块化架构              - GTO 翻前图表             - 删除 EV 管道/范围建模
+- 手牌评分公式               - 对手模型雏形            - 贝叶斯对手模型(5→11维)   - 零风险惩罚
+- 离散剥削标志               - Swiss 验证方法论        - EV 计算 + 风险评估       - 离散标志内联剥削
+- 703 行 (#1 +155k)          - 稳定基线确立            - 参数消融框架             - 0 爆冷
+                                                     - 4,364 行                 - 1,795 行
+```
+
+### v3 系列 (规则引擎 + 手牌公式)
+最早的验证过的架构。纯规则驱动，手牌评分公式 + eval7 MC 权益 + 位置/压力/牌面纹理。
+代表: `mybot_anti_balanced_v1` (703 行, #1 +155k), `mybot_stable_v4` (633 行), `mybot_range_v2` (627 行, #2 +132k)。
+核心洞察: 简单公式 + 离散标志 > 复杂建模。
+
+### v4/v5 系列 (框架化 + 基线收敛)
+模块化架构确立。Context → Situation → Opponent → Range → Equity → EV → Risk → Action 管道。
+代表: `mybot_4_3` (GTO 图表首次引入), `mybot_v_final` (Swiss 提交基线)。
+建立了 Swiss 验证方法论和跨版本对比框架。
+
+### 5.x 系列 (GTO 图表 + EV 管道)
+最复杂的架构。贝叶斯对手模型、完整 EV 计算、多维度风险惩罚、策略适配器。
+峰值: `mybot_5_2_7` (+157k aggregate)，核心特性为 PFR 自适应跟注 (+30k) + GTO 混合频率。
+衰落: `mybot_5_3.x` 因端口 Pav 7.9 特性、11 维贝叶斯噪声、默认启动剥削导致 -30k。
+手术: `mybot_5_4.0` 删除 18% 代码 (-979 行)，但手术过度。
+教训: 复杂 ≠ 好。每增加一个"智能层"就是增加一个犯错的机会。
 
 ### 6.0 系列 (GTO 优先 + 选择性剥削)
 
