@@ -140,3 +140,16 @@ cd docs\official-fullhouse-engine
 - 运行时不写文件
 - 可用只读 `data/` 目录（CFR blueprint / 权重 / equity table）
 - 每 bot ~768 MB RAM, ~0.5 CPU core
+
+## 研究运行索引 (Research Runs)
+
+| 日期 | 报告 | 内容 |
+|------|------|------|
+| 2026-05-31 | [Bot 8.0 Composition Direction](docs/research-runs/2026-05-31-bot-8-0-composition-direction.md) | drawdisc_v1 机制分解；选择 A (draw discipline facing-bet)；Bot 8.0 实施规范 |
+| 2026-05-31 | [Bot 7.8 Facing Bet Direction](docs/research-runs/2026-05-31-bot-7-8-facing-bet-decision.md) | 800手行动日志分析；零次 turn/river 面对下注行动；建议 draw discipline 组合 |
+| 2026-05-31 | [Bot 7.6 Mixed/Reference Confirmation](docs/research-runs/2026-05-31-bot-7-6-mixed-reference-confirmation.md) | 30种子混合/参考场确认；总证据 62种子/24,800手；7.6替换7.0提交 |
+| 2026-05-31 | [Bot 7.6 Strong-Field Confirmation](docs/research-runs/2026-05-31-bot-7-6-strong-field-confirmation.md) | 20种子强场确认；爆冷率从80%降至50%；-30pp优势 |
+| 2026-05-31 | [Qualifier Format Confirmation Matrix](docs/research-runs/2026-05-31-qualifier-format-confirmation-matrix.md) | 30桌400手资格赛距离矩阵；Bot 7.0 v4 跨场均值+2,475 #1 |
+| 2026-05-31 | [Bot 7.7 Barrel Control V2 Build & Smoke](docs/research-runs/2026-05-31-bot-7-7-barrel-control-v2-build-and-smoke.md) | 10种子消融；门控失败 (爆冷30% vs 30%) |
+| 2026-05-31 | [Bot 7.7 Direction](docs/research-runs/2026-05-31-bot-7-7-direction.md) | 800手完整行动日志；96% 河牌损失在配对面；建议两对桶控扩展 |
+| 2026-05-31 | [Bot 7.6 Barrel Control Build & Smoke](docs/research-runs/2026-05-31-bot-7-6-barrel-control-build-and-smoke.md) | 12种子消融；-8.3pp爆冷；门控通过 |
