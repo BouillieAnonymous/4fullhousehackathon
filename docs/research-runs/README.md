@@ -11,6 +11,7 @@ Every research or test run that produces quantitative results MUST be recorded a
 
 ## Index
 
+- [2026-05-31: Bot 7.6 Selective Barrel Direction](2026-05-31-bot-7-6-selective-barrel-direction.md) — triple-barrel value-own analysis from 2,400-hand artifact scan: all 6 observed losses on paired boards with trips. Selects Mechanism A (river checkback on paired boards, made_rank == 3). Specifies Bot 7.6 (Selective Barrel Control) implementation and 8-seed ablation gate.
 - [2026-05-31: Bot 7.6 Contextual Escalation Cap Direction](2026-05-31-bot-7-6-contextual-cap-direction.md) — 4-seed × 400-hand per-hand analysis of Bot 7.0 vs Bot 7.3 turn/river decisions. Zero call decisions observed across 1,600 hands; cap mechanism is orthogonal to actual bot behavior (triple-barrel aggression). Recommends D (abandon call cap).
 - [2026-05-31: Bot 7.4 / 7.5 Escalation-Cap Threshold Calibration](2026-05-31-bot-7-4-7-5-escalation-threshold-calibration.md) — 10-seed strong-field threshold sweep (30%/35%/40%) vs Pav 7.8/7.9. No promotion: 35% is near-optimal but field-dependent; both 30% and 40% underperform. No-capped Bot 7.0 posts best bust rate (30%) in strong field.
 - [2026-05-31: Bot 7.3 (escalation_cap_v1) Build and Smoke](2026-05-31-bot-7-3-escalation-cap-build-and-smoke.md) — Field A 8-seed direct ablation of turn/river escalating-call cap vs Bot 7.0. Bust rate 38% (vs 50%), mean +5,954 (vs +3,317). Fails 35% promotion gate but validates mechanism direction.
