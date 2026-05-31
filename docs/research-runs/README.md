@@ -1,0 +1,14 @@
+# Research Runs
+
+Every research or test run that produces quantitative results MUST be recorded as a dated report in this directory using the [TEMPLATE.md](TEMPLATE.md).
+
+## Policy
+
+- One markdown file per run, named `YYYY-MM-DD-<slug>.md`.
+- All fields in the template must be filled. Mark `N/A` if genuinely inapplicable.
+- Link the report from the index below immediately after creating it.
+- Never delete or rename old reports — they are the permanent record of experimental history.
+
+## Index
+
+- [2026-05-31: Submission Candidate Smoke](2026-05-31-submission-candidate-smoke.md) — anti_balanced_v1 vs 6.0 Alpha, 6-player 400-hand validation, 3 seeds
