@@ -11,6 +11,7 @@ Every research or test run that produces quantitative results MUST be recorded a
 
 ## Index
 
+- [2026-05-31: Bot 7.1 Direction — Bust-Cause Profiling](2026-05-31-bot-7-1-direction-bust-profile.md) — scoped bust-cause profiling pass across v3/drawdisc_v1/Bot 7.0; code-inspection + 2-seed per-hand probe; recommends postflop stack/pot risk control and call/jam caps as single mechanism for Bot 7.1.
 - [2026-05-31: Bot 7.0 (value_risk_v4) Build and Smoke](2026-05-31-bot-7-0-value-risk-v4-build-and-smoke.md) — experimental frequency-band preflop derivative of v3, 6-player validation + 4-seed smoke vs Pav 7.x. Did not outperform v3.
 - [2026-05-31: Hard-Field Comparison](2026-05-31-hard-field-comparison.md) — 5 mybots + Pav 7.9/8.1, 6-player fixed hard-field, 4 seeds × 400 hands
 - [2026-05-31: Submission Candidate Smoke](2026-05-31-submission-candidate-smoke.md) — anti_balanced_v1 vs 6.0 Alpha, 6-player 400-hand validation, 3 seeds
