@@ -1,0 +1,250 @@
+[
+  {
+    "match_id": "profile_830x_8301",
+    "seed": 8301,
+    "n_hands": 400,
+    "duration_s": 1.4,
+    "final_stacks": {
+      "Bot7_6": 0,
+      "Bot7_0": 9396,
+      "v3": 0,
+      "drawdisc_v1": 50604,
+      "Pav7_8": 0,
+      "Pav7_9": 0
+    },
+    "chip_delta": {
+      "Bot7_6": -10000,
+      "Bot7_0": -604,
+      "v3": -10000,
+      "drawdisc_v1": 40604,
+      "Pav7_8": -10000,
+      "Pav7_9": -10000
+    },
+    "bot_errors": {
+      "Bot7_6": [],
+      "Bot7_0": [],
+      "v3": [],
+      "drawdisc_v1": [],
+      "Pav7_8": [],
+      "Pav7_9": []
+    },
+    "n_hands_played": 400
+  },
+  {
+    "match_id": "profile_830x_8302",
+    "seed": 8302,
+    "n_hands": 400,
+    "duration_s": 0.98,
+    "final_stacks": {
+      "Bot7_6": 46354,
+      "Bot7_0": 0,
+      "v3": 13646,
+      "drawdisc_v1": 0,
+      "Pav7_8": 0,
+      "Pav7_9": 0
+    },
+    "chip_delta": {
+      "Bot7_6": 36354,
+      "Bot7_0": -10000,
+      "v3": 3646,
+      "drawdisc_v1": -10000,
+      "Pav7_8": -10000,
+      "Pav7_9": -10000
+    },
+    "bot_errors": {
+      "Bot7_6": [],
+      "Bot7_0": [],
+      "v3": [],
+      "drawdisc_v1": [],
+      "Pav7_8": [],
+      "Pav7_9": []
+    },
+    "n_hands_played": 400
+  },
+  {
+    "match_id": "profile_830x_8303",
+    "seed": 8303,
+    "n_hands": 400,
+    "duration_s": 1.93,
+    "final_stacks": {
+      "Bot7_6": 0,
+      "Bot7_0": 0,
+      "v3": 0,
+      "drawdisc_v1": 19769,
+      "Pav7_8": 0,
+      "Pav7_9": 40231
+    },
+    "chip_delta": {
+      "Bot7_6": -10000,
+      "Bot7_0": -10000,
+      "v3": -10000,
+      "drawdisc_v1": 9769,
+      "Pav7_8": -10000,
+      "Pav7_9": 30231
+    },
+    "bot_errors": {
+      "Bot7_6": [],
+      "Bot7_0": [],
+      "v3": [],
+      "drawdisc_v1": [],
+      "Pav7_8": [],
+      "Pav7_9": []
+    },
+    "n_hands_played": 400
+  },
+  {
+    "match_id": "profile_830x_8304",
+    "seed": 8304,
+    "n_hands": 400,
+    "duration_s": 2.15,
+    "final_stacks": {
+      "Bot7_6": 0,
+      "Bot7_0": 11318,
+      "v3": 11603,
+      "drawdisc_v1": 0,
+      "Pav7_8": 0,
+      "Pav7_9": 37079
+    },
+    "chip_delta": {
+      "Bot7_6": -10000,
+      "Bot7_0": 1318,
+      "v3": 1603,
+      "drawdisc_v1": -10000,
+      "Pav7_8": -10000,
+      "Pav7_9": 27079
+    },
+    "bot_errors": {
+      "Bot7_6": [],
+      "Bot7_0": [],
+      "v3": [],
+      "drawdisc_v1": [],
+      "Pav7_8": [],
+      "Pav7_9": []
+    },
+    "n_hands_played": 400
+  },
+  {
+    "match_id": "profile_830x_8305",
+    "seed": 8305,
+    "n_hands": 400,
+    "duration_s": 2.73,
+    "final_stacks": {
+      "Bot7_6": 0,
+      "Bot7_0": 32906,
+      "v3": 0,
+      "drawdisc_v1": 9292,
+      "Pav7_8": 0,
+      "Pav7_9": 17802
+    },
+    "chip_delta": {
+      "Bot7_6": -10000,
+      "Bot7_0": 22906,
+      "v3": -10000,
+      "drawdisc_v1": -708,
+      "Pav7_8": -10000,
+      "Pav7_9": 7802
+    },
+    "bot_errors": {
+      "Bot7_6": [],
+      "Bot7_0": [],
+      "v3": [],
+      "drawdisc_v1": [],
+      "Pav7_8": [],
+      "Pav7_9": []
+    },
+    "n_hands_played": 400
+  },
+  {
+    "match_id": "profile_830x_8306",
+    "seed": 8306,
+    "n_hands": 400,
+    "duration_s": 2.06,
+    "final_stacks": {
+      "Bot7_6": 0,
+      "Bot7_0": 40515,
+      "v3": 17810,
+      "drawdisc_v1": 1675,
+      "Pav7_8": 0,
+      "Pav7_9": 0
+    },
+    "chip_delta": {
+      "Bot7_6": -10000,
+      "Bot7_0": 30515,
+      "v3": 7810,
+      "drawdisc_v1": -8325,
+      "Pav7_8": -10000,
+      "Pav7_9": -10000
+    },
+    "bot_errors": {
+      "Bot7_6": [],
+      "Bot7_0": [],
+      "v3": [],
+      "drawdisc_v1": [],
+      "Pav7_8": [],
+      "Pav7_9": []
+    },
+    "n_hands_played": 400
+  },
+  {
+    "match_id": "profile_830x_8307",
+    "seed": 8307,
+    "n_hands": 400,
+    "duration_s": 2.52,
+    "final_stacks": {
+      "Bot7_6": 6719,
+      "Bot7_0": 0,
+      "v3": 0,
+      "drawdisc_v1": 30792,
+      "Pav7_8": 0,
+      "Pav7_9": 22489
+    },
+    "chip_delta": {
+      "Bot7_6": -3281,
+      "Bot7_0": -10000,
+      "v3": -10000,
+      "drawdisc_v1": 20792,
+      "Pav7_8": -10000,
+      "Pav7_9": 12489
+    },
+    "bot_errors": {
+      "Bot7_6": [],
+      "Bot7_0": [],
+      "v3": [],
+      "drawdisc_v1": [],
+      "Pav7_8": [],
+      "Pav7_9": []
+    },
+    "n_hands_played": 400
+  },
+  {
+    "match_id": "profile_830x_8308",
+    "seed": 8308,
+    "n_hands": 400,
+    "duration_s": 2.55,
+    "final_stacks": {
+      "Bot7_6": 15098,
+      "Bot7_0": 40350,
+      "v3": 0,
+      "drawdisc_v1": 4552,
+      "Pav7_8": 0,
+      "Pav7_9": 0
+    },
+    "chip_delta": {
+      "Bot7_6": 5098,
+      "Bot7_0": 30350,
+      "v3": -10000,
+      "drawdisc_v1": -5448,
+      "Pav7_8": -10000,
+      "Pav7_9": -10000
+    },
+    "bot_errors": {
+      "Bot7_6": [],
+      "Bot7_0": [],
+      "v3": [],
+      "drawdisc_v1": [],
+      "Pav7_8": [],
+      "Pav7_9": []
+    },
+    "n_hands_played": 400
+  }
+]

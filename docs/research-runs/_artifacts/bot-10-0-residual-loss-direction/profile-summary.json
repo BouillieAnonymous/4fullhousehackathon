@@ -1,0 +1,174 @@
+{
+  "n_seeds": 8,
+  "seeds": [
+    8301,
+    8302,
+    8303,
+    8304,
+    8305,
+    8306,
+    8307,
+    8308
+  ],
+  "bot7_6_deltas": {
+    "8301": -10000,
+    "8302": 36354,
+    "8303": -10000,
+    "8304": -10000,
+    "8305": -10000,
+    "8306": -10000,
+    "8307": -3281,
+    "8308": 5098
+  },
+  "n_busts": 5,
+  "n_survive": 3,
+  "bust_rate_decimal": 0.625,
+  "mean_delta": -1478.625,
+  "median_delta": -10000.0,
+  "deltas_sorted": [
+    -10000,
+    -10000,
+    -10000,
+    -10000,
+    -10000,
+    -3281,
+    5098,
+    36354
+  ],
+  "total_hands_bot76": 1938,
+  "hands_loss_gt500": 56,
+  "total_loss_gt500": -160395,
+  "loss_classification": {
+    "showdown/bluff_caught_agg": {
+      "count": 2,
+      "total_loss": -26641
+    },
+    "showdown/value_own_caller": {
+      "count": 9,
+      "total_loss": -48878
+    },
+    "winner_anomaly": {
+      "count": 2,
+      "total_loss": -24035
+    },
+    "fold_after_pfagg": {
+      "count": 24,
+      "total_loss": -40695
+    },
+    "fold_after_pfagg_flcall": {
+      "count": 9,
+      "total_loss": -10913
+    },
+    "fold_after_2barrel": {
+      "count": 3,
+      "total_loss": -3215
+    },
+    "fold_after_pfcall": {
+      "count": 7,
+      "total_loss": -6018
+    }
+  },
+  "paired_board": {
+    "n_hands": 206,
+    "mean_net": 158.57766990291262,
+    "n_river_bets": 10,
+    "n_losses_gt500": 12
+  },
+  "showdown": {
+    "n_hands": 132,
+    "n_wins": 31,
+    "n_losses": 101,
+    "total_sd_loss": -80817,
+    "agg_loss_count": 2,
+    "agg_loss_total": -26641,
+    "passive_loss_count": 99,
+    "passive_loss_total": -54176
+  },
+  "multiway_vs_hu": {
+    "hu_hands": 461,
+    "hu_losses_gt500": 1,
+    "hu_loss_total": -693,
+    "mw_hands": 1477,
+    "mw_losses_gt500": 55,
+    "mw_loss_total": -159702
+  },
+  "top5_loss_pct": 54.89572617600299,
+  "top10_loss_pct": 72.20860999407712,
+  "patterns": {
+    "pf_raise_flop_fold": {
+      "count": 30,
+      "total": -24343
+    },
+    "pf_raise_flop_bet_turn_fold": {
+      "count": 4,
+      "total": -3644
+    },
+    "2barrel_river_fold": {
+      "count": 0,
+      "total": 0
+    },
+    "3barrel_river_called_lose": {
+      "count": 0,
+      "total": 0
+    },
+    "pf_call_flop_fold": {
+      "count": 34,
+      "total": -10418
+    },
+    "pf_call_called_on_river_lose": {
+      "count": 91,
+      "total": -35457
+    }
+  },
+  "street_actions": {
+    "preflop": {
+      "raise": 250,
+      "fold": 1184,
+      "call": 158,
+      "check": 40,
+      "all_in": 26
+    },
+    "flop": {
+      "raise": 93,
+      "check": 152,
+      "fold": 80,
+      "call": 19,
+      "all_in": 1
+    },
+    "turn": {
+      "fold": 47,
+      "check": 81,
+      "raise": 52,
+      "all_in": 1,
+      "call": 2
+    },
+    "river": {
+      "fold": 19,
+      "check": 45,
+      "raise": 18,
+      "all_in": 2
+    }
+  },
+  "bust_vs_survive": {
+    "bust": {
+      "n_seeds": 5,
+      "n_hands": 738,
+      "mean_net_per_hand": -88.56368563685636,
+      "loss_rate": 0.04200542005420054,
+      "agg_pf_rate": 0.12601626016260162,
+      "agg_fl_rate": 0.04878048780487805,
+      "agg_tu_rate": 0.023035230352303523,
+      "agg_ri_rate": 0.01084010840108401
+    },
+    "survive": {
+      "n_seeds": 3,
+      "n_hands": 1200,
+      "mean_net_per_hand": 21.215833333333332,
+      "loss_rate": 0.020833333333333332,
+      "agg_pf_rate": 0.1225,
+      "agg_fl_rate": 0.04666666666666667,
+      "agg_tu_rate": 0.028333333333333332,
+      "agg_ri_rate": 0.0075
+    }
+  }
+}

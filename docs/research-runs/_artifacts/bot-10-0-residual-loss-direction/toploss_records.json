@@ -1,0 +1,1359 @@
+[
+  {
+    "seed": 8301,
+    "hand_num": 170,
+    "hand_id": "profile_830x_8301_h0170",
+    "net_result": -22870,
+    "total_inv": 22870,
+    "showdown": true,
+    "is_winner": false,
+    "n_opponents": 3,
+    "pf_actions": [
+      "check"
+    ],
+    "fl_actions": [
+      "check"
+    ],
+    "tu_actions": [
+      "check"
+    ],
+    "ri_actions": [
+      "raise",
+      "raise",
+      "all_in"
+    ],
+    "is_paired": false,
+    "cards": [
+      "3d",
+      "Jd",
+      "Ks",
+      "Th",
+      "Ad"
+    ],
+    "loss_class": "showdown/bluff_caught_agg"
+  },
+  {
+    "seed": 8303,
+    "hand_num": 282,
+    "hand_id": "profile_830x_8303_h0282",
+    "net_result": -20865,
+    "total_inv": 20865,
+    "showdown": true,
+    "is_winner": false,
+    "n_opponents": 2,
+    "pf_actions": [
+      "raise",
+      "raise",
+      "all_in"
+    ],
+    "fl_actions": [],
+    "tu_actions": [],
+    "ri_actions": [],
+    "is_paired": true,
+    "cards": [
+      "8d",
+      "Qs",
+      "8s",
+      "6c",
+      "2c"
+    ],
+    "loss_class": "showdown/value_own_caller"
+  },
+  {
+    "seed": 8308,
+    "hand_num": 164,
+    "hand_id": "profile_830x_8308_h0164",
+    "net_result": -17792,
+    "total_inv": 32491,
+    "showdown": true,
+    "is_winner": true,
+    "n_opponents": 4,
+    "pf_actions": [
+      "call",
+      "call"
+    ],
+    "fl_actions": [
+      "raise"
+    ],
+    "tu_actions": [
+      "raise",
+      "raise"
+    ],
+    "ri_actions": [
+      "all_in"
+    ],
+    "is_paired": false,
+    "cards": [
+      "Jh",
+      "9c",
+      "6d",
+      "As",
+      "Th"
+    ],
+    "loss_class": "winner_anomaly"
+  },
+  {
+    "seed": 8304,
+    "hand_num": 15,
+    "hand_id": "profile_830x_8304_h0015",
+    "net_result": -13873,
+    "total_inv": 13873,
+    "showdown": true,
+    "is_winner": false,
+    "n_opponents": 5,
+    "pf_actions": [
+      "raise",
+      "raise",
+      "all_in"
+    ],
+    "fl_actions": [],
+    "tu_actions": [],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [
+      "7h",
+      "6c",
+      "4h",
+      "Qs",
+      "Ac"
+    ],
+    "loss_class": "showdown/value_own_caller"
+  },
+  {
+    "seed": 8307,
+    "hand_num": 139,
+    "hand_id": "profile_830x_8307_h0139",
+    "net_result": -12650,
+    "total_inv": 12650,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 3,
+    "pf_actions": [
+      "raise",
+      "raise",
+      "fold"
+    ],
+    "fl_actions": [],
+    "tu_actions": [],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [],
+    "loss_class": "fold_after_pfagg"
+  },
+  {
+    "seed": 8307,
+    "hand_num": 351,
+    "hand_id": "profile_830x_8307_h0351",
+    "net_result": -7571,
+    "total_inv": 7571,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 3,
+    "pf_actions": [
+      "raise",
+      "raise"
+    ],
+    "fl_actions": [
+      "check",
+      "fold"
+    ],
+    "tu_actions": [],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [
+      "8s",
+      "4s",
+      "2s"
+    ],
+    "loss_class": "fold_after_pfagg"
+  },
+  {
+    "seed": 8302,
+    "hand_num": 123,
+    "hand_id": "profile_830x_8302_h0123",
+    "net_result": -6243,
+    "total_inv": 37380,
+    "showdown": true,
+    "is_winner": true,
+    "n_opponents": 2,
+    "pf_actions": [
+      "all_in"
+    ],
+    "fl_actions": [],
+    "tu_actions": [],
+    "ri_actions": [],
+    "is_paired": true,
+    "cards": [
+      "9h",
+      "3d",
+      "8s",
+      "2d",
+      "9d"
+    ],
+    "loss_class": "winner_anomaly"
+  },
+  {
+    "seed": 8305,
+    "hand_num": 114,
+    "hand_id": "profile_830x_8305_h0114",
+    "net_result": -5627,
+    "total_inv": 5627,
+    "showdown": true,
+    "is_winner": false,
+    "n_opponents": 5,
+    "pf_actions": [
+      "all_in"
+    ],
+    "fl_actions": [],
+    "tu_actions": [],
+    "ri_actions": [],
+    "is_paired": true,
+    "cards": [
+      "Th",
+      "Td",
+      "Ah",
+      "2s",
+      "9d"
+    ],
+    "loss_class": "showdown/value_own_caller"
+  },
+  {
+    "seed": 8306,
+    "hand_num": 152,
+    "hand_id": "profile_830x_8306_h0152",
+    "net_result": -4557,
+    "total_inv": 4557,
+    "showdown": true,
+    "is_winner": false,
+    "n_opponents": 4,
+    "pf_actions": [
+      "raise",
+      "call"
+    ],
+    "fl_actions": [
+      "raise",
+      "call"
+    ],
+    "tu_actions": [],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [
+      "9s",
+      "Qd",
+      "5h",
+      "Ah",
+      "2d"
+    ],
+    "loss_class": "showdown/value_own_caller"
+  },
+  {
+    "seed": 8303,
+    "hand_num": 99,
+    "hand_id": "profile_830x_8303_h0099",
+    "net_result": -3771,
+    "total_inv": 3771,
+    "showdown": true,
+    "is_winner": false,
+    "n_opponents": 3,
+    "pf_actions": [
+      "raise"
+    ],
+    "fl_actions": [
+      "raise"
+    ],
+    "tu_actions": [
+      "check"
+    ],
+    "ri_actions": [
+      "raise"
+    ],
+    "is_paired": false,
+    "cards": [
+      "7d",
+      "Qd",
+      "5h",
+      "3d",
+      "8c"
+    ],
+    "loss_class": "showdown/bluff_caught_agg"
+  },
+  {
+    "seed": 8306,
+    "hand_num": 122,
+    "hand_id": "profile_830x_8306_h0122",
+    "net_result": -3432,
+    "total_inv": 3432,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 4,
+    "pf_actions": [
+      "raise",
+      "raise",
+      "fold"
+    ],
+    "fl_actions": [],
+    "tu_actions": [],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [],
+    "loss_class": "fold_after_pfagg"
+  },
+  {
+    "seed": 8303,
+    "hand_num": 237,
+    "hand_id": "profile_830x_8303_h0237",
+    "net_result": -3043,
+    "total_inv": 3043,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 2,
+    "pf_actions": [
+      "raise",
+      "call"
+    ],
+    "fl_actions": [
+      "call"
+    ],
+    "tu_actions": [
+      "fold"
+    ],
+    "ri_actions": [],
+    "is_paired": true,
+    "cards": [
+      "Ad",
+      "Jc",
+      "7s",
+      "7h"
+    ],
+    "loss_class": "fold_after_pfagg_flcall"
+  },
+  {
+    "seed": 8308,
+    "hand_num": 367,
+    "hand_id": "profile_830x_8308_h0367",
+    "net_result": -1911,
+    "total_inv": 1911,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 2,
+    "pf_actions": [
+      "raise",
+      "call"
+    ],
+    "fl_actions": [
+      "check",
+      "fold"
+    ],
+    "tu_actions": [],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [
+      "9d",
+      "Kh",
+      "6h"
+    ],
+    "loss_class": "fold_after_pfagg"
+  },
+  {
+    "seed": 8306,
+    "hand_num": 99,
+    "hand_id": "profile_830x_8306_h0099",
+    "net_result": -1865,
+    "total_inv": 1865,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 4,
+    "pf_actions": [
+      "raise"
+    ],
+    "fl_actions": [
+      "check",
+      "fold"
+    ],
+    "tu_actions": [],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [
+      "Kd",
+      "7c",
+      "5s"
+    ],
+    "loss_class": "fold_after_pfagg"
+  },
+  {
+    "seed": 8308,
+    "hand_num": 296,
+    "hand_id": "profile_830x_8308_h0296",
+    "net_result": -1625,
+    "total_inv": 1625,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 2,
+    "pf_actions": [
+      "raise",
+      "call"
+    ],
+    "fl_actions": [
+      "raise"
+    ],
+    "tu_actions": [
+      "check",
+      "fold"
+    ],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [
+      "Ac",
+      "2s",
+      "Kh",
+      "Jc"
+    ],
+    "loss_class": "fold_after_2barrel"
+  },
+  {
+    "seed": 8307,
+    "hand_num": 183,
+    "hand_id": "profile_830x_8307_h0183",
+    "net_result": -1599,
+    "total_inv": 1599,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 3,
+    "pf_actions": [
+      "raise"
+    ],
+    "fl_actions": [
+      "check",
+      "call"
+    ],
+    "tu_actions": [
+      "check",
+      "fold"
+    ],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [
+      "6s",
+      "9h",
+      "4d",
+      "3d"
+    ],
+    "loss_class": "fold_after_pfagg_flcall"
+  },
+  {
+    "seed": 8303,
+    "hand_num": 164,
+    "hand_id": "profile_830x_8303_h0164",
+    "net_result": -1571,
+    "total_inv": 1571,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 2,
+    "pf_actions": [
+      "raise"
+    ],
+    "fl_actions": [
+      "check",
+      "call"
+    ],
+    "tu_actions": [
+      "check",
+      "fold"
+    ],
+    "ri_actions": [],
+    "is_paired": true,
+    "cards": [
+      "7h",
+      "7s",
+      "6s",
+      "2d"
+    ],
+    "loss_class": "fold_after_pfagg_flcall"
+  },
+  {
+    "seed": 8305,
+    "hand_num": 46,
+    "hand_id": "profile_830x_8305_h0046",
+    "net_result": -1346,
+    "total_inv": 1346,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 5,
+    "pf_actions": [
+      "raise",
+      "call"
+    ],
+    "fl_actions": [
+      "check",
+      "fold"
+    ],
+    "tu_actions": [],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [
+      "3h",
+      "Qs",
+      "Kd"
+    ],
+    "loss_class": "fold_after_pfagg"
+  },
+  {
+    "seed": 8303,
+    "hand_num": 136,
+    "hand_id": "profile_830x_8303_h0136",
+    "net_result": -1253,
+    "total_inv": 1253,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 3,
+    "pf_actions": [
+      "raise"
+    ],
+    "fl_actions": [
+      "call"
+    ],
+    "tu_actions": [
+      "fold"
+    ],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [
+      "6d",
+      "Js",
+      "Qh",
+      "3s"
+    ],
+    "loss_class": "fold_after_pfagg_flcall"
+  },
+  {
+    "seed": 8303,
+    "hand_num": 0,
+    "hand_id": "profile_830x_8303_h0000",
+    "net_result": -1219,
+    "total_inv": 1219,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 5,
+    "pf_actions": [
+      "call",
+      "call"
+    ],
+    "fl_actions": [
+      "fold"
+    ],
+    "tu_actions": [],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [
+      "2c",
+      "Qc",
+      "Tc"
+    ],
+    "loss_class": "fold_after_pfcall"
+  },
+  {
+    "seed": 8307,
+    "hand_num": 10,
+    "hand_id": "profile_830x_8307_h0010",
+    "net_result": -1140,
+    "total_inv": 1140,
+    "showdown": true,
+    "is_winner": false,
+    "n_opponents": 5,
+    "pf_actions": [
+      "call",
+      "fold"
+    ],
+    "fl_actions": [],
+    "tu_actions": [],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [
+      "2c",
+      "3s",
+      "9s",
+      "Th",
+      "Js"
+    ],
+    "loss_class": "showdown/value_own_caller"
+  },
+  {
+    "seed": 8307,
+    "hand_num": 137,
+    "hand_id": "profile_830x_8307_h0137",
+    "net_result": -1140,
+    "total_inv": 1140,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 3,
+    "pf_actions": [
+      "raise",
+      "call"
+    ],
+    "fl_actions": [
+      "fold"
+    ],
+    "tu_actions": [],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [
+      "Qc",
+      "6s",
+      "Tc"
+    ],
+    "loss_class": "fold_after_pfagg"
+  },
+  {
+    "seed": 8302,
+    "hand_num": 70,
+    "hand_id": "profile_830x_8302_h0070",
+    "net_result": -1072,
+    "total_inv": 1072,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 3,
+    "pf_actions": [
+      "call"
+    ],
+    "fl_actions": [
+      "fold"
+    ],
+    "tu_actions": [],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [
+      "9s",
+      "3c",
+      "Ac"
+    ],
+    "loss_class": "fold_after_pfcall"
+  },
+  {
+    "seed": 8301,
+    "hand_num": 2,
+    "hand_id": "profile_830x_8301_h0002",
+    "net_result": -1006,
+    "total_inv": 1006,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 5,
+    "pf_actions": [
+      "raise"
+    ],
+    "fl_actions": [
+      "raise"
+    ],
+    "tu_actions": [
+      "fold"
+    ],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [
+      "Ks",
+      "2d",
+      "Qc",
+      "3h"
+    ],
+    "loss_class": "fold_after_2barrel"
+  },
+  {
+    "seed": 8303,
+    "hand_num": 106,
+    "hand_id": "profile_830x_8303_h0106",
+    "net_result": -912,
+    "total_inv": 912,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 3,
+    "pf_actions": [
+      "raise",
+      "fold"
+    ],
+    "fl_actions": [],
+    "tu_actions": [],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [],
+    "loss_class": "fold_after_pfagg"
+  },
+  {
+    "seed": 8308,
+    "hand_num": 16,
+    "hand_id": "profile_830x_8308_h0016",
+    "net_result": -912,
+    "total_inv": 912,
+    "showdown": true,
+    "is_winner": false,
+    "n_opponents": 5,
+    "pf_actions": [
+      "raise"
+    ],
+    "fl_actions": [
+      "check"
+    ],
+    "tu_actions": [
+      "check"
+    ],
+    "ri_actions": [
+      "check"
+    ],
+    "is_paired": true,
+    "cards": [
+      "3s",
+      "Kc",
+      "3c",
+      "4s",
+      "2s"
+    ],
+    "loss_class": "showdown/value_own_caller"
+  },
+  {
+    "seed": 8308,
+    "hand_num": 40,
+    "hand_id": "profile_830x_8308_h0040",
+    "net_result": -912,
+    "total_inv": 912,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 5,
+    "pf_actions": [
+      "raise"
+    ],
+    "fl_actions": [
+      "fold"
+    ],
+    "tu_actions": [],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [
+      "2c",
+      "8d",
+      "6d"
+    ],
+    "loss_class": "fold_after_pfagg"
+  },
+  {
+    "seed": 8305,
+    "hand_num": 28,
+    "hand_id": "profile_830x_8305_h0028",
+    "net_result": -898,
+    "total_inv": 898,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 5,
+    "pf_actions": [
+      "call"
+    ],
+    "fl_actions": [
+      "check"
+    ],
+    "tu_actions": [
+      "check"
+    ],
+    "ri_actions": [
+      "fold"
+    ],
+    "is_paired": false,
+    "cards": [
+      "Qc",
+      "4h",
+      "6s",
+      "7c",
+      "Tc"
+    ],
+    "loss_class": "fold_after_pfcall"
+  },
+  {
+    "seed": 8305,
+    "hand_num": 35,
+    "hand_id": "profile_830x_8305_h0035",
+    "net_result": -850,
+    "total_inv": 850,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 5,
+    "pf_actions": [
+      "call"
+    ],
+    "fl_actions": [
+      "check",
+      "fold"
+    ],
+    "tu_actions": [],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [
+      "2h",
+      "Ts",
+      "4d"
+    ],
+    "loss_class": "fold_after_pfcall"
+  },
+  {
+    "seed": 8308,
+    "hand_num": 379,
+    "hand_id": "profile_830x_8308_h0379",
+    "net_result": -782,
+    "total_inv": 782,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 2,
+    "pf_actions": [
+      "raise"
+    ],
+    "fl_actions": [
+      "call"
+    ],
+    "tu_actions": [
+      "fold"
+    ],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [
+      "5s",
+      "3d",
+      "2h",
+      "4d"
+    ],
+    "loss_class": "fold_after_pfagg_flcall"
+  },
+  {
+    "seed": 8303,
+    "hand_num": 174,
+    "hand_id": "profile_830x_8303_h0174",
+    "net_result": -779,
+    "total_inv": 779,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 2,
+    "pf_actions": [
+      "call"
+    ],
+    "fl_actions": [
+      "raise"
+    ],
+    "tu_actions": [
+      "fold"
+    ],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [
+      "8h",
+      "5h",
+      "2c",
+      "9c"
+    ],
+    "loss_class": "fold_after_pfcall"
+  },
+  {
+    "seed": 8308,
+    "hand_num": 179,
+    "hand_id": "profile_830x_8308_h0179",
+    "net_result": -751,
+    "total_inv": 751,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 3,
+    "pf_actions": [
+      "raise",
+      "call"
+    ],
+    "fl_actions": [
+      "check",
+      "fold"
+    ],
+    "tu_actions": [],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [
+      "4s",
+      "8h",
+      "Ad"
+    ],
+    "loss_class": "fold_after_pfagg"
+  },
+  {
+    "seed": 8301,
+    "hand_num": 43,
+    "hand_id": "profile_830x_8301_h0043",
+    "net_result": -747,
+    "total_inv": 747,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 4,
+    "pf_actions": [
+      "raise",
+      "fold"
+    ],
+    "fl_actions": [],
+    "tu_actions": [],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [],
+    "loss_class": "fold_after_pfagg"
+  },
+  {
+    "seed": 8306,
+    "hand_num": 58,
+    "hand_id": "profile_830x_8306_h0058",
+    "net_result": -747,
+    "total_inv": 747,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 5,
+    "pf_actions": [
+      "raise"
+    ],
+    "fl_actions": [
+      "check"
+    ],
+    "tu_actions": [
+      "check"
+    ],
+    "ri_actions": [
+      "check",
+      "fold"
+    ],
+    "is_paired": true,
+    "cards": [
+      "6s",
+      "3c",
+      "2c",
+      "2s",
+      "2d"
+    ],
+    "loss_class": "fold_after_pfagg"
+  },
+  {
+    "seed": 8308,
+    "hand_num": 189,
+    "hand_id": "profile_830x_8308_h0189",
+    "net_result": -716,
+    "total_inv": 716,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 3,
+    "pf_actions": [
+      "raise"
+    ],
+    "fl_actions": [
+      "call"
+    ],
+    "tu_actions": [
+      "fold"
+    ],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [
+      "6h",
+      "Ks",
+      "Qd",
+      "5c"
+    ],
+    "loss_class": "fold_after_pfagg_flcall"
+  },
+  {
+    "seed": 8305,
+    "hand_num": 61,
+    "hand_id": "profile_830x_8305_h0061",
+    "net_result": -704,
+    "total_inv": 704,
+    "showdown": true,
+    "is_winner": false,
+    "n_opponents": 5,
+    "pf_actions": [
+      "call",
+      "call"
+    ],
+    "fl_actions": [
+      "raise"
+    ],
+    "tu_actions": [
+      "check"
+    ],
+    "ri_actions": [
+      "check"
+    ],
+    "is_paired": true,
+    "cards": [
+      "Ks",
+      "7d",
+      "2s",
+      "3c",
+      "7h"
+    ],
+    "loss_class": "showdown/value_own_caller"
+  },
+  {
+    "seed": 8302,
+    "hand_num": 338,
+    "hand_id": "profile_830x_8302_h0338",
+    "net_result": -693,
+    "total_inv": 693,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 1,
+    "pf_actions": [
+      "raise"
+    ],
+    "fl_actions": [
+      "call"
+    ],
+    "tu_actions": [
+      "fold"
+    ],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [
+      "3h",
+      "Qd",
+      "Ac",
+      "6h"
+    ],
+    "loss_class": "fold_after_pfagg_flcall"
+  },
+  {
+    "seed": 8303,
+    "hand_num": 250,
+    "hand_id": "profile_830x_8303_h0250",
+    "net_result": -690,
+    "total_inv": 690,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 2,
+    "pf_actions": [
+      "raise"
+    ],
+    "fl_actions": [
+      "check",
+      "call"
+    ],
+    "tu_actions": [
+      "check"
+    ],
+    "ri_actions": [
+      "check",
+      "fold"
+    ],
+    "is_paired": true,
+    "cards": [
+      "2s",
+      "5s",
+      "5d",
+      "9d",
+      "Kh"
+    ],
+    "loss_class": "fold_after_pfagg_flcall"
+  },
+  {
+    "seed": 8307,
+    "hand_num": 199,
+    "hand_id": "profile_830x_8307_h0199",
+    "net_result": -600,
+    "total_inv": 600,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 3,
+    "pf_actions": [
+      "call"
+    ],
+    "fl_actions": [
+      "check",
+      "fold"
+    ],
+    "tu_actions": [],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [
+      "Qc",
+      "5d",
+      "4h"
+    ],
+    "loss_class": "fold_after_pfcall"
+  },
+  {
+    "seed": 8307,
+    "hand_num": 375,
+    "hand_id": "profile_830x_8307_h0375",
+    "net_result": -600,
+    "total_inv": 600,
+    "showdown": true,
+    "is_winner": false,
+    "n_opponents": 3,
+    "pf_actions": [
+      "call"
+    ],
+    "fl_actions": [
+      "check",
+      "fold"
+    ],
+    "tu_actions": [],
+    "ri_actions": [],
+    "is_paired": true,
+    "cards": [
+      "Kd",
+      "8c",
+      "5s",
+      "8h",
+      "4d"
+    ],
+    "loss_class": "showdown/value_own_caller"
+  },
+  {
+    "seed": 8308,
+    "hand_num": 89,
+    "hand_id": "profile_830x_8308_h0089",
+    "net_result": -600,
+    "total_inv": 600,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 4,
+    "pf_actions": [
+      "call"
+    ],
+    "fl_actions": [
+      "check"
+    ],
+    "tu_actions": [
+      "check",
+      "fold"
+    ],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [
+      "3d",
+      "9h",
+      "Ts",
+      "Jc"
+    ],
+    "loss_class": "fold_after_pfcall"
+  },
+  {
+    "seed": 8308,
+    "hand_num": 168,
+    "hand_id": "profile_830x_8308_h0168",
+    "net_result": -600,
+    "total_inv": 600,
+    "showdown": true,
+    "is_winner": false,
+    "n_opponents": 4,
+    "pf_actions": [
+      "call"
+    ],
+    "fl_actions": [
+      "check",
+      "fold"
+    ],
+    "tu_actions": [],
+    "ri_actions": [],
+    "is_paired": true,
+    "cards": [
+      "8c",
+      "Kd",
+      "3c",
+      "8h",
+      "Qc"
+    ],
+    "loss_class": "showdown/value_own_caller"
+  },
+  {
+    "seed": 8307,
+    "hand_num": 133,
+    "hand_id": "profile_830x_8307_h0133",
+    "net_result": -584,
+    "total_inv": 584,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 3,
+    "pf_actions": [
+      "raise"
+    ],
+    "fl_actions": [
+      "raise"
+    ],
+    "tu_actions": [
+      "fold"
+    ],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [
+      "3h",
+      "Js",
+      "5c",
+      "Ah"
+    ],
+    "loss_class": "fold_after_2barrel"
+  },
+  {
+    "seed": 8307,
+    "hand_num": 340,
+    "hand_id": "profile_830x_8307_h0340",
+    "net_result": -582,
+    "total_inv": 582,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 3,
+    "pf_actions": [
+      "raise"
+    ],
+    "fl_actions": [
+      "fold"
+    ],
+    "tu_actions": [],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [
+      "Ks",
+      "9h",
+      "Qh"
+    ],
+    "loss_class": "fold_after_pfagg"
+  },
+  {
+    "seed": 8305,
+    "hand_num": 5,
+    "hand_id": "profile_830x_8305_h0005",
+    "net_result": -580,
+    "total_inv": 580,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 5,
+    "pf_actions": [
+      "raise"
+    ],
+    "fl_actions": [
+      "check",
+      "fold"
+    ],
+    "tu_actions": [],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [
+      "Ts",
+      "Jd",
+      "5d"
+    ],
+    "loss_class": "fold_after_pfagg"
+  },
+  {
+    "seed": 8306,
+    "hand_num": 23,
+    "hand_id": "profile_830x_8306_h0023",
+    "net_result": -580,
+    "total_inv": 580,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 5,
+    "pf_actions": [
+      "raise"
+    ],
+    "fl_actions": [
+      "check",
+      "fold"
+    ],
+    "tu_actions": [],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [
+      "Js",
+      "5d",
+      "4c"
+    ],
+    "loss_class": "fold_after_pfagg"
+  },
+  {
+    "seed": 8306,
+    "hand_num": 35,
+    "hand_id": "profile_830x_8306_h0035",
+    "net_result": -580,
+    "total_inv": 580,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 5,
+    "pf_actions": [
+      "raise",
+      "fold"
+    ],
+    "fl_actions": [],
+    "tu_actions": [],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [],
+    "loss_class": "fold_after_pfagg"
+  },
+  {
+    "seed": 8306,
+    "hand_num": 41,
+    "hand_id": "profile_830x_8306_h0041",
+    "net_result": -580,
+    "total_inv": 580,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 5,
+    "pf_actions": [
+      "raise"
+    ],
+    "fl_actions": [
+      "check"
+    ],
+    "tu_actions": [
+      "check",
+      "fold"
+    ],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [
+      "Qh",
+      "Jc",
+      "4s",
+      "6h"
+    ],
+    "loss_class": "fold_after_pfagg"
+  },
+  {
+    "seed": 8306,
+    "hand_num": 84,
+    "hand_id": "profile_830x_8306_h0084",
+    "net_result": -577,
+    "total_inv": 577,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 4,
+    "pf_actions": [
+      "raise",
+      "fold"
+    ],
+    "fl_actions": [],
+    "tu_actions": [],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [],
+    "loss_class": "fold_after_pfagg"
+  },
+  {
+    "seed": 8307,
+    "hand_num": 235,
+    "hand_id": "profile_830x_8307_h0235",
+    "net_result": -572,
+    "total_inv": 572,
+    "showdown": false,
+    "is_winner": false,
+    "n_opponents": 3,
+    "pf_actions": [
+      "raise"
+    ],
+    "fl_actions": [
+      "check",
+      "fold"
+    ],
+    "tu_actions": [],
+    "ri_actions": [],
+    "is_paired": false,
+    "cards": [
+      "Jh",
+      "8d",
+      "Qh"
+    ],
+    "loss_class": "fold_after_pfagg"
+  }
+]
