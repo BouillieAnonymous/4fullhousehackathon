@@ -11,6 +11,7 @@ Every research or test run that produces quantitative results MUST be recorded a
 
 ## Index
 
+- [2026-05-31: Kelly-Style EV Risk-Control Feasibility Study](2026-05-31-kelly-style-risk-control-feasibility.md) — code-inspection feasibility study. Classical Kelly assumptions mismatch qualifier format. Recommend narrow Experiment B (continue gate), Bot 9.x line after 8.0. Do not implement full Kelly, global budgets, or preflop sizing.
 - [2026-05-31: Bot 7.8 Facing-Bet Fold Decision Study](2026-05-31-bot-7-8-facing-bet-decision.md) — 800-hand full action-log analysis of Bot 7.6 turn/river facing-bet decisions (seeds 7703, 7823). Zero facing-bet calls/raises/jams observed; existing fold code is already maximally conservative. Mechanism D selected: retain Bot 7.6, stop iteration line. Next target: barrel control + draw discipline composition.
 - [2026-05-31: Bot 7.7 Direction — Extended Barrel Control](2026-05-31-bot-7-7-direction.md) — 800-hand full action-log analysis of Bot 7.6 bust seeds (7703, 7823). 96% of river chips lost on paired boards. Extends proven barrel control to two-pair (made_rank in (2, 3)) on paired river boards. Specifies Bot 7.7 (Extended Barrel Control) and 10-seed ablation gate.
 - [2026-05-31: Bot 7.7 (Extended Barrel Control) Build and Smoke](2026-05-31-bot-7-7-barrel-control-v2-build-and-smoke.md) — 10-seed strong-field direct ablation: bust rate 30% (vs 30%), mean +4,297 (vs +5,641). Gate FAIL (both conditions). Bot 7.6 submission package unchanged.
