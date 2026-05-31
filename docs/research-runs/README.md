@@ -11,6 +11,7 @@ Every research or test run that produces quantitative results MUST be recorded a
 
 ## Index
 
+- [2026-05-31: Bot 7.0 (value_risk_v4) Build and Smoke](2026-05-31-bot-7-0-value-risk-v4-build-and-smoke.md) — experimental frequency-band preflop derivative of v3, 6-player validation + 4-seed smoke vs Pav 7.x. Did not outperform v3.
 - [2026-05-31: Hard-Field Comparison](2026-05-31-hard-field-comparison.md) — 5 mybots + Pav 7.9/8.1, 6-player fixed hard-field, 4 seeds × 400 hands
 - [2026-05-31: Submission Candidate Smoke](2026-05-31-submission-candidate-smoke.md) — anti_balanced_v1 vs 6.0 Alpha, 6-player 400-hand validation, 3 seeds
 - [2026-05-31: Pav Ladder Endurance](2026-05-31-pav-ladder-endurance.md) — value_risk_v3 + drawdisc_v1 + anti_balanced_v1 vs Pav 7.x ladder, 6-player 2,000-hand endurance, 5 seeds
