@@ -11,6 +11,7 @@ Every research or test run that produces quantitative results MUST be recorded a
 
 ## Index
 
+- [2026-05-31: Bot 7.4 / 7.5 Escalation-Cap Threshold Calibration](2026-05-31-bot-7-4-7-5-escalation-threshold-calibration.md) — 10-seed strong-field threshold sweep (30%/35%/40%) vs Pav 7.8/7.9. No promotion: 35% is near-optimal but field-dependent; both 30% and 40% underperform. No-capped Bot 7.0 posts best bust rate (30%) in strong field.
 - [2026-05-31: Bot 7.3 (escalation_cap_v1) Build and Smoke](2026-05-31-bot-7-3-escalation-cap-build-and-smoke.md) — Field A 8-seed direct ablation of turn/river escalating-call cap vs Bot 7.0. Bust rate 38% (vs 50%), mean +5,954 (vs +3,317). Fails 35% promotion gate but validates mechanism direction.
 - [2026-05-31: Bot 7.3 Selective Risk Direction](2026-05-31-bot-7-3-selective-risk-direction.md) — bust-path analysis of Bot 7.0 v4 from 2-seed per-hand probe reruns; recommends single selective mechanism C (turn/river escalating-call cap after prior-street investment).
 - [2026-05-31: Bot 7.2 (v4_stack_throttle_v1) Build and Smoke](2026-05-31-bot-7-2-v4-stack-throttle-build-and-smoke.md) — mild stack-depth throttle on v4 baseline; Phase A 8-seed smoke vs v4/Bot 7.1/v3/Pav 7.8/Pav 7.9. Phase A failed (7/8 busts, mean -3,724.75), Phase B skipped.
