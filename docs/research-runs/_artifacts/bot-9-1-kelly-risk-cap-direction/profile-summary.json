@@ -1,0 +1,68 @@
+{
+  "report": "docs/research-runs/2026-05-31-bot-9-1-kelly-risk-cap-direction.md",
+  "timestamp": "2026-06-01T10:00:00+08:00",
+  "branch": "main",
+  "head": "a7f99cd",
+  "profiling_method": "temp_instrumented_bot_probe_log",
+  "temp_bot_path": "_temp_bot_9_1_profile/bot.py",
+  "temp_bot_status": "removed_before_staging",
+  "instrumentation": "Added _profile_postflop() hook; _postflop() refactored to _result-variable + single log-and-return. Decision logic byte-identical.",
+  "bot_7_6_unchanged": true,
+  "cleanup_audit": "temp_bot removed, probe files kept in artifacts, temp analysis script removed, no pycache generated",
+  "seeds_attempted": 8,
+  "seeds_completed": 8,
+  "seeds_with_data": 7,
+  "seeds_without_data": 1,
+  "hands_per_seed": 400,
+  "field": ["Bot 7.6 (instrumented)", "v3", "drawdisc_v1", "anti_balanced_v1", "Pav 7.8", "Pav 7.9"],
+  "total_postflop_decisions": 233,
+  "decisions_by_street": {"flop": 149, "turn": 50, "river": 34},
+  "decisions_by_action": {"call": 30, "fold": 185, "raise": 18},
+  "calls_by_street": {"flop": 22, "turn": 5, "river": 3},
+  "folds_by_street": {"flop": 120, "turn": 38, "river": 27},
+  "kelly_formula": {
+    "k_effective": "min(0.25, max(0.0, (equity - required) / (1.0 - required))) * H",
+    "H": 0.7,
+    "H_multiway": 0.35,
+    "kelly_allow_condition": "equity > required AND owed/stack <= k_effective"
+  },
+  "decision_matrix": {
+    "call_kelly_allow": 19,
+    "call_kelly_deny": 11,
+    "fold_kelly_allow": 127,
+    "fold_kelly_deny": 58,
+    "raise_kelly_allow": 16,
+    "raise_kelly_deny": 2
+  },
+  "decision_matrix_by_street": {
+    "flop": {"call_kelly_allow": 18, "call_kelly_deny": 4, "fold_kelly_allow": 90, "fold_kelly_deny": 30},
+    "turn": {"call_kelly_allow": 1, "call_kelly_deny": 4, "fold_kelly_allow": 25, "fold_kelly_deny": 13},
+    "river": {"call_kelly_allow": 0, "call_kelly_deny": 3, "fold_kelly_allow": 12, "fold_kelly_deny": 15}
+  },
+  "conjunctive_cap_analysis": {
+    "total_existing_calls": 30,
+    "calls_filtered_by_kelly": 11,
+    "filter_rate_pct": 36.7,
+    "filtered_per_seed": 1.57,
+    "assessment": "below_measurement_threshold"
+  },
+  "replacement_analysis": {
+    "total_existing_folds": 185,
+    "folds_kelly_would_convert": 127,
+    "conversion_rate_pct": 68.6,
+    "folds_ka_with_positive_edge": 127,
+    "mean_equity_adj_required_ka_folds": 0.1633,
+    "min_equity_adj_required_ka_folds": -0.0864,
+    "assessment": "too_broad_undoes_defensive_architecture"
+  },
+  "decision": "C",
+  "decision_label": "Stop the Kelly route under current architecture",
+  "decision_rationale": [
+    "Conjunctive mode filters only ~1.6 calls/seed — below measurement threshold",
+    "Replacement mode would convert 68.6% of folds — too broad, undoes Bot 7.6 defensive structure",
+    "Both approaches converge to same constraint: window between required and adjusted_required is too narrow",
+    "Kelly formula adds noise, not signal, on top of existing risk gates",
+    "Bot 9.0 continue-gate result (0 activations) confirmed from opposite direction"
+  ],
+  "proposed_bot_9_1_spec": null
+}
