@@ -18,3 +18,4 @@ Every research or test run that produces quantitative results MUST be recorded a
 - [2026-05-31: Submission Candidate Smoke](2026-05-31-submission-candidate-smoke.md) — anti_balanced_v1 vs 6.0 Alpha, 6-player 400-hand validation, 3 seeds
 - [2026-05-31: Pav Ladder Endurance](2026-05-31-pav-ladder-endurance.md) — value_risk_v3 + drawdisc_v1 + anti_balanced_v1 vs Pav 7.x ladder, 6-player 2,000-hand endurance, 5 seeds
 - [2026-05-31: Pav 7.8 Structural Profile](2026-05-31-pav78-structural-profile.md) — code-inspection comparison of Pav 7.8 vs 3 mybot candidates, provenance review, structural-edge analysis, recommended v4 derivative + ablation design
+- [2026-05-31: Bot 7.1 Pav Ladder Endurance](2026-05-31-bot-7-1-pav-ladder-endurance.md) — 5-seed 2,000-hand endurance of Bot 7.1/v3/v4 vs Pav 7.x ladder. v4 dominates (+21,972 mean, 3/5 wins, two table wipes). Bot 7.1 fails endurance (-5,972 mean, 4/5 busts). 400-hand smoke signal was variance. Best bot: v4.
