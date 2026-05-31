@@ -11,4 +11,5 @@ Every research or test run that produces quantitative results MUST be recorded a
 
 ## Index
 
+- [2026-05-31: Hard-Field Comparison](2026-05-31-hard-field-comparison.md) — 5 mybots + Pav 7.9/8.1, 6-player fixed hard-field, 4 seeds × 400 hands
 - [2026-05-31: Submission Candidate Smoke](2026-05-31-submission-candidate-smoke.md) — anti_balanced_v1 vs 6.0 Alpha, 6-player 400-hand validation, 3 seeds
