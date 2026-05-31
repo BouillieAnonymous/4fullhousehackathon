@@ -1,0 +1,30 @@
+{
+  "match_id": "local_689ef467",
+  "seed": 7335,
+  "n_hands": 400,
+  "duration_s": 1.06,
+  "final_stacks": {
+    "mybot_7_0_value_risk_v4": 11653,
+    "mybot_7_1_postflop_risk_v1": 0,
+    "mybot_value_risk_v3": 48347,
+    "mybot_final_drawdiscipline_v1": 0,
+    "mybot_anti_balanced_v1": 0,
+    "external_pav_skantbot7_8": 0
+  },
+  "chip_delta": {
+    "mybot_7_0_value_risk_v4": 1653,
+    "mybot_7_1_postflop_risk_v1": -10000,
+    "mybot_value_risk_v3": 38347,
+    "mybot_final_drawdiscipline_v1": -10000,
+    "mybot_anti_balanced_v1": -10000,
+    "external_pav_skantbot7_8": -10000
+  },
+  "bot_errors": {
+    "mybot_7_0_value_risk_v4": [],
+    "mybot_7_1_postflop_risk_v1": [],
+    "mybot_value_risk_v3": [],
+    "mybot_final_drawdiscipline_v1": [],
+    "mybot_anti_balanced_v1": [],
+    "external_pav_skantbot7_8": []
+  }
+}

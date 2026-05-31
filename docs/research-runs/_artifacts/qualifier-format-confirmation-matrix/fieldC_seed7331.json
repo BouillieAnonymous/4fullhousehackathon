@@ -1,0 +1,30 @@
+{
+  "match_id": "local_d9310977",
+  "seed": 7331,
+  "n_hands": 400,
+  "duration_s": 1.79,
+  "final_stacks": {
+    "mybot_7_0_value_risk_v4": 0,
+    "mybot_7_1_postflop_risk_v1": 10405,
+    "mybot_value_risk_v3": 13322,
+    "mybot_6_0_alpha_submit": 5450,
+    "logic_balanced": 24735,
+    "ref_bot_2": 6088
+  },
+  "chip_delta": {
+    "mybot_7_0_value_risk_v4": -10000,
+    "mybot_7_1_postflop_risk_v1": 405,
+    "mybot_value_risk_v3": 3322,
+    "mybot_6_0_alpha_submit": -4550,
+    "logic_balanced": 14735,
+    "ref_bot_2": -3912
+  },
+  "bot_errors": {
+    "mybot_7_0_value_risk_v4": [],
+    "mybot_7_1_postflop_risk_v1": [],
+    "mybot_value_risk_v3": [],
+    "mybot_6_0_alpha_submit": [],
+    "logic_balanced": [],
+    "ref_bot_2": []
+  }
+}

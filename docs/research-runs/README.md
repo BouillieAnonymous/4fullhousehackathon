@@ -11,6 +11,7 @@ Every research or test run that produces quantitative results MUST be recorded a
 
 ## Index
 
+- [2026-05-31: Qualifier-Format Confirmation Matrix](2026-05-31-qualifier-format-confirmation-matrix.md) — 3-field × 20-seed × 400-hand qualifier-format matrix: Bot 7.0 v4 vs Bot 7.1 vs v3 across Pav ladder / mixed finalist / weak proxy fields.
 - [2026-05-31: Bot 7.1 Direction — Bust-Cause Profiling](2026-05-31-bot-7-1-direction-bust-profile.md) — scoped bust-cause profiling pass across v3/drawdisc_v1/Bot 7.0; code-inspection + 2-seed per-hand probe; recommends postflop stack/pot risk control and call/jam caps as single mechanism for Bot 7.1.
 - [2026-05-31: Bot 7.1 (postflop_risk_v1) Build and Smoke](2026-05-31-bot-7-1-postflop-risk-build-and-smoke.md) — narrow postflop-risk derivative of v3 with 5 risk-control mechanisms; 6-player validation + 4-seed smoke vs v3/v4/Pav 7.x. Mean +458.5, 3/4 positive, 1 bust.
 - [2026-05-31: Bot 7.0 (value_risk_v4) Build and Smoke](2026-05-31-bot-7-0-value-risk-v4-build-and-smoke.md) — experimental frequency-band preflop derivative of v3, 6-player validation + 4-seed smoke vs Pav 7.x. Did not outperform v3.
