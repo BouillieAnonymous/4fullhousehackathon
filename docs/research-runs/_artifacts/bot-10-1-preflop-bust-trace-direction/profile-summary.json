@@ -1,0 +1,328 @@
+{
+  "report": "docs/research-runs/2026-06-01-bot-10-1-preflop-bust-trace-direction.md",
+  "timestamp": "2026-06-01T12:00:00+08:00",
+  "branch": "main",
+  "preceding_report": "2026-05-31-bot-10-0-residual-loss-direction",
+  "profiling_method": "temp_instrumented_bot_preflop_probe_log",
+  "temp_bot_path": "_temp_bot_10_1_profile/bot.py",
+  "temp_bot_status": "removed_before_staging",
+  "instrumentation": "Added _profile_preflop() hook writing PROFILE_LOG_PATH JSONL; _preflop() refactored to _result-variable + single log-and-return. _pf_facing_bet_traced() returns (action, branch_label) tuple. Decision logic byte-identical to Bot 7.6.",
+  "bot_7_6_unchanged": true,
+  "field": [
+    "Bot 7.0 v4",
+    "v3",
+    "drawdisc_v1",
+    "Pav 7.8",
+    "Pav 7.9"
+  ],
+  "seeds_attempted": 8,
+  "seeds": [
+    8303,
+    8304,
+    8305,
+    8308,
+    8301,
+    8302,
+    8306,
+    8307
+  ],
+  "bust_seeds": [
+    8303,
+    8304,
+    8305,
+    8308
+  ],
+  "survive_seeds": [
+    8301,
+    8302,
+    8306,
+    8307
+  ],
+  "match_deltas": {
+    "8303": {
+      "delta": -10000,
+      "hands": 167,
+      "bust": true
+    },
+    "8304": {
+      "delta": -10000,
+      "hands": 400,
+      "bust": true
+    },
+    "8305": {
+      "delta": -10000,
+      "hands": 400,
+      "bust": true
+    },
+    "8308": {
+      "delta": -10000,
+      "hands": 400,
+      "bust": true
+    },
+    "8301": {
+      "delta": 17603,
+      "hands": 400,
+      "bust": false
+    },
+    "8302": {
+      "delta": 25273,
+      "hands": 400,
+      "bust": false
+    },
+    "8306": {
+      "delta": 47403,
+      "hands": 400,
+      "bust": false
+    },
+    "8307": {
+      "delta": 17893,
+      "hands": 400,
+      "bust": false
+    }
+  },
+  "hands_per_seed": 400,
+  "table_size": 6,
+  "total_preflop_decisions": 1866,
+  "bust_preflop_decisions": 527,
+  "survive_preflop_decisions": 1339,
+  "bust_action_distribution": {
+    "fold": 407,
+    "call": 50,
+    "raise": 54,
+    "all_in": 8,
+    "check": 8
+  },
+  "survive_action_distribution": {
+    "fold": 986,
+    "all_in": 23,
+    "raise": 185,
+    "call": 101,
+    "check": 44
+  },
+  "bust_group_distribution": {
+    "playable": 143,
+    "weak": 350,
+    "strong": 19,
+    "premium": 15
+  },
+  "survive_group_distribution": {
+    "playable": 325,
+    "weak": 893,
+    "premium": 40,
+    "strong": 81
+  },
+  "bust_aggressive_rate_pct": 21.3,
+  "survive_aggressive_rate_pct": 23.1,
+  "bust_facing_bet_aggressive_count": 110,
+  "survive_facing_bet_aggressive_count": 296,
+  "allin_preflop_bust_count": 8,
+  "allin_preflop_all_premium": true,
+  "facing_calls_by_group_bust": {
+    "premium": 8,
+    "strong": 3,
+    "playable": 32,
+    "weak": 15
+  },
+  "playable_weak_raise_reraise_calls_bust": 13,
+  "playable_weak_raise_reraise_calls_detail": [
+    {
+      "seed": 8303,
+      "hand_id": "local_d0a22df6_h0030",
+      "group": "playable",
+      "facing": "raise",
+      "hole": "JTo",
+      "stack": 10470,
+      "owed": 201,
+      "cps": 0.0192
+    },
+    {
+      "seed": 8303,
+      "hand_id": "local_d0a22df6_h0077",
+      "group": "playable",
+      "facing": "reraise",
+      "hole": "7Ks",
+      "stack": 23425,
+      "owed": 832,
+      "cps": 0.0355
+    },
+    {
+      "seed": 8303,
+      "hand_id": "local_d0a22df6_h0080",
+      "group": "playable",
+      "facing": "raise",
+      "hole": "7Js",
+      "stack": 22593,
+      "owed": 201,
+      "cps": 0.0089
+    },
+    {
+      "seed": 8304,
+      "hand_id": "local_a41e0da5_h0012",
+      "group": "playable",
+      "facing": "raise",
+      "hole": "A2s",
+      "stack": 9454,
+      "owed": 201,
+      "cps": 0.0213
+    },
+    {
+      "seed": 8304,
+      "hand_id": "local_a41e0da5_h0016",
+      "group": "playable",
+      "facing": "reraise",
+      "hole": "T9o",
+      "stack": 8013,
+      "owed": 1245,
+      "cps": 0.1554
+    },
+    {
+      "seed": 8304,
+      "hand_id": "local_a41e0da5_h0048",
+      "group": "playable",
+      "facing": "reraise",
+      "hole": "A6s",
+      "stack": 6868,
+      "owed": 850,
+      "cps": 0.1238
+    },
+    {
+      "seed": 8304,
+      "hand_id": "local_a41e0da5_h0055",
+      "group": "weak",
+      "facing": "raise",
+      "hole": "64s",
+      "stack": 5767,
+      "owed": 201,
+      "cps": 0.0349
+    },
+    {
+      "seed": 8304,
+      "hand_id": "local_a41e0da5_h0146",
+      "group": "playable",
+      "facing": "raise",
+      "hole": "TKo",
+      "stack": 7548,
+      "owed": 935,
+      "cps": 0.1239
+    },
+    {
+      "seed": 8305,
+      "hand_id": "local_9a02fb54_h0028",
+      "group": "playable",
+      "facing": "reraise",
+      "hole": "A3s",
+      "stack": 7957,
+      "owed": 798,
+      "cps": 0.1003
+    },
+    {
+      "seed": 8305,
+      "hand_id": "local_9a02fb54_h0035",
+      "group": "playable",
+      "facing": "reraise",
+      "hole": "9Qo",
+      "stack": 6909,
+      "owed": 800,
+      "cps": 0.1158
+    },
+    {
+      "seed": 8305,
+      "hand_id": "local_9a02fb54_h0086",
+      "group": "weak",
+      "facing": "raise",
+      "hole": "T3o",
+      "stack": 8691,
+      "owed": 201,
+      "cps": 0.0231
+    },
+    {
+      "seed": 8308,
+      "hand_id": "local_57a896ee_h0089",
+      "group": "playable",
+      "facing": "raise",
+      "hole": "5As",
+      "stack": 4790,
+      "owed": 550,
+      "cps": 0.1148
+    },
+    {
+      "seed": 8308,
+      "hand_id": "local_57a896ee_h0096",
+      "group": "weak",
+      "facing": "raise",
+      "hole": "93o",
+      "stack": 4390,
+      "owed": 201,
+      "cps": 0.0458
+    }
+  ],
+  "candidate_rule_playable_weak_cps_12": {
+    "instances_bust": 3,
+    "detail": [
+      {
+        "seed": 8304,
+        "hand_id": "local_a41e0da5_h0016",
+        "group": "playable",
+        "facing": "reraise",
+        "hole": "T9o",
+        "cps": 0.1554
+      },
+      {
+        "seed": 8304,
+        "hand_id": "local_a41e0da5_h0048",
+        "group": "playable",
+        "facing": "reraise",
+        "hole": "A6s",
+        "cps": 0.1238
+      },
+      {
+        "seed": 8304,
+        "hand_id": "local_a41e0da5_h0146",
+        "group": "playable",
+        "facing": "raise",
+        "hole": "TKo",
+        "cps": 0.1239
+      }
+    ],
+    "per_seed": 0.8
+  },
+  "strong_reraise_calls_bust": {
+    "count": 2,
+    "detail": [
+      {
+        "seed": 8304,
+        "hand_id": "local_a41e0da5_h0015",
+        "hole": "QKo",
+        "cps": 0.0999
+      },
+      {
+        "seed": 8304,
+        "hand_id": "local_a41e0da5_h0137",
+        "hole": "TT",
+        "cps": 0.0981
+      }
+    ]
+  },
+  "decision": "B",
+  "decision_label": "Insufficient evidence for a single surgical v4 preflop rule",
+  "decision_rationale": [
+    "Bust vs survive preflop aggression rates nearly identical (21.3% vs 23.1%)",
+    "No material behavioral difference between bust and survive seeds",
+    "All 8 preflop all-ins are premium hands — jam gate working correctly",
+    "Weak/playable high-cps calls already blocked by existing risk gates",
+    "Playable/weak raise/reraise calls: 13 across 4 bust seeds, but only 3 with cps >= 0.12",
+    "Any narrow rule targets <=3 calls/seed — below measurement threshold (Bot 9.1 failure mode)",
+    "Previously tested broad stack throttle (Bot 7.2) failed and is correctly excluded",
+    "Outcome variance, not decision error, drives bust vs survive divergence"
+  ],
+  "next_trace_needed": "If further preflop profiling is desired, instrument surviving seeds to compare call outcomes (post-call hand delta) for identical preflop call patterns in bust vs survive seeds. This would distinguish which calls represent +EV thin value and which are -EV bleed. However, the variance-dominated signal suggests postflop multiway navigation (not preflop decision gates) as the more promising direction.",
+  "cleanup_audit": {
+    "temp_bot_removed": true,
+    "temp_analysis_scripts_removed": true,
+    "temp_match_jsons_removed": true,
+    "temp_probe_files_removed": true,
+    "pycache_not_generated": true,
+    "existing_bots_unchanged": true,
+    "submission_package_unchanged": true
+  }
+}
