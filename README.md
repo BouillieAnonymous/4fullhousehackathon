@@ -53,15 +53,17 @@ mybot_7_7_barrel_control_v2                            mybot_9_1 (方向停止) 
 - 7.6 晋级: barrel 控制        - 翻前 regime 混杂        - 9.1 停止 Kelly 路线     - 96 桌合成均值 +3,295
 - 7.7 耗尽, 7.8 方向停止                               - 方向研究，无有效实现     - 58.3% 正, 24.0% 爆冷
 
-10.x/11.x 系列 — 方向研究 (均无生产 bot 产出)
+10.x/11.x/12.x 系列 — 证据门控迭代
 
 10.0 残差损失剖析 → 10.1 翻前决策追踪 (停止: 证据不足，无可手术规则)
 11.0 深栈方差惩罚 (已实现 → REJECT) → 11.1 PFR 自适应 (方向 REJECT) → 11.2 Cbet 频率 (方向 REJECT)
+12.0 drawdisc 默认 + 高置信度 exploit override (已实现 → INCONCLUSIVE: 0 次激活)
 
 特点:
 - 10.x: 98% 多路/翻前对抗损失集中，无法分离单条代码级缺陷，翻前侵略率爆冷/存活接近 (21.3% vs 23.1%)
 - 10.x 停止是审慎证据门控，非放弃未完成实现 — 防止无依据的宽泛翻前重写
 - 11.x: Bot5→drawdisc 三大机制独立移植，11.0 消融 REJECT，11.1/11.2 方向 REJECT (激活窗口低于门槛)，桥梁关闭
+- 12.x: 保留 drawdisc 默认策略，只允许证据充分的窄带剥削 override；12.0 heads-up 条件在 6-max 中结构性零激活
 ```
 
 ### v3 系列 (规则引擎 + 手牌公式)
@@ -158,6 +160,16 @@ Bot5 5.2.7 三大机制（深栈方差惩罚、PFR 自适应跟注扩大、cbet 
 
 详见 `docs/research-runs/2026-06-01-bot-5-series-lineage-direction.md`、`docs/research-runs/2026-06-01-bot-11-0-deep-stack-variance-penalty-build-and-smoke.md`、`docs/research-runs/2026-06-01-bot-11-1-pfr-adaptive-call-widen-direction.md`、`docs/research-runs/2026-06-01-bot-11-2-cbet-frequency-gate-direction.md`、`docs/research-runs/2026-06-01-bot-5-2-7-independent-direct-comparison.md`
 
+### 12.0 系列 (drawdisc 默认 + 高置信度剥削 override)
+
+Bot5 完整架构在特定场景中有剥削收益，但未知场泛化失败。12.x 不再移植 Bot5 模块，而是保留 drawdisc_v1 作为默认动作，仅在样本和场景同时满足硬门槛时开放单一 override。
+
+| 版本 | 状态 | 类型 | 特点 |
+|------|------|------|------|
+| 12.0 | **INCONCLUSIVE / 结构性 blocker** | 已实现 → 12 桌剖析 | `mybot_12_0_confidence_exploit_override_v1`。至少 20 次观察、opener PFR ≥0.40、单一 opener、heads-up、低 call pressure 时，允许 baseline 会 fold 的 playable 手牌保守跟注。validator PASS；4,800 手中到达 call site 369 次，但全部被 heads-up 条件挡住，0 次激活。分数差异不可归因于 override。下一步仅剖析两对手 single-open 窗口，不直接放宽生产逻辑。 |
+
+详见 `docs/research-runs/2026-06-01-bot-12-0-confidence-exploit-override-build-and-smoke.md`
+
 ### drawdisc (Draw Discipline 独立组合 — 提交候选)
 
 从 scratch 构建 (非 7.6 衍生)，632 行独立 draw discipline bot。
@@ -253,6 +265,7 @@ cd docs\official-fullhouse-engine
 
 | 日期 | 报告 | 内容 |
 |------|------|------|
+| 2026-06-01 | [Bot 12.0 Confidence Exploit Override Build & Smoke](docs/research-runs/2026-06-01-bot-12-0-confidence-exploit-override-build-and-smoke.md) | 已实现 drawdisc 默认 + 高置信度翻前 exploit override；validator PASS，12/12 桌完成；369 个 playable fold 候选全部被 heads-up 条件挡住，0 次激活；结论 INCONCLUSIVE / 结构性 blocker；提交包不变 |
 | 2026-06-01 | [Bot 5.3.4 Independent Route Direct Comparison](docs/research-runs/2026-06-01-bot-5-3-4-independent-direct-comparison.md) | **REJECT**: 12桌4,799手资格赛格式直接对比；Bot5.3.4 mean -82 vs drawdisc +385 (gap -467); bust 66.7% vs 50.0%；Mixed场改进 (+9,217) 但Reference场100%爆冷；5.2.7和5.3.4双向REJECT；Bot5架构评估完成 |
 | 2026-06-01 | [Bot 5 Independent Route Compliance Audit](docs/research-runs/2026-06-01-bot-5-independent-route-compliance-audit.md) | Bot5 5.2.7和5.3.4独立路线合规审计；两候选均通过本地validator；Decision A: 5.2.7为独立12桌三场轮换对比drawdisc候选；打包方案: bundle.py → bot.py + data/ → bot.zip；门控指定，未执行 |
 | 2026-06-01 | [Bot 5.2.7 Independent Route Direct Comparison](docs/research-runs/2026-06-01-bot-5-2-7-independent-direct-comparison.md) | **REJECT**: 12桌4,800手资格赛格式直接对比；Bot5.2.7 mean -488 vs drawdisc +8,471 (gap -8,959)；bust 75.0% vs 33.3%；极端场依赖性 (Pav +14,535, Reference -10,000 100% bust)；drawdisc_v1 primary提交候选确认；Bot5独立路线关闭 |

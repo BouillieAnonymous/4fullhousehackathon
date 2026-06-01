@@ -17,6 +17,7 @@
 
 | 文档 | 内容 |
 |------|------|
+| `research-runs/2026-06-01-bot-12-0-confidence-exploit-override-build-and-smoke.md` | Bot 12.0 高置信度剥削 override: 已实现，validator PASS；12 桌中 369 个候选全部被 heads-up 条件挡住，0 次激活；结构性 blocker，提交包不变 |
 | `research-runs/2026-06-01-bot-11-0-deep-stack-variance-penalty-build-and-smoke.md` | Bot 11.0 深栈方差惩罚消融: 已实现 → 门控 REJECT, Pav-heavy +5,900 但 Reference -14,570, drawdisc_v1 提交包不变 |
 | `research-runs/2026-06-01-bot-11-1-pfr-adaptive-call-widen-direction.md` | Bot 11.1 PFR 自适应方向研究: instrumented profile, 激活窗口 0.5 would-differ/桌, 实现前 REJECT |
 | `research-runs/2026-06-01-bot-11-2-cbet-frequency-gate-direction.md` | Bot 11.2 Cbet 频率方向研究: instrumented profile, PFA 窗口仅 14 决策, 实现前 REJECT, Bot5→drawdisc 桥梁关闭 |
