@@ -53,16 +53,15 @@ mybot_7_7_barrel_control_v2                            mybot_9_1 (方向停止) 
 - 7.6 晋级: barrel 控制        - 翻前 regime 混杂        - 9.1 停止 Kelly 路线     - 96 桌合成均值 +3,295
 - 7.7 耗尽, 7.8 方向停止                               - 方向研究，无有效实现     - 58.3% 正, 24.0% 爆冷
 
-10.0/10.1 系列
-残差损失方向研究
+10.x/11.x 系列 — 方向研究 (均无生产 bot 产出)
 
-mybot_10_0 (方向研究)
-mybot_10_1 (方向停止)
+10.0 残差损失剖析 → 10.1 翻前决策追踪 (停止: 证据不足，无可手术规则)
+11.0 深栈方差惩罚 (已实现 → REJECT) → 11.1 PFR 自适应 (方向 REJECT) → 11.2 Cbet 频率 (方向 REJECT)
 
 特点:
-- 仅分析，无 bot.py 实现
-- 多路底池占 98% 大额损失
-- 无可手术的单条规则
+- 10.x: 98% 多路/翻前对抗损失集中，无法分离单条代码级缺陷，翻前侵略率爆冷/存活接近 (21.3% vs 23.1%)
+- 10.x 停止是审慎证据门控，非放弃未完成实现 — 防止无依据的宽泛翻前重写
+- 11.x: Bot5→drawdisc 三大机制独立移植，11.0 消融 REJECT，11.1/11.2 方向 REJECT (激活窗口低于门槛)，桥梁关闭
 ```
 
 ### v3 系列 (规则引擎 + 手牌公式)
@@ -133,24 +132,28 @@ Kelly 风格 EV 风控应用于 turn/river continue 决策。
 
 ### 10.0/10.1 系列 (残差损失方向研究 — 仅分析，无实现)
 
-Bot 7.6 在 Pav-heavy 场的逐手残差损失分析，无 bot.py 实现。
+Bot 7.6 在 Pav-heavy 场的逐手残差损失分析，无 bot.py 实现。两次 profiling 均未找到可手术的单条代码级规则，审慎停止。
+
+**为什么 10.x 路线未产出生产 bot：审慎证据门控，非放弃未完成实现。**
 
 | 版本 | 状态 | 特点 |
 |------|------|------|
-| 10.0 | 方向研究 | 残差损失剖析: 多路底池占 98% 损失 >500 chips，翻前对抗主导损失分布顶部，爆冷 vs 存活侵略率相同 |
-| 10.1 | 方向停止 | 翻前决策级分析: 爆冷种子中所有 8 次 all-in 均为强牌，jam gate 正确，仅 3 次弱跟注 (<0.75/种子)，决策 B: 无可手术的翻前规则 |
+| 10.0 | 方向研究 | 8 种子残差损失剖析: 多路底池占 98% 损失 >500 chips，翻前对抗主导损失分布顶部。爆冷 vs 存活侵略率接近 (PF 12.6% vs 12.3%，flop/turn/river 均 <0.5pp 差)。无法从逐手事件分类中分离单条代码级缺陷 — 损失分散在翻前对抗、摊牌 bleed、方差之间。结论: 需翻前决策级 profiling。 |
+| 10.1 | 方向停止 | 4 爆冷 + 4 存活种子翻前决策级 instrumented profiling。关键发现: (a) 爆冷 vs 存活翻前侵略率 21.3% vs 23.1% (差 1.8pp)，行为近同; (b) 全部 8 次 all-in 均为强牌 (AA/KK/QQ/AKo)，jam gate 正确; (c) 仅 3 次 playable/weak raise-reraise 跟注 cps ≥ 0.12 (~0.75/爆冷种子)，低于可测量消融门槛。决策 B: 无可手术的翻前规则。 |
+
+**证据门控逻辑**: Bot 10.0 发现多路/翻前对抗是主要损失源，但无法指定代码级规则。Bot 10.1 的决策级追踪显示现有 v4 翻前风控门 (risk_weak_pressure、risk_playable_pressure、risk_stack_committed) 已正确运作，残差可疑跟注频率太低无法在标准消融中测量。在此证据基础上强行实施宽泛翻前重写将是 ungrounded — 与 7.2 (栈节流: 7/8 爆冷)、8.0 (draw discipline 移植: 67% 爆冷) 等已验证失败模式一致。**停止 10.x 路线是审慎决策，防止无依据的破坏性修改，并非未完成实现。**
 
 详见 `docs/research-runs/2026-05-31-bot-10-0-residual-loss-direction.md`、`docs/research-runs/2026-05-31-bot-10-1-preflop-bust-trace-direction.md`
 
 ### 11.0/11.1/11.2 系列 (Bot5 机制独立移植方向研究)
 
-Bot5 5.2.7 三大机制（深栈方差惩罚、PFR 自适应跟注扩大、cbet 频率 RNG 门控）在 drawdisc_v1 上的独立可行性评估。全部 REJECT。
+Bot5 5.2.7 三大机制（深栈方差惩罚、PFR 自适应跟注扩大、cbet 频率 RNG 门控）在 drawdisc_v1 上的独立可行性评估。**全部 REJECT。** 11.0 已实现并消融验证后拒绝；11.1/11.2 为方向研究 (instrumented profile)，在实现前拒绝。Bot5→drawdisc 桥梁关闭。
 
-| 版本 | 状态 | 特点 |
-|------|------|------|
-| 11.0 | **REJECT** | 深栈方差惩罚 (Bot5 `variance_penalty_factor`)，12 桌消融 mean -2,791 vs drawdisc，爆冷 +8.3pp，Pav-heavy +5,900 但 Reference -14,570 |
-| 11.1 | **REJECT** | PFR 自适应跟注扩大 (Bot5 `_call_widen_pfr_mult`)，6 桌 2,400 手 instrumented profile，仅 0.5 would-differ/桌，激活窗口低于测量门槛 |
-| 11.2 | **REJECT** | Cbet 频率 RNG 门控 (Bot5 `cbet_frequency=0.54`)，6 桌 2,400 手 instrumented profile，PFA 窗口仅 14 决策 (4.3%)，0.17 would-differ/桌。Bot5→drawdisc 桥梁关闭 |
+| 版本 | 状态 | 类型 | 特点 |
+|------|------|------|------|
+| 11.0 | **REJECT** | 已实现 → 消融 | 深栈方差惩罚 (Bot5 `variance_penalty_factor` 阈值调整形式)，12 桌 3 场消融 mean -2,791 vs drawdisc，爆冷 +8.3pp，Pav-heavy +5,900 但 Reference -14,570 崩溃。场依赖性过强，REJECT。 |
+| 11.1 | **REJECT** | 方向研究 (未实现) | PFR 自适应跟注扩大 (Bot5 `_call_widen_pfr_mult`)，6 桌 2,400 手 instrumented profile。`match_action_log` 充分但激活窗口过窄: 仅 0.5 would-differ/桌 (0.66%)，低于测量门槛。实现前 REJECT。 |
+| 11.2 | **REJECT** | 方向研究 (未实现) | Cbet 频率 RNG 门控 (Bot5 `cbet_frequency=0.54`)，6 桌 2,400 手 instrumented profile。PFA 窗口仅 14 决策 (4.3%)，0.17 would-differ/桌。drawdisc betting 架构与 Bot5 candidate-generation 架构不兼容。实现前 REJECT。Bot5→drawdisc 桥梁确认关闭。 |
 
 详见 `docs/research-runs/2026-06-01-bot-5-series-lineage-direction.md`、`docs/research-runs/2026-06-01-bot-11-0-deep-stack-variance-penalty-build-and-smoke.md`、`docs/research-runs/2026-06-01-bot-11-1-pfr-adaptive-call-widen-direction.md`、`docs/research-runs/2026-06-01-bot-11-2-cbet-frequency-gate-direction.md`
 

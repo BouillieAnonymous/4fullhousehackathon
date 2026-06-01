@@ -17,7 +17,9 @@
 
 | 文档 | 内容 |
 |------|------|
-| `research-runs/2026-06-01-bot-11-0-deep-stack-variance-penalty-build-and-smoke.md` | **新** Bot 11.0 深栈方差惩罚消融: 门控REJECT, Pav-heavy +5,900 但 Reference -14,570, drawdisc_v1 提交包不变 |
+| `research-runs/2026-06-01-bot-11-0-deep-stack-variance-penalty-build-and-smoke.md` | Bot 11.0 深栈方差惩罚消融: 已实现 → 门控 REJECT, Pav-heavy +5,900 但 Reference -14,570, drawdisc_v1 提交包不变 |
+| `research-runs/2026-06-01-bot-11-1-pfr-adaptive-call-widen-direction.md` | Bot 11.1 PFR 自适应方向研究: instrumented profile, 激活窗口 0.5 would-differ/桌, 实现前 REJECT |
+| `research-runs/2026-06-01-bot-11-2-cbet-frequency-gate-direction.md` | Bot 11.2 Cbet 频率方向研究: instrumented profile, PFA 窗口仅 14 决策, 实现前 REJECT, Bot5→drawdisc 桥梁关闭 |
 | `research-runs/2026-06-01-bot-5-series-lineage-direction.md` | Bot5 系列方向审计: Decision A — Bot 11.0 候选 = 窄带深栈方差惩罚 (源自 `variance_penalty_factor`), 与 drawdisc 正交 |
 | `research-runs/2026-06-01-submission-prior-weight-audit-and-drawdisc-package.md` | **当前** 提交决策: 先验权重审计，drawdisc_v1 primary, 7.6 Pav-heavy 回退, v3 minimax |
 | `research-source-docs/final_swiss_report.md` | 29-bot Swiss 结果与提交建议 |
@@ -28,7 +30,8 @@
 | `official-fullhouse-engine/bots/mybot_6_0_gamma/DEVELOPMENT_LOG.md` | 6.0 Gamma 7 步演化总结 |
 | `research-runs/2026-05-31-bot-7-6-barrel-control-build-and-smoke.md` | 7.6 Barrel 控制消融 + 晋级门控 |
 | `research-runs/2026-05-31-bot-8-0-draw-discipline-build-and-smoke.md` | 8.0 Draw Discipline 消融 (失败) |
-| `research-runs/2026-05-31-bot-10-0-residual-loss-direction.md` | 10.0/10.1 残差损失 + 翻前方向研究 |
+| `research-runs/2026-05-31-bot-10-0-residual-loss-direction.md` | Bot 10.0 残差损失方向: 98% 多路/翻前对抗集中，无法分离单条代码级缺陷 |
+| `research-runs/2026-05-31-bot-10-1-preflop-bust-trace-direction.md` | Bot 10.1 翻前决策追踪: 侵略率接近，3 次可疑跟注/爆冷种子，证据不足停止 |
 | `fullhouse-research-archive.md` | 按历史顺序的完整研究总档案 |
 | `bot-technology-map.md` | 按 bot / phase / route 的技术路线表 |
 | `fullhouse-bot-math-zero-base-guide.zh.md` | 0 基础中文学习文档 |
