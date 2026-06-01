@@ -79,6 +79,7 @@ mybot_7_7_barrel_control_v2                            mybot_9_1 (方向停止) 
 峰值: `mybot_5_2_7` (+157k aggregate)，核心特性为 PFR 自适应跟注 (+30k) + GTO 混合频率。
 衰落: `mybot_5_3.x` 因端口 Pav 7.9 特性、11 维贝叶斯噪声、默认启动剥削导致 -30k。
 手术: `mybot_5_4.0` 删除 18% 代码 (-979 行)，但手术过度。
+独立路线: 5.2.7 作为独立架构 vs drawdisc 直接对比 **REJECT** (12 桌, mean -488 vs +8,471, bust 75.0%, 极端场依赖性)。见 `docs/research-runs/2026-06-01-bot-5-2-7-independent-direct-comparison.md`
 教训: 复杂 ≠ 好。每增加一个"智能层"就是增加一个犯错的机会。
 
 ### 6.0 系列 (GTO 优先 + 选择性剥削)
@@ -147,7 +148,7 @@ Bot 7.6 在 Pav-heavy 场的逐手残差损失分析，无 bot.py 实现。两�
 
 ### 11.0/11.1/11.2 系列 (Bot5 机制独立移植方向研究)
 
-Bot5 5.2.7 三大机制（深栈方差惩罚、PFR 自适应跟注扩大、cbet 频率 RNG 门控）在 drawdisc_v1 上的独立可行性评估。**全部 REJECT。** 11.0 已实现并消融验证后拒绝；11.1/11.2 为方向研究 (instrumented profile)，在实现前拒绝。Bot5→drawdisc 桥梁关闭。
+Bot5 5.2.7 三大机制（深栈方差惩罚、PFR 自适应跟注扩大、cbet 频率 RNG 门控）在 drawdisc_v1 上的独立可行性评估。**全部 REJECT。** 11.0 已实现并消融验证后拒绝；11.1/11.2 为方向研究 (instrumented profile)，在实现前拒绝。Bot5→drawdisc 桥梁关闭。**反向路线 (Bot5.2.7 独立架构 vs drawdisc) 也 REJECT** (12 桌 mean -488 vs +8,471, bust 75.0%) — Bot5 双向路线均关闭。
 
 | 版本 | 状态 | 类型 | 特点 |
 |------|------|------|------|
@@ -155,7 +156,7 @@ Bot5 5.2.7 三大机制（深栈方差惩罚、PFR 自适应跟注扩大、cbet 
 | 11.1 | **REJECT** | 方向研究 (未实现) | PFR 自适应跟注扩大 (Bot5 `_call_widen_pfr_mult`)，6 桌 2,400 手 instrumented profile。`match_action_log` 充分但激活窗口过窄: 仅 0.5 would-differ/桌 (0.66%)，低于测量门槛。实现前 REJECT。 |
 | 11.2 | **REJECT** | 方向研究 (未实现) | Cbet 频率 RNG 门控 (Bot5 `cbet_frequency=0.54`)，6 桌 2,400 手 instrumented profile。PFA 窗口仅 14 决策 (4.3%)，0.17 would-differ/桌。drawdisc betting 架构与 Bot5 candidate-generation 架构不兼容。实现前 REJECT。Bot5→drawdisc 桥梁确认关闭。 |
 
-详见 `docs/research-runs/2026-06-01-bot-5-series-lineage-direction.md`、`docs/research-runs/2026-06-01-bot-11-0-deep-stack-variance-penalty-build-and-smoke.md`、`docs/research-runs/2026-06-01-bot-11-1-pfr-adaptive-call-widen-direction.md`、`docs/research-runs/2026-06-01-bot-11-2-cbet-frequency-gate-direction.md`
+详见 `docs/research-runs/2026-06-01-bot-5-series-lineage-direction.md`、`docs/research-runs/2026-06-01-bot-11-0-deep-stack-variance-penalty-build-and-smoke.md`、`docs/research-runs/2026-06-01-bot-11-1-pfr-adaptive-call-widen-direction.md`、`docs/research-runs/2026-06-01-bot-11-2-cbet-frequency-gate-direction.md`、`docs/research-runs/2026-06-01-bot-5-2-7-independent-direct-comparison.md`
 
 ### drawdisc (Draw Discipline 独立组合 — 提交候选)
 
@@ -253,6 +254,7 @@ cd docs\official-fullhouse-engine
 | 日期 | 报告 | 内容 |
 |------|------|------|
 | 2026-06-01 | [Bot 5 Independent Route Compliance Audit](docs/research-runs/2026-06-01-bot-5-independent-route-compliance-audit.md) | Bot5 5.2.7和5.3.4独立路线合规审计；两候选均通过本地validator；Decision A: 5.2.7为独立12桌三场轮换对比drawdisc候选；打包方案: bundle.py → bot.py + data/ → bot.zip；门控指定，未执行 |
+| 2026-06-01 | [Bot 5.2.7 Independent Route Direct Comparison](docs/research-runs/2026-06-01-bot-5-2-7-independent-direct-comparison.md) | **REJECT**: 12桌4,800手资格赛格式直接对比；Bot5.2.7 mean -488 vs drawdisc +8,471 (gap -8,959)；bust 75.0% vs 33.3%；极端场依赖性 (Pav +14,535, Reference -10,000 100% bust)；drawdisc_v1 primary提交候选确认；Bot5独立路线关闭 |
 | 2026-06-01 | [Bot 11.2 Cbet Frequency Gate Direction](docs/research-runs/2026-06-01-bot-11-2-cbet-frequency-gate-direction.md) | Bot5第三个机制方向研究；6桌2,400手instrumented profile；PFA窗口仅14决策 (4.3%)，0.17 would-differ/桌；决策B: REJECT (PFA surface too small)；三大Bot5机制全部REJECT；Bot5→drawdisc桥梁确认关闭 |
 | 2026-06-01 | [Bot 11.0 Deep Stack Variance Penalty Build & Smoke](docs/research-runs/2026-06-01-bot-11-0-deep-stack-variance-penalty-build-and-smoke.md) | 12桌400手三场消融；Bot5方差惩罚概念移植到drawdisc；门控REJECT (mean +2,043 vs +4,834, delta -2,791; bust 25.0% vs 16.7%); Pav-heavy +5,900但Reference -14,570; drawdisc_v1提交包不变 |
 | 2026-06-01 | [Bot 11.1 PFR-Adaptive Call-Widen Direction](docs/research-runs/2026-06-01-bot-11-1-pfr-adaptive-call-widen-direction.md) | Bot5第二个机制方向研究；6桌2,400手instrumented profile；match_action_log充分但激活窗口过窄 (0.5 would-differ/桌，0.66%)；决策B: REJECT；Bot5→drawdisc桥梁关闭 |

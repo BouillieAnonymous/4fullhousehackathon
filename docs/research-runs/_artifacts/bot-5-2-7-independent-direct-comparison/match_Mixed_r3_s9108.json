@@ -1,0 +1,41 @@
+{
+  "match_id": "bot527_indep_Mixed_r3_s9108",
+  "seed": 9108,
+  "n_hands": 355,
+  "duration_s": 4.43,
+  "final_stacks": {
+    "mybot_value_risk_v3": 0,
+    "mybot_5_2_7_submit": 0,
+    "mybot_final_drawdiscipline_v1": 0,
+    "mybot_7_6_barrel_control_v1": 60000,
+    "mybot_anti_balanced_v1": 0,
+    "logic_balanced": 0
+  },
+  "chip_delta": {
+    "mybot_value_risk_v3": -10000,
+    "mybot_5_2_7_submit": -10000,
+    "mybot_final_drawdiscipline_v1": -10000,
+    "mybot_7_6_barrel_control_v1": 50000,
+    "mybot_anti_balanced_v1": -10000,
+    "logic_balanced": -10000
+  },
+  "bot_errors": {
+    "mybot_value_risk_v3": [],
+    "mybot_5_2_7_submit": [],
+    "mybot_final_drawdiscipline_v1": [],
+    "mybot_7_6_barrel_control_v1": [],
+    "mybot_anti_balanced_v1": [],
+    "logic_balanced": []
+  },
+  "field_type": "Mixed",
+  "rotation_idx": 3,
+  "seat_order": [
+    "v3",
+    "Bot5.2.7",
+    "drawdisc_v1",
+    "Bot7.6",
+    "mybot_anti_balanced_v1",
+    "logic_balanced"
+  ],
+  "elapsed_s": 4.6
+}

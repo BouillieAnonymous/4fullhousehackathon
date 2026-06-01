@@ -1,0 +1,41 @@
+{
+  "match_id": "bot527_indep_Reference_r3_s9112",
+  "seed": 9112,
+  "n_hands": 400,
+  "duration_s": 2.76,
+  "final_stacks": {
+    "mybot_value_risk_v3": 0,
+    "mybot_5_2_7_submit": 0,
+    "mybot_final_drawdiscipline_v1": 31171,
+    "mybot_7_6_barrel_control_v1": 0,
+    "ref_bot_2": 4431,
+    "logic_balanced": 24398
+  },
+  "chip_delta": {
+    "mybot_value_risk_v3": -10000,
+    "mybot_5_2_7_submit": -10000,
+    "mybot_final_drawdiscipline_v1": 21171,
+    "mybot_7_6_barrel_control_v1": -10000,
+    "ref_bot_2": -5569,
+    "logic_balanced": 14398
+  },
+  "bot_errors": {
+    "mybot_value_risk_v3": [],
+    "mybot_5_2_7_submit": [],
+    "mybot_final_drawdiscipline_v1": [],
+    "mybot_7_6_barrel_control_v1": [],
+    "ref_bot_2": [],
+    "logic_balanced": []
+  },
+  "field_type": "Reference",
+  "rotation_idx": 3,
+  "seat_order": [
+    "v3",
+    "Bot5.2.7",
+    "drawdisc_v1",
+    "Bot7.6",
+    "ref_bot_2",
+    "logic_balanced"
+  ],
+  "elapsed_s": 3.0
+}

@@ -1,0 +1,76 @@
+{
+  "study": "Bot 5.2.7 Independent Route Direct Comparison",
+  "date": "2026-06-01",
+  "branch": "main",
+  "head": "35be5c0",
+  "validator_pass": true,
+  "tables": 12,
+  "hands_per_table": 400,
+  "total_hands": 4800,
+  "errors": 0,
+  "timeouts": 0,
+  "gates": {
+    "all_pass": false,
+    "detail": {
+      "gate_1_validator": true,
+      "gate_2_table_count": true,
+      "gate_3_zero_errors": true,
+      "gate_4_mean_parity": false,
+      "gate_5_bust_parity": false,
+      "gate_6_meaningful_signal": false
+    }
+  },
+  "decision": "REJECT",
+  "rationale": "Bot5.2.7 mean -488 vs drawdisc +8,471 (gap -8,959). Bust rate 75.0% vs 33.3%. Extreme field sensitivity: Pav-heavy +14,535, Mixed -5,999, Reference -10,000 (100% bust). Complexity confirmed as liability.",
+  "overall": {
+    "Bot5.2.7": {"total": -5853, "mean": -487.75, "median": -10000, "range": [-10000, 50000], "positive_rate": 0.25, "bust_rate": 0.75, "mean_rank": 3.83, "errors": 0},
+    "drawdisc_v1": {"total": 101655, "mean": 8471.25, "median": 2615.5, "range": [-10000, 45914], "positive_rate": 0.583, "bust_rate": 0.333, "mean_rank": 2.58, "errors": 0},
+    "Bot7.6": {"total": 31301, "mean": 2608.42, "median": -5161, "range": [-10000, 50000], "positive_rate": 0.417, "bust_rate": 0.5, "mean_rank": 3.25, "errors": 0},
+    "v3": {"total": -6582, "mean": -548.5, "median": -5485.5, "range": [-10000, 31954], "positive_rate": 0.417, "bust_rate": 0.5, "mean_rank": 2.92, "errors": 0}
+  },
+  "per_field": {
+    "Pav-heavy": {
+      "Bot5.2.7": {"total": 58141, "mean": 14535.25, "bust_rate": 0.5, "mean_rank": 2.75},
+      "drawdisc_v1": {"total": 42331, "mean": 10582.75, "bust_rate": 0.5, "mean_rank": 2.5},
+      "Bot7.6": {"total": -18557, "mean": -4639.25, "bust_rate": 0.5, "mean_rank": 3.25},
+      "v3": {"total": -30971, "mean": -7742.75, "bust_rate": 0.75, "mean_rank": 3.75}
+    },
+    "Mixed": {
+      "Bot5.2.7": {"total": -23994, "mean": -5998.5, "bust_rate": 0.75, "mean_rank": 3.75},
+      "drawdisc_v1": {"total": 20427, "mean": 5106.75, "bust_rate": 0.25, "mean_rank": 3.0},
+      "Bot7.6": {"total": 45595, "mean": 11398.75, "bust_rate": 0.5, "mean_rank": 3.0},
+      "v3": {"total": -7048, "mean": -1762.0, "bust_rate": 0.5, "mean_rank": 2.5}
+    },
+    "Reference": {
+      "Bot5.2.7": {"total": -40000, "mean": -10000.0, "bust_rate": 1.0, "mean_rank": 5.0},
+      "drawdisc_v1": {"total": 38897, "mean": 9724.25, "bust_rate": 0.25, "mean_rank": 2.25},
+      "Bot7.6": {"total": 4263, "mean": 1065.75, "bust_rate": 0.5, "mean_rank": 3.5},
+      "v3": {"total": 31437, "mean": 7859.25, "bust_rate": 0.25, "mean_rank": 2.5}
+    }
+  },
+  "head_to_head": {
+    "Bot5.2.7_vs_drawdisc_v1": {"mean_diff": -8959.0, "wins": 3, "losses": 7, "ties": 2},
+    "Bot5.2.7_vs_Bot7.6": {"mean_diff": -3096.2, "wins": 2, "losses": 5, "ties": 5},
+    "Bot5.2.7_vs_v3": {"mean_diff": 60.8, "wins": 3, "losses": 6, "ties": 3}
+  },
+  "field_sensitivity": {
+    "Bot5.2.7_field_means": {"Pav-heavy": 14535.25, "Mixed": -5998.5, "Reference": -10000.0},
+    "Bot5.2.7_field_range": 24535.25,
+    "drawdisc_v1_field_means": {"Pav-heavy": 10582.75, "Mixed": 5106.75, "Reference": 9724.25},
+    "drawdisc_v1_field_range": 5476.0
+  },
+  "seed_results": {
+    "9101": {"Bot5.2.7": 28141, "drawdisc_v1": -10000, "Bot7.6": 432, "v3": -10000},
+    "9102": {"Bot5.2.7": -10000, "drawdisc_v1": 16417, "Bot7.6": 1011, "v3": -971},
+    "9103": {"Bot5.2.7": 50000, "drawdisc_v1": -10000, "Bot7.6": -10000, "v3": -10000},
+    "9104": {"Bot5.2.7": -10000, "drawdisc_v1": 45914, "Bot7.6": -10000, "v3": -10000},
+    "9105": {"Bot5.2.7": -10000, "drawdisc_v1": -6199, "Bot7.6": -10000, "v3": 12063},
+    "9106": {"Bot5.2.7": -10000, "drawdisc_v1": 34136, "Bot7.6": -10000, "v3": 889},
+    "9107": {"Bot5.2.7": 6006, "drawdisc_v1": 2490, "Bot7.6": 15595, "v3": -10000},
+    "9108": {"Bot5.2.7": -10000, "drawdisc_v1": -10000, "Bot7.6": 50000, "v3": -10000},
+    "9109": {"Bot5.2.7": -10000, "drawdisc_v1": -10000, "Bot7.6": -322, "v3": 31954},
+    "9110": {"Bot5.2.7": -10000, "drawdisc_v1": 2741, "Bot7.6": 24585, "v3": 2660},
+    "9111": {"Bot5.2.7": -10000, "drawdisc_v1": 24985, "Bot7.6": -10000, "v3": 6823},
+    "9112": {"Bot5.2.7": -10000, "drawdisc_v1": 21171, "Bot7.6": -10000, "v3": -10000}
+  }
+}
