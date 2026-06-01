@@ -1,0 +1,424 @@
+{
+  "meta": {
+    "timestamp": "2026-06-01 ~22:00 UTC+1 (BST)",
+    "branch": "main",
+    "studies_included": [
+      "robustness-matrix (24 tables, seeds 8501-8524)",
+      "v3-confirmation (36 tables, seeds 8601-8636)",
+      "drawdisc-confirmation (36 tables, seeds 8701-8736)"
+    ],
+    "total_tables": 96,
+    "total_hands": 38400,
+    "format": "6-max, 400 hands per table, 3-field stratification",
+    "candidates": [
+      "Bot 7.6 (mybot_7_6_barrel_control_v1)",
+      "v3 (mybot_value_risk_v3)",
+      "drawdisc_v1 (mybot_final_drawdiscipline_v1)"
+    ]
+  },
+  "overall_96tables": {
+    "Bot 7.6": {
+      "n": 96,
+      "total": 170324,
+      "mean": 1774.21,
+      "median": -3218.0,
+      "std": 13942.08,
+      "min": -10000,
+      "max": 45467,
+      "positive_rate": 43.8,
+      "bust_rate": 42.7
+    },
+    "v3": {
+      "n": 96,
+      "total": 285452,
+      "mean": 2973.46,
+      "median": 1390.5,
+      "std": 11424.91,
+      "min": -10000,
+      "max": 31669,
+      "positive_rate": 55.2,
+      "bust_rate": 24.0
+    },
+    "drawdisc_v1": {
+      "n": 96,
+      "total": 316363,
+      "mean": 3295.45,
+      "median": 2366.0,
+      "std": 11626.75,
+      "min": -10000,
+      "max": 35222,
+      "positive_rate": 58.3,
+      "bust_rate": 24.0
+    }
+  },
+  "per_field_32tables_each": {
+    "Bot 7.6": {
+      "pav_heavy": {
+        "n": 32,
+        "total": 137399,
+        "mean": 4293.72,
+        "median": 3919.5,
+        "std": 15334.17,
+        "min": -10000,
+        "max": 44393,
+        "positive_rate": 53.1,
+        "bust_rate": 43.8
+      },
+      "mixed": {
+        "n": 32,
+        "total": 14979,
+        "mean": 468.09,
+        "median": -6053.0,
+        "std": 14833.25,
+        "min": -10000,
+        "max": 45467,
+        "positive_rate": 34.4,
+        "bust_rate": 46.9
+      },
+      "reference": {
+        "n": 32,
+        "total": 17946,
+        "mean": 560.81,
+        "median": -2259.5,
+        "std": 11431.96,
+        "min": -10000,
+        "max": 33054,
+        "positive_rate": 43.8,
+        "bust_rate": 37.5
+      }
+    },
+    "v3": {
+      "pav_heavy": {
+        "n": 32,
+        "total": 31339,
+        "mean": 979.34,
+        "median": -525.0,
+        "std": 9793.46,
+        "min": -10000,
+        "max": 27536,
+        "positive_rate": 46.9,
+        "bust_rate": 21.9
+      },
+      "mixed": {
+        "n": 32,
+        "total": 106535,
+        "mean": 3329.22,
+        "median": 330.5,
+        "std": 13922.73,
+        "min": -10000,
+        "max": 31669,
+        "positive_rate": 50.0,
+        "bust_rate": 34.4
+      },
+      "reference": {
+        "n": 32,
+        "total": 147578,
+        "mean": 4611.81,
+        "median": 4874.5,
+        "std": 10161.01,
+        "min": -10000,
+        "max": 30324,
+        "positive_rate": 68.8,
+        "bust_rate": 15.6
+      }
+    },
+    "drawdisc_v1": {
+      "pav_heavy": {
+        "n": 32,
+        "total": 82092,
+        "mean": 2565.38,
+        "median": -925.5,
+        "std": 13713.49,
+        "min": -10000,
+        "max": 35222,
+        "positive_rate": 46.9,
+        "bust_rate": 31.2
+      },
+      "mixed": {
+        "n": 32,
+        "total": 2726,
+        "mean": 85.19,
+        "median": -2075.5,
+        "std": 10961.88,
+        "min": -10000,
+        "max": 30517,
+        "positive_rate": 43.8,
+        "bust_rate": 31.2
+      },
+      "reference": {
+        "n": 32,
+        "total": 231545,
+        "mean": 7235.78,
+        "median": 7831.0,
+        "std": 8878.49,
+        "min": -10000,
+        "max": 24369,
+        "positive_rate": 84.4,
+        "bust_rate": 9.4
+      }
+    }
+  },
+  "pairwise_96tables": {
+    "Bot 7.6 vs v3": {
+      "mean_diff": -1199.25,
+      "median_diff": -437.5,
+      "a_wins": 38,
+      "b_wins": 49,
+      "ties": 9,
+      "n": 96
+    },
+    "Bot 7.6 vs drawdisc_v1": {
+      "mean_diff": -1521.24,
+      "median_diff": -1992.0,
+      "a_wins": 36,
+      "b_wins": 51,
+      "ties": 9,
+      "n": 96
+    },
+    "v3 vs drawdisc_v1": {
+      "mean_diff": -321.99,
+      "median_diff": -756.5,
+      "a_wins": 41,
+      "b_wins": 50,
+      "ties": 5,
+      "n": 96
+    }
+  },
+  "bootstrap_95ci": {
+    "Bot 7.6": {
+      "ci_lower": -889.51,
+      "ci_upper": 4617.06,
+      "ci_level": 95,
+      "n_bootstrap": 10000,
+      "boot_mean": 1790.73
+    },
+    "v3": {
+      "ci_lower": 740.12,
+      "ci_upper": 5316.8,
+      "ci_level": 95,
+      "n_bootstrap": 10000,
+      "boot_mean": 2976.21
+    },
+    "drawdisc_v1": {
+      "ci_lower": 1030.59,
+      "ci_upper": 5672.18,
+      "ci_level": 95,
+      "n_bootstrap": 10000,
+      "boot_mean": 3302.2
+    }
+  },
+  "seat_sensitivity_pooled": {
+    "n": 33,
+    "means": [
+      3253.1,
+      6334.5,
+      -933.58
+    ],
+    "ns": [
+      9,
+      12,
+      12
+    ],
+    "busts": [
+      22.2,
+      16.7,
+      16.7
+    ]
+  },
+  "weighted_scoring": {
+    "equal_field_weights": {
+      "weights": {
+        "mean": 0.33,
+        "bust": 0.33,
+        "pos": 0.34
+      },
+      "scores": {
+        "Bot 7.6": 0.0,
+        "v3": 0.8575,
+        "drawdisc_v1": 1.0
+      },
+      "ranking": [
+        {
+          "rank": 1,
+          "candidate": "drawdisc_v1",
+          "score": 1.0
+        },
+        {
+          "rank": 2,
+          "candidate": "v3",
+          "score": 0.8575
+        },
+        {
+          "rank": 3,
+          "candidate": "Bot 7.6",
+          "score": 0.0
+        }
+      ]
+    },
+    "pav_heavy_60_20_20": {
+      "weights": {
+        "mean": 0.6,
+        "bust": 0.2,
+        "pos": 0.2
+      },
+      "scores": {
+        "Bot 7.6": 0.0,
+        "v3": 0.8302,
+        "drawdisc_v1": 1.0
+      },
+      "ranking": [
+        {
+          "rank": 1,
+          "candidate": "drawdisc_v1",
+          "score": 1.0
+        },
+        {
+          "rank": 2,
+          "candidate": "v3",
+          "score": 0.8302
+        },
+        {
+          "rank": 3,
+          "candidate": "Bot 7.6",
+          "score": 0.0
+        }
+      ]
+    },
+    "conservative_uncertainty_minimax": {
+      "weights": {
+        "mean": 0.25,
+        "bust": 0.5,
+        "pos": 0.25
+      },
+      "scores": {
+        "Bot 7.6": 0.0,
+        "v3": 0.8936,
+        "drawdisc_v1": 1.0
+      },
+      "ranking": [
+        {
+          "rank": 1,
+          "candidate": "drawdisc_v1",
+          "score": 1.0
+        },
+        {
+          "rank": 2,
+          "candidate": "v3",
+          "score": 0.8936
+        },
+        {
+          "rank": 3,
+          "candidate": "Bot 7.6",
+          "score": 0.0
+        }
+      ]
+    }
+  },
+  "per_field_detail": {
+    "pav_heavy": {
+      "Bot 7.6": {
+        "n": 32,
+        "total": 137399,
+        "mean": 4293.72,
+        "median": 3919.5,
+        "std": 15334.17,
+        "min": -10000,
+        "max": 44393,
+        "positive_rate": 53.1,
+        "bust_rate": 43.8
+      },
+      "v3": {
+        "n": 32,
+        "total": 31339,
+        "mean": 979.34,
+        "median": -525.0,
+        "std": 9793.46,
+        "min": -10000,
+        "max": 27536,
+        "positive_rate": 46.9,
+        "bust_rate": 21.9
+      },
+      "drawdisc_v1": {
+        "n": 32,
+        "total": 82092,
+        "mean": 2565.38,
+        "median": -925.5,
+        "std": 13713.49,
+        "min": -10000,
+        "max": 35222,
+        "positive_rate": 46.9,
+        "bust_rate": 31.2
+      }
+    },
+    "mixed": {
+      "Bot 7.6": {
+        "n": 32,
+        "total": 14979,
+        "mean": 468.09,
+        "median": -6053.0,
+        "std": 14833.25,
+        "min": -10000,
+        "max": 45467,
+        "positive_rate": 34.4,
+        "bust_rate": 46.9
+      },
+      "v3": {
+        "n": 32,
+        "total": 106535,
+        "mean": 3329.22,
+        "median": 330.5,
+        "std": 13922.73,
+        "min": -10000,
+        "max": 31669,
+        "positive_rate": 50.0,
+        "bust_rate": 34.4
+      },
+      "drawdisc_v1": {
+        "n": 32,
+        "total": 2726,
+        "mean": 85.19,
+        "median": -2075.5,
+        "std": 10961.88,
+        "min": -10000,
+        "max": 30517,
+        "positive_rate": 43.8,
+        "bust_rate": 31.2
+      }
+    },
+    "reference": {
+      "Bot 7.6": {
+        "n": 32,
+        "total": 17946,
+        "mean": 560.81,
+        "median": -2259.5,
+        "std": 11431.96,
+        "min": -10000,
+        "max": 33054,
+        "positive_rate": 43.8,
+        "bust_rate": 37.5
+      },
+      "v3": {
+        "n": 32,
+        "total": 147578,
+        "mean": 4611.81,
+        "median": 4874.5,
+        "std": 10161.01,
+        "min": -10000,
+        "max": 30324,
+        "positive_rate": 68.8,
+        "bust_rate": 15.6
+      },
+      "drawdisc_v1": {
+        "n": 32,
+        "total": 231545,
+        "mean": 7235.78,
+        "median": 7831.0,
+        "std": 8878.49,
+        "min": -10000,
+        "max": 24369,
+        "positive_rate": 84.4,
+        "bust_rate": 9.4
+      }
+    }
+  }
+}

@@ -145,6 +145,7 @@ cd docs\official-fullhouse-engine
 
 | 日期 | 报告 | 内容 |
 |------|------|------|
+| 2026-06-01 | [Submission Decision Synthesis](docs/research-runs/2026-06-01-submission-decision-synthesis.md) | 96桌38,400手完整合成；Bot 7.6 保持提交推荐 (Pav-heavy保险)；drawdisc_v1 综合最优 (Pav-light备选)；v3 混合场最优 |
 | 2026-05-31 | [Kelly-Style Risk Control Feasibility](docs/research-runs/2026-05-31-kelly-style-risk-control-feasibility.md) | Kelly 风格 EV 风控可行性研究；推荐实验 B (continue gate)，Bot 9.x 线，在 8.0 之后 |
 | 2026-05-31 | [Bot 8.0 Composition Direction](docs/research-runs/2026-05-31-bot-8-0-composition-direction.md) | drawdisc_v1 机制分解；选择 A (draw discipline facing-bet)；Bot 8.0 实施规范 |
 | 2026-05-31 | [Bot 7.8 Facing Bet Direction](docs/research-runs/2026-05-31-bot-7-8-facing-bet-decision.md) | 800手行动日志分析；零次 turn/river 面对下注行动；建议 draw discipline 组合 |
