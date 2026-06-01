@@ -5,10 +5,16 @@ Fullhouse Hackathon No-Limit Texas Hold'em Python bot 研发仓库。
 
 ## 当前提交版本
 
-**`mybot_anti_balanced_v1`** — 703 行，公式翻前 + 公式翻后 + 4 离散剥削标志。
+**`mybot_final_drawdiscipline_v1` (drawdisc_v1)** — 632 行，Draw Discipline (fold draws facing bets)。
 
-29-bot Swiss 排名 #3 (+77,955)，101-bot Swiss 排名 #2 (+112,718)。
-详见 `docs/research-source-docs/final_swiss_report.md`
+96 桌 38,400 手合成：均值 +3,295 (58.3% 正, 24.0% 爆冷, mean rank 2.14)。
+提交包: `提交/drawdiscipline-v1-confirmed/bot.zip`。
+详见 `docs/research-runs/2026-06-01-submission-prior-weight-audit-and-drawdisc-package.md`
+
+**Pav-heavy 回退**: Bot 7.6 (`mybot_7_6_barrel_control_v1`, 767 行) — `提交/7.6-barrel-control-v1/bot.zip`。
+**Minimax 备选**: v3 (`mybot_value_risk_v3`, 621 行)。
+
+历史基线: `mybot_anti_balanced_v1` — 29-bot Swiss #3 (+77,955), 101-bot Swiss #2 (+112,718)。
 
 ## 技术路线全景
 
@@ -145,6 +151,7 @@ cd docs\official-fullhouse-engine
 
 | 日期 | 报告 | 内容 |
 |------|------|------|
+| 2026-06-01 | [Prior-Weight Audit & drawdisc Package](docs/research-runs/2026-06-01-submission-prior-weight-audit-and-drawdisc-package.md) | **决策纠正**: 未知场先验下 drawdisc_v1 为 primary；Bot 7.6 仅在 Pav 权重大于 64.5% 时反超；Bot 7.6 为 Pav-heavy 回退；v3 为 minimax 备选；drawdisc_v1 提交包确认 |
 | 2026-06-01 | [Submission Decision Synthesis](docs/research-runs/2026-06-01-submission-decision-synthesis.md) | 96桌38,400手完整合成；Bot 7.6 保持提交推荐 (Pav-heavy保险)；drawdisc_v1 综合最优 (Pav-light备选)；v3 混合场最优 |
 | 2026-05-31 | [Kelly-Style Risk Control Feasibility](docs/research-runs/2026-05-31-kelly-style-risk-control-feasibility.md) | Kelly 风格 EV 风控可行性研究；推荐实验 B (continue gate)，Bot 9.x 线，在 8.0 之后 |
 | 2026-05-31 | [Bot 8.0 Composition Direction](docs/research-runs/2026-05-31-bot-8-0-composition-direction.md) | drawdisc_v1 机制分解；选择 A (draw discipline facing-bet)；Bot 8.0 实施规范 |

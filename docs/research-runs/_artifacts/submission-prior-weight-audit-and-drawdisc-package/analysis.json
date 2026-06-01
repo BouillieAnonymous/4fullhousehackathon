@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "timestamp": "2026-06-01 ~23:00 UTC+1 (BST)",
+    "branch": "main",
+    "head": "ec3d5ea",
+    "objective": "Prior-weight audit of submission-decision-synthesis; correct primary recommendation for genuinely unknown field prior; package drawdisc_v1 as confirmed primary",
+    "evidence_base": "96-table synthesis (38,400 hands) from submission-decision-synthesis analysis.json",
+    "method": "Analytical breakeven from per-field means with equal mixed/reference split"
+  },
+  "decision_correction": {
+    "original_primary": "Bot 7.6 (conservative field-uncertainty, implicitly Pav-heavy prior)",
+    "corrected_primary": "drawdisc_v1 (genuinely unknown field prior, equal 1/3 per field)",
+    "correction_rationale": "Bot 7.6 only overtakes drawdisc_v1 on per-field weighted mean at Pav-heavy weight >64.54%. Under equal field priors (33.3% each), drawdisc_v1 leads by +1,521 mean and dominates all composite scoring regimes.",
+    "bot76_status": "Pav-heavy rollback",
+    "v3_status": "Minimax backup"
+  },
+  "pav_heavy_breakeven": {
+    "w_pav": 0.6454,
+    "w_pav_percent": 64.54,
+    "w_mixed": 0.1773,
+    "w_reference": 0.1773,
+    "bot76_composite_at_breakeven": 2954.0,
+    "drawdisc_composite_at_breakeven": 2954.0,
+    "model": "Bot7.6 = 514.45 + 3779.27*w_pav; drawdisc = 3660.49 - 1095.11*w_pav",
+    "at_equal_weights_gap": 1521,
+    "at_60pct_pav_gap": 221,
+    "at_70pct_pav_gap": -266
+  },
+  "per_field_means_n32": {
+    "Bot 7.6": {"pav_heavy": 4293.72, "mixed": 468.09, "reference": 560.81},
+    "v3": {"pav_heavy": 979.34, "mixed": 3329.22, "reference": 4611.81},
+    "drawdisc_v1": {"pav_heavy": 2565.38, "mixed": 85.19, "reference": 7235.78}
+  },
+  "overall_96tables": {
+    "drawdisc_v1": {"mean": 3295.45, "bust_rate": 24.0, "positive_rate": 58.3, "mean_rank": 2.14},
+    "v3": {"mean": 2973.46, "bust_rate": 24.0, "positive_rate": 55.2, "mean_rank": 2.45},
+    "Bot 7.6": {"mean": 1774.21, "bust_rate": 42.7, "positive_rate": 43.8, "mean_rank": 2.77}
+  },
+  "recommended_decision_matrix": {
+    "unknown_field_prior": {"primary": "drawdisc_v1", "backup": "v3"},
+    "pav_heavy_gt_645": {"primary": "Bot 7.6", "backup": "drawdisc_v1"},
+    "pav_light": {"primary": "drawdisc_v1", "backup": "v3"},
+    "mixed_dominated": {"primary": "v3", "backup": "drawdisc_v1"}
+  },
+  "package_hashes": {
+    "drawdisc_v1_source_sha256": "c191b2e734fafc72238068f213debe8445d7808a4ee17a9377f4d11eecc9d8e0",
+    "drawdisc_v1_copy_sha256": "c191b2e734fafc72238068f213debe8445d7808a4ee17a9377f4d11eecc9d8e0",
+    "drawdisc_v1_zip_sha256": "ecded03c7e0b66c518177c012f51fc72ba24114d7a119f325f533f543ee7ece2",
+    "bot76_rollback_zip_sha256": "9ae31fee6e99de497af7c95527eeca52dd3525aba035346b65627ea0508603e3"
+  },
+  "validator": {
+    "source": "PASS (4/4)",
+    "extracted_package": "PASS (4/4)"
+  },
+  "zip_layout": {
+    "root_files": 1,
+    "files": ["bot.py"],
+    "bot_py_bytes": 20680,
+    "bot_py_lines": 632,
+    "pycache_in_zip": false
+  }
+}
