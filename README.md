@@ -153,4 +153,6 @@ cd docs\official-fullhouse-engine
 | 2026-05-31 | [Qualifier Format Confirmation Matrix](docs/research-runs/2026-05-31-qualifier-format-confirmation-matrix.md) | 30桌400手资格赛距离矩阵；Bot 7.0 v4 跨场均值+2,475 #1 |
 | 2026-05-31 | [Bot 7.7 Barrel Control V2 Build & Smoke](docs/research-runs/2026-05-31-bot-7-7-barrel-control-v2-build-and-smoke.md) | 10种子消融；门控失败 (爆冷30% vs 30%) |
 | 2026-05-31 | [Bot 7.7 Direction](docs/research-runs/2026-05-31-bot-7-7-direction.md) | 800手完整行动日志；96% 河牌损失在配对面；建议两对桶控扩展 |
+| 2026-06-01 | [v3 Submission-Candidate Confirmation](docs/research-runs/2026-06-01-v3-submission-candidate-confirmation.md) | 36桌400手资格赛确认；门控失败 (v3均值+1,120 vs 7.6 +1,073, 差距+48<500)；drawdisc_v1 +4,223最优；7.6保持提交推荐 |
+| 2026-06-01 | [Submission-Candidate Robustness Matrix](docs/research-runs/2026-06-01-submission-candidate-robustness-matrix.md) | 24桌三场资格赛矩阵；v3均值+4,633 #1 爆冷20.8%；选择B (v3需单独确认)；7.6保持当前提交 |
 | 2026-05-31 | [Bot 7.6 Barrel Control Build & Smoke](docs/research-runs/2026-05-31-bot-7-6-barrel-control-build-and-smoke.md) | 12种子消融；-8.3pp爆冷；门控通过 |
