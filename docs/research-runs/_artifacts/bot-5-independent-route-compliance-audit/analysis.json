@@ -1,0 +1,128 @@
+{
+  "audit": {
+    "date": "2026-06-01",
+    "branch": "main",
+    "head": "32738d6",
+    "objective": "Audit Bot5 peak candidates 5.2.7 and 5.3.4 for independent architecture route compliance"
+  },
+  "candidates": {
+    "5.2.7": {
+      "source_dir": "docs/official-fullhouse-engine/bots/mybot_5_2_7/",
+      "submit_mirror": "docs/official-fullhouse-engine/bots/mybot_5_2_7_submit/",
+      "source_lines": 4364,
+      "bundled_lines": 4672,
+      "config_lines": 167,
+      "submit_layout": "bot.py (bundled) + data/ (519 KB, 8 files)",
+      "data_files": [
+        "fold_model.npz",
+        "fold_model_mlp.npz",
+        "fold_model_coef.npz",
+        "fold_model_intercept.npz",
+        "fold_model_scaler.npz",
+        "fold_model_metrics.json",
+        "training/fold_samples.json",
+        "training/fold_samples_test.json"
+      ],
+      "imports": ["dataclasses", "os", "numpy", "eval7", "math", "random", "itertools", "collections", "sys", "json", "typing"],
+      "entrypoint": "decide(game_state: dict) -> dict",
+      "architecture": "GTO charts + 11-dim Bayesian + EV pipeline + RiskAssessor(variance+bust only) + StrategyAdapter",
+      "performance": {
+        "swiss_24bot": "+138,034 (#2/24)",
+        "key_features": "PFR adaptive call widen + cbet wiring + turn overbet"
+      },
+      "validator": {
+        "passed": true,
+        "errors": 0,
+        "warnings": 0,
+        "tests_passed": 4,
+        "tests_total": 4,
+        "max_elapsed_s": 0.016
+      },
+      "compliance": {
+        "multi_file_permitted": true,
+        "data_dir_permitted": true,
+        "package_size_ok": true,
+        "data_dir_fallback_note": "Uses os.path.join(os.path.dirname(__file__), '..', 'data') — diverges from official pattern but moot (BOT_DATA_DIR always set in competition)",
+        "no_forbidden_imports": true,
+        "graceful_degradation": "Falls back to heuristic fold probabilities if .npz not found"
+      }
+    },
+    "5.3.4": {
+      "source_dir": "docs/official-fullhouse-engine/bots/mybot_5_3_4/",
+      "submit_mirror": "docs/official-fullhouse-engine/bots/mybot_5_3_4_submit/",
+      "bundled_lines": 5381,
+      "config_lines": 246,
+      "submit_layout": "bot.py (bundled) + data/ (519 KB, 8 files)",
+      "data_files": "Same .npz set as 5.2.7",
+      "imports": "Same as 5.2.7",
+      "entrypoint": "same decide(game_state) signature",
+      "architecture": "5.2.7 base + Pav 7.9 port (river MDF/V2B, barrel exploit, match standing, cold-start caution, reraise blending, balanced_risk_factor)",
+      "performance": {
+        "swiss_24bot_533base": "-30,475 (#19/24)",
+        "swiss_101bot_tuned": "+48,499 (#1/101)",
+        "note": "#1 achieved via parameter tuning only on architecturally flawed 5.3.3 base"
+      },
+      "validator": {
+        "passed": true,
+        "errors": 0,
+        "warnings": 0,
+        "tests_passed": 4,
+        "tests_total": 4,
+        "max_elapsed_s": 0.008
+      },
+      "compliance": {
+        "multi_file_permitted": true,
+        "data_dir_permitted": true,
+        "package_size_ok": true,
+        "data_dir_fallback_note": "Same fallback path divergence as 5.2.7",
+        "no_forbidden_imports": true,
+        "concerns": [
+          "Root B: 'exploit everyone by default' architecture causes systematic over-folding",
+          "Root C: structural disadvantage vs simple formulas (logic_balanced 128 lines > all 5.3.x)",
+          "Pav 7.9 port bloat: river MDF/V2B, barrel exploit, match standing add uncalibrated complexity"
+        ]
+      }
+    }
+  },
+  "submission_rules_check": {
+    "bot_zip_format": "bot.py at root + optional data/ — both compliant",
+    "data_size_limit_mb": 200,
+    "bot_py_size_limit_mb": 5,
+    "package_size_limit_mb": 250,
+    "no_py_in_data": "Compliant (only .npz and .json)",
+    "bot_data_dir_env": "BOT_DATA_DIR used with fallback — compliant",
+    "forbidden_imports": "None — stdlib + numpy + eval7 only",
+    "timeout_2s": "Well within (max 0.016s observed)"
+  },
+  "decision": {
+    "choice": "A",
+    "candidate": "5.2.7",
+    "rationale": [
+      "Peak performance: +138,034 Swiss 24-bot #2 — highest in Bot5 lineage",
+      "Cleaner architecture: predates Pav 7.9 port bloat; RiskAssessor variance+bust only",
+      "Simpler config: 167 lines vs 5.3.4's 246 — fewer miscalibration surfaces",
+      "Proven mechanism combination: PFR adaptive call widen (+30k) + GTO mixed + cbet + turn overbet",
+      "5.3.4's 101-bot #1 is parameter rescue of architecturally flawed base (Root B/C unresolved)",
+      "Independent route should compare the strongest version, not a patched derivative"
+    ],
+    "package_approach": "bundle.py → single bot.py + data/ → bot.zip",
+    "fix_needed": "Change DATA_DIR fallback from os.path.join(__file__, '..', 'data') to os.path.join(__file__, 'data')",
+    "gate": "12-table three-field seat-rotation direct comparison vs drawdisc_v1",
+    "gate_config": {
+      "tables": 12,
+      "hands_per_table": 400,
+      "seeds": 12,
+      "field": "3 drawdisc_v1 + 2 Pav (7.8, 7.9) + 1 reference (ref_bot_2)",
+      "total_hands": 4800
+    },
+    "gate_criteria": {
+      "validator_pass": "required",
+      "min_tables": 10,
+      "zero_errors": "required",
+      "mean_delta": "Bot5 mean >= drawdisc mean - 500",
+      "bust_rate": "Bot5 bust <= drawdisc bust",
+      "meaningful_improvement": "mean +500 OR bust -5pp"
+    },
+    "next_step": "Do not run 12-table campaign yet. Do not construct final upload package yet. This audit is the gate-check before implementation."
+  }
+}

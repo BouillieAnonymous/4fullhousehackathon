@@ -252,6 +252,7 @@ cd docs\official-fullhouse-engine
 
 | 日期 | 报告 | 内容 |
 |------|------|------|
+| 2026-06-01 | [Bot 5 Independent Route Compliance Audit](docs/research-runs/2026-06-01-bot-5-independent-route-compliance-audit.md) | Bot5 5.2.7和5.3.4独立路线合规审计；两候选均通过本地validator；Decision A: 5.2.7为独立12桌三场轮换对比drawdisc候选；打包方案: bundle.py → bot.py + data/ → bot.zip；门控指定，未执行 |
 | 2026-06-01 | [Bot 11.2 Cbet Frequency Gate Direction](docs/research-runs/2026-06-01-bot-11-2-cbet-frequency-gate-direction.md) | Bot5第三个机制方向研究；6桌2,400手instrumented profile；PFA窗口仅14决策 (4.3%)，0.17 would-differ/桌；决策B: REJECT (PFA surface too small)；三大Bot5机制全部REJECT；Bot5→drawdisc桥梁确认关闭 |
 | 2026-06-01 | [Bot 11.0 Deep Stack Variance Penalty Build & Smoke](docs/research-runs/2026-06-01-bot-11-0-deep-stack-variance-penalty-build-and-smoke.md) | 12桌400手三场消融；Bot5方差惩罚概念移植到drawdisc；门控REJECT (mean +2,043 vs +4,834, delta -2,791; bust 25.0% vs 16.7%); Pav-heavy +5,900但Reference -14,570; drawdisc_v1提交包不变 |
 | 2026-06-01 | [Bot 11.1 PFR-Adaptive Call-Widen Direction](docs/research-runs/2026-06-01-bot-11-1-pfr-adaptive-call-widen-direction.md) | Bot5第二个机制方向研究；6桌2,400手instrumented profile；match_action_log充分但激活窗口过窄 (0.5 would-differ/桌，0.66%)；决策B: REJECT；Bot5→drawdisc桥梁关闭 |
