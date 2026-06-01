@@ -1,0 +1,180 @@
+{
+  "total_preflop_decisions": 1816,
+  "facing_bet_decisions": 1651,
+  "opener_identified": 453,
+  "opener_unknown": 1198,
+  "opener_id_rate": 0.2744,
+  "single_raise": 1245,
+  "multi_raise": 120,
+  "pfr_buckets": {
+    "loose": 31,
+    "mid": 374,
+    "nit": 48
+  },
+  "would_differ_total": 3,
+  "would_differ_per_table": 0.5,
+  "widen_candidates": 1,
+  "narrow_candidates": 2,
+  "action_distribution": {
+    "fold": 1265,
+    "call": 334,
+    "check": 129,
+    "raise": 87,
+    "all_in": 1
+  },
+  "group_distribution": {
+    "weak": 1157,
+    "playable": 509,
+    "strong": 98,
+    "premium": 52
+  },
+  "decision_point_breakdown": {
+    "weak_fold": 985,
+    "playable_call": 260,
+    "playable_fold": 165,
+    "strong_call": 71,
+    "pressure_gate_fold": 107,
+    "playable_passive": 18,
+    "playable_open": 16,
+    "weak_open_steal": 5,
+    "weak_passive": 111,
+    "premium_raise": 47,
+    "premium_nonpair_fold": 1,
+    "stack<=owed:no_jam": 7,
+    "strong_open": 9,
+    "premium_short_jam": 1,
+    "strong_call_raise": 10,
+    "premium_nonpair_call": 3
+  },
+  "num_tables": 6,
+  "num_hands_est": 1732,
+  "pfr_stats": {
+    "min": 0.0357,
+    "max": 1.0,
+    "mean": 0.2245,
+    "median": 0.2093,
+    "count": 453
+  },
+  "group_facing_bet_breakdown": {
+    "premium": {
+      "total": 32,
+      "calls": 2,
+      "folds": 0,
+      "raises": 29,
+      "all_in": 1,
+      "by_pfr_bucket": {
+        "mid": {
+          "total": 5,
+          "calls": 2,
+          "folds": 0,
+          "would_differ": 0
+        },
+        "unknown": {
+          "total": 27,
+          "calls": 0,
+          "folds": 0,
+          "would_differ": 0
+        }
+      }
+    },
+    "strong": {
+      "total": 67,
+      "calls": 67,
+      "folds": 0,
+      "raises": 0,
+      "all_in": 0,
+      "by_pfr_bucket": {
+        "nit": {
+          "total": 3,
+          "calls": 3,
+          "folds": 0,
+          "would_differ": 0
+        },
+        "mid": {
+          "total": 25,
+          "calls": 25,
+          "folds": 0,
+          "would_differ": 0
+        },
+        "loose": {
+          "total": 1,
+          "calls": 1,
+          "folds": 0,
+          "would_differ": 0
+        },
+        "unknown": {
+          "total": 38,
+          "calls": 38,
+          "folds": 0,
+          "would_differ": 0
+        }
+      }
+    },
+    "playable": {
+      "total": 345,
+      "calls": 184,
+      "folds": 161,
+      "raises": 0,
+      "all_in": 0,
+      "by_pfr_bucket": {
+        "nit": {
+          "total": 11,
+          "calls": 10,
+          "folds": 1,
+          "would_differ": 2
+        },
+        "mid": {
+          "total": 88,
+          "calls": 86,
+          "folds": 2,
+          "would_differ": 0
+        },
+        "loose": {
+          "total": 11,
+          "calls": 11,
+          "folds": 0,
+          "would_differ": 0
+        },
+        "unknown": {
+          "total": 235,
+          "calls": 77,
+          "folds": 158,
+          "would_differ": 0
+        }
+      }
+    },
+    "weak": {
+      "total": 801,
+      "calls": 0,
+      "folds": 801,
+      "raises": 0,
+      "all_in": 0,
+      "by_pfr_bucket": {
+        "nit": {
+          "total": 9,
+          "calls": 0,
+          "folds": 9,
+          "would_differ": 0
+        },
+        "mid": {
+          "total": 170,
+          "calls": 0,
+          "folds": 170,
+          "would_differ": 0
+        },
+        "loose": {
+          "total": 10,
+          "calls": 0,
+          "folds": 10,
+          "would_differ": 0
+        },
+        "unknown": {
+          "total": 612,
+          "calls": 0,
+          "folds": 612,
+          "would_differ": 0
+        }
+      }
+    }
+  }
+}

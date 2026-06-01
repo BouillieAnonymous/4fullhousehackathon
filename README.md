@@ -142,6 +142,17 @@ Bot 7.6 在 Pav-heavy 场的逐手残差损失分析，无 bot.py 实现。
 
 详见 `docs/research-runs/2026-05-31-bot-10-0-residual-loss-direction.md`、`docs/research-runs/2026-05-31-bot-10-1-preflop-bust-trace-direction.md`
 
+### 11.0/11.1 系列 (Bot5 机制独立移植方向研究)
+
+Bot5 5.2.7 两大机制（深栈方差惩罚、PFR 自适应跟注扩大）在 drawdisc_v1 上的独立可行性评估。
+
+| 版本 | 状态 | 特点 |
+|------|------|------|
+| 11.0 | **REJECT** | 深栈方差惩罚 (Bot5 `variance_penalty_factor`)，12 桌消融 mean -2,791 vs drawdisc，爆冷 +8.3pp，Pav-heavy +5,900 但 Reference -14,570 |
+| 11.1 | **REJECT** | PFR 自适应跟注扩大 (Bot5 `_call_widen_pfr_mult`)，6 桌 2,400 手 instrumented profile，仅 0.5 would-differ/桌，激活窗口低于测量门槛。Bot5→drawdisc 桥梁关闭 |
+
+详见 `docs/research-runs/2026-06-01-bot-5-series-lineage-direction.md`、`docs/research-runs/2026-06-01-bot-11-0-deep-stack-variance-penalty-build-and-smoke.md`、`docs/research-runs/2026-06-01-bot-11-1-pfr-adaptive-call-widen-direction.md`
+
 ### drawdisc (Draw Discipline 独立组合 — 提交候选)
 
 从 scratch 构建 (非 7.6 衍生)，632 行独立 draw discipline bot。
@@ -238,6 +249,7 @@ cd docs\official-fullhouse-engine
 | 日期 | 报告 | 内容 |
 |------|------|------|
 | 2026-06-01 | [Bot 11.0 Deep Stack Variance Penalty Build & Smoke](docs/research-runs/2026-06-01-bot-11-0-deep-stack-variance-penalty-build-and-smoke.md) | 12桌400手三场消融；Bot5方差惩罚概念移植到drawdisc；门控REJECT (mean +2,043 vs +4,834, delta -2,791; bust 25.0% vs 16.7%); Pav-heavy +5,900但Reference -14,570; drawdisc_v1提交包不变 |
+| 2026-06-01 | [Bot 11.1 PFR-Adaptive Call-Widen Direction](docs/research-runs/2026-06-01-bot-11-1-pfr-adaptive-call-widen-direction.md) | Bot5第二个机制方向研究；6桌2,400手instrumented profile；match_action_log充分但激活窗口过窄 (0.5 would-differ/桌，0.66%)；决策B: REJECT；Bot5→drawdisc桥梁关闭 |
 | 2026-06-01 | [Bot 5 Series Lineage Direction](docs/research-runs/2026-06-01-bot-5-series-lineage-direction.md) | Bot5 系列静态证据审计: Decision A — Bot 11.0 候选 = 窄带深栈方差惩罚 (源自 `variance_penalty_factor`), 与 drawdisc 正交, 阈值调整形式, 12桌消融门控 |
 | 2026-06-01 | [Prior-Weight Audit & drawdisc Package](docs/research-runs/2026-06-01-submission-prior-weight-audit-and-drawdisc-package.md) | **决策纠正**: 未知场先验下 drawdisc_v1 为 primary；Bot 7.6 仅在 Pav 权重大于 64.5% 时反超；Bot 7.6 为 Pav-heavy 回退；v3 为 minimax 备选；drawdisc_v1 提交包确认 |
 | 2026-06-01 | [Submission Decision Synthesis](docs/research-runs/2026-06-01-submission-decision-synthesis.md) | 96桌38,400手完整合成；Bot 7.6 保持提交推荐 (Pav-heavy保险)；drawdisc_v1 综合最优 (Pav-light备选)；v3 混合场最优 |

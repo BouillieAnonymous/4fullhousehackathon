@@ -1,0 +1,182 @@
+[
+  {
+    "match_id": "local_d27a9fda",
+    "seed": 8901,
+    "n_hands": 400,
+    "duration_s": 1.73,
+    "final_stacks": {
+      "_temp_bot_11_1_profile": 11147,
+      "mybot_final_drawdiscipline_v1": 0,
+      "mybot_7_6_barrel_control_v1": 48853,
+      "mybot_value_risk_v3": 0,
+      "external_pav_skantbot7_8": 0,
+      "external_pav_skantbot7_9": 0
+    },
+    "chip_delta": {
+      "_temp_bot_11_1_profile": 1147,
+      "mybot_final_drawdiscipline_v1": -10000,
+      "mybot_7_6_barrel_control_v1": 38853,
+      "mybot_value_risk_v3": -10000,
+      "external_pav_skantbot7_8": -10000,
+      "external_pav_skantbot7_9": -10000
+    },
+    "bot_errors": {
+      "_temp_bot_11_1_profile": [],
+      "mybot_final_drawdiscipline_v1": [],
+      "mybot_7_6_barrel_control_v1": [],
+      "mybot_value_risk_v3": [],
+      "external_pav_skantbot7_8": [],
+      "external_pav_skantbot7_9": []
+    }
+  },
+  {
+    "match_id": "local_455c7529",
+    "seed": 8902,
+    "n_hands": 400,
+    "duration_s": 2.51,
+    "final_stacks": {
+      "_temp_bot_11_1_profile": 0,
+      "mybot_final_drawdiscipline_v1": 16083,
+      "mybot_7_6_barrel_control_v1": 8688,
+      "mybot_value_risk_v3": 31476,
+      "external_pav_skantbot7_8": 3753,
+      "external_pav_skantbot7_9": 0
+    },
+    "chip_delta": {
+      "_temp_bot_11_1_profile": -10000,
+      "mybot_final_drawdiscipline_v1": 6083,
+      "mybot_7_6_barrel_control_v1": -1312,
+      "mybot_value_risk_v3": 21476,
+      "external_pav_skantbot7_8": -6247,
+      "external_pav_skantbot7_9": -10000
+    },
+    "bot_errors": {
+      "_temp_bot_11_1_profile": [],
+      "mybot_final_drawdiscipline_v1": [],
+      "mybot_7_6_barrel_control_v1": [],
+      "mybot_value_risk_v3": [],
+      "external_pav_skantbot7_8": [],
+      "external_pav_skantbot7_9": []
+    }
+  },
+  {
+    "match_id": "local_b168a8ba",
+    "seed": 8903,
+    "n_hands": 400,
+    "duration_s": 1.86,
+    "final_stacks": {
+      "_temp_bot_11_1_profile": 0,
+      "mybot_final_drawdiscipline_v1": 15486,
+      "mybot_7_6_barrel_control_v1": 44442,
+      "mybot_value_risk_v3": 0,
+      "external_pav_skantbot7_9": 0,
+      "ref_bot_2": 72
+    },
+    "chip_delta": {
+      "_temp_bot_11_1_profile": -10000,
+      "mybot_final_drawdiscipline_v1": 5486,
+      "mybot_7_6_barrel_control_v1": 34442,
+      "mybot_value_risk_v3": -10000,
+      "external_pav_skantbot7_9": -10000,
+      "ref_bot_2": -9928
+    },
+    "bot_errors": {
+      "_temp_bot_11_1_profile": [],
+      "mybot_final_drawdiscipline_v1": [],
+      "mybot_7_6_barrel_control_v1": [],
+      "mybot_value_risk_v3": [],
+      "external_pav_skantbot7_9": [],
+      "ref_bot_2": []
+    }
+  },
+  {
+    "match_id": "local_a5f8fb1c",
+    "seed": 8904,
+    "n_hands": 400,
+    "duration_s": 2.82,
+    "final_stacks": {
+      "_temp_bot_11_1_profile": 11125,
+      "mybot_final_drawdiscipline_v1": 24970,
+      "mybot_7_6_barrel_control_v1": 14078,
+      "mybot_value_risk_v3": 7128,
+      "external_pav_skantbot7_9": 0,
+      "ref_bot_2": 2699
+    },
+    "chip_delta": {
+      "_temp_bot_11_1_profile": 1125,
+      "mybot_final_drawdiscipline_v1": 14970,
+      "mybot_7_6_barrel_control_v1": 4078,
+      "mybot_value_risk_v3": -2872,
+      "external_pav_skantbot7_9": -10000,
+      "ref_bot_2": -7301
+    },
+    "bot_errors": {
+      "_temp_bot_11_1_profile": [],
+      "mybot_final_drawdiscipline_v1": [],
+      "mybot_7_6_barrel_control_v1": [],
+      "mybot_value_risk_v3": [],
+      "external_pav_skantbot7_9": [],
+      "ref_bot_2": []
+    }
+  },
+  {
+    "match_id": "local_55d82aa7",
+    "seed": 8905,
+    "n_hands": 400,
+    "duration_s": 2.09,
+    "final_stacks": {
+      "_temp_bot_11_1_profile": 0,
+      "mybot_final_drawdiscipline_v1": 43076,
+      "mybot_7_6_barrel_control_v1": 0,
+      "mybot_value_risk_v3": 14044,
+      "external_pav_skantbot7_8": 0,
+      "ref_bot_2": 2880
+    },
+    "chip_delta": {
+      "_temp_bot_11_1_profile": -10000,
+      "mybot_final_drawdiscipline_v1": 33076,
+      "mybot_7_6_barrel_control_v1": -10000,
+      "mybot_value_risk_v3": 4044,
+      "external_pav_skantbot7_8": -10000,
+      "ref_bot_2": -7120
+    },
+    "bot_errors": {
+      "_temp_bot_11_1_profile": [],
+      "mybot_final_drawdiscipline_v1": [],
+      "mybot_7_6_barrel_control_v1": [],
+      "mybot_value_risk_v3": [],
+      "external_pav_skantbot7_8": [],
+      "ref_bot_2": []
+    }
+  },
+  {
+    "match_id": "local_e631bb76",
+    "seed": 8906,
+    "n_hands": 400,
+    "duration_s": 1.87,
+    "final_stacks": {
+      "_temp_bot_11_1_profile": 14729,
+      "mybot_final_drawdiscipline_v1": 0,
+      "mybot_7_6_barrel_control_v1": 9512,
+      "mybot_value_risk_v3": 0,
+      "external_pav_skantbot7_8": 33300,
+      "ref_bot_2": 2459
+    },
+    "chip_delta": {
+      "_temp_bot_11_1_profile": 4729,
+      "mybot_final_drawdiscipline_v1": -10000,
+      "mybot_7_6_barrel_control_v1": -488,
+      "mybot_value_risk_v3": -10000,
+      "external_pav_skantbot7_8": 23300,
+      "ref_bot_2": -7541
+    },
+    "bot_errors": {
+      "_temp_bot_11_1_profile": [],
+      "mybot_final_drawdiscipline_v1": [],
+      "mybot_7_6_barrel_control_v1": [],
+      "mybot_value_risk_v3": [],
+      "external_pav_skantbot7_8": [],
+      "ref_bot_2": []
+    }
+  }
+]
