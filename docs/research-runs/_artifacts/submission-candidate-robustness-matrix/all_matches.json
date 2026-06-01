@@ -1,0 +1,746 @@
+[
+  {
+    "seed": 8501,
+    "field": "pav-heavy",
+    "table_idx": 0,
+    "seats": {
+      "seat1": "Bot7.6",
+      "seat2": "v3",
+      "seat3": "drawdisc_v1",
+      "seat4": "Pav7.7",
+      "seat5": "Pav7.8",
+      "seat6": "Pav7.9"
+    },
+    "n_hands": 400,
+    "duration_s": 1.57,
+    "chip_delta": {
+      "mybot_7_6_barrel_control_v1": 8897,
+      "mybot_value_risk_v3": 123,
+      "mybot_final_drawdiscipline_v1": 16388,
+      "external_pav_skantbot7_7": -5408,
+      "external_pav_skantbot7_8": -10000,
+      "external_pav_skantbot7_9": -10000
+    },
+    "bot_errors": {
+      "mybot_7_6_barrel_control_v1": [],
+      "mybot_value_risk_v3": [],
+      "mybot_final_drawdiscipline_v1": [],
+      "external_pav_skantbot7_7": [],
+      "external_pav_skantbot7_8": [],
+      "external_pav_skantbot7_9": []
+    }
+  },
+  {
+    "seed": 8502,
+    "field": "pav-heavy",
+    "table_idx": 1,
+    "seats": {
+      "seat1": "v3",
+      "seat2": "drawdisc_v1",
+      "seat3": "Bot7.6",
+      "seat4": "Pav7.7",
+      "seat5": "Pav7.8",
+      "seat6": "Pav7.9"
+    },
+    "n_hands": 400,
+    "duration_s": 1.44,
+    "chip_delta": {
+      "mybot_value_risk_v3": 7418,
+      "mybot_final_drawdiscipline_v1": 20412,
+      "mybot_7_6_barrel_control_v1": 2170,
+      "external_pav_skantbot7_7": -10000,
+      "external_pav_skantbot7_8": -10000,
+      "external_pav_skantbot7_9": -10000
+    },
+    "bot_errors": {
+      "mybot_value_risk_v3": [],
+      "mybot_final_drawdiscipline_v1": [],
+      "mybot_7_6_barrel_control_v1": [],
+      "external_pav_skantbot7_7": [],
+      "external_pav_skantbot7_8": [],
+      "external_pav_skantbot7_9": []
+    }
+  },
+  {
+    "seed": 8503,
+    "field": "pav-heavy",
+    "table_idx": 2,
+    "seats": {
+      "seat1": "drawdisc_v1",
+      "seat2": "Bot7.6",
+      "seat3": "v3",
+      "seat4": "Pav7.7",
+      "seat5": "Pav7.8",
+      "seat6": "Pav7.9"
+    },
+    "n_hands": 400,
+    "duration_s": 2.57,
+    "chip_delta": {
+      "mybot_final_drawdiscipline_v1": -10000,
+      "mybot_7_6_barrel_control_v1": -10000,
+      "mybot_value_risk_v3": -45,
+      "external_pav_skantbot7_7": -10000,
+      "external_pav_skantbot7_8": -6705,
+      "external_pav_skantbot7_9": 36750
+    },
+    "bot_errors": {
+      "mybot_final_drawdiscipline_v1": [],
+      "mybot_7_6_barrel_control_v1": [],
+      "mybot_value_risk_v3": [],
+      "external_pav_skantbot7_7": [],
+      "external_pav_skantbot7_8": [],
+      "external_pav_skantbot7_9": []
+    }
+  },
+  {
+    "seed": 8504,
+    "field": "pav-heavy",
+    "table_idx": 3,
+    "seats": {
+      "seat1": "Bot7.6",
+      "seat2": "v3",
+      "seat3": "drawdisc_v1",
+      "seat4": "Pav7.7",
+      "seat5": "Pav7.8",
+      "seat6": "Pav7.9"
+    },
+    "n_hands": 400,
+    "duration_s": 2.77,
+    "chip_delta": {
+      "mybot_7_6_barrel_control_v1": 17379,
+      "mybot_value_risk_v3": 6804,
+      "mybot_final_drawdiscipline_v1": -10000,
+      "external_pav_skantbot7_7": 3166,
+      "external_pav_skantbot7_8": -10000,
+      "external_pav_skantbot7_9": -7349
+    },
+    "bot_errors": {
+      "mybot_7_6_barrel_control_v1": [],
+      "mybot_value_risk_v3": [],
+      "mybot_final_drawdiscipline_v1": [],
+      "external_pav_skantbot7_7": [],
+      "external_pav_skantbot7_8": [],
+      "external_pav_skantbot7_9": []
+    }
+  },
+  {
+    "seed": 8505,
+    "field": "pav-heavy",
+    "table_idx": 4,
+    "seats": {
+      "seat1": "v3",
+      "seat2": "drawdisc_v1",
+      "seat3": "Bot7.6",
+      "seat4": "Pav7.7",
+      "seat5": "Pav7.8",
+      "seat6": "Pav7.9"
+    },
+    "n_hands": 400,
+    "duration_s": 3.16,
+    "chip_delta": {
+      "mybot_value_risk_v3": 15286,
+      "mybot_final_drawdiscipline_v1": -10000,
+      "mybot_7_6_barrel_control_v1": 9282,
+      "external_pav_skantbot7_7": -10000,
+      "external_pav_skantbot7_8": -10000,
+      "external_pav_skantbot7_9": 5432
+    },
+    "bot_errors": {
+      "mybot_value_risk_v3": [],
+      "mybot_final_drawdiscipline_v1": [],
+      "mybot_7_6_barrel_control_v1": [],
+      "external_pav_skantbot7_7": [],
+      "external_pav_skantbot7_8": [],
+      "external_pav_skantbot7_9": []
+    }
+  },
+  {
+    "seed": 8506,
+    "field": "pav-heavy",
+    "table_idx": 5,
+    "seats": {
+      "seat1": "drawdisc_v1",
+      "seat2": "Bot7.6",
+      "seat3": "v3",
+      "seat4": "Pav7.7",
+      "seat5": "Pav7.8",
+      "seat6": "Pav7.9"
+    },
+    "n_hands": 400,
+    "duration_s": 3.25,
+    "chip_delta": {
+      "mybot_final_drawdiscipline_v1": -9298,
+      "mybot_7_6_barrel_control_v1": -10000,
+      "mybot_value_risk_v3": -10000,
+      "external_pav_skantbot7_7": -10000,
+      "external_pav_skantbot7_8": -10000,
+      "external_pav_skantbot7_9": 49298
+    },
+    "bot_errors": {
+      "mybot_final_drawdiscipline_v1": [],
+      "mybot_7_6_barrel_control_v1": [],
+      "mybot_value_risk_v3": [],
+      "external_pav_skantbot7_7": [],
+      "external_pav_skantbot7_8": [],
+      "external_pav_skantbot7_9": []
+    }
+  },
+  {
+    "seed": 8507,
+    "field": "pav-heavy",
+    "table_idx": 6,
+    "seats": {
+      "seat1": "Bot7.6",
+      "seat2": "v3",
+      "seat3": "drawdisc_v1",
+      "seat4": "Pav7.7",
+      "seat5": "Pav7.8",
+      "seat6": "Pav7.9"
+    },
+    "n_hands": 400,
+    "duration_s": 2.77,
+    "chip_delta": {
+      "mybot_7_6_barrel_control_v1": 5669,
+      "mybot_value_risk_v3": 11754,
+      "mybot_final_drawdiscipline_v1": 610,
+      "external_pav_skantbot7_7": -10000,
+      "external_pav_skantbot7_8": 1967,
+      "external_pav_skantbot7_9": -10000
+    },
+    "bot_errors": {
+      "mybot_7_6_barrel_control_v1": [],
+      "mybot_value_risk_v3": [],
+      "mybot_final_drawdiscipline_v1": [],
+      "external_pav_skantbot7_7": [],
+      "external_pav_skantbot7_8": [],
+      "external_pav_skantbot7_9": []
+    }
+  },
+  {
+    "seed": 8508,
+    "field": "pav-heavy",
+    "table_idx": 7,
+    "seats": {
+      "seat1": "v3",
+      "seat2": "drawdisc_v1",
+      "seat3": "Bot7.6",
+      "seat4": "Pav7.7",
+      "seat5": "Pav7.8",
+      "seat6": "Pav7.9"
+    },
+    "n_hands": 400,
+    "duration_s": 3.4,
+    "chip_delta": {
+      "mybot_value_risk_v3": -1737,
+      "mybot_final_drawdiscipline_v1": -10000,
+      "mybot_7_6_barrel_control_v1": 13584,
+      "external_pav_skantbot7_7": 13117,
+      "external_pav_skantbot7_8": -4964,
+      "external_pav_skantbot7_9": -10000
+    },
+    "bot_errors": {
+      "mybot_value_risk_v3": [],
+      "mybot_final_drawdiscipline_v1": [],
+      "mybot_7_6_barrel_control_v1": [],
+      "external_pav_skantbot7_7": [],
+      "external_pav_skantbot7_8": [],
+      "external_pav_skantbot7_9": []
+    }
+  },
+  {
+    "seed": 8509,
+    "field": "mixed",
+    "table_idx": 0,
+    "seats": {
+      "seat1": "Bot7.6",
+      "seat2": "v3",
+      "seat3": "drawdisc_v1",
+      "seat4": "Pav7.8",
+      "seat5": "anti_v1",
+      "seat6": "logic_bal"
+    },
+    "n_hands": 400,
+    "duration_s": 1.11,
+    "chip_delta": {
+      "mybot_7_6_barrel_control_v1": -3166,
+      "mybot_value_risk_v3": 31669,
+      "mybot_final_drawdiscipline_v1": 1497,
+      "external_pav_skantbot7_8": -10000,
+      "mybot_anti_balanced_v1": -10000,
+      "logic_balanced": -10000
+    },
+    "bot_errors": {
+      "mybot_7_6_barrel_control_v1": [],
+      "mybot_value_risk_v3": [],
+      "mybot_final_drawdiscipline_v1": [],
+      "external_pav_skantbot7_8": [],
+      "mybot_anti_balanced_v1": [],
+      "logic_balanced": []
+    }
+  },
+  {
+    "seed": 8510,
+    "field": "mixed",
+    "table_idx": 1,
+    "seats": {
+      "seat1": "v3",
+      "seat2": "drawdisc_v1",
+      "seat3": "Bot7.6",
+      "seat4": "Pav7.8",
+      "seat5": "anti_v1",
+      "seat6": "logic_bal"
+    },
+    "n_hands": 400,
+    "duration_s": 1.36,
+    "chip_delta": {
+      "mybot_value_risk_v3": 11293,
+      "mybot_final_drawdiscipline_v1": -8131,
+      "mybot_7_6_barrel_control_v1": 14166,
+      "external_pav_skantbot7_8": -10000,
+      "mybot_anti_balanced_v1": -10000,
+      "logic_balanced": 2672
+    },
+    "bot_errors": {
+      "mybot_value_risk_v3": [],
+      "mybot_final_drawdiscipline_v1": [],
+      "mybot_7_6_barrel_control_v1": [],
+      "external_pav_skantbot7_8": [],
+      "mybot_anti_balanced_v1": [],
+      "logic_balanced": []
+    }
+  },
+  {
+    "seed": 8511,
+    "field": "mixed",
+    "table_idx": 2,
+    "seats": {
+      "seat1": "drawdisc_v1",
+      "seat2": "Bot7.6",
+      "seat3": "v3",
+      "seat4": "Pav7.8",
+      "seat5": "anti_v1",
+      "seat6": "logic_bal"
+    },
+    "n_hands": 400,
+    "duration_s": 0.99,
+    "chip_delta": {
+      "mybot_final_drawdiscipline_v1": -10000,
+      "mybot_7_6_barrel_control_v1": -10000,
+      "mybot_value_risk_v3": 11250,
+      "external_pav_skantbot7_8": -10000,
+      "mybot_anti_balanced_v1": 28750,
+      "logic_balanced": -10000
+    },
+    "bot_errors": {
+      "mybot_final_drawdiscipline_v1": [],
+      "mybot_7_6_barrel_control_v1": [],
+      "mybot_value_risk_v3": [],
+      "external_pav_skantbot7_8": [],
+      "mybot_anti_balanced_v1": [],
+      "logic_balanced": []
+    }
+  },
+  {
+    "seed": 8512,
+    "field": "mixed",
+    "table_idx": 3,
+    "seats": {
+      "seat1": "Bot7.6",
+      "seat2": "v3",
+      "seat3": "drawdisc_v1",
+      "seat4": "Pav7.8",
+      "seat5": "anti_v1",
+      "seat6": "logic_bal"
+    },
+    "n_hands": 400,
+    "duration_s": 1.58,
+    "chip_delta": {
+      "mybot_7_6_barrel_control_v1": -10000,
+      "mybot_value_risk_v3": -10000,
+      "mybot_final_drawdiscipline_v1": -10000,
+      "external_pav_skantbot7_8": 33627,
+      "mybot_anti_balanced_v1": -322,
+      "logic_balanced": -3305
+    },
+    "bot_errors": {
+      "mybot_7_6_barrel_control_v1": [],
+      "mybot_value_risk_v3": [],
+      "mybot_final_drawdiscipline_v1": [],
+      "external_pav_skantbot7_8": [],
+      "mybot_anti_balanced_v1": [],
+      "logic_balanced": []
+    }
+  },
+  {
+    "seed": 8513,
+    "field": "mixed",
+    "table_idx": 4,
+    "seats": {
+      "seat1": "v3",
+      "seat2": "drawdisc_v1",
+      "seat3": "Bot7.6",
+      "seat4": "Pav7.8",
+      "seat5": "anti_v1",
+      "seat6": "logic_bal"
+    },
+    "n_hands": 400,
+    "duration_s": 1.01,
+    "chip_delta": {
+      "mybot_value_risk_v3": -10000,
+      "mybot_final_drawdiscipline_v1": -10000,
+      "mybot_7_6_barrel_control_v1": 3551,
+      "external_pav_skantbot7_8": -10000,
+      "mybot_anti_balanced_v1": -10000,
+      "logic_balanced": 36449
+    },
+    "bot_errors": {
+      "mybot_value_risk_v3": [],
+      "mybot_final_drawdiscipline_v1": [],
+      "mybot_7_6_barrel_control_v1": [],
+      "external_pav_skantbot7_8": [],
+      "mybot_anti_balanced_v1": [],
+      "logic_balanced": []
+    }
+  },
+  {
+    "seed": 8514,
+    "field": "mixed",
+    "table_idx": 5,
+    "seats": {
+      "seat1": "drawdisc_v1",
+      "seat2": "Bot7.6",
+      "seat3": "v3",
+      "seat4": "Pav7.8",
+      "seat5": "anti_v1",
+      "seat6": "logic_bal"
+    },
+    "n_hands": 400,
+    "duration_s": 1.05,
+    "chip_delta": {
+      "mybot_final_drawdiscipline_v1": 9079,
+      "mybot_7_6_barrel_control_v1": 21974,
+      "mybot_value_risk_v3": -10000,
+      "external_pav_skantbot7_8": -10000,
+      "mybot_anti_balanced_v1": -10000,
+      "logic_balanced": -1053
+    },
+    "bot_errors": {
+      "mybot_final_drawdiscipline_v1": [],
+      "mybot_7_6_barrel_control_v1": [],
+      "mybot_value_risk_v3": [],
+      "external_pav_skantbot7_8": [],
+      "mybot_anti_balanced_v1": [],
+      "logic_balanced": []
+    }
+  },
+  {
+    "seed": 8515,
+    "field": "mixed",
+    "table_idx": 6,
+    "seats": {
+      "seat1": "Bot7.6",
+      "seat2": "v3",
+      "seat3": "drawdisc_v1",
+      "seat4": "Pav7.8",
+      "seat5": "anti_v1",
+      "seat6": "logic_bal"
+    },
+    "n_hands": 400,
+    "duration_s": 1.29,
+    "chip_delta": {
+      "mybot_7_6_barrel_control_v1": -10000,
+      "mybot_value_risk_v3": -10000,
+      "mybot_final_drawdiscipline_v1": 1662,
+      "external_pav_skantbot7_8": 27454,
+      "mybot_anti_balanced_v1": -10000,
+      "logic_balanced": 884
+    },
+    "bot_errors": {
+      "mybot_7_6_barrel_control_v1": [],
+      "mybot_value_risk_v3": [],
+      "mybot_final_drawdiscipline_v1": [],
+      "external_pav_skantbot7_8": [],
+      "mybot_anti_balanced_v1": [],
+      "logic_balanced": []
+    }
+  },
+  {
+    "seed": 8516,
+    "field": "mixed",
+    "table_idx": 7,
+    "seats": {
+      "seat1": "v3",
+      "seat2": "drawdisc_v1",
+      "seat3": "Bot7.6",
+      "seat4": "Pav7.8",
+      "seat5": "anti_v1",
+      "seat6": "logic_bal"
+    },
+    "n_hands": 400,
+    "duration_s": 1.9,
+    "chip_delta": {
+      "mybot_value_risk_v3": -9376,
+      "mybot_final_drawdiscipline_v1": 9785,
+      "mybot_7_6_barrel_control_v1": -10000,
+      "external_pav_skantbot7_8": -10000,
+      "mybot_anti_balanced_v1": 11948,
+      "logic_balanced": 7643
+    },
+    "bot_errors": {
+      "mybot_value_risk_v3": [],
+      "mybot_final_drawdiscipline_v1": [],
+      "mybot_7_6_barrel_control_v1": [],
+      "external_pav_skantbot7_8": [],
+      "mybot_anti_balanced_v1": [],
+      "logic_balanced": []
+    }
+  },
+  {
+    "seed": 8517,
+    "field": "reference",
+    "table_idx": 0,
+    "seats": {
+      "seat1": "Bot7.6",
+      "seat2": "v3",
+      "seat3": "drawdisc_v1",
+      "seat4": "6.0Alpha",
+      "seat5": "ref_bot_2",
+      "seat6": "logic_bal"
+    },
+    "n_hands": 400,
+    "duration_s": 1.9,
+    "chip_delta": {
+      "mybot_7_6_barrel_control_v1": 2772,
+      "mybot_value_risk_v3": 11467,
+      "mybot_final_drawdiscipline_v1": 4530,
+      "mybot_6_0_alpha_submit": -6050,
+      "ref_bot_2": -9013,
+      "logic_balanced": -3706
+    },
+    "bot_errors": {
+      "mybot_7_6_barrel_control_v1": [],
+      "mybot_value_risk_v3": [],
+      "mybot_final_drawdiscipline_v1": [],
+      "mybot_6_0_alpha_submit": [],
+      "ref_bot_2": [],
+      "logic_balanced": []
+    }
+  },
+  {
+    "seed": 8518,
+    "field": "reference",
+    "table_idx": 1,
+    "seats": {
+      "seat1": "v3",
+      "seat2": "drawdisc_v1",
+      "seat3": "Bot7.6",
+      "seat4": "6.0Alpha",
+      "seat5": "ref_bot_2",
+      "seat6": "logic_bal"
+    },
+    "n_hands": 400,
+    "duration_s": 1.8,
+    "chip_delta": {
+      "mybot_value_risk_v3": 7802,
+      "mybot_final_drawdiscipline_v1": -10000,
+      "mybot_7_6_barrel_control_v1": 17920,
+      "mybot_6_0_alpha_submit": -6950,
+      "ref_bot_2": -4780,
+      "logic_balanced": -3992
+    },
+    "bot_errors": {
+      "mybot_value_risk_v3": [],
+      "mybot_final_drawdiscipline_v1": [],
+      "mybot_7_6_barrel_control_v1": [],
+      "mybot_6_0_alpha_submit": [],
+      "ref_bot_2": [],
+      "logic_balanced": []
+    }
+  },
+  {
+    "seed": 8519,
+    "field": "reference",
+    "table_idx": 2,
+    "seats": {
+      "seat1": "drawdisc_v1",
+      "seat2": "Bot7.6",
+      "seat3": "v3",
+      "seat4": "6.0Alpha",
+      "seat5": "ref_bot_2",
+      "seat6": "logic_bal"
+    },
+    "n_hands": 400,
+    "duration_s": 1.63,
+    "chip_delta": {
+      "mybot_final_drawdiscipline_v1": 15414,
+      "mybot_7_6_barrel_control_v1": 6318,
+      "mybot_value_risk_v3": 1761,
+      "mybot_6_0_alpha_submit": -6550,
+      "ref_bot_2": -6943,
+      "logic_balanced": -10000
+    },
+    "bot_errors": {
+      "mybot_final_drawdiscipline_v1": [],
+      "mybot_7_6_barrel_control_v1": [],
+      "mybot_value_risk_v3": [],
+      "mybot_6_0_alpha_submit": [],
+      "ref_bot_2": [],
+      "logic_balanced": []
+    }
+  },
+  {
+    "seed": 8520,
+    "field": "reference",
+    "table_idx": 3,
+    "seats": {
+      "seat1": "Bot7.6",
+      "seat2": "v3",
+      "seat3": "drawdisc_v1",
+      "seat4": "6.0Alpha",
+      "seat5": "ref_bot_2",
+      "seat6": "logic_bal"
+    },
+    "n_hands": 400,
+    "duration_s": 1.44,
+    "chip_delta": {
+      "mybot_7_6_barrel_control_v1": -10000,
+      "mybot_value_risk_v3": 8394,
+      "mybot_final_drawdiscipline_v1": 19941,
+      "mybot_6_0_alpha_submit": -5150,
+      "ref_bot_2": -3185,
+      "logic_balanced": -10000
+    },
+    "bot_errors": {
+      "mybot_7_6_barrel_control_v1": [],
+      "mybot_value_risk_v3": [],
+      "mybot_final_drawdiscipline_v1": [],
+      "mybot_6_0_alpha_submit": [],
+      "ref_bot_2": [],
+      "logic_balanced": []
+    }
+  },
+  {
+    "seed": 8521,
+    "field": "reference",
+    "table_idx": 4,
+    "seats": {
+      "seat1": "v3",
+      "seat2": "drawdisc_v1",
+      "seat3": "Bot7.6",
+      "seat4": "6.0Alpha",
+      "seat5": "ref_bot_2",
+      "seat6": "logic_bal"
+    },
+    "n_hands": 400,
+    "duration_s": 1.96,
+    "chip_delta": {
+      "mybot_value_risk_v3": -4135,
+      "mybot_final_drawdiscipline_v1": 8533,
+      "mybot_7_6_barrel_control_v1": 17547,
+      "mybot_6_0_alpha_submit": -6600,
+      "ref_bot_2": -5345,
+      "logic_balanced": -10000
+    },
+    "bot_errors": {
+      "mybot_value_risk_v3": [],
+      "mybot_final_drawdiscipline_v1": [],
+      "mybot_7_6_barrel_control_v1": [],
+      "mybot_6_0_alpha_submit": [],
+      "ref_bot_2": [],
+      "logic_balanced": []
+    }
+  },
+  {
+    "seed": 8522,
+    "field": "reference",
+    "table_idx": 5,
+    "seats": {
+      "seat1": "drawdisc_v1",
+      "seat2": "Bot7.6",
+      "seat3": "v3",
+      "seat4": "6.0Alpha",
+      "seat5": "ref_bot_2",
+      "seat6": "logic_bal"
+    },
+    "n_hands": 400,
+    "duration_s": 2.11,
+    "chip_delta": {
+      "mybot_final_drawdiscipline_v1": 15766,
+      "mybot_7_6_barrel_control_v1": -10000,
+      "mybot_value_risk_v3": 15762,
+      "mybot_6_0_alpha_submit": -6050,
+      "ref_bot_2": -5478,
+      "logic_balanced": -10000
+    },
+    "bot_errors": {
+      "mybot_final_drawdiscipline_v1": [],
+      "mybot_7_6_barrel_control_v1": [],
+      "mybot_value_risk_v3": [],
+      "mybot_6_0_alpha_submit": [],
+      "ref_bot_2": [],
+      "logic_balanced": []
+    }
+  },
+  {
+    "seed": 8523,
+    "field": "reference",
+    "table_idx": 6,
+    "seats": {
+      "seat1": "Bot7.6",
+      "seat2": "v3",
+      "seat3": "drawdisc_v1",
+      "seat4": "6.0Alpha",
+      "seat5": "ref_bot_2",
+      "seat6": "logic_bal"
+    },
+    "n_hands": 400,
+    "duration_s": 2.23,
+    "chip_delta": {
+      "mybot_7_6_barrel_control_v1": -10000,
+      "mybot_value_risk_v3": 15807,
+      "mybot_final_drawdiscipline_v1": 4650,
+      "mybot_6_0_alpha_submit": -6500,
+      "ref_bot_2": -3336,
+      "logic_balanced": -621
+    },
+    "bot_errors": {
+      "mybot_7_6_barrel_control_v1": [],
+      "mybot_value_risk_v3": [],
+      "mybot_final_drawdiscipline_v1": [],
+      "mybot_6_0_alpha_submit": [],
+      "ref_bot_2": [],
+      "logic_balanced": []
+    }
+  },
+  {
+    "seed": 8524,
+    "field": "reference",
+    "table_idx": 7,
+    "seats": {
+      "seat1": "v3",
+      "seat2": "drawdisc_v1",
+      "seat3": "Bot7.6",
+      "seat4": "6.0Alpha",
+      "seat5": "ref_bot_2",
+      "seat6": "logic_bal"
+    },
+    "n_hands": 400,
+    "duration_s": 2.41,
+    "chip_delta": {
+      "mybot_value_risk_v3": 19902,
+      "mybot_final_drawdiscipline_v1": 4267,
+      "mybot_7_6_barrel_control_v1": -10000,
+      "mybot_6_0_alpha_submit": -6500,
+      "ref_bot_2": -6624,
+      "logic_balanced": -1045
+    },
+    "bot_errors": {
+      "mybot_value_risk_v3": [],
+      "mybot_final_drawdiscipline_v1": [],
+      "mybot_7_6_barrel_control_v1": [],
+      "mybot_6_0_alpha_submit": [],
+      "ref_bot_2": [],
+      "logic_balanced": []
+    }
+  }
+]
