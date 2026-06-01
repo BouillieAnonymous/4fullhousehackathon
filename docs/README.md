@@ -17,6 +17,7 @@
 
 | 文档 | 内容 |
 |------|------|
+| `research-runs/2026-06-01-bot-5-series-lineage-direction.md` | Bot5 系列方向审计: Decision A — Bot 11.0 候选 = 窄带深栈方差惩罚 (源自 `variance_penalty_factor`), 与 drawdisc 正交 |
 | `research-runs/2026-06-01-submission-prior-weight-audit-and-drawdisc-package.md` | **当前** 提交决策: 先验权重审计，drawdisc_v1 primary, 7.6 Pav-heavy 回退, v3 minimax |
 | `research-source-docs/final_swiss_report.md` | 29-bot Swiss 结果与提交建议 |
 | `research-source-docs/swiss_strong_v3/report.md` | 18-bot 强场 + Pav 全系对比 |

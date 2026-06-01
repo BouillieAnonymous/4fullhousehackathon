@@ -183,6 +183,7 @@ TexasSolver v0.2.0 console 版 (`solver_external/`)。
 | 文档 | 内容 |
 |------|------|
 | `docs/research-source-docs/final_swiss_report.md` | 29-bot Swiss 结果与提交建议 (历史基线) |
+| `docs/research-runs/2026-06-01-bot-5-series-lineage-direction.md` | Bot5 系列方向审计: Decision A — Bot 11.0 候选 (窄带深栈方差惩罚，与 drawdisc 正交) |
 | `docs/research-runs/2026-06-01-submission-prior-weight-audit-and-drawdisc-package.md` | **当前** 提交决策: 先验权重审计，drawdisc_v1 primary |
 | `docs/research-source-docs/swiss_strong_v3/report.md` | 18-bot 强场 + Pav 全系对比 |
 | `docs/research-source-docs/bot5series_research/5.4_iteration_roadmap.md` | 5.4 迭代路线图 |
@@ -236,6 +237,7 @@ cd docs\official-fullhouse-engine
 
 | 日期 | 报告 | 内容 |
 |------|------|------|
+| 2026-06-01 | [Bot 5 Series Lineage Direction](docs/research-runs/2026-06-01-bot-5-series-lineage-direction.md) | Bot5 系列静态证据审计: Decision A — Bot 11.0 候选 = 窄带深栈方差惩罚 (源自 `variance_penalty_factor`), 与 drawdisc 正交, 阈值调整形式, 12桌消融门控 |
 | 2026-06-01 | [Prior-Weight Audit & drawdisc Package](docs/research-runs/2026-06-01-submission-prior-weight-audit-and-drawdisc-package.md) | **决策纠正**: 未知场先验下 drawdisc_v1 为 primary；Bot 7.6 仅在 Pav 权重大于 64.5% 时反超；Bot 7.6 为 Pav-heavy 回退；v3 为 minimax 备选；drawdisc_v1 提交包确认 |
 | 2026-06-01 | [Submission Decision Synthesis](docs/research-runs/2026-06-01-submission-decision-synthesis.md) | 96桌38,400手完整合成；Bot 7.6 保持提交推荐 (Pav-heavy保险)；drawdisc_v1 综合最优 (Pav-light备选)；v3 混合场最优 |
 | 2026-05-31 | [Kelly-Style Risk Control Feasibility](docs/research-runs/2026-05-31-kelly-style-risk-control-feasibility.md) | Kelly 风格 EV 风控可行性研究；推荐实验 B (continue gate)，Bot 9.x 线，在 8.0 之后 |

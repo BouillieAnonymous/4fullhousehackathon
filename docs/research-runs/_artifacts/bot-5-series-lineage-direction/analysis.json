@@ -1,0 +1,82 @@
+{
+  "report": "docs/research-runs/2026-06-01-bot-5-series-lineage-direction.md",
+  "generated": "2026-06-01",
+  "decision": "A",
+  "candidate": "Bot 11.0",
+  "mechanism": "narrow-deep-stack-variance-penalty",
+  "derived_from": {
+    "source": "Bot5 variance_penalty_factor",
+    "file": "docs/official-fullhouse-engine/bots/mybot_5_3_3/decision/risk_assessor.py",
+    "method": "_variance_penalty",
+    "config_key": "variance_penalty_factor",
+    "original_value": 0.08,
+    "equivalent_discount": 0.92
+  },
+  "target_architecture": {
+    "bot": "mybot_final_drawdiscipline_v1",
+    "file": "docs/official-fullhouse-engine/bots/mybot_final_drawdiscipline_v1/bot.py",
+    "lines": 632,
+    "has_ev_layer": false,
+    "implementation_form": "threshold_adjustment"
+  },
+  "scope": {
+    "apply_to": "postflop aggressive actions (bet/raise/jam)",
+    "exclude": ["fold", "ordinary calls", "checks"],
+    "trigger": "pot > 0.40 * stack",
+    "adjustment": "equity_threshold * 1.087",
+    "preserve": [
+      "draw fold discipline",
+      "made_hand_safety_guards",
+      "preflop_logic",
+      "call_equity_gates"
+    ]
+  },
+  "orthogonal_to_drawdisc": {
+    "opponent_model": false,
+    "ml_model": false,
+    "pfr_adaptation": false,
+    "cbet_rng": false,
+    "risk_assessor_transplant": false,
+    "draw_fold_modification": false,
+    "made_hand_modification": false
+  },
+  "ablation_gate": {
+    "tables": 12,
+    "hands_per_table": 400,
+    "seeds": 12,
+    "field": "mixed (3 drawdisc_baseline + 2 Pav 7.8/7.9 + 1 ref_bot_2)",
+    "criteria": {
+      "validator_pass": true,
+      "min_tables": 10,
+      "zero_errors": true,
+      "mean_delta": ">= baseline - 500",
+      "bust_rate": "<= baseline",
+      "meaningful_improvement": "mean +500 OR bust -5pp",
+      "activation_evidence": ">0"
+    }
+  },
+  "lineage": {
+    "versions": [
+      {"version": "5.0", "swiss_net": null, "status": "baseline"},
+      {"version": "5.2.7", "swiss_net_24bot": 138034, "rank_24bot": 2, "status": "peak"},
+      {"version": "5.3.0", "swiss_net_24bot": 17765, "rank_24bot": 7, "status": "decline_start"},
+      {"version": "5.3.1", "swiss_net_24bot": -27129, "rank_24bot": 18, "status": "strategy_adjustment_uncalibrated"},
+      {"version": "5.3.2", "swiss_net_24bot": -6345, "rank_24bot": 13, "status": "first_correct_meta_strategy"},
+      {"version": "5.3.3", "swiss_net_24bot": -30475, "rank_24bot": 19, "status": "positional_noise"},
+      {"version": "5.3.4", "swiss_net_101bot": 48499, "rank_101bot": 1, "status": "parameter_tuning_peak"},
+      {"version": "5.4.0", "swiss_net_101bot": -70925, "rank_101bot": 3, "status": "over_surgery"}
+    ],
+    "root_causes": [
+      "A: parameter mismatch — 15+ Pav 7.9 H2H-calibrated values unvalidated for mixed pools",
+      "B: architecture defect — exploit-everyone-by-default, all risk penalties non-negative",
+      "C: structural disadvantage — complex systems create more self-errors than opponent leaks"
+    ]
+  },
+  "submission_context": {
+    "primary": "drawdisc_v1",
+    "pav_fallback": "Bot 7.6 (barrel_control_v1)",
+    "minimax": "v3 (value_risk_v3)",
+    "bot_11_0_role": "research_experiment",
+    "non_blocking": true
+  }
+}
