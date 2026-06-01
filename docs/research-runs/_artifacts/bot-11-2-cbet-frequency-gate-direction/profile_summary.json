@@ -1,0 +1,97 @@
+{
+  "study": "Bot 11.2 Cbet Frequency Gate Direction",
+  "date": "2026-06-01",
+  "mechanism_source": "Bot5 5.2.7 actions.py:427-433 cbet_frequency=0.54",
+  "decision": "B_REJECT",
+  "profile": {
+    "total_hands": 2400,
+    "tables": 6,
+    "seeds": [9001, 9002, 9003, 9004, 9005, 9006],
+    "fields": {
+      "pav_heavy": [9001, 9002],
+      "mixed": [9003, 9004],
+      "reference": [9005, 9006]
+    },
+    "total_flop_initiate_probes": 323,
+    "pfa_decisions": 14,
+    "non_pfa_decisions": 309,
+    "pfa_per_table_avg": 2.3,
+    "pfa_per_table_range": [0, 4]
+  },
+  "pfa_categories": {
+    "strong_value": {"decisions": 5, "bets": 5, "bet_pct": 100.0, "preserve": true},
+    "moderate_value": {"decisions": 2, "bets": 2, "bet_pct": 100.0, "preserve": false},
+    "thin_value": {"decisions": 0, "bets": 0, "bet_pct": 0.0, "preserve": false},
+    "semi_bluff": {"decisions": 2, "bets": 2, "bet_pct": 100.0, "preserve": false},
+    "bluff": {"decisions": 0, "bets": 0, "bet_pct": 0.0, "preserve": false},
+    "check": {"decisions": 5, "bets": 0, "bet_pct": 0.0, "preserve": false}
+  },
+  "current_behavior": {
+    "pfa_bet_freq_pct": 64.3,
+    "pfa_check_freq_pct": 35.7,
+    "non_pfa_bet_freq_pct": 34.6,
+    "non_pfa_check_freq_pct": 65.4
+  },
+  "gate_impact": {
+    "gate_thresholds_tested": [54, 60, 68],
+    "all_identical": true,
+    "gate_c2_c5_preserve_c1": {
+      "would_differ_total": 1,
+      "would_differ_per_table": 0.17,
+      "pre_gate_bet_pct": 64.3,
+      "post_gate_bet_pct": 57.1,
+      "converted_category": "moderate_value",
+      "converted_mix_val": 74
+    },
+    "gate_c3_c5_preserve_c1_c2": {
+      "would_differ_total": 0,
+      "would_differ_per_table": 0.0
+    }
+  },
+  "context": {
+    "multiway": {
+      "opponents_1": {"decisions": 13, "bets": 8},
+      "opponents_2": {"decisions": 1, "bets": 1},
+      "opponents_3_plus": {"decisions": 0, "bets": 0}
+    },
+    "board_texture": {
+      "paired": {"decisions": 2, "bets": 2},
+      "monotone": {"decisions": 0, "bets": 0},
+      "straight_risk": {"decisions": 4, "bets": 4}
+    },
+    "made_rank": {
+      "0": {"decisions": 7, "bets": 2},
+      "1": {"decisions": 4, "bets": 4},
+      "2": {"decisions": 2, "bets": 2},
+      "3": {"decisions": 1, "bets": 1}
+    },
+    "draw_score": {
+      "0": {"decisions": 6, "bets": 5},
+      "1": {"decisions": 5, "bets": 1},
+      "2": {"decisions": 2, "bets": 2},
+      "3": {"decisions": 1, "bets": 1}
+    }
+  },
+  "per_seed": {
+    "9001_pav_heavy": {"pfa": 2, "bets": 1, "bet_pct": 50.0},
+    "9002_pav_heavy": {"pfa": 0, "bets": 0, "bet_pct": 0.0},
+    "9003_mixed": {"pfa": 4, "bets": 3, "bet_pct": 75.0},
+    "9004_mixed": {"pfa": 3, "bets": 2, "bet_pct": 66.7},
+    "9005_reference": {"pfa": 4, "bets": 2, "bet_pct": 50.0},
+    "9006_reference": {"pfa": 1, "bets": 1, "bet_pct": 100.0}
+  },
+  "rejection_reasons": [
+    "PFA flop window is only 4.3% of flop initiating decisions (14/323)",
+    "Would-differ rate is 0.17/table — below any measurement threshold",
+    "Thin value and bluff categories have zero PFA activations",
+    "Current PFA bet frequency (64.3%) already near mixed-strategy range",
+    "Architectural mismatch: Bot5 GTO-chart preflop creates PFA surface; drawdisc formula preflop does not",
+    "0.04% of hands affected (1/2400) — effectively zero impact"
+  ],
+  "bot5_mechanisms_status": {
+    "deep_stack_variance_penalty": "REJECT — harmful (mean -2,791)",
+    "pfr_adaptive_call_widen": "REJECT — window too narrow (0.5/table)",
+    "cbet_frequency_rng_gate": "REJECT — PFA surface too small (0.17/table)"
+  },
+  "bot5_to_drawdisc_bridge": "CLOSED"
+}
