@@ -17,6 +17,7 @@
 
 | 文档 | 内容 |
 |------|------|
+| `research-runs/2026-06-01-bot-12-1-small-multiway-exploit-direction.md` | Bot 12.1 小多路剥削方向: instrumented drawdisc_v1 两对手剖析，6 桌 35 候选全部被单次加注门挡住，0 合格；决策 B REJECT；12.x 累计 404 候选 0 激活 |
 | `research-runs/2026-06-01-bot-12-0-confidence-exploit-override-build-and-smoke.md` | Bot 12.0 高置信度剥削 override: 已实现，validator PASS；12 桌中 369 个候选全部被 heads-up 条件挡住，0 次激活；结构性 blocker，提交包不变 |
 | `research-runs/2026-06-01-bot-11-0-deep-stack-variance-penalty-build-and-smoke.md` | Bot 11.0 深栈方差惩罚消融: 已实现 → 门控 REJECT, Pav-heavy +5,900 但 Reference -14,570, drawdisc_v1 提交包不变 |
 | `research-runs/2026-06-01-bot-11-1-pfr-adaptive-call-widen-direction.md` | Bot 11.1 PFR 自适应方向研究: instrumented profile, 激活窗口 0.5 would-differ/桌, 实现前 REJECT |
