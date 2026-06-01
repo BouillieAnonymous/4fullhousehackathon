@@ -2,22 +2,31 @@
 
 ## 当前提交版本
 
-**`mybot_anti_balanced_v1`** — 703 行，公式翻前 + 公式翻后 + 4 离散剥削标志。
-29-bot Swiss #3 (+77,955)，101-bot Swiss #2 (+112,718)。
+**`mybot_final_drawdiscipline_v1` (drawdisc_v1)** — 632 行，Draw Discipline (fold draws facing bets)。
+96 桌 38,400 手合成：均值 +3,295 (58.3% 正, 24.0% 爆冷, mean rank 2.14)。
+提交包: `../提交/drawdiscipline-v1-confirmed/bot.zip`。
 
-完整分析见 `research-source-docs/final_swiss_report.md`
+**Pav-heavy 回退**: Bot 7.6 (`mybot_7_6_barrel_control_v1`, 767 行) — `../提交/7.6-barrel-control-v1/bot.zip`。
+**Minimax 备选**: v3 (`mybot_value_risk_v3`, 621 行)。
+
+历史基线: `mybot_anti_balanced_v1` — 29-bot Swiss #3 (+77,955), 101-bot Swiss #2 (+112,718)。
+
+详见 `../README.md` 技术路线全景和 `research-runs/2026-06-01-submission-prior-weight-audit-and-drawdisc-package.md`
 
 ## 关键研究文档
 
 | 文档 | 内容 |
 |------|------|
-| `research-source-docs/final_swiss_report.md` | **最新** 29-bot Swiss 结果与提交建议 |
+| `research-runs/2026-06-01-submission-prior-weight-audit-and-drawdisc-package.md` | **当前** 提交决策: 先验权重审计，drawdisc_v1 primary, 7.6 Pav-heavy 回退, v3 minimax |
+| `research-source-docs/final_swiss_report.md` | 29-bot Swiss 结果与提交建议 |
 | `research-source-docs/swiss_strong_v3/report.md` | 18-bot 强场 + Pav 全系对比 |
 | `research-source-docs/bot5series_research/5.4_iteration_roadmap.md` | 5.4 迭代路线图 |
 | `research-source-docs/bot5series_research/cross_version_comparison/cross_version_comparison_report.md` | 5.2.7 vs 5.3.x vs 5.4.0 vs 6.0 完整对比 |
 | `official-fullhouse-engine/bots/mybot_6_0_alpha/DEVELOPMENT_LOG.md` | 6.0 Alpha 开发记录 |
 | `official-fullhouse-engine/bots/mybot_6_0_gamma/DEVELOPMENT_LOG.md` | 6.0 Gamma 7 步演化总结 |
-| `official-fullhouse-engine/bots/mybot_6_0_gamma/DEVELOPMENT_PLAN.md` | 6.0 Gamma 5 步开发计划 |
+| `research-runs/2026-05-31-bot-7-6-barrel-control-build-and-smoke.md` | 7.6 Barrel 控制消融 + 晋级门控 |
+| `research-runs/2026-05-31-bot-8-0-draw-discipline-build-and-smoke.md` | 8.0 Draw Discipline 消融 (失败) |
+| `research-runs/2026-05-31-bot-10-0-residual-loss-direction.md` | 10.0/10.1 残差损失 + 翻前方向研究 |
 | `fullhouse-research-archive.md` | 按历史顺序的完整研究总档案 |
 | `bot-technology-map.md` | 按 bot / phase / route 的技术路线表 |
 | `fullhouse-bot-math-zero-base-guide.zh.md` | 0 基础中文学习文档 |

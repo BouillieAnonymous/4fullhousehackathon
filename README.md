@@ -38,6 +38,33 @@ mybot_3_0_observer_c         mybot_4_3               mybot_5_3_3 (-30k)
                                                      - 4,364 行                 - 1,795 行
 ```
 
+```
+7.x 系列                      8.0 系列                 9.0/9.1 系列             drawdisc / 提交
+选择性机制迭代                 Draw Discipline 组合     Kelly 风控方向研究        独立 Draw Discipline
+
+mybot_7_0_value_risk_v4       mybot_8_0_draw_          mybot_9_0_kelly_          mybot_final_drawdiscipline_v1
+mybot_7_3_escalation_cap_v1   discipline_ablation_v1   continue_gate_v1          ← Primary 提交候选
+mybot_7_6_barrel_control_v1 ← Pav-heavy 回退                                  Bot 7.6 ← Pav-heavy 回退
+mybot_7_7_barrel_control_v2                            mybot_9_1 (方向停止)     v3 ← Minimax 备选
+
+特点:                        特点:                    特点:                    特点:
+- v3/anti_balanced 基线       - 移植到 7.6 barrel       - Kelly 风控可行性研究    - 从 scratch 构建
+- 单机制消融验证               - 门控失败 (67% 爆冷)     - 9.0 0 次激活 (窗口过窄)  - 632 行
+- 7.6 晋级: barrel 控制        - 翻前 regime 混杂        - 9.1 停止 Kelly 路线     - 96 桌合成均值 +3,295
+- 7.7 耗尽, 7.8 方向停止                               - 方向研究，无有效实现     - 58.3% 正, 24.0% 爆冷
+
+10.0/10.1 系列
+残差损失方向研究
+
+mybot_10_0 (方向研究)
+mybot_10_1 (方向停止)
+
+特点:
+- 仅分析，无 bot.py 实现
+- 多路底池占 98% 大额损失
+- 无可手术的单条规则
+```
+
 ### v3 系列 (规则引擎 + 手牌公式)
 最早的验证过的架构。纯规则驱动，手牌评分公式 + eval7 MC 权益 + 位置/压力/牌面纹理。
 代表: `mybot_anti_balanced_v1` (703 行, #1 +155k), `mybot_stable_v4` (633 行), `mybot_range_v2` (627 行, #2 +132k)。
@@ -66,15 +93,72 @@ mybot_3_0_observer_c         mybot_4_3               mybot_5_3_3 (-30k)
 核心教训: GTO 图表 + anti_balanced_v1 翻后 = 结构性不匹配。
 简单 > 复杂，再次被验证。
 
-### 5.x 系列 (GTO 图表 + EV 管道)
+### 7.x 系列 (选择性机制迭代 — anti_balanced_v1/v3 基线)
 
-| 版本 | 行数 | 特点 |
+从 v3/anti_balanced_v1 基线出发的窄带机制迭代。每个版本只改一个机制，消融验证。
+
+| 版本 | 行数 | 状态 | 特点 |
+|------|------|------|------|
+| 7.0 | 621 | 基线 | `mybot_7_0_value_risk_v4`，v3 频率带衍生，未超越 v3 |
+| 7.1 | 658 | 失败 | `mybot_7_1_postflop_risk_v1`，5 重风控，耐力失败 (-5,972 mean, 80% 爆冷) |
+| 7.2 | 636 | 失败 | `mybot_7_2_v4_stack_throttle_v1`，栈深节流，Phase A 失败 (88% 爆冷) |
+| 7.3 | 642 | 方向验证 | `mybot_7_3_escalation_cap_v1`，递增跟注上限，爆冷 -12pp 但未过 35% 晋级门控 |
+| 7.4/7.5 | — | 无晋级 | 阈值扫描 (30%/35%/40%)，35% 近最优但场依赖性强，未超越 7.0 无上限版 |
+| 7.6 | 767 | **提交候选** | `mybot_7_6_barrel_control_v1`，选择性 Barrel 控制 (配对面河牌 checkback)，62 种子 PASSer ≥22pp 爆冷降低，提交包 `提交/7.6-barrel-control-v1/bot.zip`，Pav-heavy 回退 |
+| 7.7 | 792 | 失败 | `mybot_7_7_barrel_control_v2`，扩展两对桶控，门控失败 (爆冷 30% vs 30%) |
+| 7.8 | — | 方向研究 | 800 手行动日志分析，零次 turn/river 面对下注行动，现有 fold 代码已最大化保守，停止迭代，转向 draw discipline 组合 |
+
+核心路径: 7.0 基线 → 7.3 方向验证 → 7.6 晋级 → 提交候选。7.7/7.8 耗尽。
+
+### 8.0 系列 (Draw Discipline 组合)
+
+Draw discipline (听牌面对下注 fold) 作为组合机制移植到 7.6 barrel 控制。
+
+| 版本 | 状态 | 特点 |
 |------|------|------|
-| 5.2.7 | 4,364 | 5.x 巅峰，PFR 自适应跟注 (+30k)，GTO 图表 |
-| 5.3.3 | 5,352 | Pav 7.9 端口 + 全量剥削 → 噪声爆炸 |
-| 5.4.0 | 4,373 | 架构手术（删 18% 代码），保守过度 |
+| 8.0 | **失败 (消融)** | `mybot_8_0_draw_discipline_ablation_v1`，门控失败 (爆冷 67% vs 25%, mean -4,284 vs +5,582)，翻前 regime 混杂确认 |
 
-详见 `docs/research-source-docs/bot5series_research/5.4_iteration_roadmap.md`
+详见 `docs/research-runs/2026-05-31-bot-8-0-composition-direction.md`、`docs/research-runs/2026-05-31-bot-8-0-draw-discipline-build-and-smoke.md`
+
+### 9.0/9.1 系列 (Kelly 风控方向研究)
+
+Kelly 风格 EV 风控应用于 turn/river continue 决策。
+
+| 版本 | 状态 | 特点 |
+|------|------|------|
+| 9.0 | **失败 (消融)** | `mybot_9_0_kelly_continue_gate_v1`，Kelly continue gate 0 次激活 (3,600 手)，窗口过窄 |
+| 9.1 | 方向停止 | Kelly risk cap 分析，合取式过滤 ~1.6 calls/seed，替换模式 68.6% folds 过宽，决策 C: 停止 Kelly 路线 |
+
+详见 `docs/research-runs/2026-05-31-kelly-style-risk-control-feasibility.md`、`docs/research-runs/2026-05-31-bot-9-0-kelly-continue-gate-build-and-smoke.md`、`docs/research-runs/2026-05-31-bot-9-1-kelly-risk-cap-direction.md`
+
+### 10.0/10.1 系列 (残差损失方向研究 — 仅分析，无实现)
+
+Bot 7.6 在 Pav-heavy 场的逐手残差损失分析，无 bot.py 实现。
+
+| 版本 | 状态 | 特点 |
+|------|------|------|
+| 10.0 | 方向研究 | 残差损失剖析: 多路底池占 98% 损失 >500 chips，翻前对抗主导损失分布顶部，爆冷 vs 存活侵略率相同 |
+| 10.1 | 方向停止 | 翻前决策级分析: 爆冷种子中所有 8 次 all-in 均为强牌，jam gate 正确，仅 3 次弱跟注 (<0.75/种子)，决策 B: 无可手术的翻前规则 |
+
+详见 `docs/research-runs/2026-05-31-bot-10-0-residual-loss-direction.md`、`docs/research-runs/2026-05-31-bot-10-1-preflop-bust-trace-direction.md`
+
+### drawdisc (Draw Discipline 独立组合 — 提交候选)
+
+从 scratch 构建 (非 7.6 衍生)，632 行独立 draw discipline bot。
+
+| 版本 | 状态 | 特点 |
+|------|------|------|
+| drawdisc_v1 | **Primary 提交候选** | `mybot_final_drawdiscipline_v1`，96 桌 38,400 手合成均值 +3,295 (58.3% 正, 24.0% 爆冷, mean rank 2.14)，提交包 `提交/drawdiscipline-v1-confirmed/bot.zip` |
+
+### 提交候选决策总结
+
+| 候选 | 包路径 | 角色 | 依据 |
+|------|--------|------|------|
+| drawdisc_v1 | `提交/drawdiscipline-v1-confirmed/bot.zip` | **Primary** | 未知场先验下综合最优，先验权重审计确认 |
+| Bot 7.6 | `提交/7.6-barrel-control-v1/bot.zip` | Pav-heavy 回退 | Pav 权重 >64.5% 时反超 drawdisc_v1 |
+| v3 | `mybot_value_risk_v3` | Minimax 备选 | 混合场最优 (+4,633 mean, 20.8% 爆冷)，提交包未构建 |
+
+详见 `docs/research-runs/2026-06-01-submission-prior-weight-audit-and-drawdisc-package.md`
 
 ## 大规模测试基础设施
 
@@ -98,7 +182,8 @@ TexasSolver v0.2.0 console 版 (`solver_external/`)。
 
 | 文档 | 内容 |
 |------|------|
-| `docs/research-source-docs/final_swiss_report.md` | **最新** 29-bot Swiss 结果与提交建议 |
+| `docs/research-source-docs/final_swiss_report.md` | 29-bot Swiss 结果与提交建议 (历史基线) |
+| `docs/research-runs/2026-06-01-submission-prior-weight-audit-and-drawdisc-package.md` | **当前** 提交决策: 先验权重审计，drawdisc_v1 primary |
 | `docs/research-source-docs/swiss_strong_v3/report.md` | 18-bot 强场 + Pav 全系对比 |
 | `docs/research-source-docs/bot5series_research/5.4_iteration_roadmap.md` | 5.4 迭代路线图 |
 | `docs/research-source-docs/bot5series_research/cross_version_comparison/cross_version_comparison_report.md` | 5.2.7 vs 5.3.x vs 5.4.0 vs 6.0 完整对比 |
@@ -165,3 +250,8 @@ cd docs\official-fullhouse-engine
 | 2026-06-01 | [v3 Submission-Candidate Confirmation](docs/research-runs/2026-06-01-v3-submission-candidate-confirmation.md) | 36桌400手资格赛确认；门控失败 (v3均值+1,120 vs 7.6 +1,073, 差距+48<500)；drawdisc_v1 +4,223最优；7.6保持提交推荐 |
 | 2026-06-01 | [Submission-Candidate Robustness Matrix](docs/research-runs/2026-06-01-submission-candidate-robustness-matrix.md) | 24桌三场资格赛矩阵；v3均值+4,633 #1 爆冷20.8%；选择B (v3需单独确认)；7.6保持当前提交 |
 | 2026-05-31 | [Bot 7.6 Barrel Control Build & Smoke](docs/research-runs/2026-05-31-bot-7-6-barrel-control-build-and-smoke.md) | 12种子消融；-8.3pp爆冷；门控通过 |
+| 2026-05-31 | [Bot 8.0 Draw Discipline Build & Smoke](docs/research-runs/2026-05-31-bot-8-0-draw-discipline-build-and-smoke.md) | 12种子消融；门控失败 (爆冷67% vs 25%, mean -4,284)；翻前confound确认 |
+| 2026-05-31 | [Bot 9.0 Kelly Continue Gate Build & Smoke](docs/research-runs/2026-05-31-bot-9-0-kelly-continue-gate-build-and-smoke.md) | 12种子消融；门控失败 (0次激活/3,600手)；窗口过窄 |
+| 2026-06-01 | [Bot 9.1 Kelly Risk Cap Direction](docs/research-runs/2026-05-31-bot-9-1-kelly-risk-cap-direction.md) | 决策级分析；合取过滤~1.6 calls/种子；决策C: 停止Kelly路线 |
+| 2026-06-01 | [Bot 10.0 Residual-Loss Direction](docs/research-runs/2026-05-31-bot-10-0-residual-loss-direction.md) | 残差损失剖析；多路底池98%大额损失；决策B: 需翻前决策级profiling |
+| 2026-06-01 | [Bot 10.1 Preflop Bust-Trace Direction](docs/research-runs/2026-05-31-bot-10-1-preflop-bust-trace-direction.md) | 翻前决策profiling；jam gate正确；无可手术规则；决策B: 停止翻前线 |
