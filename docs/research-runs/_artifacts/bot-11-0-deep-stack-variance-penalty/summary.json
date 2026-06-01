@@ -1,0 +1,55 @@
+{
+  "experiment": "Bot 11.0 Deep Stack Variance Penalty v1",
+  "date": "2026-06-01",
+  "baseline": "drawdisc_v1",
+  "derived_from": "mybot_final_drawdiscipline_v1/bot.py",
+  "mechanism": "Postflop aggressive-action equity threshold tightening (x1.087) when pot > 0.40 * stack",
+  "bot_name": "RangeFinderDeepStackVariancePenaltyV1",
+  "validator": "passed (4/4)",
+  "n_tables": 12,
+  "hands_per_table": 400,
+  "seeds": [8801, 8802, 8803, 8804, 8805, 8806, 8807, 8808, 8809, 8810, 8811, 8812],
+  "fields": {
+    "Pav-heavy": {"seeds": [8801, 8802, 8803, 8804], "benchmarks": ["Pav7.8", "Pav7.9"]},
+    "Mixed": {"seeds": [8805, 8806, 8807, 8808], "benchmarks": ["Pav7.9", "ref_bot_2"]},
+    "Reference": {"seeds": [8809, 8810, 8811, 8812], "benchmarks": ["Pav7.8", "ref_bot_2"]}
+  },
+  "dsv_activations": 38,
+  "errors": 0,
+  "overall": {
+    "Bot11.0": {"mean": 2042.75, "median": 2187, "min": -10000, "max": 22197, "pos_rate": 50.0, "bust_rate": 25.0},
+    "drawdisc_v1": {"mean": 4834.17, "median": 5159, "min": -10000, "max": 21446, "pos_rate": 83.3, "bust_rate": 16.7},
+    "Bot7.6": {"mean": -1847.92, "median": -3909, "min": -10000, "max": 26234, "pos_rate": 33.3, "bust_rate": 41.7},
+    "v3": {"mean": -6373.67, "median": -8080, "min": -10000, "max": 1642, "pos_rate": 8.3, "bust_rate": 50.0}
+  },
+  "per_field": {
+    "Pav-heavy": {
+      "Bot11.0": {"mean": 9638.75, "bust_rate": 25.0},
+      "drawdisc_v1": {"mean": 3738.25, "bust_rate": 0.0}
+    },
+    "Mixed": {
+      "Bot11.0": {"mean": 1759.75, "bust_rate": 25.0},
+      "drawdisc_v1": {"mean": 1464.50, "bust_rate": 50.0}
+    },
+    "Reference": {
+      "Bot11.0": {"mean": -5270.0, "bust_rate": 25.0},
+      "drawdisc_v1": {"mean": 9299.75, "bust_rate": 0.0}
+    }
+  },
+  "deltas": {
+    "overall": {"mean": -2791.42, "bust_pp": 8.3},
+    "Pav-heavy": {"mean": 5900.50, "bust_pp": 25.0},
+    "Mixed": {"mean": 295.25, "bust_pp": -25.0},
+    "Reference": {"mean": -14569.75, "bust_pp": 25.0}
+  },
+  "gate": {
+    "validator": "PASS",
+    "tables_ge_10": "PASS",
+    "zero_errors": "PASS",
+    "activation_gt_0": "PASS",
+    "mean_ge_baseline_minus_500": "FAIL (+2043 < +4334)",
+    "bust_le_baseline": "FAIL (25.0% > 16.7%)",
+    "meaningful_improvement": "FAIL (neither mean+500 nor bust-5pp)",
+    "decision": "REJECT"
+  }
+}

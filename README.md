@@ -237,6 +237,7 @@ cd docs\official-fullhouse-engine
 
 | 日期 | 报告 | 内容 |
 |------|------|------|
+| 2026-06-01 | [Bot 11.0 Deep Stack Variance Penalty Build & Smoke](docs/research-runs/2026-06-01-bot-11-0-deep-stack-variance-penalty-build-and-smoke.md) | 12桌400手三场消融；Bot5方差惩罚概念移植到drawdisc；门控REJECT (mean +2,043 vs +4,834, delta -2,791; bust 25.0% vs 16.7%); Pav-heavy +5,900但Reference -14,570; drawdisc_v1提交包不变 |
 | 2026-06-01 | [Bot 5 Series Lineage Direction](docs/research-runs/2026-06-01-bot-5-series-lineage-direction.md) | Bot5 系列静态证据审计: Decision A — Bot 11.0 候选 = 窄带深栈方差惩罚 (源自 `variance_penalty_factor`), 与 drawdisc 正交, 阈值调整形式, 12桌消融门控 |
 | 2026-06-01 | [Prior-Weight Audit & drawdisc Package](docs/research-runs/2026-06-01-submission-prior-weight-audit-and-drawdisc-package.md) | **决策纠正**: 未知场先验下 drawdisc_v1 为 primary；Bot 7.6 仅在 Pav 权重大于 64.5% 时反超；Bot 7.6 为 Pav-heavy 回退；v3 为 minimax 备选；drawdisc_v1 提交包确认 |
 | 2026-06-01 | [Submission Decision Synthesis](docs/research-runs/2026-06-01-submission-decision-synthesis.md) | 96桌38,400手完整合成；Bot 7.6 保持提交推荐 (Pav-heavy保险)；drawdisc_v1 综合最优 (Pav-light备选)；v3 混合场最优 |

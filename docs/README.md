@@ -17,6 +17,7 @@
 
 | 文档 | 内容 |
 |------|------|
+| `research-runs/2026-06-01-bot-11-0-deep-stack-variance-penalty-build-and-smoke.md` | **新** Bot 11.0 深栈方差惩罚消融: 门控REJECT, Pav-heavy +5,900 但 Reference -14,570, drawdisc_v1 提交包不变 |
 | `research-runs/2026-06-01-bot-5-series-lineage-direction.md` | Bot5 系列方向审计: Decision A — Bot 11.0 候选 = 窄带深栈方差惩罚 (源自 `variance_penalty_factor`), 与 drawdisc 正交 |
 | `research-runs/2026-06-01-submission-prior-weight-audit-and-drawdisc-package.md` | **当前** 提交决策: 先验权重审计，drawdisc_v1 primary, 7.6 Pav-heavy 回退, v3 minimax |
 | `research-source-docs/final_swiss_report.md` | 29-bot Swiss 结果与提交建议 |
