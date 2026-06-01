@@ -1,0 +1,252 @@
+{
+  "study": "Bot 5.3.4 Independent Route Direct Comparison",
+  "date": "2026-06-01",
+  "branch": "main",
+  "validator_pass": true,
+  "tables": 12,
+  "hands_per_table": 400,
+  "total_hands": 4799,
+  "errors": 0,
+  "timeouts": 0,
+  "gates": {
+    "all_pass": false,
+    "detail": {
+      "gate_1_table_count": true,
+      "gate_2_zero_errors": true,
+      "gate_3_mean_parity": true,
+      "gate_4_bust_parity": false,
+      "gate_5_meaningful_signal": false
+    }
+  },
+  "decision": "REJECT",
+  "overall": {
+    "Bot5.3.4": {
+      "total": -983,
+      "mean": -81.92,
+      "median": -10000,
+      "range": [
+        -10000,
+        50000
+      ],
+      "positive_rate": 0.333,
+      "bust_rate": 0.667,
+      "mean_rank": 2.58,
+      "errors": 0
+    },
+    "drawdisc_v1": {
+      "total": 4625,
+      "mean": 385.42,
+      "median": -6441,
+      "range": [
+        -10000,
+        33131
+      ],
+      "positive_rate": 0.333,
+      "bust_rate": 0.5,
+      "mean_rank": 2.25,
+      "errors": 0
+    },
+    "Bot7.6": {
+      "total": 12481,
+      "mean": 1040.08,
+      "median": -10000,
+      "range": [
+        -10000,
+        25795
+      ],
+      "positive_rate": 0.417,
+      "bust_rate": 0.583,
+      "mean_rank": 2.58,
+      "errors": 0
+    },
+    "v3": {
+      "total": -10620,
+      "mean": -885.0,
+      "median": -10000,
+      "range": [
+        -10000,
+        36650
+      ],
+      "positive_rate": 0.25,
+      "bust_rate": 0.583,
+      "mean_rank": 2.58,
+      "errors": 0
+    }
+  },
+  "per_field": {
+    "Pav-heavy": {
+      "Bot5.3.4": {
+        "total": 2148,
+        "mean": 537.0,
+        "bust_rate": 0.5
+      },
+      "drawdisc_v1": {
+        "total": -12651,
+        "mean": -3162.75,
+        "bust_rate": 0.75
+      },
+      "Bot7.6": {
+        "total": -20184,
+        "mean": -5046.0,
+        "bust_rate": 0.75
+      },
+      "v3": {
+        "total": -33578,
+        "mean": -8394.5,
+        "bust_rate": 0.75
+      }
+    },
+    "Mixed": {
+      "Bot5.3.4": {
+        "total": 36869,
+        "mean": 9217.25,
+        "bust_rate": 0.5
+      },
+      "drawdisc_v1": {
+        "total": 28163,
+        "mean": 7040.75,
+        "bust_rate": 0.5
+      },
+      "Bot7.6": {
+        "total": -18064,
+        "mean": -4516.0,
+        "bust_rate": 0.75
+      },
+      "v3": {
+        "total": -40000,
+        "mean": -10000.0,
+        "bust_rate": 1.0
+      }
+    },
+    "Reference": {
+      "Bot5.3.4": {
+        "total": -40000,
+        "mean": -10000.0,
+        "bust_rate": 1.0
+      },
+      "drawdisc_v1": {
+        "total": -10887,
+        "mean": -2721.75,
+        "bust_rate": 0.25
+      },
+      "Bot7.6": {
+        "total": 50729,
+        "mean": 12682.25,
+        "bust_rate": 0.25
+      },
+      "v3": {
+        "total": 62958,
+        "mean": 15739.5,
+        "bust_rate": 0.0
+      }
+    }
+  },
+  "head_to_head": {
+    "Bot5.3.4_vs_drawdisc_v1": {
+      "mean_diff": -467.33,
+      "wins": 3,
+      "losses": 6,
+      "ties": 3
+    },
+    "Bot5.3.4_vs_Bot7.6": {
+      "mean_diff": -1122.0,
+      "wins": 4,
+      "losses": 5,
+      "ties": 3
+    },
+    "Bot5.3.4_vs_v3": {
+      "mean_diff": 803.08,
+      "wins": 4,
+      "losses": 5,
+      "ties": 3
+    }
+  },
+  "field_sensitivity": {
+    "Bot5.3.4_field_means": {
+      "Pav-heavy": 537.0,
+      "Mixed": 9217.25,
+      "Reference": -10000.0
+    },
+    "Bot5.3.4_field_range": 19217.25,
+    "drawdisc_v1_field_means": {
+      "Pav-heavy": -3162.75,
+      "Mixed": 7040.75,
+      "Reference": -2721.75
+    },
+    "drawdisc_v1_field_range": 10203.5
+  },
+  "seed_results": {
+    "9201": {
+      "Bot5.3.4": -10000,
+      "drawdisc_v1": -10000,
+      "Bot7.6": 9816,
+      "v3": -10000
+    },
+    "9202": {
+      "v3": -10000,
+      "Bot5.3.4": 5844,
+      "drawdisc_v1": -10000,
+      "Bot7.6": -10000
+    },
+    "9203": {
+      "Bot7.6": -10000,
+      "v3": -3578,
+      "Bot5.3.4": -10000,
+      "drawdisc_v1": 17349
+    },
+    "9204": {
+      "drawdisc_v1": -10000,
+      "Bot7.6": -10000,
+      "v3": -10000,
+      "Bot5.3.4": 16304
+    },
+    "9205": {
+      "Bot5.3.4": 50000,
+      "drawdisc_v1": -10000,
+      "Bot7.6": -10000,
+      "v3": -10000
+    },
+    "9206": {
+      "v3": -10000,
+      "Bot5.3.4": -10000,
+      "drawdisc_v1": -10000,
+      "Bot7.6": -10000
+    },
+    "9207": {
+      "Bot7.6": -10000,
+      "v3": -10000,
+      "Bot5.3.4": 6869,
+      "drawdisc_v1": 33131
+    },
+    "9208": {
+      "drawdisc_v1": 15032,
+      "Bot7.6": 11936,
+      "v3": -10000,
+      "Bot5.3.4": -10000
+    },
+    "9209": {
+      "Bot5.3.4": -10000,
+      "drawdisc_v1": -2882,
+      "Bot7.6": -10000,
+      "v3": 36650
+    },
+    "9210": {
+      "v3": 25547,
+      "Bot5.3.4": -10000,
+      "drawdisc_v1": -10000,
+      "Bot7.6": 13275
+    },
+    "9211": {
+      "Bot7.6": 21659,
+      "v3": 6735,
+      "Bot5.3.4": -10000,
+      "drawdisc_v1": -519
+    },
+    "9212": {
+      "drawdisc_v1": 2514,
+      "Bot7.6": 25795,
+      "v3": -5974,
+      "Bot5.3.4": -10000
+    }
+  }
+}

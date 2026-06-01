@@ -1,0 +1,41 @@
+{
+  "match_id": "bot534_indep_Pav_heavy_r2_s9203",
+  "seed": 9203,
+  "n_hands": 400,
+  "duration_s": 2.48,
+  "final_stacks": {
+    "mybot_7_6_barrel_control_v1": 0,
+    "mybot_value_risk_v3": 6422,
+    "mybot_5_3_4_submit": 0,
+    "mybot_final_drawdiscipline_v1": 27349,
+    "external_pav_skantbot7_8": 22438,
+    "external_pav_skantbot7_9": 3791
+  },
+  "chip_delta": {
+    "mybot_7_6_barrel_control_v1": -10000,
+    "mybot_value_risk_v3": -3578,
+    "mybot_5_3_4_submit": -10000,
+    "mybot_final_drawdiscipline_v1": 17349,
+    "external_pav_skantbot7_8": 12438,
+    "external_pav_skantbot7_9": -6209
+  },
+  "bot_errors": {
+    "mybot_7_6_barrel_control_v1": [],
+    "mybot_value_risk_v3": [],
+    "mybot_5_3_4_submit": [],
+    "mybot_final_drawdiscipline_v1": [],
+    "external_pav_skantbot7_8": [],
+    "external_pav_skantbot7_9": []
+  },
+  "field_type": "Pav-heavy",
+  "rotation_idx": 2,
+  "seat_order": [
+    "Bot7.6",
+    "v3",
+    "Bot5.3.4",
+    "drawdisc_v1",
+    "external_pav_skantbot7_8",
+    "external_pav_skantbot7_9"
+  ],
+  "elapsed_s": 2.48
+}

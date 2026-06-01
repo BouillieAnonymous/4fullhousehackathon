@@ -79,7 +79,7 @@ mybot_7_7_barrel_control_v2                            mybot_9_1 (方向停止) 
 峰值: `mybot_5_2_7` (+157k aggregate)，核心特性为 PFR 自适应跟注 (+30k) + GTO 混合频率。
 衰落: `mybot_5_3.x` 因端口 Pav 7.9 特性、11 维贝叶斯噪声、默认启动剥削导致 -30k。
 手术: `mybot_5_4.0` 删除 18% 代码 (-979 行)，但手术过度。
-独立路线: 5.2.7 作为独立架构 vs drawdisc 直接对比 **REJECT** (12 桌, mean -488 vs +8,471, bust 75.0%, 极端场依赖性)。见 `docs/research-runs/2026-06-01-bot-5-2-7-independent-direct-comparison.md`
+独立路线: 5.2.7 作为独立架构 vs drawdisc 直接对比 **REJECT** (12 桌, mean -488 vs +8,471, bust 75.0%, 极端场依赖性)。5.3.4 参数调优架构 **REJECT** (12 桌, mean -82 vs +385, bust 66.7%, Reference 100% 爆冷)。见 `docs/research-runs/2026-06-01-bot-5-2-7-independent-direct-comparison.md`, `docs/research-runs/2026-06-01-bot-5-3-4-independent-direct-comparison.md`
 教训: 复杂 ≠ 好。每增加一个"智能层"就是增加一个犯错的机会。
 
 ### 6.0 系列 (GTO 优先 + 选择性剥削)
@@ -253,6 +253,7 @@ cd docs\official-fullhouse-engine
 
 | 日期 | 报告 | 内容 |
 |------|------|------|
+| 2026-06-01 | [Bot 5.3.4 Independent Route Direct Comparison](docs/research-runs/2026-06-01-bot-5-3-4-independent-direct-comparison.md) | **REJECT**: 12桌4,799手资格赛格式直接对比；Bot5.3.4 mean -82 vs drawdisc +385 (gap -467); bust 66.7% vs 50.0%；Mixed场改进 (+9,217) 但Reference场100%爆冷；5.2.7和5.3.4双向REJECT；Bot5架构评估完成 |
 | 2026-06-01 | [Bot 5 Independent Route Compliance Audit](docs/research-runs/2026-06-01-bot-5-independent-route-compliance-audit.md) | Bot5 5.2.7和5.3.4独立路线合规审计；两候选均通过本地validator；Decision A: 5.2.7为独立12桌三场轮换对比drawdisc候选；打包方案: bundle.py → bot.py + data/ → bot.zip；门控指定，未执行 |
 | 2026-06-01 | [Bot 5.2.7 Independent Route Direct Comparison](docs/research-runs/2026-06-01-bot-5-2-7-independent-direct-comparison.md) | **REJECT**: 12桌4,800手资格赛格式直接对比；Bot5.2.7 mean -488 vs drawdisc +8,471 (gap -8,959)；bust 75.0% vs 33.3%；极端场依赖性 (Pav +14,535, Reference -10,000 100% bust)；drawdisc_v1 primary提交候选确认；Bot5独立路线关闭 |
 | 2026-06-01 | [Bot 11.2 Cbet Frequency Gate Direction](docs/research-runs/2026-06-01-bot-11-2-cbet-frequency-gate-direction.md) | Bot5第三个机制方向研究；6桌2,400手instrumented profile；PFA窗口仅14决策 (4.3%)，0.17 would-differ/桌；决策B: REJECT (PFA surface too small)；三大Bot5机制全部REJECT；Bot5→drawdisc桥梁确认关闭 |
