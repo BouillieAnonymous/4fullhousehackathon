@@ -5,14 +5,16 @@ Fullhouse Hackathon No-Limit Texas Hold'em Python bot 研发仓库。
 
 ## 当前提交版本
 
-**`mybot_13_0_draw_discipline_v2` (drawdisc_v2)** — ~758 行，Draw Discipline v2：基于 Q1 爆冷比赛的四个漏洞修复。
+**`mybot_13_2_draw_discipline_v3` (drawdisc_v3)** — 727 行，Draw Discipline v3：v1 + River 加注限制 + Barrel 计数。
 
-相比 v1 新增：River barrel 计数器 + 加注限制、翻前 cap 收紧 + 4bet commitment 门控、River 危险牌面感知（flush/straight 完成自动 fold）、Barrel 计数防 triple-bluff。沙盒验证 4/4 通过。
+基于 Q1 爆冷分析的三版本迭代后胜出版本。5 种子 Swiss（15 场）：场均 +6,995，爆冷率 6.7%（v1 同场 13.3%）。
 
-**`mybot_final_drawdiscipline_v1` (drawdisc_v1)** — 632 行，Draw Discipline (fold draws facing bets)。Q1 Primary 提交。
+改动极简（仅 ~70 行新增）：River 加注计数器（`_street_raise_count` + `_is_effective_nuts`）、公共牌两对检测（`_hero_board_two_pair`）、Flop bluff-raise 防护、Barrel 计数防 triple-bluff。不对翻前 cap、river 危险牌面 fold、bet sizing 做任何改动 — v2/v2.1 实验证明这些改动在多人局中适得其反。
 
+提交包: `提交/13.2-drawdiscipline-v3/bot.zip`。沙盒验证 4/4 通过。
+
+**`mybot_final_drawdiscipline_v1` (drawdisc_v1)** — 632 行，Draw Discipline。Q1 Primary 提交。
 96 桌 38,400 手合成：均值 +3,295 (58.3% 正, 24.0% 爆冷, mean rank 2.14)。
-提交包: `提交/drawdiscipline-v1-confirmed/bot.zip`。
 详见 `docs/research-runs/2026-06-01-submission-prior-weight-audit-and-drawdisc-package.md`
 
 **Pav-heavy 回退**: Bot 7.6 (`mybot_7_6_barrel_control_v1`, 767 行) — `提交/7.6-barrel-control-v1/bot.zip`。
