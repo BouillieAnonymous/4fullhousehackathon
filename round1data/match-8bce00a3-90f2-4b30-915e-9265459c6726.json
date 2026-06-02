@@ -1,0 +1,56 @@
+{
+  "match_id": "8bce00a3-90f2-4b30-915e-9265459c6726",
+  "tournament": null,
+  "round": 2,
+  "status": "complete",
+  "started_at": null,
+  "completed_at": "2026-05-30T10:52:42.191283+00:00",
+  "n_hands_target": 400,
+  "seed": null,
+  "bots": [
+    {
+      "bot_id": "08f160d6-533c-454d-8dd0-5781cfa621cc",
+      "bot_name": "Inefficiency",
+      "seat": 5,
+      "final_stack": 0,
+      "chip_delta": -10000
+    },
+    {
+      "bot_id": "1335ca2f-c347-40b8-82a0-07721962f78a",
+      "bot_name": "G-Forge",
+      "seat": 2,
+      "final_stack": 3860,
+      "chip_delta": -6140
+    },
+    {
+      "bot_id": "16be30cd-98bf-4be4-aa89-49e699d68577",
+      "bot_name": null,
+      "seat": 4,
+      "final_stack": 54440,
+      "chip_delta": 44440
+    },
+    {
+      "bot_id": "258ecfce-b6bd-4444-9315-dea4af394371",
+      "bot_name": null,
+      "seat": 3,
+      "final_stack": 1700,
+      "chip_delta": -8300
+    },
+    {
+      "bot_id": "a52cfea9-95e0-4840-ac8d-f241d2f61782",
+      "bot_name": "Yunfei5_3_0",
+      "seat": 0,
+      "final_stack": 0,
+      "chip_delta": -10000,
+      "bot_errors": []
+    },
+    {
+      "bot_id": "c313e7a1-a962-43ad-8555-ca9d355063c6",
+      "bot_name": "make_no_mistakes",
+      "seat": 1,
+      "final_stack": 0,
+      "chip_delta": -10000
+    }
+  ],
+  "hands": []
+}

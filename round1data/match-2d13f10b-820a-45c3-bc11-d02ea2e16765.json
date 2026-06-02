@@ -1,0 +1,56 @@
+{
+  "match_id": "2d13f10b-820a-45c3-bc11-d02ea2e16765",
+  "tournament": null,
+  "round": 1,
+  "status": "complete",
+  "started_at": null,
+  "completed_at": "2026-05-30T11:14:52.593787+00:00",
+  "n_hands_target": 200,
+  "seed": null,
+  "bots": [
+    {
+      "bot_id": "3a1bb3e0-f58c-46ce-88b8-0e16c2804016",
+      "bot_name": null,
+      "seat": 1,
+      "final_stack": 25819,
+      "chip_delta": 15819
+    },
+    {
+      "bot_id": "6e4f84dc-dec9-490a-a0b5-78125f453c19",
+      "bot_name": null,
+      "seat": 2,
+      "final_stack": 12840,
+      "chip_delta": 2840
+    },
+    {
+      "bot_id": "a52cfea9-95e0-4840-ac8d-f241d2f61782",
+      "bot_name": "Yunfei5_3_0",
+      "seat": 3,
+      "final_stack": 0,
+      "chip_delta": -10000,
+      "bot_errors": []
+    },
+    {
+      "bot_id": "be115799-d845-46ec-81a9-95e5077a58bd",
+      "bot_name": "aSIAN iNTELLIGENCE",
+      "seat": 4,
+      "final_stack": 21341,
+      "chip_delta": 11341
+    },
+    {
+      "bot_id": "e96bb836-f2d8-4832-a11c-7a5301653b2e",
+      "bot_name": "aggressor-v1",
+      "seat": 0,
+      "final_stack": 0,
+      "chip_delta": -10000
+    },
+    {
+      "bot_id": "f286cfc8-6bd0-4573-bb56-532a57b6e1be",
+      "bot_name": "TheDrayZee",
+      "seat": 5,
+      "final_stack": 0,
+      "chip_delta": -10000
+    }
+  ],
+  "hands": []
+}

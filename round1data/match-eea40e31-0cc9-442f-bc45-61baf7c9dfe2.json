@@ -1,0 +1,56 @@
+{
+  "match_id": "eea40e31-0cc9-442f-bc45-61baf7c9dfe2",
+  "tournament": "INTERNAL-Qualifier-Final3-1780344653",
+  "round": 2,
+  "status": "failed",
+  "started_at": null,
+  "completed_at": null,
+  "n_hands_target": 400,
+  "seed": null,
+  "bots": [
+    {
+      "bot_id": "4a429981-ba9c-49bc-87d6-d8bc850eeb60",
+      "bot_name": "Bob",
+      "seat": 1,
+      "final_stack": null,
+      "chip_delta": null
+    },
+    {
+      "bot_id": "73b5f367-f80a-47cf-9dbe-c48a2b3ebc24",
+      "bot_name": "Yunfei_8",
+      "seat": 4,
+      "final_stack": null,
+      "chip_delta": null,
+      "bot_errors": []
+    },
+    {
+      "bot_id": "9943fed9-5eda-4156-8820-1a5e35250b21",
+      "bot_name": null,
+      "seat": 2,
+      "final_stack": null,
+      "chip_delta": null
+    },
+    {
+      "bot_id": "d6097760-c142-4a7a-a60e-cab9f7f43319",
+      "bot_name": "CallMeMaybe",
+      "seat": 3,
+      "final_stack": null,
+      "chip_delta": null
+    },
+    {
+      "bot_id": "dd8d363c-21c0-4530-a1c4-7f0390267859",
+      "bot_name": "APEX",
+      "seat": 0,
+      "final_stack": null,
+      "chip_delta": null
+    },
+    {
+      "bot_id": "e9b9e43a-40f6-4079-bb19-9db7251c868c",
+      "bot_name": "BussBot",
+      "seat": 5,
+      "final_stack": null,
+      "chip_delta": null
+    }
+  ],
+  "hands": []
+}

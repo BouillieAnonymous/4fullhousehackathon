@@ -1,0 +1,98 @@
+{
+  "match_id": "97ace80f-c3de-4d78-8355-370bf85276cb",
+  "tournament": null,
+  "round": 1,
+  "status": "failed",
+  "started_at": null,
+  "completed_at": "2026-06-01T12:16:12.123392+00:00",
+  "n_hands_target": 800,
+  "seed": null,
+  "bots": [
+    {
+      "bot_id": "124c176f-12cb-48d4-bb54-f41ffe6e2a03",
+      "bot_name": "TheRecedingHairline",
+      "seat": 3,
+      "final_stack": null,
+      "chip_delta": null
+    },
+    {
+      "bot_id": "201ccbba-7dd1-4a26-8ee0-79e1c1c9e62f",
+      "bot_name": "FoundMyAlpha",
+      "seat": 2,
+      "final_stack": null,
+      "chip_delta": null
+    },
+    {
+      "bot_id": "695ec11e-4f7a-4bdd-b9d5-6b4987927f48",
+      "bot_name": "skantbot8",
+      "seat": 1,
+      "final_stack": null,
+      "chip_delta": null
+    },
+    {
+      "bot_id": "73b5f367-f80a-47cf-9dbe-c48a2b3ebc24",
+      "bot_name": "Yunfei_8",
+      "seat": 4,
+      "final_stack": null,
+      "chip_delta": null,
+      "bot_errors": []
+    },
+    {
+      "bot_id": "8be96d4d-1f0b-4418-b09b-4b4e562864a8",
+      "bot_name": "Polaris",
+      "seat": 5,
+      "final_stack": null,
+      "chip_delta": null
+    },
+    {
+      "bot_id": "b175a4d2-491d-4bbb-848e-d151abec9805",
+      "bot_name": "SevenDeuce",
+      "seat": 0,
+      "final_stack": null,
+      "chip_delta": null
+    },
+    {
+      "bot_id": "b634d2d1-fae3-47db-a71d-fa55cba20e45",
+      "bot_name": "V20e",
+      "seat": 5,
+      "final_stack": 0,
+      "chip_delta": -10000
+    },
+    {
+      "bot_id": "b98c80f9-6425-4815-b588-f7d4f889732f",
+      "bot_name": "b23a",
+      "seat": 3,
+      "final_stack": 0,
+      "chip_delta": -10000
+    },
+    {
+      "bot_id": "c2c04d09-8233-4e3d-ab4f-29c270b8fb5f",
+      "bot_name": "jotaro",
+      "seat": 0,
+      "final_stack": 0,
+      "chip_delta": -10000
+    },
+    {
+      "bot_id": "cfe5ff59-4505-422b-85ed-da13c10335f9",
+      "bot_name": "poker? I barely know her",
+      "seat": 2,
+      "final_stack": 0,
+      "chip_delta": -10000
+    },
+    {
+      "bot_id": "dac841b2-3ed5-4816-adaa-2326f501c7d1",
+      "bot_name": "VicOwens",
+      "seat": 1,
+      "final_stack": 60000,
+      "chip_delta": 50000
+    },
+    {
+      "bot_id": "efeca6fa-a61e-4999-96f2-0fb9b9552626",
+      "bot_name": "CrimsonBot",
+      "seat": 4,
+      "final_stack": 0,
+      "chip_delta": -10000
+    }
+  ],
+  "hands": []
+}

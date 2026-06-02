@@ -1,0 +1,56 @@
+{
+  "match_id": "f0e5cba9-c7a1-4004-b37f-396e06f7316d",
+  "tournament": "INTERNAL-Fullhouse-2026-Qualifier-v2",
+  "round": 1,
+  "status": "failed",
+  "started_at": null,
+  "completed_at": null,
+  "n_hands_target": 800,
+  "seed": null,
+  "bots": [
+    {
+      "bot_id": "31668dca-33a0-44d9-961d-a2ed231cdbb0",
+      "bot_name": "50CentRaise",
+      "seat": 4,
+      "final_stack": null,
+      "chip_delta": null
+    },
+    {
+      "bot_id": "4a9b04c3-ee55-4f15-b4ce-eef97278baca",
+      "bot_name": null,
+      "seat": 3,
+      "final_stack": null,
+      "chip_delta": null
+    },
+    {
+      "bot_id": "5e3f9062-843d-45c6-b915-20d981eab551",
+      "bot_name": "TheGong",
+      "seat": 5,
+      "final_stack": null,
+      "chip_delta": null
+    },
+    {
+      "bot_id": "68e83adb-4c78-44d8-9398-ec572e1a59e6",
+      "bot_name": "pokerjokersmoker",
+      "seat": 1,
+      "final_stack": null,
+      "chip_delta": null
+    },
+    {
+      "bot_id": "73b5f367-f80a-47cf-9dbe-c48a2b3ebc24",
+      "bot_name": "Yunfei_8",
+      "seat": 0,
+      "final_stack": null,
+      "chip_delta": null,
+      "bot_errors": []
+    },
+    {
+      "bot_id": "c0cf34af-df43-4b9b-b155-01d827e6166c",
+      "bot_name": "Darwinian_Alpha",
+      "seat": 2,
+      "final_stack": null,
+      "chip_delta": null
+    }
+  ],
+  "hands": []
+}

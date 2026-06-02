@@ -1,0 +1,56 @@
+{
+  "match_id": "0f2dc4e8-2433-42a2-8b96-c673f1757e1c",
+  "tournament": null,
+  "round": 1,
+  "status": "complete",
+  "started_at": null,
+  "completed_at": "2026-05-30T15:17:00.247154+00:00",
+  "n_hands_target": 800,
+  "seed": null,
+  "bots": [
+    {
+      "bot_id": "12e64308-90be-4049-9c2d-ad2bcba00f70",
+      "bot_name": "Tumble-Weed",
+      "seat": 2,
+      "final_stack": 41468,
+      "chip_delta": 31468
+    },
+    {
+      "bot_id": "37e08d2d-e008-47df-b8ef-692da3abf6d9",
+      "bot_name": null,
+      "seat": 3,
+      "final_stack": 0,
+      "chip_delta": -10000
+    },
+    {
+      "bot_id": "4cc672f3-ee99-4643-bb30-c5eacff08a0d",
+      "bot_name": "zoom-v2",
+      "seat": 5,
+      "final_stack": 0,
+      "chip_delta": -10000
+    },
+    {
+      "bot_id": "8e1f4336-c306-4377-93af-ea847e6861f7",
+      "bot_name": "BluffedMyWayHere",
+      "seat": 1,
+      "final_stack": 15270,
+      "chip_delta": 5270
+    },
+    {
+      "bot_id": "a52cfea9-95e0-4840-ac8d-f241d2f61782",
+      "bot_name": "Yunfei5_3_0",
+      "seat": 4,
+      "final_stack": 3262,
+      "chip_delta": -6738,
+      "bot_errors": []
+    },
+    {
+      "bot_id": "d8b7760d-b4df-4627-97fa-08e9ab2f2a20",
+      "bot_name": "Kairos",
+      "seat": 0,
+      "final_stack": 0,
+      "chip_delta": -10000
+    }
+  ],
+  "hands": []
+}

@@ -1,0 +1,100 @@
+{
+  "match_id": "aca2528c-2bf1-486c-892b-b454d394f9d5",
+  "tournament": null,
+  "round": 1,
+  "status": "failed",
+  "started_at": null,
+  "completed_at": "2026-06-01T12:35:12.362617+00:00",
+  "n_hands_target": 800,
+  "seed": null,
+  "bots": [
+    {
+      "bot_id": "0b5299b3-e77f-4646-b102-ac3250fcc84a",
+      "bot_name": "paru",
+      "seat": 2,
+      "final_stack": null,
+      "chip_delta": null
+    },
+    {
+      "bot_id": "1acebabc-1824-43c9-8e72-14edb9507fb3",
+      "bot_name": "goatv12",
+      "seat": 0,
+      "final_stack": 0,
+      "chip_delta": -10000
+    },
+    {
+      "bot_id": "25e72dc3-b085-4be8-a844-dceadfdcbe79",
+      "bot_name": "bot",
+      "seat": 4,
+      "final_stack": null,
+      "chip_delta": null
+    },
+    {
+      "bot_id": "4fbd61ae-c90e-40b4-8577-cf92119b3bc6",
+      "bot_name": "SharpeRatioed",
+      "seat": 4,
+      "final_stack": 0,
+      "chip_delta": -10000
+    },
+    {
+      "bot_id": "73b5f367-f80a-47cf-9dbe-c48a2b3ebc24",
+      "bot_name": "Yunfei_8",
+      "seat": 2,
+      "final_stack": 0,
+      "chip_delta": -10000,
+      "bot_errors": [
+        "timeout"
+      ]
+    },
+    {
+      "bot_id": "8f514650-2755-45f4-a8ad-fa63040e95e8",
+      "bot_name": "DK",
+      "seat": 1,
+      "final_stack": null,
+      "chip_delta": null
+    },
+    {
+      "bot_id": "9017ed06-58c0-4abd-b017-6a3e752489b9",
+      "bot_name": "russianjew",
+      "seat": 3,
+      "final_stack": null,
+      "chip_delta": null
+    },
+    {
+      "bot_id": "b13179b9-2be2-44e5-8575-295706f731c1",
+      "bot_name": null,
+      "seat": 5,
+      "final_stack": 22413,
+      "chip_delta": 12413
+    },
+    {
+      "bot_id": "c2a32d51-4b09-47f5-a5f8-028bdb147b7e",
+      "bot_name": "TheAngelWaiting",
+      "seat": 0,
+      "final_stack": null,
+      "chip_delta": null
+    },
+    {
+      "bot_id": "ecd7475c-eeea-4fcc-b57d-b2d895d65593",
+      "bot_name": "arlington",
+      "seat": 5,
+      "final_stack": null,
+      "chip_delta": null
+    },
+    {
+      "bot_id": "edf618b2-b50d-4514-be9e-517f5f057260",
+      "bot_name": "fluttershy",
+      "seat": 3,
+      "final_stack": 8303,
+      "chip_delta": -1697
+    },
+    {
+      "bot_id": "fbdd5fe1-74ee-40f3-93cc-bc4053728597",
+      "bot_name": "IoloBot",
+      "seat": 1,
+      "final_stack": 29284,
+      "chip_delta": 19284
+    }
+  ],
+  "hands": []
+}

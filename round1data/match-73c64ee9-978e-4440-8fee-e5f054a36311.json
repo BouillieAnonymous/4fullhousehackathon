@@ -1,0 +1,56 @@
+{
+  "match_id": "73c64ee9-978e-4440-8fee-e5f054a36311",
+  "tournament": null,
+  "round": 1,
+  "status": "complete",
+  "started_at": null,
+  "completed_at": "2026-05-30T11:21:00.312219+00:00",
+  "n_hands_target": 200,
+  "seed": null,
+  "bots": [
+    {
+      "bot_id": "0e320459-d2d9-4d63-9780-849965b561d1",
+      "bot_name": "HentaiVirus-v1",
+      "seat": 1,
+      "final_stack": 10988,
+      "chip_delta": 988
+    },
+    {
+      "bot_id": "7bd9142f-f6dd-47d7-9168-e95276578a3e",
+      "bot_name": null,
+      "seat": 4,
+      "final_stack": 11382,
+      "chip_delta": 1382
+    },
+    {
+      "bot_id": "8cb82370-df86-400d-9fc3-3b3a8540ea21",
+      "bot_name": "Streeter",
+      "seat": 0,
+      "final_stack": 0,
+      "chip_delta": -10000
+    },
+    {
+      "bot_id": "a52cfea9-95e0-4840-ac8d-f241d2f61782",
+      "bot_name": "Yunfei5_3_0",
+      "seat": 2,
+      "final_stack": 1263,
+      "chip_delta": -8737,
+      "bot_errors": []
+    },
+    {
+      "bot_id": "d261eb98-ea52-4309-9a62-09a2a128f1b9",
+      "bot_name": "winning",
+      "seat": 5,
+      "final_stack": 21007,
+      "chip_delta": 11007
+    },
+    {
+      "bot_id": "f61946f4-1ba2-4e29-923d-1dfe31605b40",
+      "bot_name": null,
+      "seat": 3,
+      "final_stack": 15360,
+      "chip_delta": 5360
+    }
+  ],
+  "hands": []
+}

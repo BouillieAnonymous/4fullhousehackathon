@@ -1,0 +1,59 @@
+{
+  "match_id": "7a218541-0bb5-4f8a-a27d-dae54befc182",
+  "tournament": null,
+  "round": 2,
+  "status": "complete",
+  "started_at": null,
+  "completed_at": "2026-05-30T11:39:28.529107+00:00",
+  "n_hands_target": 200,
+  "seed": null,
+  "bots": [
+    {
+      "bot_id": "5fbc21a3-3616-4e3a-92d8-51ec5a6c7e1d",
+      "bot_name": null,
+      "seat": 3,
+      "final_stack": 1108,
+      "chip_delta": -8892
+    },
+    {
+      "bot_id": "7817dc5a-5b78-4e65-afd3-c69ca6aa0e4b",
+      "bot_name": "ChipDeltaMaxx",
+      "seat": 1,
+      "final_stack": 0,
+      "chip_delta": -10000
+    },
+    {
+      "bot_id": "7bfaf8df-5f49-4710-9357-d8562840aa5e",
+      "bot_name": "thefish",
+      "seat": 4,
+      "final_stack": 31742,
+      "chip_delta": 21742
+    },
+    {
+      "bot_id": "a52cfea9-95e0-4840-ac8d-f241d2f61782",
+      "bot_name": "Yunfei5_3_0",
+      "seat": 2,
+      "final_stack": 21650,
+      "chip_delta": 11650,
+      "bot_errors": [
+        "timeout",
+        "timeout"
+      ]
+    },
+    {
+      "bot_id": "e96bb836-f2d8-4832-a11c-7a5301653b2e",
+      "bot_name": "aggressor-v1",
+      "seat": 5,
+      "final_stack": 0,
+      "chip_delta": -10000
+    },
+    {
+      "bot_id": "f05bf8ef-64e2-47ba-aadc-7aa45f1ac4b7",
+      "bot_name": null,
+      "seat": 0,
+      "final_stack": 5500,
+      "chip_delta": -4500
+    }
+  ],
+  "hands": []
+}

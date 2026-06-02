@@ -1,0 +1,56 @@
+{
+  "match_id": "f26989aa-a8f9-472c-8a03-0ae25a3b71fe",
+  "tournament": null,
+  "round": 2,
+  "status": "complete",
+  "started_at": null,
+  "completed_at": "2026-05-30T12:15:11.281295+00:00",
+  "n_hands_target": 100,
+  "seed": null,
+  "bots": [
+    {
+      "bot_id": "4a429981-ba9c-49bc-87d6-d8bc850eeb60",
+      "bot_name": "Bob",
+      "seat": 4,
+      "final_stack": 7370,
+      "chip_delta": -2630
+    },
+    {
+      "bot_id": "695ec11e-4f7a-4bdd-b9d5-6b4987927f48",
+      "bot_name": "skantbot8",
+      "seat": 3,
+      "final_stack": 901,
+      "chip_delta": -9099
+    },
+    {
+      "bot_id": "9ab270e6-9c50-4a94-8685-203588a811d7",
+      "bot_name": null,
+      "seat": 2,
+      "final_stack": 10643,
+      "chip_delta": 643
+    },
+    {
+      "bot_id": "a52cfea9-95e0-4840-ac8d-f241d2f61782",
+      "bot_name": "Yunfei5_3_0",
+      "seat": 0,
+      "final_stack": 5628,
+      "chip_delta": -4372,
+      "bot_errors": []
+    },
+    {
+      "bot_id": "edf618b2-b50d-4514-be9e-517f5f057260",
+      "bot_name": "fluttershy",
+      "seat": 1,
+      "final_stack": 27658,
+      "chip_delta": 17658
+    },
+    {
+      "bot_id": "f7977c61-1e9e-404f-acc4-d22bff24c536",
+      "bot_name": null,
+      "seat": 5,
+      "final_stack": 7800,
+      "chip_delta": -2200
+    }
+  ],
+  "hands": []
+}

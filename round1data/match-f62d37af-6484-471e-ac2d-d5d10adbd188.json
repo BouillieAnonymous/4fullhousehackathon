@@ -1,0 +1,56 @@
+{
+  "match_id": "f62d37af-6484-471e-ac2d-d5d10adbd188",
+  "tournament": null,
+  "round": 3,
+  "status": "complete",
+  "started_at": null,
+  "completed_at": "2026-05-30T10:57:39.321077+00:00",
+  "n_hands_target": 400,
+  "seed": null,
+  "bots": [
+    {
+      "bot_id": "2ec01885-4985-42e1-8dc3-7862c88c600d",
+      "bot_name": null,
+      "seat": 5,
+      "final_stack": 0,
+      "chip_delta": -10000
+    },
+    {
+      "bot_id": "39038a3f-1cf2-4a15-ac0f-6bd5bea82353",
+      "bot_name": null,
+      "seat": 1,
+      "final_stack": 0,
+      "chip_delta": -10000
+    },
+    {
+      "bot_id": "9943fed9-5eda-4156-8820-1a5e35250b21",
+      "bot_name": null,
+      "seat": 3,
+      "final_stack": 50673,
+      "chip_delta": 40673
+    },
+    {
+      "bot_id": "9f8f666f-d2df-405d-9c0b-480c5ab6325a",
+      "bot_name": "Gentle Lion",
+      "seat": 0,
+      "final_stack": 0,
+      "chip_delta": -10000
+    },
+    {
+      "bot_id": "a52cfea9-95e0-4840-ac8d-f241d2f61782",
+      "bot_name": "Yunfei5_3_0",
+      "seat": 4,
+      "final_stack": 0,
+      "chip_delta": -10000,
+      "bot_errors": []
+    },
+    {
+      "bot_id": "f61946f4-1ba2-4e29-923d-1dfe31605b40",
+      "bot_name": null,
+      "seat": 2,
+      "final_stack": 9327,
+      "chip_delta": -673
+    }
+  ],
+  "hands": []
+}

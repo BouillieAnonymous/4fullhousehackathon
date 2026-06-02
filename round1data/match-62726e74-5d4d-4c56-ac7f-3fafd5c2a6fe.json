@@ -1,0 +1,56 @@
+{
+  "match_id": "62726e74-5d4d-4c56-ac7f-3fafd5c2a6fe",
+  "tournament": "INTERNAL-Qualifier-Final3-1780344653",
+  "round": 1,
+  "status": "failed",
+  "started_at": null,
+  "completed_at": null,
+  "n_hands_target": 400,
+  "seed": null,
+  "bots": [
+    {
+      "bot_id": "4fbd61ae-c90e-40b4-8577-cf92119b3bc6",
+      "bot_name": "SharpeRatioed",
+      "seat": 0,
+      "final_stack": null,
+      "chip_delta": null
+    },
+    {
+      "bot_id": "73b5f367-f80a-47cf-9dbe-c48a2b3ebc24",
+      "bot_name": "Yunfei_8",
+      "seat": 3,
+      "final_stack": null,
+      "chip_delta": null,
+      "bot_errors": []
+    },
+    {
+      "bot_id": "8933ff63-8b43-4064-b123-b930fec41e73",
+      "bot_name": "BabyShark",
+      "seat": 5,
+      "final_stack": null,
+      "chip_delta": null
+    },
+    {
+      "bot_id": "8f768c2c-000f-47f6-a155-6c8724d351f4",
+      "bot_name": "Athena",
+      "seat": 1,
+      "final_stack": null,
+      "chip_delta": null
+    },
+    {
+      "bot_id": "a9d53ccb-63fa-452d-809e-c05f9b415b12",
+      "bot_name": "simplytk",
+      "seat": 4,
+      "final_stack": null,
+      "chip_delta": null
+    },
+    {
+      "bot_id": "fd84a1b8-1527-4a3c-8230-4cfa63b81b21",
+      "bot_name": "Basilisk",
+      "seat": 2,
+      "final_stack": null,
+      "chip_delta": null
+    }
+  ],
+  "hands": []
+}
