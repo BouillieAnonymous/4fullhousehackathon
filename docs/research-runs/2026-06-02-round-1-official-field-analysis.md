@@ -124,20 +124,20 @@ Interpretation: rank 31 provides useful headroom, but it does not justify a high
 
 ## Local Downloaded Match Subset
 
-The local downloaded subset is not identical to the portal leaderboard aggregation and must not replace the official row:
+Completed-match results in the local downloaded subset reconcile exactly with the portal row for `Yunfei_8`. Failed records remain a separate evidence scope and must not be mixed into strategy-result aggregates:
 
-| Bot | Locally seen appearances | Completed local results | Missing / failed local results | Local aggregate delta | Local average delta | Local busts |
+| Bot | Locally seen appearances | `status=complete` results | Failed-match exposures | Complete-match aggregate delta | Complete-match average delta | Complete-match busts |
 |---|---:|---:|---:|---:|---:|---:|
-| `Yunfei_8` | 17 | 13 | 4 | +112,516 | +8,655.08 | 7 |
+| `Yunfei_8` | 17 | 12 | 5 | +122,516 | +10,209.67 | 6 |
 | `Yunfei5_3_0` | 9 | 9 | 0 | -47,867 | -5,318.56 | 4 |
 
-The portal row for `Yunfei_8` shows 12 matches and `+122,516`, while the local subset contains 13 completed deltas summing to `+112,516`. This mismatch confirms that the saved JSON files are a personal download subset with failed and extra records, not a canonical leaderboard ledger. Use the portal row for official standing.
+The portal row for `Yunfei_8` shows 12 matches and `+122,516`. The 12 locally downloaded `status=complete` records sum to exactly `+122,516`, with an unrounded average of `+10,209.67`; the portal displays the rounded value `+10,210`. One additional `status=failed` record contains a numeric `-10,000` delta. That failed-record delta is excluded from the official row and must not be counted as a completed strategy result.
 
 The match-history page visibly lists 12 personal bot-name entries, representing 9 unique names after deduplication. This includes historical variants such as `Yunfei_8`, `Yunfei_7_6`, `Yunfei_7_0`, `Yunfei_anti_balanced_v1`, and `Yunfei5_3_0`.
 
-### Timeout Evidence
+### Failed-Record Evidence
 
-One downloaded failed placeholder for `Yunfei_8` records:
+Five downloaded records with `status=failed` include `Yunfei_8`. One records:
 
 ```text
 match_id: aca2528c-2bf1-486c-892b-b454d394f9d5
@@ -145,7 +145,7 @@ status: failed
 bot_errors: ["timeout"]
 ```
 
-The saved exports do not prove whether this timeout affected official leaderboard scoring, but it is actionable reliability evidence before Qualification 2.
+The five failed records have empty hand logs and omit replay seeds. A separate [Qualification 1 Failure Analysis](2026-06-02-round-1-failure-analysis.md) classifies their export shapes. This report does not pursue timeout profiling.
 
 ## Full-Hand Behavior Subset
 
@@ -185,14 +185,14 @@ The field subset is preflop-heavy and usually resolves small: median pot is exac
 ## Failures / Timeouts
 
 - Claude Code was invoked twice with a fixed stable prefix and a dedicated Round 1 session ID. Both attempts failed with `API Error: Unable to connect to API (ConnectionRefused)` before useful work completed. The parser and report were completed directly.
-- One organizer-exported failed placeholder records a `Yunfei_8` timeout, as described above.
+- Five organizer-exported records have `status=failed`; one records a `Yunfei_8` timeout, as described above.
 - Four leaderboard rows expose numeric rank metrics but omit visible bot/player names in the saved MHTML. The parser preserves these rows with null names so rank positions and cutoff remain intact.
 
 ## Interpretation
 
 1. `Yunfei_8` had a strong Qualification 1 result: rank 31, with a +4,326 average-delta buffer over the visible Top 64 cutoff.
 2. The Top 64 boundary is tight and Qualification 2 still matters. A second-round collapse can consume the buffer.
-3. The strongest actionable issue is reliability: reproduce and eliminate the observed timeout before changing strategy.
+3. Failed-record deltas must be excluded from strategy aggregates. With that correction, local completed `Yunfei_8` results reconcile exactly with the portal row.
 4. The official field snapshot is materially more fold-heavy than a generic high-action mental model: 77.90% of logged hands end preflop and the median pot is 150.
 5. The field tendency suggests a profiling direction around unopened-pot steals or low-risk initiative, not a broad call-widening or multiway aggression rewrite.
 6. `Yunfei_8` must be mapped back to its exact repository source and submission SHA before any Qualification 2 upload recommendation is finalized.
@@ -204,19 +204,17 @@ The field subset is preflop-heavy and usually resolves small: median pot is exac
 For Qualification 2, prioritize:
 
 1. Map `Yunfei_8` to exact source, package path, and SHA-256.
-2. Reproduce the exported timeout and validate the mapped package.
-3. Preserve Qualification 1 headroom with a low-variance package decision.
-4. Profile unopened-pot and steal-opportunity surfaces before considering any narrow aggression adjustment.
-5. Re-run this parser when Qualification 2 exports arrive and recompute the actual combined cutoff.
+2. Preserve Qualification 1 headroom with a low-variance package decision.
+3. Profile unopened-pot and steal-opportunity surfaces before considering any narrow aggression adjustment.
+4. Re-run this parser when Qualification 2 exports arrive and recompute the actual combined cutoff.
 
 ## Next Experiment
 
-Run a `Yunfei_8` upload provenance and timeout audit:
+Run a read-only unopened-pot and steal-opportunity profile against the Qualification 1 hand logs:
 
-1. Identify the uploaded source/package corresponding to `Yunfei_8`.
-2. Run local validator and targeted timeout profiling on that exact package.
-3. Compare its mechanism and SHA-256 with the current drawdisc primary and Bot 7.6 rollback.
-4. Only after reliability is confirmed, profile a read-only unopened-pot steal direction against the Qualification 1 hand logs.
+1. Identify unopened-pot opportunities from the available action logs.
+2. Compare observed action surfaces for `Yunfei_8` and the logged field subset.
+3. Keep the study read-only until a narrow, measurable override surface is demonstrated.
 
 ## Artifacts
 

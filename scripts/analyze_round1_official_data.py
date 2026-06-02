@@ -339,9 +339,11 @@ def bot_round1_summaries(canonical: list[dict[str, Any]]) -> list[dict[str, Any]
                     "bot_id": bot_id,
                     "bot_names": set(),
                     "matches_seen": 0,
-                    "completed_results": 0,
-                    "failed_or_missing_results": 0,
-                    "chip_deltas": [],
+                    "complete_match_results": 0,
+                    "failed_match_exposures": 0,
+                    "failed_match_numeric_delta_results": 0,
+                    "missing_delta_results": 0,
+                    "complete_match_chip_deltas": [],
                     "portal_owner_candidate": False,
                     "bot_error_count": 0,
                 },
@@ -350,29 +352,38 @@ def bot_round1_summaries(canonical: list[dict[str, Any]]) -> list[dict[str, Any]
                 entry["bot_names"].add(str(bot["bot_name"]))
             entry["matches_seen"] += 1
             delta = int_or_none(bot.get("chip_delta"))
-            if delta is None:
-                entry["failed_or_missing_results"] += 1
+            if match["status"] == "complete" and delta is not None:
+                entry["complete_match_results"] += 1
+                entry["complete_match_chip_deltas"].append(delta)
             else:
-                entry["completed_results"] += 1
-                entry["chip_deltas"].append(delta)
+                if match["status"] == "failed":
+                    entry["failed_match_exposures"] += 1
+                    if delta is not None:
+                        entry["failed_match_numeric_delta_results"] += 1
+                if delta is None:
+                    entry["missing_delta_results"] += 1
             if "bot_errors" in bot:
                 entry["portal_owner_candidate"] = True
                 entry["bot_error_count"] += len(bot.get("bot_errors") or [])
 
     records: list[dict[str, Any]] = []
     for entry in bots.values():
-        deltas = entry.pop("chip_deltas")
+        deltas = entry.pop("complete_match_chip_deltas")
         entry["bot_names"] = sorted(entry["bot_names"])
         entry["primary_name"] = entry["bot_names"][0] if entry["bot_names"] else None
-        entry["aggregate_chip_delta"] = sum(deltas) if deltas else None
-        entry["avg_chip_delta"] = round(mean(deltas), 2) if deltas else None
-        entry["positive_results"] = sum(delta > 0 for delta in deltas)
-        entry["bust_results"] = sum(delta == -10_000 for delta in deltas)
+        entry["aggregate_complete_match_chip_delta"] = sum(deltas) if deltas else None
+        entry["avg_complete_match_chip_delta"] = round(mean(deltas), 2) if deltas else None
+        entry["positive_complete_match_results"] = sum(delta > 0 for delta in deltas)
+        entry["bust_complete_match_results"] = sum(delta == -10_000 for delta in deltas)
         records.append(entry)
 
     ranked = sorted(
-        [record for record in records if record["avg_chip_delta"] is not None],
-        key=lambda record: (-record["avg_chip_delta"], record["primary_name"] or "", record["bot_id"]),
+        [record for record in records if record["avg_complete_match_chip_delta"] is not None],
+        key=lambda record: (
+            -record["avg_complete_match_chip_delta"],
+            record["primary_name"] or "",
+            record["bot_id"],
+        ),
     )
     for rank, record in enumerate(ranked, start=1):
         record["observed_subset_rank_by_avg"] = rank

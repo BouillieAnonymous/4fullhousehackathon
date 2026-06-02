@@ -1,0 +1,42 @@
+{
+  "classification_counts": {
+    "failed_partial_result_record": 2,
+    "failed_unscored_placeholder": 3
+  },
+  "downloaded_json_file_count": 27,
+  "failed_bot_entry_count": 42,
+  "failed_bot_entry_missing_delta_count": 30,
+  "failed_bot_entry_populated_delta_count": 12,
+  "failed_records_with_completed_at": 2,
+  "failed_records_with_hands_logged": 0,
+  "failed_records_with_reused_seat_indexes": 2,
+  "failed_records_with_seed": 0,
+  "failed_records_with_started_at": 0,
+  "failed_records_with_tournament": 3,
+  "failed_unique_match_count": 5,
+  "limitations": [
+    "All downloaded failed records have empty hands arrays, so action-level causes cannot be reconstructed.",
+    "All downloaded failed records omit seeds and started_at values, so original execution states cannot be replayed.",
+    "Only Yunfei_8 entries expose bot_errors fields. Missing opponent bot_errors fields must not be interpreted as proof that opponents had no errors.",
+    "Failed records with 12 bot entries reuse seat indexes. The export does not document the aggregation semantics, so this report does not infer them."
+  ],
+  "nonempty_bot_error_counts": {
+    "timeout": 1
+  },
+  "source_dir": "round1data",
+  "unique_match_id_count": 26,
+  "yunfei_8_failed_exposure": {
+    "bot_errors": {
+      "timeout": 1
+    },
+    "bot_errors_field_exposures": 5,
+    "bot_id": "73b5f367-f80a-47cf-9dbe-c48a2b3ebc24",
+    "bot_names": [
+      "Yunfei_8"
+    ],
+    "failed_match_exposures": 5,
+    "missing_delta_results_in_failed_matches": 4,
+    "nonempty_bot_error_exposures": 1,
+    "numeric_delta_results_in_failed_matches": 1
+  }
+}

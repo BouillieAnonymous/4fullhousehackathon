@@ -20,9 +20,9 @@ Fullhouse Hackathon No-Limit Texas Hold'em Python bot 研发仓库。
 
 `round1data/` portal 快照显示 `Yunfei_8` 在 Qualification 1 排名 **#31**：12 场，总计 **+122,516**，平均 **+10,210/场**，胜率 41.7%。可见 Top 64 cutoff 为 **+5,884/场**，当前领先 **+4,326/场**。
 
-用户确认后续还有 Qualification 2，两轮结果结合后决定 Top 64。当前 #31 有缓冲，但不能据此冒险做宽泛策略重写；下一优先级是映射 `Yunfei_8` 上传包并复现一条导出的 `timeout`，随后再做只读 unopened-pot / steal 方向剖析。
+用户确认后续还有 Qualification 2，两轮结果结合后决定 Top 64。失败分析已纠正本地聚合口径：只统计 `status=complete` 后，`Yunfei_8` 本地 12 场 `+122,516` 与 portal 官方行完全一致；5 条 failed 记录独立归档，不混入策略收益。当前 #31 有缓冲，但不能据此冒险做宽泛策略重写；下一优先级是只读 unopened-pot / steal 方向剖析。
 
-详见 `docs/research-runs/2026-06-02-round-1-official-field-analysis.md`
+详见 `docs/research-runs/2026-06-02-round-1-official-field-analysis.md` 和 `docs/research-runs/2026-06-02-round-1-failure-analysis.md`
 
 ## 技术路线全景
 
@@ -274,7 +274,8 @@ cd docs\official-fullhouse-engine
 
 | 日期 | 报告 | 内容 |
 |------|------|------|
-| 2026-06-02 | [Qualification 1 Official Field Analysis](docs/research-runs/2026-06-02-round-1-official-field-analysis.md) | 主办方 portal 快照与本地下载子集分析；`Yunfei_8` Qualification 1 排名 #31，平均 +10,210/场，对可见 Top 64 cutoff +5,884/场领先 +4,326；12 个完整日志共 5,276 手，77.90% 手牌翻前结束；发现 1 条 timeout；后续 Qualification 2 前优先做上传包映射与稳定性审计 |
+| 2026-06-02 | [Qualification 1 Failure Analysis](docs/research-runs/2026-06-02-round-1-failure-analysis.md) | 失败记录口径纠正：5 条 `status=failed` 中 3 条无计分占位、2 条部分结果；失败记录不混入策略收益。纠正后 `Yunfei_8` 本地 12 场 complete 合计 +122,516，与 portal 官方行完全一致；下一步只读 unopened-pot / steal 剖析 |
+| 2026-06-02 | [Qualification 1 Official Field Analysis](docs/research-runs/2026-06-02-round-1-official-field-analysis.md) | 主办方 portal 快照与本地下载子集分析；`Yunfei_8` Qualification 1 排名 #31，平均 +10,210/场，对可见 Top 64 cutoff +5,884/场领先 +4,326；12 个完整日志共 5,276 手，77.90% 手牌翻前结束；5 条 failed 记录与策略收益分离；后续优先做只读 unopened-pot / steal 剖析 |
 | 2026-06-01 | [Bot 12.1 Small-Multiway Exploit Direction](docs/research-runs/2026-06-01-bot-12-1-small-multiway-exploit-direction.md) | 方向研究: instrumented drawdisc_v1 上两对手单次加注剥削 override 剖析；6 桌 2,400 手，35 候选，所有被 g1 (单次加注) 挡住，0 合格；playable-fold call site 在 6-max 中缺乏可利用面；决策 B: REJECT；12.x 两个独立研究累计 404 个 call-site reaches，0 激活 |
 | 2026-06-01 | [Bot 12.0 Confidence Exploit Override Build & Smoke](docs/research-runs/2026-06-01-bot-12-0-confidence-exploit-override-build-and-smoke.md) | 已实现 drawdisc 默认 + 高置信度翻前 exploit override；validator PASS，12/12 桌完成；369 个 playable fold 候选全部被 heads-up 条件挡住，0 次激活；结论 INCONCLUSIVE / 结构性 blocker；提交包不变 |
 | 2026-06-01 | [Bot 5.3.4 Independent Route Direct Comparison](docs/research-runs/2026-06-01-bot-5-3-4-independent-direct-comparison.md) | **REJECT**: 12桌4,799手资格赛格式直接对比；Bot5.3.4 mean -82 vs drawdisc +385 (gap -467); bust 66.7% vs 50.0%；Mixed场改进 (+9,217) 但Reference场100%爆冷；5.2.7和5.3.4双向REJECT；Bot5架构评估完成 |
