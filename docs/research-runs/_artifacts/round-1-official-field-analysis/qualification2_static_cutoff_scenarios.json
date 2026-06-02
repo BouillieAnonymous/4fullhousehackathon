@@ -1,56 +1,6 @@
 {
-  "available": true,
-  "hero_bot_name": "Yunfei_8",
-  "hero_q1_avg_delta_per_match": 10210,
-  "hero_q1_matches": 12,
-  "hero_q1_total_delta": 122516,
+  "available": false,
   "limitations": [
-    "User-provided competition context says Qualification 1 and Qualification 2 results will be combined for Top 64 advancement.",
-    "These are static-cutoff illustrations only. The Qualification 2 field, match count, leaderboard distribution, and final cutoff may change.",
-    "The portal displays ranking by average chip delta per match. Final organizer aggregation rules should be rechecked when Qualification 2 opens."
-  ],
-  "projection_assumed_q2_matches": 12,
-  "projection_scenarios": [
-    {
-      "combined_avg": 104.83,
-      "margin_vs_static_q1_cutoff": -5779.17,
-      "q2_avg": -10000
-    },
-    {
-      "combined_avg": 5104.83,
-      "margin_vs_static_q1_cutoff": -779.17,
-      "q2_avg": 0
-    },
-    {
-      "combined_avg": 6104.83,
-      "margin_vs_static_q1_cutoff": 220.83,
-      "q2_avg": 2000
-    },
-    {
-      "combined_avg": 7604.83,
-      "margin_vs_static_q1_cutoff": 1720.83,
-      "q2_avg": 5000
-    },
-    {
-      "combined_avg": 10104.83,
-      "margin_vs_static_q1_cutoff": 4220.83,
-      "q2_avg": 10000
-    }
-  ],
-  "q1_margin_vs_top64_cutoff_avg_delta_per_match": 4326,
-  "q1_top64_cutoff_avg_delta_per_match": 5884,
-  "required_q2_avg_scenarios": [
-    {
-      "q2_matches": 12,
-      "required_q2_avg_to_exceed_static_q1_cutoff": 1558.33
-    },
-    {
-      "q2_matches": 13,
-      "required_q2_avg_to_exceed_static_q1_cutoff": 1891.08
-    },
-    {
-      "q2_matches": 15,
-      "required_q2_avg_to_exceed_static_q1_cutoff": 2423.47
-    }
+    "Portal cutoff or your-bot summary row is unavailable."
   ]
 }
