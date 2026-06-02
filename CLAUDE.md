@@ -8,7 +8,6 @@
 - 每次改完检查 `git status`，确认没有遗漏的 untracked 或 modified 文件
 - Commit message 使用英文，简洁描述改动内容
 - 如果有多个逻辑独立的改动，分多次 commit
-- 结尾加上 `Co-Authored-By: Claude <noreply@anthropic.com>`
 
 ### 2. 所有 Bot 测试使用项目自带的 Python 环境
 
