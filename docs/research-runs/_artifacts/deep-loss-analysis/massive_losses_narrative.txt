@@ -1,0 +1,455 @@
+
+================================================================================
+MASSIVE LOSS #1 | 6aaa931f | Hand #116 | Cost: 37,136
+================================================================================
+Hand #116 | Street: preflop | Pot: 37286
+  Seat2(S2): small_blind 50
+  CallMeMaybe(S3): big_blind 100
+  Yunfei_8(S4): all_in 37136 [YUNFEI]
+  APEX(S0): fold
+  Bob(S1): fold
+  Seat2(S2): fold
+  CallMeMaybe(S3): fold
+  WINNER: BussBot +37286
+
+================================================================================
+MASSIVE LOSS #2 | 4c105272 | Hand #144 | Cost: 20,523
+================================================================================
+Hand #144 | Street: river | Pot: 36617
+Board: 8c 5s 7d Th 6h
+  gto(S1): small_blind 50
+  Yunfei_8(S2): big_blind 100 [YUNFEI]
+  make_no_mistakes(S3): raise 350
+  TheDrayZee(S0): fold
+  gto(S1): fold
+  Yunfei_8(S2): call 250 [YUNFEI]
+  Yunfei_8(S2): raise 450 [YUNFEI]
+  make_no_mistakes(S3): call 450
+  Yunfei_8(S2): raise 990 [YUNFEI]
+  make_no_mistakes(S3): raise 2640
+  Yunfei_8(S2): raise 9570 [YUNFEI]
+  make_no_mistakes(S3): call 6930
+  Yunfei_8(S2): all_in 9163 [YUNFEI]
+  make_no_mistakes(S3): call 9163
+  WINNER: bot +34118
+  WINNER: make_no_mistakes +2499
+  Revealed:
+    bot(S5): Td, 9d
+    make_no_mistakes(S3): 8s, 8h
+
+================================================================================
+MASSIVE LOSS #3 | 4c105272 | Hand #183 | Cost: 18,448
+================================================================================
+Hand #183 | Street: river | Pot: 34510
+Board: 2h 2d Kd Kh Qc
+  gto(S1): small_blind 50
+  Yunfei_8(S2): big_blind 100 [YUNFEI]
+  TheDrayZee(S0): raise 300
+  gto(S1): fold
+  Yunfei_8(S2): call 200 [YUNFEI]
+  Yunfei_8(S2): raise 487 [YUNFEI]
+  TheDrayZee(S0): call 487
+  Yunfei_8(S2): raise 1218 [YUNFEI]
+  TheDrayZee(S0): raise 3654
+  Yunfei_8(S2): raise 6090 [YUNFEI]
+  TheDrayZee(S0): call 2436
+  Yunfei_8(S2): raise 10353 [YUNFEI]
+  TheDrayZee(S0): call 10353
+  WINNER: gto +34510
+  Revealed:
+    bot(S5): 7s, 7h
+    gto(S1): Qd, 7d
+
+================================================================================
+MASSIVE LOSS #4 | f5714bf6 | Hand #11 | Cost: 13,470
+================================================================================
+Hand #11 | Street: river | Pot: 30250
+Board: 9s 5s Ad 6s Qc
+  bot(S2): small_blind 50
+  Yunfei_8(S3): big_blind 100 [YUNFEI]
+  Eigen(S4): fold
+  PotDonator(S0): fold
+  ApexPredator(S1): raise 400
+  bot(S2): fold
+  Yunfei_8(S3): call 300 [YUNFEI]
+  Yunfei_8(S3): raise 4573 [YUNFEI]
+  ApexPredator(S1): raise 13070
+  Yunfei_8(S3): call 8497 [YUNFEI]
+  ApexPredator(S1): all_in 8380
+  WINNER: bot +30250
+  Revealed:
+    Eigen(S4): Jc, Ts
+    bot(S2): As, 8h
+
+================================================================================
+MASSIVE LOSS #5 | 5ab42662 | Hand #205 | Cost: 12,399
+================================================================================
+Hand #205 | Street: river | Pot: 24898
+Board: Jd 8c 7s Tc 2c
+  Yunfei_8(S2): small_blind 50 [YUNFEI]
+  Seat3(S3): big_blind 100
+  Bot1(S0): fold
+  Seat1(S1): raise 260
+  Yunfei_8(S2): call 210 [YUNFEI]
+  Seat3(S3): fold
+  Yunfei_8(S2): raise 520 [YUNFEI]
+  Seat1(S1): raise 1320
+  Yunfei_8(S2): call 800 [YUNFEI]
+  Yunfei_8(S2): raise 2412 [YUNFEI]
+  Seat1(S1): call 2412
+  Yunfei_8(S2): raise 8407 [YUNFEI]
+  Seat1(S1): call 8407
+  WINNER: Seat1 +24898
+  Revealed:
+    Yunfei_8(S2): Js, Ts
+    Seat1(S1): 7c, 9h
+
+================================================================================
+MASSIVE LOSS #6 | 6aaa931f | Hand #88 | Cost: 11,450
+================================================================================
+Hand #88 | Street: preflop | Pot: 12600
+  Yunfei_8(S4): small_blind 50 [YUNFEI]
+  APEX(S0): big_blind 100
+  Bob(S1): fold
+  Seat2(S2): fold
+  CallMeMaybe(S3): fold
+  Yunfei_8(S4): raise 600 [YUNFEI]
+  APEX(S0): raise 1800
+  Yunfei_8(S4): raise 10800 [YUNFEI]
+  APEX(S0): fold
+  WINNER: BussBot +12600
+
+================================================================================
+MASSIVE LOSS #7 | 0ce87952 | Hand #1 | Cost: 8,578
+================================================================================
+Hand #1 | Street: river | Pot: 17556
+Board: Qd 6d 7h Kd 9d
+  Oxvard(S2): small_blind 50
+  CallMeMaybe(S3): big_blind 100
+  Axiom(S4): fold
+  EigenJoker(S5): fold
+  Yunfei_8(S0): call 100 [YUNFEI]
+  Seat1(S1): fold
+  Oxvard(S2): raise 400
+  CallMeMaybe(S3): call 300
+  Yunfei_8(S0): call 300 [YUNFEI]
+  Oxvard(S2): check
+  CallMeMaybe(S3): check
+  Yunfei_8(S0): check [YUNFEI]
+  Oxvard(S2): check
+  CallMeMaybe(S3): check
+  Yunfei_8(S0): raise 1248 [YUNFEI]
+  Oxvard(S2): fold
+  CallMeMaybe(S3): call 1248
+  CallMeMaybe(S3): raise 6930
+  Yunfei_8(S0): call 6930 [YUNFEI]
+  WINNER: CallMeMaybe +17556
+  Revealed:
+    Yunfei_8(S0): Kc, Jd
+    CallMeMaybe(S3): 8c, Ad
+
+================================================================================
+MASSIVE LOSS #8 | 4c105272 | Hand #77 | Cost: 7,840
+================================================================================
+Hand #77 | Street: river | Pot: 18480
+Board: 8d 5d 5h Qc 7h
+  make_no_mistakes(S3): small_blind 50
+  paru(S4): big_blind 100
+  TheDrayZee(S0): fold
+  gto(S1): fold
+  Yunfei_8(S2): raise 250 [YUNFEI]
+  make_no_mistakes(S3): call 200
+  paru(S4): call 150
+  make_no_mistakes(S3): raise 450
+  paru(S4): call 450
+  Yunfei_8(S2): raise 2550 [YUNFEI]
+  make_no_mistakes(S3): call 2100
+  paru(S4): call 2100
+  make_no_mistakes(S3): raise 5040
+  paru(S4): fold
+  Yunfei_8(S2): call 5040 [YUNFEI]
+  make_no_mistakes(S3): fold
+  WINNER: make_no_mistakes +18480
+
+================================================================================
+MASSIVE LOSS #9 | 0ce87952 | Hand #72 | Cost: 6,451
+================================================================================
+Hand #72 | Street: river | Pot: 9494
+Board: Qs 7h Qd Qh 8h
+  Seat1(S1): small_blind 50
+  Oxvard(S2): big_blind 100
+  Yunfei_8(S0): call 100 [YUNFEI]
+  Seat1(S1): raise 400
+  Oxvard(S2): raise 1520
+  Yunfei_8(S0): call 1420 [YUNFEI]
+  Seat1(S1): fold
+  Oxvard(S2): raise 1123
+  Yunfei_8(S0): call 1123 [YUNFEI]
+  Oxvard(S2): check
+  Yunfei_8(S0): check [YUNFEI]
+  Oxvard(S2): check
+  Yunfei_8(S0): raise 3808 [YUNFEI]
+  Oxvard(S2): fold
+  WINNER: Seat1 +9494
+
+================================================================================
+MASSIVE LOSS #10 | abcdc7fa | Hand #565 | Cost: 6,045
+================================================================================
+Hand #565 | Street: river | Pot: 12190
+Board: 6d As Ts 5c 2c
+  72o(S2): small_blind 50
+  ndrwbot(S0): big_blind 100
+  Yunfei_8(S1): raise 200 [YUNFEI]
+  72o(S2): call 150
+  ndrwbot(S0): fold
+  72o(S2): raise 475
+  Yunfei_8(S1): call 475 [YUNFEI]
+  72o(S2): raise 1377
+  Yunfei_8(S1): call 1377 [YUNFEI]
+  72o(S2): raise 3993
+  Yunfei_8(S1): call 3993 [YUNFEI]
+  WINNER: Seat5 +6095
+  WINNER: talan +6095
+  Revealed:
+    Seat5(S5): Ac, Ks
+    talan(S4): Ad, Kc
+
+================================================================================
+MASSIVE LOSS #11 | 6aaa931f | Hand #63 | Cost: 5,366
+================================================================================
+Hand #63 | Street: river | Pot: 7534
+Board: Ah Qc Jh As Jd
+  Yunfei_8(S4): small_blind 50 [YUNFEI]
+  APEX(S0): big_blind 100
+  Bob(S1): raise 300
+  Seat2(S2): fold
+  CallMeMaybe(S3): fold
+  Yunfei_8(S4): call 250 [YUNFEI]
+  APEX(S0): fold
+  Yunfei_8(S4): raise 525 [YUNFEI]
+  Bob(S1): call 525
+  Yunfei_8(S4): raise 1312 [YUNFEI]
+  Bob(S1): call 1312
+  Yunfei_8(S4): raise 3229 [YUNFEI]
+  WINNER: Bob +2118
+  WINNER: BussBot +5416
+  Revealed:
+    Bob(S1): Ks, Ac
+    BussBot(S5): Ad, 5d
+
+================================================================================
+MASSIVE LOSS #12 | abcdc7fa | Hand #610 | Cost: 3,832
+================================================================================
+Hand #610 | Street: river | Pot: 7764
+Board: 7h 2d Jd Ts 6s
+  72o(S2): small_blind 50
+  ndrwbot(S0): big_blind 100
+  Yunfei_8(S1): raise 200 [YUNFEI]
+  72o(S2): call 150
+  ndrwbot(S0): fold
+  72o(S2): check
+  Yunfei_8(S1): raise 513 [YUNFEI]
+  72o(S2): call 513
+  72o(S2): check
+  Yunfei_8(S1): raise 1178 [YUNFEI]
+  72o(S2): call 1178
+  72o(S2): check
+  Yunfei_8(S1): raise 1941 [YUNFEI]
+  72o(S2): call 1941
+  WINNER: talan +7764
+  Revealed:
+    Seat5(S5): Ah, Kc
+    talan(S4): 7c, Kd
+
+================================================================================
+MASSIVE LOSS #13 | abcdc7fa | Hand #391 | Cost: 3,712
+================================================================================
+Hand #391 | Street: preflop | Pot: 4642
+  72o(S2): small_blind 50
+  ndrwbot(S0): big_blind 100
+  Yunfei_8(S1): raise 200 [YUNFEI]
+  72o(S2): fold
+  ndrwbot(S0): raise 1080
+  Yunfei_8(S1): raise 3512 [YUNFEI]
+  ndrwbot(S0): fold
+  WINNER: talan +4642
+
+================================================================================
+MASSIVE LOSS #14 | abcdc7fa | Hand #463 | Cost: 3,712
+================================================================================
+Hand #463 | Street: preflop | Pot: 36158
+  72o(S2): small_blind 50
+  ndrwbot(S0): big_blind 100
+  Yunfei_8(S1): raise 200 [YUNFEI]
+  72o(S2): fold
+  ndrwbot(S0): raise 1080
+  Yunfei_8(S1): raise 3512 [YUNFEI]
+  ndrwbot(S0): all_in 32596
+  Yunfei_8(S1): fold [YUNFEI]
+  WINNER: Breaker +36158
+
+================================================================================
+MASSIVE LOSS #15 | 0ce87952 | Hand #9 | Cost: 3,569
+================================================================================
+Hand #9 | Street: river | Pot: 9359
+Board: Kc 3h Ad Ah Js
+  Axiom(S4): small_blind 50
+  EigenJoker(S5): big_blind 100
+  Yunfei_8(S0): call 100 [YUNFEI]
+  Seat1(S1): fold
+  Oxvard(S2): raise 350
+  CallMeMaybe(S3): fold
+  Axiom(S4): fold
+  EigenJoker(S5): fold
+  Yunfei_8(S0): call 250 [YUNFEI]
+  Yunfei_8(S0): raise 714 [YUNFEI]
+  Oxvard(S2): raise 3219
+  Yunfei_8(S0): call 2505 [YUNFEI]
+  Oxvard(S2): raise 1746
+  Oxvard(S2): raise 2322
+  WINNER: Oxvard +9359
+  Revealed:
+    Yunfei_8(S0): Tc, Td
+    Oxvard(S2): Ks, 3s
+
+================================================================================
+MASSIVE LOSS #16 | 4c105272 | Hand #152 | Cost: 3,507
+================================================================================
+Hand #152 | Street: river | Pot: 6806
+Board: 5h 2h Td Ah 5c
+  gto(S1): small_blind 50
+  Yunfei_8(S2): big_blind 100 [YUNFEI]
+  make_no_mistakes(S3): fold
+  TheDrayZee(S0): raise 300
+  gto(S1): fold
+  Yunfei_8(S2): call 200 [YUNFEI]
+  Yunfei_8(S2): raise 390 [YUNFEI]
+  TheDrayZee(S0): call 390
+  Yunfei_8(S2): raise 471 [YUNFEI]
+  TheDrayZee(S0): call 471
+  Yunfei_8(S2): raise 782 [YUNFEI]
+  TheDrayZee(S0): raise 2346
+  Yunfei_8(S2): call 1564 [YUNFEI]
+  WINNER: gto +6806
+  Revealed:
+    gto(S1): 5d, Kd
+    make_no_mistakes(S3): Ad, Ts
+
+================================================================================
+MASSIVE LOSS #17 | abcdc7fa | Hand #264 | Cost: 2,650
+================================================================================
+Hand #264 | Street: preflop | Pot: 3600
+  Yunfei_8(S1): small_blind 50 [YUNFEI]
+  72o(S2): big_blind 100
+  Breaker(S3): fold
+  ndrwbot(S0): call 100
+  Yunfei_8(S1): raise 400 [YUNFEI]
+  72o(S2): raise 1300
+  ndrwbot(S0): fold
+  Yunfei_8(S1): raise 2200 [YUNFEI]
+  72o(S2): fold
+  WINNER: Breaker +3600
+
+================================================================================
+MASSIVE LOSS #18 | 4c105272 | Hand #145 | Cost: 2,549
+================================================================================
+Hand #145 | Street: preflop | Pot: 2599
+  Yunfei_8(S2): small_blind 50 [YUNFEI]
+  make_no_mistakes(S3): big_blind 100
+  TheDrayZee(S0): fold
+  gto(S1): fold
+  Yunfei_8(S2): all_in 2499 [YUNFEI]
+  make_no_mistakes(S3): fold
+  WINNER: make_no_mistakes +2599
+
+================================================================================
+MASSIVE LOSS #19 | abcdc7fa | Hand #316 | Cost: 2,326
+================================================================================
+Hand #316 | Street: preflop | Pot: 3064
+  Yunfei_8(S1): small_blind 50 [YUNFEI]
+  72o(S2): big_blind 100
+  Breaker(S3): fold
+  ndrwbot(S0): fold
+  Yunfei_8(S1): raise 350 [YUNFEI]
+  72o(S2): raise 1138
+  Yunfei_8(S1): raise 1926 [YUNFEI]
+  72o(S2): fold
+  WINNER: Breaker +3064
+
+================================================================================
+MASSIVE LOSS #20 | 4c105272 | Hand #94 | Cost: 2,262
+================================================================================
+Hand #94 | Street: preflop | Pot: 6141
+  TheDrayZee(S0): small_blind 50
+  gto(S1): big_blind 100
+  Yunfei_8(S2): raise 250 [YUNFEI]
+  make_no_mistakes(S3): fold
+  paru(S4): raise 875
+  TheDrayZee(S0): fold
+  gto(S1): fold
+  Yunfei_8(S2): raise 2012 [YUNFEI]
+  paru(S4): raise 3979
+  Yunfei_8(S2): fold [YUNFEI]
+  WINNER: bot +6141
+
+================================================================================
+MASSIVE LOSS #21 | abcdc7fa | Hand #673 | Cost: 2,099
+================================================================================
+Hand #673 | Street: river | Pot: 4248
+Board: 4c 7h Qd As 6d
+  72o(S2): small_blind 50
+  ndrwbot(S0): big_blind 100
+  Yunfei_8(S1): raise 200 [YUNFEI]
+  72o(S2): fold
+  ndrwbot(S0): call 100
+  ndrwbot(S0): check
+  Yunfei_8(S1): raise 205 [YUNFEI]
+  ndrwbot(S0): call 205
+  ndrwbot(S0): check
+  Yunfei_8(S1): raise 632 [YUNFEI]
+  ndrwbot(S0): call 632
+  ndrwbot(S0): check
+  Yunfei_8(S1): raise 1062 [YUNFEI]
+  ndrwbot(S0): call 1062
+  WINNER: talan +4248
+  Revealed:
+    Breaker(S3): Jh, Qc
+    talan(S4): Ah, 5d
+
+================================================================================
+MASSIVE LOSS #22 | 4c105272 | Hand #131 | Cost: 2,021
+================================================================================
+Hand #131 | Street: flop | Pot: 2728
+Board: 5d 3h 6d
+  TheDrayZee(S0): small_blind 50
+  gto(S1): big_blind 100
+  Yunfei_8(S2): raise 250 [YUNFEI]
+  make_no_mistakes(S3): fold
+  TheDrayZee(S0): fold
+  gto(S1): call 150
+  gto(S1): raise 407
+  Yunfei_8(S2): raise 1771 [YUNFEI]
+  gto(S1): fold
+  WINNER: make_no_mistakes +2728
+
+================================================================================
+MASSIVE LOSS #23 | 6aaa931f | Hand #152 | Cost: 2,008
+================================================================================
+Hand #152 | Street: river | Pot: 2992
+Board: 8s 6s Jc 4d 5h
+  CallMeMaybe(S3): small_blind 50
+  Yunfei_8(S4): big_blind 100 [YUNFEI]
+  APEX(S0): fold
+  Bob(S1): raise 300
+  Seat2(S2): fold
+  CallMeMaybe(S3): fold
+  Yunfei_8(S4): call 200 [YUNFEI]
+  Yunfei_8(S4): raise 488 [YUNFEI]
+  Bob(S1): call 488
+  Yunfei_8(S4): raise 1220 [YUNFEI]
+  Bob(S1): call 1220
+  Yunfei_8(S4): check [YUNFEI]
+  WINNER: BussBot +2992
+  Revealed:
+    Bob(S1): Ah, Kh
+    BussBot(S5): 9h, Js

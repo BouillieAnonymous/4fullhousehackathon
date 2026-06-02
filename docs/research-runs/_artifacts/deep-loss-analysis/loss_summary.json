@@ -1,0 +1,46 @@
+{
+  "matches_analyzed": 6,
+  "total_hands": 1736,
+  "outcome_distribution": {
+    "won": 175,
+    "called_down_lost": 6,
+    "folded_pre": 1245,
+    "raised_lost": 191,
+    "invested_then_folded": 100,
+    "other_loss": 16,
+    "all_in_lost": 3
+  },
+  "street_losses": {
+    "river": 133591,
+    "preflop": 118156,
+    "flop": 27602,
+    "turn": 11648
+  },
+  "loss_size": {
+    "small": {
+      "count": 238,
+      "total_cost": 57838
+    },
+    "large": {
+      "count": 55,
+      "total_cost": 51206
+    },
+    "massive": {
+      "count": 23,
+      "total_cost": 181953
+    }
+  },
+  "allin": {
+    "total": 6,
+    "won": 3,
+    "lost": 3
+  },
+  "match_ids": [
+    "0ce87952",
+    "4c105272",
+    "5ab42662",
+    "6aaa931f",
+    "abcdc7fa",
+    "f5714bf6"
+  ]
+}

@@ -1,0 +1,1172 @@
+[
+  {
+    "hand": {
+      "hand_num": 116,
+      "street_ended": "preflop",
+      "pot": 37286,
+      "community_cards": [],
+      "yunfei_actions": [
+        {
+          "seat": 4,
+          "action": "all_in",
+          "amount": 37136
+        }
+      ],
+      "invested": 37136,
+      "blinds": 0,
+      "total_cost": 37136,
+      "yunfei_won": false,
+      "last_action": "all_in",
+      "n_actions": 1,
+      "revealed_cards": {},
+      "opponents_remaining": 3,
+      "outcome": "all_in_lost",
+      "match_id": "6aaa931f",
+      "source_file": "match-6aaa931f-e52a-47c0-992d-55987214c458.json"
+    },
+    "narrative": "Hand #116 | Street: preflop | Pot: 37286\n  Seat2(S2): small_blind 50\n  CallMeMaybe(S3): big_blind 100\n  Yunfei_8(S4): all_in 37136 [YUNFEI]\n  APEX(S0): fold\n  Bob(S1): fold\n  Seat2(S2): fold\n  CallMeMaybe(S3): fold\n  WINNER: BussBot +37286",
+    "cost": 37136
+  },
+  {
+    "hand": {
+      "hand_num": 144,
+      "street_ended": "river",
+      "pot": 36617,
+      "community_cards": [
+        "8c",
+        "5s",
+        "7d",
+        "Th",
+        "6h"
+      ],
+      "yunfei_actions": [
+        {
+          "seat": 2,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 2,
+          "action": "call",
+          "amount": 250
+        },
+        {
+          "seat": 2,
+          "action": "raise",
+          "amount": 450
+        },
+        {
+          "seat": 2,
+          "action": "raise",
+          "amount": 990
+        },
+        {
+          "seat": 2,
+          "action": "raise",
+          "amount": 9570
+        },
+        {
+          "seat": 2,
+          "action": "all_in",
+          "amount": 9163
+        }
+      ],
+      "invested": 20423,
+      "blinds": 100,
+      "total_cost": 20523,
+      "yunfei_won": false,
+      "last_action": "all_in",
+      "n_actions": 6,
+      "revealed_cards": {
+        "a87903d5-2db5-4de0-aaaa-a20013b96d63": [
+          "Td",
+          "9d"
+        ],
+        "c313e7a1-a962-43ad-8555-ca9d355063c6": [
+          "8s",
+          "8h"
+        ]
+      },
+      "opponents_remaining": 12,
+      "outcome": "all_in_lost",
+      "match_id": "4c105272",
+      "source_file": "match-4c105272-d1fe-4dc7-bc48-f56af30506cd.json"
+    },
+    "narrative": "Hand #144 | Street: river | Pot: 36617\nBoard: 8c 5s 7d Th 6h\n  gto(S1): small_blind 50\n  Yunfei_8(S2): big_blind 100 [YUNFEI]\n  make_no_mistakes(S3): raise 350\n  TheDrayZee(S0): fold\n  gto(S1): fold\n  Yunfei_8(S2): call 250 [YUNFEI]\n  Yunfei_8(S2): raise 450 [YUNFEI]\n  make_no_mistakes(S3): call 450\n  Yunfei_8(S2): raise 990 [YUNFEI]\n  make_no_mistakes(S3): raise 2640\n  Yunfei_8(S2): raise 9570 [YUNFEI]\n  make_no_mistakes(S3): call 6930\n  Yunfei_8(S2): all_in 9163 [YUNFEI]\n  make_no_mistakes(S3): call 9163\n  WINNER: bot +34118\n  WINNER: make_no_mistakes +2499\n  Revealed:\n    bot(S5): Td, 9d\n    make_no_mistakes(S3): 8s, 8h",
+    "cost": 20523
+  },
+  {
+    "hand": {
+      "hand_num": 183,
+      "street_ended": "river",
+      "pot": 34510,
+      "community_cards": [
+        "2h",
+        "2d",
+        "Kd",
+        "Kh",
+        "Qc"
+      ],
+      "yunfei_actions": [
+        {
+          "seat": 2,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 2,
+          "action": "call",
+          "amount": 200
+        },
+        {
+          "seat": 2,
+          "action": "raise",
+          "amount": 487
+        },
+        {
+          "seat": 2,
+          "action": "raise",
+          "amount": 1218
+        },
+        {
+          "seat": 2,
+          "action": "raise",
+          "amount": 6090
+        },
+        {
+          "seat": 2,
+          "action": "raise",
+          "amount": 10353
+        }
+      ],
+      "invested": 18348,
+      "blinds": 100,
+      "total_cost": 18448,
+      "yunfei_won": false,
+      "last_action": "raise",
+      "n_actions": 6,
+      "revealed_cards": {
+        "a87903d5-2db5-4de0-aaaa-a20013b96d63": [
+          "7s",
+          "7h"
+        ],
+        "bf396bf4-4c7c-4ef0-b088-361684343a79": [
+          "Qd",
+          "7d"
+        ]
+      },
+      "opponents_remaining": 12,
+      "outcome": "raised_lost",
+      "match_id": "4c105272",
+      "source_file": "match-4c105272-d1fe-4dc7-bc48-f56af30506cd.json"
+    },
+    "narrative": "Hand #183 | Street: river | Pot: 34510\nBoard: 2h 2d Kd Kh Qc\n  gto(S1): small_blind 50\n  Yunfei_8(S2): big_blind 100 [YUNFEI]\n  TheDrayZee(S0): raise 300\n  gto(S1): fold\n  Yunfei_8(S2): call 200 [YUNFEI]\n  Yunfei_8(S2): raise 487 [YUNFEI]\n  TheDrayZee(S0): call 487\n  Yunfei_8(S2): raise 1218 [YUNFEI]\n  TheDrayZee(S0): raise 3654\n  Yunfei_8(S2): raise 6090 [YUNFEI]\n  TheDrayZee(S0): call 2436\n  Yunfei_8(S2): raise 10353 [YUNFEI]\n  TheDrayZee(S0): call 10353\n  WINNER: gto +34510\n  Revealed:\n    bot(S5): 7s, 7h\n    gto(S1): Qd, 7d",
+    "cost": 18448
+  },
+  {
+    "hand": {
+      "hand_num": 11,
+      "street_ended": "river",
+      "pot": 30250,
+      "community_cards": [
+        "9s",
+        "5s",
+        "Ad",
+        "6s",
+        "Qc"
+      ],
+      "yunfei_actions": [
+        {
+          "seat": 3,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 3,
+          "action": "call",
+          "amount": 300
+        },
+        {
+          "seat": 3,
+          "action": "raise",
+          "amount": 4573
+        },
+        {
+          "seat": 3,
+          "action": "call",
+          "amount": 8497
+        }
+      ],
+      "invested": 13370,
+      "blinds": 100,
+      "total_cost": 13470,
+      "yunfei_won": false,
+      "last_action": "call",
+      "n_actions": 4,
+      "revealed_cards": {
+        "b74a7044-4bf0-41f7-ad49-36253070a9c9": [
+          "Jc",
+          "Ts"
+        ],
+        "d77ab1a0-046f-4db1-9d34-bf09467674a3": [
+          "As",
+          "8h"
+        ]
+      },
+      "opponents_remaining": 8,
+      "outcome": "called_down_lost",
+      "match_id": "f5714bf6",
+      "source_file": "match-f5714bf6-5962-4b42-93c5-f162710f423b.json"
+    },
+    "narrative": "Hand #11 | Street: river | Pot: 30250\nBoard: 9s 5s Ad 6s Qc\n  bot(S2): small_blind 50\n  Yunfei_8(S3): big_blind 100 [YUNFEI]\n  Eigen(S4): fold\n  PotDonator(S0): fold\n  ApexPredator(S1): raise 400\n  bot(S2): fold\n  Yunfei_8(S3): call 300 [YUNFEI]\n  Yunfei_8(S3): raise 4573 [YUNFEI]\n  ApexPredator(S1): raise 13070\n  Yunfei_8(S3): call 8497 [YUNFEI]\n  ApexPredator(S1): all_in 8380\n  WINNER: bot +30250\n  Revealed:\n    Eigen(S4): Jc, Ts\n    bot(S2): As, 8h",
+    "cost": 13470
+  },
+  {
+    "hand": {
+      "hand_num": 205,
+      "street_ended": "river",
+      "pot": 24898,
+      "community_cards": [
+        "Jd",
+        "8c",
+        "7s",
+        "Tc",
+        "2c"
+      ],
+      "yunfei_actions": [
+        {
+          "seat": 2,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 2,
+          "action": "call",
+          "amount": 210
+        },
+        {
+          "seat": 2,
+          "action": "raise",
+          "amount": 520
+        },
+        {
+          "seat": 2,
+          "action": "call",
+          "amount": 800
+        },
+        {
+          "seat": 2,
+          "action": "raise",
+          "amount": 2412
+        },
+        {
+          "seat": 2,
+          "action": "raise",
+          "amount": 8407
+        }
+      ],
+      "invested": 12349,
+      "blinds": 50,
+      "total_cost": 12399,
+      "yunfei_won": false,
+      "last_action": "raise",
+      "n_actions": 6,
+      "revealed_cards": {
+        "73b5f367-f80a-47cf-9dbe-c48a2b3ebc24": [
+          "Js",
+          "Ts"
+        ],
+        "b831355f-5ced-4807-a8bb-e466cf90c5ee": [
+          "7c",
+          "9h"
+        ]
+      },
+      "opponents_remaining": 11,
+      "outcome": "raised_lost",
+      "match_id": "5ab42662",
+      "source_file": "match-5ab42662-17bd-4664-be64-8f787ed43f89.json"
+    },
+    "narrative": "Hand #205 | Street: river | Pot: 24898\nBoard: Jd 8c 7s Tc 2c\n  Yunfei_8(S2): small_blind 50 [YUNFEI]\n  Seat3(S3): big_blind 100\n  Bot1(S0): fold\n  Seat1(S1): raise 260\n  Yunfei_8(S2): call 210 [YUNFEI]\n  Seat3(S3): fold\n  Yunfei_8(S2): raise 520 [YUNFEI]\n  Seat1(S1): raise 1320\n  Yunfei_8(S2): call 800 [YUNFEI]\n  Yunfei_8(S2): raise 2412 [YUNFEI]\n  Seat1(S1): call 2412\n  Yunfei_8(S2): raise 8407 [YUNFEI]\n  Seat1(S1): call 8407\n  WINNER: Seat1 +24898\n  Revealed:\n    Yunfei_8(S2): Js, Ts\n    Seat1(S1): 7c, 9h",
+    "cost": 12399
+  },
+  {
+    "hand": {
+      "hand_num": 88,
+      "street_ended": "preflop",
+      "pot": 12600,
+      "community_cards": [],
+      "yunfei_actions": [
+        {
+          "seat": 4,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 600
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 10800
+        }
+      ],
+      "invested": 11400,
+      "blinds": 50,
+      "total_cost": 11450,
+      "yunfei_won": false,
+      "last_action": "raise",
+      "n_actions": 3,
+      "revealed_cards": {},
+      "opponents_remaining": 5,
+      "outcome": "raised_lost",
+      "match_id": "6aaa931f",
+      "source_file": "match-6aaa931f-e52a-47c0-992d-55987214c458.json"
+    },
+    "narrative": "Hand #88 | Street: preflop | Pot: 12600\n  Yunfei_8(S4): small_blind 50 [YUNFEI]\n  APEX(S0): big_blind 100\n  Bob(S1): fold\n  Seat2(S2): fold\n  CallMeMaybe(S3): fold\n  Yunfei_8(S4): raise 600 [YUNFEI]\n  APEX(S0): raise 1800\n  Yunfei_8(S4): raise 10800 [YUNFEI]\n  APEX(S0): fold\n  WINNER: BussBot +12600",
+    "cost": 11450
+  },
+  {
+    "hand": {
+      "hand_num": 1,
+      "street_ended": "river",
+      "pot": 17556,
+      "community_cards": [
+        "Qd",
+        "6d",
+        "7h",
+        "Kd",
+        "9d"
+      ],
+      "yunfei_actions": [
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 300
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 1248
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 6930
+        }
+      ],
+      "invested": 8578,
+      "blinds": 0,
+      "total_cost": 8578,
+      "yunfei_won": false,
+      "last_action": "call",
+      "n_actions": 5,
+      "revealed_cards": {
+        "73b5f367-f80a-47cf-9dbe-c48a2b3ebc24": [
+          "Kc",
+          "Jd"
+        ],
+        "d6097760-c142-4a7a-a60e-cab9f7f43319": [
+          "8c",
+          "Ad"
+        ]
+      },
+      "opponents_remaining": 15,
+      "outcome": "called_down_lost",
+      "match_id": "0ce87952",
+      "source_file": "match-0ce87952-53b1-440a-9fc1-48031d4f14fc.json"
+    },
+    "narrative": "Hand #1 | Street: river | Pot: 17556\nBoard: Qd 6d 7h Kd 9d\n  Oxvard(S2): small_blind 50\n  CallMeMaybe(S3): big_blind 100\n  Axiom(S4): fold\n  EigenJoker(S5): fold\n  Yunfei_8(S0): call 100 [YUNFEI]\n  Seat1(S1): fold\n  Oxvard(S2): raise 400\n  CallMeMaybe(S3): call 300\n  Yunfei_8(S0): call 300 [YUNFEI]\n  Oxvard(S2): check\n  CallMeMaybe(S3): check\n  Yunfei_8(S0): check [YUNFEI]\n  Oxvard(S2): check\n  CallMeMaybe(S3): check\n  Yunfei_8(S0): raise 1248 [YUNFEI]\n  Oxvard(S2): fold\n  CallMeMaybe(S3): call 1248\n  CallMeMaybe(S3): raise 6930\n  Yunfei_8(S0): call 6930 [YUNFEI]\n  WINNER: CallMeMaybe +17556\n  Revealed:\n    Yunfei_8(S0): Kc, Jd\n    CallMeMaybe(S3): 8c, Ad",
+    "cost": 8578
+  },
+  {
+    "hand": {
+      "hand_num": 77,
+      "street_ended": "river",
+      "pot": 18480,
+      "community_cards": [
+        "8d",
+        "5d",
+        "5h",
+        "Qc",
+        "7h"
+      ],
+      "yunfei_actions": [
+        {
+          "seat": 2,
+          "action": "raise",
+          "amount": 250
+        },
+        {
+          "seat": 2,
+          "action": "raise",
+          "amount": 2550
+        },
+        {
+          "seat": 2,
+          "action": "call",
+          "amount": 5040
+        }
+      ],
+      "invested": 7840,
+      "blinds": 0,
+      "total_cost": 7840,
+      "yunfei_won": false,
+      "last_action": "call",
+      "n_actions": 3,
+      "revealed_cards": {},
+      "opponents_remaining": 12,
+      "outcome": "called_down_lost",
+      "match_id": "4c105272",
+      "source_file": "match-4c105272-d1fe-4dc7-bc48-f56af30506cd.json"
+    },
+    "narrative": "Hand #77 | Street: river | Pot: 18480\nBoard: 8d 5d 5h Qc 7h\n  make_no_mistakes(S3): small_blind 50\n  paru(S4): big_blind 100\n  TheDrayZee(S0): fold\n  gto(S1): fold\n  Yunfei_8(S2): raise 250 [YUNFEI]\n  make_no_mistakes(S3): call 200\n  paru(S4): call 150\n  make_no_mistakes(S3): raise 450\n  paru(S4): call 450\n  Yunfei_8(S2): raise 2550 [YUNFEI]\n  make_no_mistakes(S3): call 2100\n  paru(S4): call 2100\n  make_no_mistakes(S3): raise 5040\n  paru(S4): fold\n  Yunfei_8(S2): call 5040 [YUNFEI]\n  make_no_mistakes(S3): fold\n  WINNER: make_no_mistakes +18480",
+    "cost": 7840
+  },
+  {
+    "hand": {
+      "hand_num": 72,
+      "street_ended": "river",
+      "pot": 9494,
+      "community_cards": [
+        "Qs",
+        "7h",
+        "Qd",
+        "Qh",
+        "8h"
+      ],
+      "yunfei_actions": [
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 1420
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 1123
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 3808
+        }
+      ],
+      "invested": 6451,
+      "blinds": 0,
+      "total_cost": 6451,
+      "yunfei_won": false,
+      "last_action": "raise",
+      "n_actions": 5,
+      "revealed_cards": {},
+      "opponents_remaining": 12,
+      "outcome": "raised_lost",
+      "match_id": "0ce87952",
+      "source_file": "match-0ce87952-53b1-440a-9fc1-48031d4f14fc.json"
+    },
+    "narrative": "Hand #72 | Street: river | Pot: 9494\nBoard: Qs 7h Qd Qh 8h\n  Seat1(S1): small_blind 50\n  Oxvard(S2): big_blind 100\n  Yunfei_8(S0): call 100 [YUNFEI]\n  Seat1(S1): raise 400\n  Oxvard(S2): raise 1520\n  Yunfei_8(S0): call 1420 [YUNFEI]\n  Seat1(S1): fold\n  Oxvard(S2): raise 1123\n  Yunfei_8(S0): call 1123 [YUNFEI]\n  Oxvard(S2): check\n  Yunfei_8(S0): check [YUNFEI]\n  Oxvard(S2): check\n  Yunfei_8(S0): raise 3808 [YUNFEI]\n  Oxvard(S2): fold\n  WINNER: Seat1 +9494",
+    "cost": 6451
+  },
+  {
+    "hand": {
+      "hand_num": 565,
+      "street_ended": "river",
+      "pot": 12190,
+      "community_cards": [
+        "6d",
+        "As",
+        "Ts",
+        "5c",
+        "2c"
+      ],
+      "yunfei_actions": [
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 200
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 475
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 1377
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 3993
+        }
+      ],
+      "invested": 6045,
+      "blinds": 0,
+      "total_cost": 6045,
+      "yunfei_won": false,
+      "last_action": "call",
+      "n_actions": 4,
+      "revealed_cards": {
+        "9b25acb9-db8a-4801-a006-f9faa279854f": [
+          "Ac",
+          "Ks"
+        ],
+        "dd0f64ae-0b15-4f99-8938-bcce8b2b85ef": [
+          "Ad",
+          "Kc"
+        ]
+      },
+      "opponents_remaining": 10,
+      "outcome": "called_down_lost",
+      "match_id": "abcdc7fa",
+      "source_file": "match-abcdc7fa-5c6c-4d06-9932-bc67ead0fdd1.json"
+    },
+    "narrative": "Hand #565 | Street: river | Pot: 12190\nBoard: 6d As Ts 5c 2c\n  72o(S2): small_blind 50\n  ndrwbot(S0): big_blind 100\n  Yunfei_8(S1): raise 200 [YUNFEI]\n  72o(S2): call 150\n  ndrwbot(S0): fold\n  72o(S2): raise 475\n  Yunfei_8(S1): call 475 [YUNFEI]\n  72o(S2): raise 1377\n  Yunfei_8(S1): call 1377 [YUNFEI]\n  72o(S2): raise 3993\n  Yunfei_8(S1): call 3993 [YUNFEI]\n  WINNER: Seat5 +6095\n  WINNER: talan +6095\n  Revealed:\n    Seat5(S5): Ac, Ks\n    talan(S4): Ad, Kc",
+    "cost": 6045
+  },
+  {
+    "hand": {
+      "hand_num": 63,
+      "street_ended": "river",
+      "pot": 7534,
+      "community_cards": [
+        "Ah",
+        "Qc",
+        "Jh",
+        "As",
+        "Jd"
+      ],
+      "yunfei_actions": [
+        {
+          "seat": 4,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 4,
+          "action": "call",
+          "amount": 250
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 525
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 1312
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 3229
+        }
+      ],
+      "invested": 5316,
+      "blinds": 50,
+      "total_cost": 5366,
+      "yunfei_won": false,
+      "last_action": "raise",
+      "n_actions": 5,
+      "revealed_cards": {
+        "4a429981-ba9c-49bc-87d6-d8bc850eeb60": [
+          "Ks",
+          "Ac"
+        ],
+        "e9b9e43a-40f6-4079-bb19-9db7251c868c": [
+          "Ad",
+          "5d"
+        ]
+      },
+      "opponents_remaining": 9,
+      "outcome": "raised_lost",
+      "match_id": "6aaa931f",
+      "source_file": "match-6aaa931f-e52a-47c0-992d-55987214c458.json"
+    },
+    "narrative": "Hand #63 | Street: river | Pot: 7534\nBoard: Ah Qc Jh As Jd\n  Yunfei_8(S4): small_blind 50 [YUNFEI]\n  APEX(S0): big_blind 100\n  Bob(S1): raise 300\n  Seat2(S2): fold\n  CallMeMaybe(S3): fold\n  Yunfei_8(S4): call 250 [YUNFEI]\n  APEX(S0): fold\n  Yunfei_8(S4): raise 525 [YUNFEI]\n  Bob(S1): call 525\n  Yunfei_8(S4): raise 1312 [YUNFEI]\n  Bob(S1): call 1312\n  Yunfei_8(S4): raise 3229 [YUNFEI]\n  WINNER: Bob +2118\n  WINNER: BussBot +5416\n  Revealed:\n    Bob(S1): Ks, Ac\n    BussBot(S5): Ad, 5d",
+    "cost": 5366
+  },
+  {
+    "hand": {
+      "hand_num": 610,
+      "street_ended": "river",
+      "pot": 7764,
+      "community_cards": [
+        "7h",
+        "2d",
+        "Jd",
+        "Ts",
+        "6s"
+      ],
+      "yunfei_actions": [
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 200
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 513
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 1178
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 1941
+        }
+      ],
+      "invested": 3832,
+      "blinds": 0,
+      "total_cost": 3832,
+      "yunfei_won": false,
+      "last_action": "raise",
+      "n_actions": 4,
+      "revealed_cards": {
+        "9b25acb9-db8a-4801-a006-f9faa279854f": [
+          "Ah",
+          "Kc"
+        ],
+        "dd0f64ae-0b15-4f99-8938-bcce8b2b85ef": [
+          "7c",
+          "Kd"
+        ]
+      },
+      "opponents_remaining": 13,
+      "outcome": "raised_lost",
+      "match_id": "abcdc7fa",
+      "source_file": "match-abcdc7fa-5c6c-4d06-9932-bc67ead0fdd1.json"
+    },
+    "narrative": "Hand #610 | Street: river | Pot: 7764\nBoard: 7h 2d Jd Ts 6s\n  72o(S2): small_blind 50\n  ndrwbot(S0): big_blind 100\n  Yunfei_8(S1): raise 200 [YUNFEI]\n  72o(S2): call 150\n  ndrwbot(S0): fold\n  72o(S2): check\n  Yunfei_8(S1): raise 513 [YUNFEI]\n  72o(S2): call 513\n  72o(S2): check\n  Yunfei_8(S1): raise 1178 [YUNFEI]\n  72o(S2): call 1178\n  72o(S2): check\n  Yunfei_8(S1): raise 1941 [YUNFEI]\n  72o(S2): call 1941\n  WINNER: talan +7764\n  Revealed:\n    Seat5(S5): Ah, Kc\n    talan(S4): 7c, Kd",
+    "cost": 3832
+  },
+  {
+    "hand": {
+      "hand_num": 391,
+      "street_ended": "preflop",
+      "pot": 4642,
+      "community_cards": [],
+      "yunfei_actions": [
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 200
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 3512
+        }
+      ],
+      "invested": 3712,
+      "blinds": 0,
+      "total_cost": 3712,
+      "yunfei_won": false,
+      "last_action": "raise",
+      "n_actions": 2,
+      "revealed_cards": {},
+      "opponents_remaining": 5,
+      "outcome": "raised_lost",
+      "match_id": "abcdc7fa",
+      "source_file": "match-abcdc7fa-5c6c-4d06-9932-bc67ead0fdd1.json"
+    },
+    "narrative": "Hand #391 | Street: preflop | Pot: 4642\n  72o(S2): small_blind 50\n  ndrwbot(S0): big_blind 100\n  Yunfei_8(S1): raise 200 [YUNFEI]\n  72o(S2): fold\n  ndrwbot(S0): raise 1080\n  Yunfei_8(S1): raise 3512 [YUNFEI]\n  ndrwbot(S0): fold\n  WINNER: talan +4642",
+    "cost": 3712
+  },
+  {
+    "hand": {
+      "hand_num": 463,
+      "street_ended": "preflop",
+      "pot": 36158,
+      "community_cards": [],
+      "yunfei_actions": [
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 200
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 3512
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "invested": 3712,
+      "blinds": 0,
+      "total_cost": 3712,
+      "yunfei_won": false,
+      "last_action": "fold",
+      "n_actions": 3,
+      "revealed_cards": {},
+      "opponents_remaining": 6,
+      "outcome": "invested_then_folded",
+      "match_id": "abcdc7fa",
+      "source_file": "match-abcdc7fa-5c6c-4d06-9932-bc67ead0fdd1.json"
+    },
+    "narrative": "Hand #463 | Street: preflop | Pot: 36158\n  72o(S2): small_blind 50\n  ndrwbot(S0): big_blind 100\n  Yunfei_8(S1): raise 200 [YUNFEI]\n  72o(S2): fold\n  ndrwbot(S0): raise 1080\n  Yunfei_8(S1): raise 3512 [YUNFEI]\n  ndrwbot(S0): all_in 32596\n  Yunfei_8(S1): fold [YUNFEI]\n  WINNER: Breaker +36158",
+    "cost": 3712
+  },
+  {
+    "hand": {
+      "hand_num": 9,
+      "street_ended": "river",
+      "pot": 9359,
+      "community_cards": [
+        "Kc",
+        "3h",
+        "Ad",
+        "Ah",
+        "Js"
+      ],
+      "yunfei_actions": [
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 250
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 714
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 2505
+        }
+      ],
+      "invested": 3569,
+      "blinds": 0,
+      "total_cost": 3569,
+      "yunfei_won": false,
+      "last_action": "call",
+      "n_actions": 4,
+      "revealed_cards": {
+        "73b5f367-f80a-47cf-9dbe-c48a2b3ebc24": [
+          "Tc",
+          "Td"
+        ],
+        "f856330b-aa7c-439f-9120-f265a80babb8": [
+          "Ks",
+          "3s"
+        ]
+      },
+      "opponents_remaining": 10,
+      "outcome": "called_down_lost",
+      "match_id": "0ce87952",
+      "source_file": "match-0ce87952-53b1-440a-9fc1-48031d4f14fc.json"
+    },
+    "narrative": "Hand #9 | Street: river | Pot: 9359\nBoard: Kc 3h Ad Ah Js\n  Axiom(S4): small_blind 50\n  EigenJoker(S5): big_blind 100\n  Yunfei_8(S0): call 100 [YUNFEI]\n  Seat1(S1): fold\n  Oxvard(S2): raise 350\n  CallMeMaybe(S3): fold\n  Axiom(S4): fold\n  EigenJoker(S5): fold\n  Yunfei_8(S0): call 250 [YUNFEI]\n  Yunfei_8(S0): raise 714 [YUNFEI]\n  Oxvard(S2): raise 3219\n  Yunfei_8(S0): call 2505 [YUNFEI]\n  Oxvard(S2): raise 1746\n  Oxvard(S2): raise 2322\n  WINNER: Oxvard +9359\n  Revealed:\n    Yunfei_8(S0): Tc, Td\n    Oxvard(S2): Ks, 3s",
+    "cost": 3569
+  },
+  {
+    "hand": {
+      "hand_num": 152,
+      "street_ended": "river",
+      "pot": 6806,
+      "community_cards": [
+        "5h",
+        "2h",
+        "Td",
+        "Ah",
+        "5c"
+      ],
+      "yunfei_actions": [
+        {
+          "seat": 2,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 2,
+          "action": "call",
+          "amount": 200
+        },
+        {
+          "seat": 2,
+          "action": "raise",
+          "amount": 390
+        },
+        {
+          "seat": 2,
+          "action": "raise",
+          "amount": 471
+        },
+        {
+          "seat": 2,
+          "action": "raise",
+          "amount": 782
+        },
+        {
+          "seat": 2,
+          "action": "call",
+          "amount": 1564
+        }
+      ],
+      "invested": 3407,
+      "blinds": 100,
+      "total_cost": 3507,
+      "yunfei_won": false,
+      "last_action": "call",
+      "n_actions": 6,
+      "revealed_cards": {
+        "bf396bf4-4c7c-4ef0-b088-361684343a79": [
+          "5d",
+          "Kd"
+        ],
+        "c313e7a1-a962-43ad-8555-ca9d355063c6": [
+          "Ad",
+          "Ts"
+        ]
+      },
+      "opponents_remaining": 11,
+      "outcome": "called_down_lost",
+      "match_id": "4c105272",
+      "source_file": "match-4c105272-d1fe-4dc7-bc48-f56af30506cd.json"
+    },
+    "narrative": "Hand #152 | Street: river | Pot: 6806\nBoard: 5h 2h Td Ah 5c\n  gto(S1): small_blind 50\n  Yunfei_8(S2): big_blind 100 [YUNFEI]\n  make_no_mistakes(S3): fold\n  TheDrayZee(S0): raise 300\n  gto(S1): fold\n  Yunfei_8(S2): call 200 [YUNFEI]\n  Yunfei_8(S2): raise 390 [YUNFEI]\n  TheDrayZee(S0): call 390\n  Yunfei_8(S2): raise 471 [YUNFEI]\n  TheDrayZee(S0): call 471\n  Yunfei_8(S2): raise 782 [YUNFEI]\n  TheDrayZee(S0): raise 2346\n  Yunfei_8(S2): call 1564 [YUNFEI]\n  WINNER: gto +6806\n  Revealed:\n    gto(S1): 5d, Kd\n    make_no_mistakes(S3): Ad, Ts",
+    "cost": 3507
+  },
+  {
+    "hand": {
+      "hand_num": 264,
+      "street_ended": "preflop",
+      "pot": 3600,
+      "community_cards": [],
+      "yunfei_actions": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 400
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 2200
+        }
+      ],
+      "invested": 2600,
+      "blinds": 50,
+      "total_cost": 2650,
+      "yunfei_won": false,
+      "last_action": "raise",
+      "n_actions": 3,
+      "revealed_cards": {},
+      "opponents_remaining": 6,
+      "outcome": "raised_lost",
+      "match_id": "abcdc7fa",
+      "source_file": "match-abcdc7fa-5c6c-4d06-9932-bc67ead0fdd1.json"
+    },
+    "narrative": "Hand #264 | Street: preflop | Pot: 3600\n  Yunfei_8(S1): small_blind 50 [YUNFEI]\n  72o(S2): big_blind 100\n  Breaker(S3): fold\n  ndrwbot(S0): call 100\n  Yunfei_8(S1): raise 400 [YUNFEI]\n  72o(S2): raise 1300\n  ndrwbot(S0): fold\n  Yunfei_8(S1): raise 2200 [YUNFEI]\n  72o(S2): fold\n  WINNER: Breaker +3600",
+    "cost": 2650
+  },
+  {
+    "hand": {
+      "hand_num": 145,
+      "street_ended": "preflop",
+      "pot": 2599,
+      "community_cards": [],
+      "yunfei_actions": [
+        {
+          "seat": 2,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 2,
+          "action": "all_in",
+          "amount": 2499
+        }
+      ],
+      "invested": 2499,
+      "blinds": 50,
+      "total_cost": 2549,
+      "yunfei_won": false,
+      "last_action": "all_in",
+      "n_actions": 2,
+      "revealed_cards": {},
+      "opponents_remaining": 3,
+      "outcome": "all_in_lost",
+      "match_id": "4c105272",
+      "source_file": "match-4c105272-d1fe-4dc7-bc48-f56af30506cd.json"
+    },
+    "narrative": "Hand #145 | Street: preflop | Pot: 2599\n  Yunfei_8(S2): small_blind 50 [YUNFEI]\n  make_no_mistakes(S3): big_blind 100\n  TheDrayZee(S0): fold\n  gto(S1): fold\n  Yunfei_8(S2): all_in 2499 [YUNFEI]\n  make_no_mistakes(S3): fold\n  WINNER: make_no_mistakes +2599",
+    "cost": 2549
+  },
+  {
+    "hand": {
+      "hand_num": 316,
+      "street_ended": "preflop",
+      "pot": 3064,
+      "community_cards": [],
+      "yunfei_actions": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 350
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 1926
+        }
+      ],
+      "invested": 2276,
+      "blinds": 50,
+      "total_cost": 2326,
+      "yunfei_won": false,
+      "last_action": "raise",
+      "n_actions": 3,
+      "revealed_cards": {},
+      "opponents_remaining": 5,
+      "outcome": "raised_lost",
+      "match_id": "abcdc7fa",
+      "source_file": "match-abcdc7fa-5c6c-4d06-9932-bc67ead0fdd1.json"
+    },
+    "narrative": "Hand #316 | Street: preflop | Pot: 3064\n  Yunfei_8(S1): small_blind 50 [YUNFEI]\n  72o(S2): big_blind 100\n  Breaker(S3): fold\n  ndrwbot(S0): fold\n  Yunfei_8(S1): raise 350 [YUNFEI]\n  72o(S2): raise 1138\n  Yunfei_8(S1): raise 1926 [YUNFEI]\n  72o(S2): fold\n  WINNER: Breaker +3064",
+    "cost": 2326
+  },
+  {
+    "hand": {
+      "hand_num": 94,
+      "street_ended": "preflop",
+      "pot": 6141,
+      "community_cards": [],
+      "yunfei_actions": [
+        {
+          "seat": 2,
+          "action": "raise",
+          "amount": 250
+        },
+        {
+          "seat": 2,
+          "action": "raise",
+          "amount": 2012
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "invested": 2262,
+      "blinds": 0,
+      "total_cost": 2262,
+      "yunfei_won": false,
+      "last_action": "fold",
+      "n_actions": 3,
+      "revealed_cards": {},
+      "opponents_remaining": 6,
+      "outcome": "invested_then_folded",
+      "match_id": "4c105272",
+      "source_file": "match-4c105272-d1fe-4dc7-bc48-f56af30506cd.json"
+    },
+    "narrative": "Hand #94 | Street: preflop | Pot: 6141\n  TheDrayZee(S0): small_blind 50\n  gto(S1): big_blind 100\n  Yunfei_8(S2): raise 250 [YUNFEI]\n  make_no_mistakes(S3): fold\n  paru(S4): raise 875\n  TheDrayZee(S0): fold\n  gto(S1): fold\n  Yunfei_8(S2): raise 2012 [YUNFEI]\n  paru(S4): raise 3979\n  Yunfei_8(S2): fold [YUNFEI]\n  WINNER: bot +6141",
+    "cost": 2262
+  },
+  {
+    "hand": {
+      "hand_num": 673,
+      "street_ended": "river",
+      "pot": 4248,
+      "community_cards": [
+        "4c",
+        "7h",
+        "Qd",
+        "As",
+        "6d"
+      ],
+      "yunfei_actions": [
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 200
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 205
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 632
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 1062
+        }
+      ],
+      "invested": 2099,
+      "blinds": 0,
+      "total_cost": 2099,
+      "yunfei_won": false,
+      "last_action": "raise",
+      "n_actions": 4,
+      "revealed_cards": {
+        "67667b00-8bcc-4ecc-ad58-b79ca746172e": [
+          "Jh",
+          "Qc"
+        ],
+        "dd0f64ae-0b15-4f99-8938-bcce8b2b85ef": [
+          "Ah",
+          "5d"
+        ]
+      },
+      "opponents_remaining": 13,
+      "outcome": "raised_lost",
+      "match_id": "abcdc7fa",
+      "source_file": "match-abcdc7fa-5c6c-4d06-9932-bc67ead0fdd1.json"
+    },
+    "narrative": "Hand #673 | Street: river | Pot: 4248\nBoard: 4c 7h Qd As 6d\n  72o(S2): small_blind 50\n  ndrwbot(S0): big_blind 100\n  Yunfei_8(S1): raise 200 [YUNFEI]\n  72o(S2): fold\n  ndrwbot(S0): call 100\n  ndrwbot(S0): check\n  Yunfei_8(S1): raise 205 [YUNFEI]\n  ndrwbot(S0): call 205\n  ndrwbot(S0): check\n  Yunfei_8(S1): raise 632 [YUNFEI]\n  ndrwbot(S0): call 632\n  ndrwbot(S0): check\n  Yunfei_8(S1): raise 1062 [YUNFEI]\n  ndrwbot(S0): call 1062\n  WINNER: talan +4248\n  Revealed:\n    Breaker(S3): Jh, Qc\n    talan(S4): Ah, 5d",
+    "cost": 2099
+  },
+  {
+    "hand": {
+      "hand_num": 131,
+      "street_ended": "flop",
+      "pot": 2728,
+      "community_cards": [
+        "5d",
+        "3h",
+        "6d"
+      ],
+      "yunfei_actions": [
+        {
+          "seat": 2,
+          "action": "raise",
+          "amount": 250
+        },
+        {
+          "seat": 2,
+          "action": "raise",
+          "amount": 1771
+        }
+      ],
+      "invested": 2021,
+      "blinds": 0,
+      "total_cost": 2021,
+      "yunfei_won": false,
+      "last_action": "raise",
+      "n_actions": 2,
+      "revealed_cards": {},
+      "opponents_remaining": 6,
+      "outcome": "raised_lost",
+      "match_id": "4c105272",
+      "source_file": "match-4c105272-d1fe-4dc7-bc48-f56af30506cd.json"
+    },
+    "narrative": "Hand #131 | Street: flop | Pot: 2728\nBoard: 5d 3h 6d\n  TheDrayZee(S0): small_blind 50\n  gto(S1): big_blind 100\n  Yunfei_8(S2): raise 250 [YUNFEI]\n  make_no_mistakes(S3): fold\n  TheDrayZee(S0): fold\n  gto(S1): call 150\n  gto(S1): raise 407\n  Yunfei_8(S2): raise 1771 [YUNFEI]\n  gto(S1): fold\n  WINNER: make_no_mistakes +2728",
+    "cost": 2021
+  },
+  {
+    "hand": {
+      "hand_num": 152,
+      "street_ended": "river",
+      "pot": 2992,
+      "community_cards": [
+        "8s",
+        "6s",
+        "Jc",
+        "4d",
+        "5h"
+      ],
+      "yunfei_actions": [
+        {
+          "seat": 4,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 4,
+          "action": "call",
+          "amount": 200
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 488
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 1220
+        },
+        {
+          "seat": 4,
+          "action": "check",
+          "amount": 0
+        }
+      ],
+      "invested": 1908,
+      "blinds": 100,
+      "total_cost": 2008,
+      "yunfei_won": false,
+      "last_action": "check",
+      "n_actions": 5,
+      "revealed_cards": {
+        "4a429981-ba9c-49bc-87d6-d8bc850eeb60": [
+          "Ah",
+          "Kh"
+        ],
+        "e9b9e43a-40f6-4079-bb19-9db7251c868c": [
+          "9h",
+          "Js"
+        ]
+      },
+      "opponents_remaining": 9,
+      "outcome": "other_loss",
+      "match_id": "6aaa931f",
+      "source_file": "match-6aaa931f-e52a-47c0-992d-55987214c458.json"
+    },
+    "narrative": "Hand #152 | Street: river | Pot: 2992\nBoard: 8s 6s Jc 4d 5h\n  CallMeMaybe(S3): small_blind 50\n  Yunfei_8(S4): big_blind 100 [YUNFEI]\n  APEX(S0): fold\n  Bob(S1): raise 300\n  Seat2(S2): fold\n  CallMeMaybe(S3): fold\n  Yunfei_8(S4): call 200 [YUNFEI]\n  Yunfei_8(S4): raise 488 [YUNFEI]\n  Bob(S1): call 488\n  Yunfei_8(S4): raise 1220 [YUNFEI]\n  Bob(S1): call 1220\n  Yunfei_8(S4): check [YUNFEI]\n  WINNER: BussBot +2992\n  Revealed:\n    Bob(S1): Ah, Kh\n    BussBot(S5): 9h, Js",
+    "cost": 2008
+  }
+]
