@@ -5,7 +5,11 @@ Fullhouse Hackathon No-Limit Texas Hold'em Python bot 研发仓库。
 
 ## 当前提交版本
 
-**`mybot_final_drawdiscipline_v1` (drawdisc_v1)** — 632 行，Draw Discipline (fold draws facing bets)。
+**`mybot_13_0_draw_discipline_v2` (drawdisc_v2)** — ~758 行，Draw Discipline v2：基于 Q1 爆冷比赛的四个漏洞修复。
+
+相比 v1 新增：River barrel 计数器 + 加注限制、翻前 cap 收紧 + 4bet commitment 门控、River 危险牌面感知（flush/straight 完成自动 fold）、Barrel 计数防 triple-bluff。沙盒验证 4/4 通过。
+
+**`mybot_final_drawdiscipline_v1` (drawdisc_v1)** — 632 行，Draw Discipline (fold draws facing bets)。Q1 Primary 提交。
 
 96 桌 38,400 手合成：均值 +3,295 (58.3% 正, 24.0% 爆冷, mean rank 2.14)。
 提交包: `提交/drawdiscipline-v1-confirmed/bot.zip`。
