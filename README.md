@@ -5,6 +5,16 @@ Fullhouse Hackathon No-Limit Texas Hold'em Python bot 研发仓库。
 
 ## 当前提交版本
 
+**`mybot_13_14_frequency_up_v1` (frequency_up_v1)** — 969 行，v7 + 范围感知 + 频率提升。
+
+混合场 8 种子 Swiss：场均 **+3,048**，爆冷率 16.7%，**排名 #2**（不敌 Pav 8 +12,244）。
+v7 同场 +1,650。v16 降低 sizing 反跌至 -1,150。
+
+核心改动：翻前 fold 少 10pp，raise 多 10pp。翻后 equity 阈值进一步降低。
+保持 723 的 avg_raise——不是太大，是太少。赢家 raise 30%+，我们从 20% 起步。
+
+提交包: `提交/13.14-frequency-up-v1/bot.zip`。
+
 **`mybot_13_10_range_model_v1` (range_model_v1)** — 984 行，v7 + eval7 范围感知 equity。
 
 混合场 8 种子 Swiss：场均 **+4,689**，爆冷率 12.5%，**排名 #1**。
