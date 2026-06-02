@@ -5,17 +5,23 @@ Fullhouse Hackathon No-Limit Texas Hold'em Python bot 研发仓库。
 
 ## 当前提交版本
 
-**`mybot_13_2_draw_discipline_v3` (drawdisc_v3)** — 727 行，Draw Discipline v3：v1 + River 加注限制 + Barrel 计数。
+**`mybot_13_3_opponent_aware_v1` (opp_aware_v1)** — 795 行，v3 + 最小化对手模型。
 
-基于 Q1 爆冷分析的三版本迭代后胜出版本。5 种子 Swiss（15 场）：场均 +6,995，爆冷率 6.7%（v1 同场 13.3%）。
+8 种子 Swiss（24 场）：场均 **+4,203**，爆冷率 **4.2%**（v3 同场 +3,515, 0%；v1 +7,688, 12.5%）。
 
-改动极简（仅 ~70 行新增）：River 加注计数器（`_street_raise_count` + `_is_effective_nuts`）、公共牌两对检测（`_hero_board_two_pair`）、Flop bluff-raise 防护、Barrel 计数防 triple-bluff。不对翻前 cap、river 危险牌面 fold、bet sizing 做任何改动 — v2/v2.1 实验证明这些改动在多人局中适得其反。
+基于 R3-R5 崩盘分析（Swiss 配对让 bot 对上强对手后无法适应），新增 ~55 行对手感知：
+- `_opponent_profile(state)`：从 `match_action_log` 提取每个对手的 VPIP/PFR/翻后侵略频率，含置信度评分
+- 翻前：面对高 PFR 对手放宽跟注阈值（+0.10~0.12），防止 blind-out death
+- 翻前：面对紧弱桌降低偷盲门槛（位置 0.78→0.68，分数 45→40），剥削 nit
+- 翻后：面对高 VPIP 对手禁用诈唬，不对跟注站浪费筹码
 
-提交包: `提交/13.2-drawdiscipline-v3/bot.zip`。沙盒验证 4/4 通过。
+提交包: `提交/13.3-opponent-aware-v1/bot.zip`。沙盒验证 4/4 通过。
 
-**`mybot_final_drawdiscipline_v1` (drawdisc_v1)** — 632 行，Draw Discipline。Q1 Primary 提交。
+**`mybot_13_2_draw_discipline_v3` (drawdisc_v3)** — 727 行，v1 + River 加注限制 + Barrel 计数。
+30 场 Swiss：场均 +7,413 (#1/17)，爆冷 6.7%（v1 同场 +633, 40%）。提交包: `提交/13.2-drawdiscipline-v3/bot.zip`。
+
+**`mybot_final_drawdiscipline_v1` (drawdisc_v1)** — 632 行，Draw Discipline。Q1 提交。
 96 桌 38,400 手合成：均值 +3,295 (58.3% 正, 24.0% 爆冷, mean rank 2.14)。
-详见 `docs/research-runs/2026-06-01-submission-prior-weight-audit-and-drawdisc-package.md`
 
 **Pav-heavy 回退**: Bot 7.6 (`mybot_7_6_barrel_control_v1`, 767 行) — `提交/7.6-barrel-control-v1/bot.zip`。
 **Minimax 备选**: v3 (`mybot_value_risk_v3`, 621 行)。
