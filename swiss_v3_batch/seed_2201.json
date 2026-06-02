@@ -1,0 +1,1566 @@
+{
+  "config": {
+    "table_size": 6,
+    "rounds": 3,
+    "hands": 400,
+    "seed": 2201,
+    "match_python": "D:\\OneDrive - The University of Manchester\\codex\\fullhouse\\docs\\official-fullhouse-engine\\.venv310\\Scripts\\python.exe",
+    "bot_count": 17
+  },
+  "ranking": [
+    {
+      "bot": "external_pav_skantbot7_9",
+      "matches": 3,
+      "cumulative_delta": 41340,
+      "average_delta": 13780.0,
+      "median_delta": 17598,
+      "positive_rate": 1.0,
+      "bust_count": 0,
+      "worst_match": 3791,
+      "best_match": 19951,
+      "worst_3_average": 13780.0,
+      "final_rank": 1
+    },
+    {
+      "bot": "mybot_13_2_draw_discipline_v3",
+      "matches": 3,
+      "cumulative_delta": 36911,
+      "average_delta": 12303.67,
+      "median_delta": 13226,
+      "positive_rate": 1.0,
+      "bust_count": 0,
+      "worst_match": 9890,
+      "best_match": 13795,
+      "worst_3_average": 12303.67,
+      "final_rank": 2
+    },
+    {
+      "bot": "aggressor",
+      "matches": 3,
+      "cumulative_delta": 20000,
+      "average_delta": 6666.67,
+      "median_delta": -10000,
+      "positive_rate": 0.333,
+      "bust_count": 2,
+      "worst_match": -10000,
+      "best_match": 40000,
+      "worst_3_average": 6666.67,
+      "final_rank": 3
+    },
+    {
+      "bot": "mybot_final_drawdiscipline_v1",
+      "matches": 3,
+      "cumulative_delta": 9963,
+      "average_delta": 3321.0,
+      "median_delta": 9754,
+      "positive_rate": 0.667,
+      "bust_count": 1,
+      "worst_match": -10000,
+      "best_match": 10209,
+      "worst_3_average": 3321.0,
+      "final_rank": 4
+    },
+    {
+      "bot": "logic_pot_odds",
+      "matches": 3,
+      "cumulative_delta": 9870,
+      "average_delta": 3290.0,
+      "median_delta": -10000,
+      "positive_rate": 0.333,
+      "bust_count": 2,
+      "worst_match": -10000,
+      "best_match": 29870,
+      "worst_3_average": 3290.0,
+      "final_rank": 5
+    },
+    {
+      "bot": "logic_balanced",
+      "matches": 3,
+      "cumulative_delta": 7038,
+      "average_delta": 2346.0,
+      "median_delta": 1900,
+      "positive_rate": 0.667,
+      "bust_count": 1,
+      "worst_match": -10000,
+      "best_match": 15138,
+      "worst_3_average": 2346.0,
+      "final_rank": 6
+    },
+    {
+      "bot": "logic_texture",
+      "matches": 3,
+      "cumulative_delta": 6327,
+      "average_delta": 2109.0,
+      "median_delta": 298,
+      "positive_rate": 0.667,
+      "bust_count": 0,
+      "worst_match": -707,
+      "best_match": 6736,
+      "worst_3_average": 2109.0,
+      "final_rank": 7
+    },
+    {
+      "bot": "logic_value",
+      "matches": 3,
+      "cumulative_delta": 1489,
+      "average_delta": 496.33,
+      "median_delta": -1393,
+      "positive_rate": 0.333,
+      "bust_count": 0,
+      "worst_match": -4874,
+      "best_match": 7756,
+      "worst_3_average": 496.33,
+      "final_rank": 8
+    },
+    {
+      "bot": "logic_range",
+      "matches": 3,
+      "cumulative_delta": 418,
+      "average_delta": 139.33,
+      "median_delta": -1497,
+      "positive_rate": 0.333,
+      "bust_count": 0,
+      "worst_match": -3283,
+      "best_match": 5198,
+      "worst_3_average": 139.33,
+      "final_rank": 9
+    },
+    {
+      "bot": "logic_position",
+      "matches": 3,
+      "cumulative_delta": 362,
+      "average_delta": 120.67,
+      "median_delta": -1336,
+      "positive_rate": 0.333,
+      "bust_count": 0,
+      "worst_match": -3702,
+      "best_match": 5400,
+      "worst_3_average": 120.67,
+      "final_rank": 10
+    },
+    {
+      "bot": "logic_tuning",
+      "matches": 3,
+      "cumulative_delta": -2176,
+      "average_delta": -725.33,
+      "median_delta": -2752,
+      "positive_rate": 0.333,
+      "bust_count": 1,
+      "worst_match": -10000,
+      "best_match": 10576,
+      "worst_3_average": -725.33,
+      "final_rank": 11
+    },
+    {
+      "bot": "mathematician",
+      "matches": 3,
+      "cumulative_delta": -14126,
+      "average_delta": -4708.67,
+      "median_delta": -4554,
+      "positive_rate": 0.0,
+      "bust_count": 0,
+      "worst_match": -9172,
+      "best_match": -400,
+      "worst_3_average": -4708.67,
+      "final_rank": 12
+    },
+    {
+      "bot": "shark",
+      "matches": 3,
+      "cumulative_delta": -18732,
+      "average_delta": -6244.0,
+      "median_delta": -6924,
+      "positive_rate": 0.0,
+      "bust_count": 0,
+      "worst_match": -9558,
+      "best_match": -2250,
+      "worst_3_average": -6244.0,
+      "final_rank": 13
+    },
+    {
+      "bot": "logic_exploit",
+      "matches": 3,
+      "cumulative_delta": -19697,
+      "average_delta": -6565.67,
+      "median_delta": -5247,
+      "positive_rate": 0.0,
+      "bust_count": 1,
+      "worst_match": -10000,
+      "best_match": -4450,
+      "worst_3_average": -6565.67,
+      "final_rank": 14
+    },
+    {
+      "bot": "logic_risk",
+      "matches": 3,
+      "cumulative_delta": -20325,
+      "average_delta": -6775.0,
+      "median_delta": -9800,
+      "positive_rate": 0.0,
+      "bust_count": 1,
+      "worst_match": -10000,
+      "best_match": -525,
+      "worst_3_average": -6775.0,
+      "final_rank": 15
+    },
+    {
+      "bot": "template",
+      "matches": 3,
+      "cumulative_delta": -28662,
+      "average_delta": -9554.0,
+      "median_delta": -9470,
+      "positive_rate": 0.0,
+      "bust_count": 1,
+      "worst_match": -10000,
+      "best_match": -9192,
+      "worst_3_average": -9554.0,
+      "final_rank": 16
+    },
+    {
+      "bot": "logic_bluff",
+      "matches": 3,
+      "cumulative_delta": -30000,
+      "average_delta": -10000.0,
+      "median_delta": -10000,
+      "positive_rate": 0.0,
+      "bust_count": 3,
+      "worst_match": -10000,
+      "best_match": -10000,
+      "worst_3_average": -10000.0,
+      "final_rank": 17
+    }
+  ],
+  "bots": {
+    "mybot_13_2_draw_discipline_v3": {
+      "matches": 3,
+      "cumulative_delta": 36911,
+      "average_delta": 12303.67,
+      "median_delta": 13226,
+      "positive_rate": 1.0,
+      "bust_count": 0,
+      "worst_match": 9890,
+      "best_match": 13795,
+      "worst_3_average": 12303.67,
+      "final_rank": 2,
+      "rank_history": [
+        14,
+        3,
+        2,
+        2
+      ],
+      "table_history": [
+        {
+          "round": 1,
+          "table_index": 2,
+          "seed": 3203,
+          "opponents": [
+            "mathematician",
+            "logic_range",
+            "logic_risk",
+            "mybot_final_drawdiscipline_v1",
+            "logic_pot_odds"
+          ],
+          "delta": 13226,
+          "cumulative_after": 13226
+        },
+        {
+          "round": 2,
+          "table_index": 1,
+          "seed": 4202,
+          "opponents": [
+            "external_pav_skantbot7_9",
+            "logic_balanced",
+            "mybot_final_drawdiscipline_v1",
+            "logic_value",
+            "logic_texture"
+          ],
+          "delta": 9890,
+          "cumulative_after": 23116
+        },
+        {
+          "round": 3,
+          "table_index": 1,
+          "seed": 5202,
+          "opponents": [
+            "external_pav_skantbot7_9",
+            "logic_pot_odds",
+            "logic_balanced",
+            "logic_tuning",
+            "logic_value"
+          ],
+          "delta": 13795,
+          "cumulative_after": 36911
+        }
+      ],
+      "errors": []
+    },
+    "mybot_final_drawdiscipline_v1": {
+      "matches": 3,
+      "cumulative_delta": 9963,
+      "average_delta": 3321.0,
+      "median_delta": 9754,
+      "positive_rate": 0.667,
+      "bust_count": 1,
+      "worst_match": -10000,
+      "best_match": 10209,
+      "worst_3_average": 3321.0,
+      "final_rank": 4,
+      "rank_history": [
+        15,
+        4,
+        9,
+        4
+      ],
+      "table_history": [
+        {
+          "round": 1,
+          "table_index": 2,
+          "seed": 3203,
+          "opponents": [
+            "mathematician",
+            "logic_range",
+            "logic_risk",
+            "mybot_13_2_draw_discipline_v3",
+            "logic_pot_odds"
+          ],
+          "delta": 9754,
+          "cumulative_after": 9754
+        },
+        {
+          "round": 2,
+          "table_index": 1,
+          "seed": 4202,
+          "opponents": [
+            "external_pav_skantbot7_9",
+            "logic_balanced",
+            "mybot_13_2_draw_discipline_v3",
+            "logic_value",
+            "logic_texture"
+          ],
+          "delta": -10000,
+          "cumulative_after": -246
+        },
+        {
+          "round": 3,
+          "table_index": 2,
+          "seed": 5203,
+          "opponents": [
+            "logic_range",
+            "logic_position",
+            "logic_texture",
+            "shark",
+            "mathematician"
+          ],
+          "delta": 10209,
+          "cumulative_after": 9963
+        }
+      ],
+      "errors": []
+    },
+    "logic_balanced": {
+      "matches": 3,
+      "cumulative_delta": 7038,
+      "average_delta": 2346.0,
+      "median_delta": 1900,
+      "positive_rate": 0.667,
+      "bust_count": 1,
+      "worst_match": -10000,
+      "best_match": 15138,
+      "worst_3_average": 2346.0,
+      "final_rank": 6,
+      "rank_history": [
+        3,
+        2,
+        4,
+        6
+      ],
+      "table_history": [
+        {
+          "round": 1,
+          "table_index": 3,
+          "seed": 3204,
+          "opponents": [
+            "template",
+            "logic_value",
+            "aggressor",
+            "logic_position"
+          ],
+          "delta": 15138,
+          "cumulative_after": 15138
+        },
+        {
+          "round": 2,
+          "table_index": 1,
+          "seed": 4202,
+          "opponents": [
+            "external_pav_skantbot7_9",
+            "mybot_13_2_draw_discipline_v3",
+            "mybot_final_drawdiscipline_v1",
+            "logic_value",
+            "logic_texture"
+          ],
+          "delta": 1900,
+          "cumulative_after": 17038
+        },
+        {
+          "round": 3,
+          "table_index": 1,
+          "seed": 5202,
+          "opponents": [
+            "external_pav_skantbot7_9",
+            "mybot_13_2_draw_discipline_v3",
+            "logic_pot_odds",
+            "logic_tuning",
+            "logic_value"
+          ],
+          "delta": -10000,
+          "cumulative_after": 7038
+        }
+      ],
+      "errors": []
+    },
+    "logic_bluff": {
+      "matches": 3,
+      "cumulative_delta": -30000,
+      "average_delta": -10000.0,
+      "median_delta": -10000,
+      "positive_rate": 0.0,
+      "bust_count": 3,
+      "worst_match": -10000,
+      "best_match": -10000,
+      "worst_3_average": -10000.0,
+      "final_rank": 17,
+      "rank_history": [
+        4,
+        16,
+        17,
+        17
+      ],
+      "table_history": [
+        {
+          "round": 1,
+          "table_index": 1,
+          "seed": 3202,
+          "opponents": [
+            "logic_tuning",
+            "external_pav_skantbot7_9",
+            "logic_texture",
+            "logic_exploit",
+            "shark"
+          ],
+          "delta": -10000,
+          "cumulative_after": -10000
+        },
+        {
+          "round": 2,
+          "table_index": 3,
+          "seed": 4204,
+          "opponents": [
+            "mathematician",
+            "template",
+            "logic_pot_odds",
+            "aggressor"
+          ],
+          "delta": -10000,
+          "cumulative_after": -20000
+        },
+        {
+          "round": 3,
+          "table_index": 3,
+          "seed": 5204,
+          "opponents": [
+            "logic_exploit",
+            "logic_risk",
+            "template",
+            "aggressor"
+          ],
+          "delta": -10000,
+          "cumulative_after": -30000
+        }
+      ],
+      "errors": []
+    },
+    "logic_exploit": {
+      "matches": 3,
+      "cumulative_delta": -19697,
+      "average_delta": -6565.67,
+      "median_delta": -5247,
+      "positive_rate": 0.0,
+      "bust_count": 1,
+      "worst_match": -10000,
+      "best_match": -4450,
+      "worst_3_average": -6565.67,
+      "final_rank": 14,
+      "rank_history": [
+        5,
+        12,
+        13,
+        14
+      ],
+      "table_history": [
+        {
+          "round": 1,
+          "table_index": 1,
+          "seed": 3202,
+          "opponents": [
+            "logic_tuning",
+            "external_pav_skantbot7_9",
+            "logic_texture",
+            "logic_bluff",
+            "shark"
+          ],
+          "delta": -5247,
+          "cumulative_after": -5247
+        },
+        {
+          "round": 2,
+          "table_index": 2,
+          "seed": 4203,
+          "opponents": [
+            "logic_risk",
+            "shark",
+            "logic_tuning",
+            "logic_range",
+            "logic_position"
+          ],
+          "delta": -4450,
+          "cumulative_after": -9697
+        },
+        {
+          "round": 3,
+          "table_index": 3,
+          "seed": 5204,
+          "opponents": [
+            "logic_risk",
+            "template",
+            "logic_bluff",
+            "aggressor"
+          ],
+          "delta": -10000,
+          "cumulative_after": -19697
+        }
+      ],
+      "errors": []
+    },
+    "logic_position": {
+      "matches": 3,
+      "cumulative_delta": 362,
+      "average_delta": 120.67,
+      "median_delta": -1336,
+      "positive_rate": 0.333,
+      "bust_count": 0,
+      "worst_match": -3702,
+      "best_match": 5400,
+      "worst_3_average": 120.67,
+      "final_rank": 10,
+      "rank_history": [
+        6,
+        11,
+        8,
+        10
+      ],
+      "table_history": [
+        {
+          "round": 1,
+          "table_index": 3,
+          "seed": 3204,
+          "opponents": [
+            "template",
+            "logic_balanced",
+            "logic_value",
+            "aggressor"
+          ],
+          "delta": -3702,
+          "cumulative_after": -3702
+        },
+        {
+          "round": 2,
+          "table_index": 2,
+          "seed": 4203,
+          "opponents": [
+            "logic_risk",
+            "shark",
+            "logic_tuning",
+            "logic_range",
+            "logic_exploit"
+          ],
+          "delta": 5400,
+          "cumulative_after": 1698
+        },
+        {
+          "round": 3,
+          "table_index": 2,
+          "seed": 5203,
+          "opponents": [
+            "logic_range",
+            "mybot_final_drawdiscipline_v1",
+            "logic_texture",
+            "shark",
+            "mathematician"
+          ],
+          "delta": -1336,
+          "cumulative_after": 362
+        }
+      ],
+      "errors": []
+    },
+    "logic_pot_odds": {
+      "matches": 3,
+      "cumulative_delta": 9870,
+      "average_delta": 3290.0,
+      "median_delta": -10000,
+      "positive_rate": 0.333,
+      "bust_count": 2,
+      "worst_match": -10000,
+      "best_match": 29870,
+      "worst_3_average": 3290.0,
+      "final_rank": 5,
+      "rank_history": [
+        7,
+        17,
+        3,
+        5
+      ],
+      "table_history": [
+        {
+          "round": 1,
+          "table_index": 2,
+          "seed": 3203,
+          "opponents": [
+            "mathematician",
+            "logic_range",
+            "logic_risk",
+            "mybot_final_drawdiscipline_v1",
+            "mybot_13_2_draw_discipline_v3"
+          ],
+          "delta": -10000,
+          "cumulative_after": -10000
+        },
+        {
+          "round": 2,
+          "table_index": 3,
+          "seed": 4204,
+          "opponents": [
+            "mathematician",
+            "template",
+            "logic_bluff",
+            "aggressor"
+          ],
+          "delta": 29870,
+          "cumulative_after": 19870
+        },
+        {
+          "round": 3,
+          "table_index": 1,
+          "seed": 5202,
+          "opponents": [
+            "external_pav_skantbot7_9",
+            "mybot_13_2_draw_discipline_v3",
+            "logic_balanced",
+            "logic_tuning",
+            "logic_value"
+          ],
+          "delta": -10000,
+          "cumulative_after": 9870
+        }
+      ],
+      "errors": []
+    },
+    "logic_range": {
+      "matches": 3,
+      "cumulative_delta": 418,
+      "average_delta": 139.33,
+      "median_delta": -1497,
+      "positive_rate": 0.333,
+      "bust_count": 0,
+      "worst_match": -3283,
+      "best_match": 5198,
+      "worst_3_average": 139.33,
+      "final_rank": 9,
+      "rank_history": [
+        8,
+        10,
+        7,
+        9
+      ],
+      "table_history": [
+        {
+          "round": 1,
+          "table_index": 2,
+          "seed": 3203,
+          "opponents": [
+            "mathematician",
+            "logic_risk",
+            "mybot_final_drawdiscipline_v1",
+            "mybot_13_2_draw_discipline_v3",
+            "logic_pot_odds"
+          ],
+          "delta": -3283,
+          "cumulative_after": -3283
+        },
+        {
+          "round": 2,
+          "table_index": 2,
+          "seed": 4203,
+          "opponents": [
+            "logic_risk",
+            "shark",
+            "logic_tuning",
+            "logic_position",
+            "logic_exploit"
+          ],
+          "delta": 5198,
+          "cumulative_after": 1915
+        },
+        {
+          "round": 3,
+          "table_index": 2,
+          "seed": 5203,
+          "opponents": [
+            "logic_position",
+            "mybot_final_drawdiscipline_v1",
+            "logic_texture",
+            "shark",
+            "mathematician"
+          ],
+          "delta": -1497,
+          "cumulative_after": 418
+        }
+      ],
+      "errors": []
+    },
+    "logic_risk": {
+      "matches": 3,
+      "cumulative_delta": -20325,
+      "average_delta": -6775.0,
+      "median_delta": -9800,
+      "positive_rate": 0.0,
+      "bust_count": 1,
+      "worst_match": -10000,
+      "best_match": -525,
+      "worst_3_average": -6775.0,
+      "final_rank": 15,
+      "rank_history": [
+        9,
+        7,
+        14,
+        15
+      ],
+      "table_history": [
+        {
+          "round": 1,
+          "table_index": 2,
+          "seed": 3203,
+          "opponents": [
+            "mathematician",
+            "logic_range",
+            "mybot_final_drawdiscipline_v1",
+            "mybot_13_2_draw_discipline_v3",
+            "logic_pot_odds"
+          ],
+          "delta": -525,
+          "cumulative_after": -525
+        },
+        {
+          "round": 2,
+          "table_index": 2,
+          "seed": 4203,
+          "opponents": [
+            "shark",
+            "logic_tuning",
+            "logic_range",
+            "logic_position",
+            "logic_exploit"
+          ],
+          "delta": -9800,
+          "cumulative_after": -10325
+        },
+        {
+          "round": 3,
+          "table_index": 3,
+          "seed": 5204,
+          "opponents": [
+            "logic_exploit",
+            "template",
+            "logic_bluff",
+            "aggressor"
+          ],
+          "delta": -10000,
+          "cumulative_after": -20325
+        }
+      ],
+      "errors": []
+    },
+    "logic_texture": {
+      "matches": 3,
+      "cumulative_delta": 6327,
+      "average_delta": 2109.0,
+      "median_delta": 298,
+      "positive_rate": 0.667,
+      "bust_count": 0,
+      "worst_match": -707,
+      "best_match": 6736,
+      "worst_3_average": 2109.0,
+      "final_rank": 7,
+      "rank_history": [
+        10,
+        6,
+        10,
+        7
+      ],
+      "table_history": [
+        {
+          "round": 1,
+          "table_index": 1,
+          "seed": 3202,
+          "opponents": [
+            "logic_tuning",
+            "external_pav_skantbot7_9",
+            "logic_exploit",
+            "logic_bluff",
+            "shark"
+          ],
+          "delta": 298,
+          "cumulative_after": 298
+        },
+        {
+          "round": 2,
+          "table_index": 1,
+          "seed": 4202,
+          "opponents": [
+            "external_pav_skantbot7_9",
+            "logic_balanced",
+            "mybot_13_2_draw_discipline_v3",
+            "mybot_final_drawdiscipline_v1",
+            "logic_value"
+          ],
+          "delta": -707,
+          "cumulative_after": -409
+        },
+        {
+          "round": 3,
+          "table_index": 2,
+          "seed": 5203,
+          "opponents": [
+            "logic_range",
+            "logic_position",
+            "mybot_final_drawdiscipline_v1",
+            "shark",
+            "mathematician"
+          ],
+          "delta": 6736,
+          "cumulative_after": 6327
+        }
+      ],
+      "errors": []
+    },
+    "logic_tuning": {
+      "matches": 3,
+      "cumulative_delta": -2176,
+      "average_delta": -725.33,
+      "median_delta": -2752,
+      "positive_rate": 0.333,
+      "bust_count": 1,
+      "worst_match": -10000,
+      "best_match": 10576,
+      "worst_3_average": -725.33,
+      "final_rank": 11,
+      "rank_history": [
+        11,
+        9,
+        5,
+        11
+      ],
+      "table_history": [
+        {
+          "round": 1,
+          "table_index": 1,
+          "seed": 3202,
+          "opponents": [
+            "external_pav_skantbot7_9",
+            "logic_texture",
+            "logic_exploit",
+            "logic_bluff",
+            "shark"
+          ],
+          "delta": -2752,
+          "cumulative_after": -2752
+        },
+        {
+          "round": 2,
+          "table_index": 2,
+          "seed": 4203,
+          "opponents": [
+            "logic_risk",
+            "shark",
+            "logic_range",
+            "logic_position",
+            "logic_exploit"
+          ],
+          "delta": 10576,
+          "cumulative_after": 7824
+        },
+        {
+          "round": 3,
+          "table_index": 1,
+          "seed": 5202,
+          "opponents": [
+            "external_pav_skantbot7_9",
+            "mybot_13_2_draw_discipline_v3",
+            "logic_pot_odds",
+            "logic_balanced",
+            "logic_value"
+          ],
+          "delta": -10000,
+          "cumulative_after": -2176
+        }
+      ],
+      "errors": []
+    },
+    "logic_value": {
+      "matches": 3,
+      "cumulative_delta": 1489,
+      "average_delta": 496.33,
+      "median_delta": -1393,
+      "positive_rate": 0.333,
+      "bust_count": 0,
+      "worst_match": -4874,
+      "best_match": 7756,
+      "worst_3_average": 496.33,
+      "final_rank": 8,
+      "rank_history": [
+        12,
+        5,
+        6,
+        8
+      ],
+      "table_history": [
+        {
+          "round": 1,
+          "table_index": 3,
+          "seed": 3204,
+          "opponents": [
+            "template",
+            "logic_balanced",
+            "aggressor",
+            "logic_position"
+          ],
+          "delta": 7756,
+          "cumulative_after": 7756
+        },
+        {
+          "round": 2,
+          "table_index": 1,
+          "seed": 4202,
+          "opponents": [
+            "external_pav_skantbot7_9",
+            "logic_balanced",
+            "mybot_13_2_draw_discipline_v3",
+            "mybot_final_drawdiscipline_v1",
+            "logic_texture"
+          ],
+          "delta": -4874,
+          "cumulative_after": 2882
+        },
+        {
+          "round": 3,
+          "table_index": 1,
+          "seed": 5202,
+          "opponents": [
+            "external_pav_skantbot7_9",
+            "mybot_13_2_draw_discipline_v3",
+            "logic_pot_odds",
+            "logic_balanced",
+            "logic_tuning"
+          ],
+          "delta": -1393,
+          "cumulative_after": 1489
+        }
+      ],
+      "errors": []
+    },
+    "shark": {
+      "matches": 3,
+      "cumulative_delta": -18732,
+      "average_delta": -6244.0,
+      "median_delta": -6924,
+      "positive_rate": 0.0,
+      "bust_count": 0,
+      "worst_match": -9558,
+      "best_match": -2250,
+      "worst_3_average": -6244.0,
+      "final_rank": 13,
+      "rank_history": [
+        16,
+        8,
+        11,
+        13
+      ],
+      "table_history": [
+        {
+          "round": 1,
+          "table_index": 1,
+          "seed": 3202,
+          "opponents": [
+            "logic_tuning",
+            "external_pav_skantbot7_9",
+            "logic_texture",
+            "logic_exploit",
+            "logic_bluff"
+          ],
+          "delta": -2250,
+          "cumulative_after": -2250
+        },
+        {
+          "round": 2,
+          "table_index": 2,
+          "seed": 4203,
+          "opponents": [
+            "logic_risk",
+            "logic_tuning",
+            "logic_range",
+            "logic_position",
+            "logic_exploit"
+          ],
+          "delta": -6924,
+          "cumulative_after": -9174
+        },
+        {
+          "round": 3,
+          "table_index": 2,
+          "seed": 5203,
+          "opponents": [
+            "logic_range",
+            "logic_position",
+            "mybot_final_drawdiscipline_v1",
+            "logic_texture",
+            "mathematician"
+          ],
+          "delta": -9558,
+          "cumulative_after": -18732
+        }
+      ],
+      "errors": []
+    },
+    "aggressor": {
+      "matches": 3,
+      "cumulative_delta": 20000,
+      "average_delta": 6666.67,
+      "median_delta": -10000,
+      "positive_rate": 0.333,
+      "bust_count": 2,
+      "worst_match": -10000,
+      "best_match": 40000,
+      "worst_3_average": 6666.67,
+      "final_rank": 3,
+      "rank_history": [
+        1,
+        15,
+        16,
+        3
+      ],
+      "table_history": [
+        {
+          "round": 1,
+          "table_index": 3,
+          "seed": 3204,
+          "opponents": [
+            "template",
+            "logic_balanced",
+            "logic_value",
+            "logic_position"
+          ],
+          "delta": -10000,
+          "cumulative_after": -10000
+        },
+        {
+          "round": 2,
+          "table_index": 3,
+          "seed": 4204,
+          "opponents": [
+            "mathematician",
+            "template",
+            "logic_bluff",
+            "logic_pot_odds"
+          ],
+          "delta": -10000,
+          "cumulative_after": -20000
+        },
+        {
+          "round": 3,
+          "table_index": 3,
+          "seed": 5204,
+          "opponents": [
+            "logic_exploit",
+            "logic_risk",
+            "template",
+            "logic_bluff"
+          ],
+          "delta": 40000,
+          "cumulative_after": 20000
+        }
+      ],
+      "errors": []
+    },
+    "mathematician": {
+      "matches": 3,
+      "cumulative_delta": -14126,
+      "average_delta": -4708.67,
+      "median_delta": -4554,
+      "positive_rate": 0.0,
+      "bust_count": 0,
+      "worst_match": -9172,
+      "best_match": -400,
+      "worst_3_average": -4708.67,
+      "final_rank": 12,
+      "rank_history": [
+        13,
+        13,
+        12,
+        12
+      ],
+      "table_history": [
+        {
+          "round": 1,
+          "table_index": 2,
+          "seed": 3203,
+          "opponents": [
+            "logic_range",
+            "logic_risk",
+            "mybot_final_drawdiscipline_v1",
+            "mybot_13_2_draw_discipline_v3",
+            "logic_pot_odds"
+          ],
+          "delta": -9172,
+          "cumulative_after": -9172
+        },
+        {
+          "round": 2,
+          "table_index": 3,
+          "seed": 4204,
+          "opponents": [
+            "template",
+            "logic_bluff",
+            "logic_pot_odds",
+            "aggressor"
+          ],
+          "delta": -400,
+          "cumulative_after": -9572
+        },
+        {
+          "round": 3,
+          "table_index": 2,
+          "seed": 5203,
+          "opponents": [
+            "logic_range",
+            "logic_position",
+            "mybot_final_drawdiscipline_v1",
+            "logic_texture",
+            "shark"
+          ],
+          "delta": -4554,
+          "cumulative_after": -14126
+        }
+      ],
+      "errors": []
+    },
+    "template": {
+      "matches": 3,
+      "cumulative_delta": -28662,
+      "average_delta": -9554.0,
+      "median_delta": -9470,
+      "positive_rate": 0.0,
+      "bust_count": 1,
+      "worst_match": -10000,
+      "best_match": -9192,
+      "worst_3_average": -9554.0,
+      "final_rank": 16,
+      "rank_history": [
+        17,
+        14,
+        15,
+        16
+      ],
+      "table_history": [
+        {
+          "round": 1,
+          "table_index": 3,
+          "seed": 3204,
+          "opponents": [
+            "logic_balanced",
+            "logic_value",
+            "aggressor",
+            "logic_position"
+          ],
+          "delta": -9192,
+          "cumulative_after": -9192
+        },
+        {
+          "round": 2,
+          "table_index": 3,
+          "seed": 4204,
+          "opponents": [
+            "mathematician",
+            "logic_bluff",
+            "logic_pot_odds",
+            "aggressor"
+          ],
+          "delta": -9470,
+          "cumulative_after": -18662
+        },
+        {
+          "round": 3,
+          "table_index": 3,
+          "seed": 5204,
+          "opponents": [
+            "logic_exploit",
+            "logic_risk",
+            "logic_bluff",
+            "aggressor"
+          ],
+          "delta": -10000,
+          "cumulative_after": -28662
+        }
+      ],
+      "errors": []
+    },
+    "external_pav_skantbot7_9": {
+      "matches": 3,
+      "cumulative_delta": 41340,
+      "average_delta": 13780.0,
+      "median_delta": 17598,
+      "positive_rate": 1.0,
+      "bust_count": 0,
+      "worst_match": 3791,
+      "best_match": 19951,
+      "worst_3_average": 13780.0,
+      "final_rank": 1,
+      "rank_history": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "table_history": [
+        {
+          "round": 1,
+          "table_index": 1,
+          "seed": 3202,
+          "opponents": [
+            "logic_tuning",
+            "logic_texture",
+            "logic_exploit",
+            "logic_bluff",
+            "shark"
+          ],
+          "delta": 19951,
+          "cumulative_after": 19951
+        },
+        {
+          "round": 2,
+          "table_index": 1,
+          "seed": 4202,
+          "opponents": [
+            "logic_balanced",
+            "mybot_13_2_draw_discipline_v3",
+            "mybot_final_drawdiscipline_v1",
+            "logic_value",
+            "logic_texture"
+          ],
+          "delta": 3791,
+          "cumulative_after": 23742
+        },
+        {
+          "round": 3,
+          "table_index": 1,
+          "seed": 5202,
+          "opponents": [
+            "mybot_13_2_draw_discipline_v3",
+            "logic_pot_odds",
+            "logic_balanced",
+            "logic_tuning",
+            "logic_value"
+          ],
+          "delta": 17598,
+          "cumulative_after": 41340
+        }
+      ],
+      "errors": []
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "tables": [
+        {
+          "table_index": 1,
+          "seed": 3202,
+          "bots": [
+            "logic_tuning",
+            "external_pav_skantbot7_9",
+            "logic_texture",
+            "logic_exploit",
+            "logic_bluff",
+            "shark"
+          ],
+          "ok": true,
+          "match_id": "local_bd7e76fb",
+          "duration_s": 1.26,
+          "deltas": {
+            "logic_tuning": -2752,
+            "external_pav_skantbot7_9": 19951,
+            "logic_texture": 298,
+            "logic_exploit": -5247,
+            "logic_bluff": -10000,
+            "shark": -2250
+          }
+        },
+        {
+          "table_index": 2,
+          "seed": 3203,
+          "bots": [
+            "mathematician",
+            "logic_range",
+            "logic_risk",
+            "mybot_final_drawdiscipline_v1",
+            "mybot_13_2_draw_discipline_v3",
+            "logic_pot_odds"
+          ],
+          "ok": true,
+          "match_id": "local_7521ba5a",
+          "duration_s": 1.77,
+          "deltas": {
+            "mathematician": -9172,
+            "logic_range": -3283,
+            "logic_risk": -525,
+            "mybot_final_drawdiscipline_v1": 9754,
+            "mybot_13_2_draw_discipline_v3": 13226,
+            "logic_pot_odds": -10000
+          }
+        },
+        {
+          "table_index": 3,
+          "seed": 3204,
+          "bots": [
+            "template",
+            "logic_balanced",
+            "logic_value",
+            "aggressor",
+            "logic_position"
+          ],
+          "ok": true,
+          "match_id": "local_9b72b411",
+          "duration_s": 1.72,
+          "deltas": {
+            "template": -9192,
+            "logic_balanced": 15138,
+            "logic_value": 7756,
+            "aggressor": -10000,
+            "logic_position": -3702
+          }
+        }
+      ],
+      "ranking_after_round": {
+        "external_pav_skantbot7_9": 1,
+        "logic_balanced": 2,
+        "mybot_13_2_draw_discipline_v3": 3,
+        "mybot_final_drawdiscipline_v1": 4,
+        "logic_value": 5,
+        "logic_texture": 6,
+        "logic_risk": 7,
+        "shark": 8,
+        "logic_tuning": 9,
+        "logic_range": 10,
+        "logic_position": 11,
+        "logic_exploit": 12,
+        "mathematician": 13,
+        "template": 14,
+        "aggressor": 15,
+        "logic_bluff": 16,
+        "logic_pot_odds": 17
+      }
+    },
+    {
+      "round": 2,
+      "tables": [
+        {
+          "table_index": 1,
+          "seed": 4202,
+          "bots": [
+            "external_pav_skantbot7_9",
+            "logic_balanced",
+            "mybot_13_2_draw_discipline_v3",
+            "mybot_final_drawdiscipline_v1",
+            "logic_value",
+            "logic_texture"
+          ],
+          "ok": true,
+          "match_id": "local_079f594f",
+          "duration_s": 1.96,
+          "deltas": {
+            "external_pav_skantbot7_9": 3791,
+            "logic_balanced": 1900,
+            "mybot_13_2_draw_discipline_v3": 9890,
+            "mybot_final_drawdiscipline_v1": -10000,
+            "logic_value": -4874,
+            "logic_texture": -707
+          }
+        },
+        {
+          "table_index": 2,
+          "seed": 4203,
+          "bots": [
+            "logic_risk",
+            "shark",
+            "logic_tuning",
+            "logic_range",
+            "logic_position",
+            "logic_exploit"
+          ],
+          "ok": true,
+          "match_id": "local_9ad0482a",
+          "duration_s": 1.38,
+          "deltas": {
+            "logic_risk": -9800,
+            "shark": -6924,
+            "logic_tuning": 10576,
+            "logic_range": 5198,
+            "logic_position": 5400,
+            "logic_exploit": -4450
+          }
+        },
+        {
+          "table_index": 3,
+          "seed": 4204,
+          "bots": [
+            "mathematician",
+            "template",
+            "logic_bluff",
+            "logic_pot_odds",
+            "aggressor"
+          ],
+          "ok": true,
+          "match_id": "local_8f4d5a17",
+          "duration_s": 1.45,
+          "deltas": {
+            "mathematician": -400,
+            "template": -9470,
+            "logic_bluff": -10000,
+            "logic_pot_odds": 29870,
+            "aggressor": -10000
+          }
+        }
+      ],
+      "ranking_after_round": {
+        "external_pav_skantbot7_9": 1,
+        "mybot_13_2_draw_discipline_v3": 2,
+        "logic_pot_odds": 3,
+        "logic_balanced": 4,
+        "logic_tuning": 5,
+        "logic_value": 6,
+        "logic_range": 7,
+        "logic_position": 8,
+        "mybot_final_drawdiscipline_v1": 9,
+        "logic_texture": 10,
+        "shark": 11,
+        "mathematician": 12,
+        "logic_exploit": 13,
+        "logic_risk": 14,
+        "template": 15,
+        "aggressor": 16,
+        "logic_bluff": 17
+      }
+    },
+    {
+      "round": 3,
+      "tables": [
+        {
+          "table_index": 1,
+          "seed": 5202,
+          "bots": [
+            "external_pav_skantbot7_9",
+            "mybot_13_2_draw_discipline_v3",
+            "logic_pot_odds",
+            "logic_balanced",
+            "logic_tuning",
+            "logic_value"
+          ],
+          "ok": true,
+          "match_id": "local_162ba2ba",
+          "duration_s": 1.37,
+          "deltas": {
+            "external_pav_skantbot7_9": 17598,
+            "mybot_13_2_draw_discipline_v3": 13795,
+            "logic_pot_odds": -10000,
+            "logic_balanced": -10000,
+            "logic_tuning": -10000,
+            "logic_value": -1393
+          }
+        },
+        {
+          "table_index": 2,
+          "seed": 5203,
+          "bots": [
+            "logic_range",
+            "logic_position",
+            "mybot_final_drawdiscipline_v1",
+            "logic_texture",
+            "shark",
+            "mathematician"
+          ],
+          "ok": true,
+          "match_id": "local_99f34a1a",
+          "duration_s": 1.86,
+          "deltas": {
+            "logic_range": -1497,
+            "logic_position": -1336,
+            "mybot_final_drawdiscipline_v1": 10209,
+            "logic_texture": 6736,
+            "shark": -9558,
+            "mathematician": -4554
+          }
+        },
+        {
+          "table_index": 3,
+          "seed": 5204,
+          "bots": [
+            "logic_exploit",
+            "logic_risk",
+            "template",
+            "logic_bluff",
+            "aggressor"
+          ],
+          "ok": true,
+          "match_id": "local_6515f530",
+          "duration_s": 0.45,
+          "deltas": {
+            "logic_exploit": -10000,
+            "logic_risk": -10000,
+            "template": -10000,
+            "logic_bluff": -10000,
+            "aggressor": 40000
+          }
+        }
+      ],
+      "ranking_after_round": {
+        "external_pav_skantbot7_9": 1,
+        "mybot_13_2_draw_discipline_v3": 2,
+        "aggressor": 3,
+        "mybot_final_drawdiscipline_v1": 4,
+        "logic_pot_odds": 5,
+        "logic_balanced": 6,
+        "logic_texture": 7,
+        "logic_value": 8,
+        "logic_range": 9,
+        "logic_position": 10,
+        "logic_tuning": 11,
+        "mathematician": 12,
+        "shark": 13,
+        "logic_exploit": 14,
+        "logic_risk": 15,
+        "template": 16,
+        "logic_bluff": 17
+      }
+    }
+  ]
+}
