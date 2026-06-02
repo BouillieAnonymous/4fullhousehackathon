@@ -53,7 +53,22 @@
 - 图表和关键数字必须保留在报告中
 - 报告存放位置：`docs/research-runs/<对应实验目录>/`
 
-### 5. 每次所有任务完成结束发一个“完毕”
+### 5. 每次所有任务完成结束发一个”完毕”
+
+### 6. 每个大版本维护开发日志文档
+
+- 在 `docs/dev-history/` 下维护开发历史文档，每个大版本一个 Markdown 文件
+- 文件命名：`docs/dev-history/version-<major>.md`，如 `version-5.md`、`version-12.md`
+- 每个版本日志应包含：
+  - **大版本概述**：这个 major 版本的整体目标和技术方向
+  - **各子版本迭代表**：按时间顺序列出该大版本下所有 bot（如 5_0 → 5_1 → 5_2_1 → 5_2_8），每个标注：
+    - 目录名和创建日期
+    - 核心改动（一句话总结）
+    - 相比上一版的关键差异
+    - 测试结果/成绩摘要（如有）
+  - **版本总结**：该大版本的最终成果、已知问题和下一步方向
+- **每创建一个新 bot，必须同步更新对应大版本的开发日志**
+- 如果是全新 major 版本，先创建新的 `version-<major>.md`，再写入第一条记录
 
 ## 项目概览
 
@@ -72,6 +87,7 @@ Fullhouse Hackathon No-Limit Texas Hold'em 扑克 Bot 研究与开发项目（6-
 | `docs/official-fullhouse-engine/sandbox/` | 沙盒验证器 `validator.py` |
 | `docs/official-fullhouse-engine/.venv310/` | 引擎专用 Python 3.10 venv |
 | `scripts/` | ~70 个测试/评估/分析脚本 |
+| `docs/dev-history/` | **开发历史日志**，每个大版本一个 `.md`，记录该版本下所有 bot 迭代过程 |
 | `docs/research-runs/` | 研究报告归档 |
 | `提交/` | 已提交的 bot 包（源码 + .zip） |
 | `round1data/` | 资格赛第 1 轮比赛数据 |
