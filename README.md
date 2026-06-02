@@ -5,19 +5,21 @@ Fullhouse Hackathon No-Limit Texas Hold'em Python bot 研发仓库。
 
 ## 当前提交版本
 
-**`mybot_13_3_opponent_aware_v1` (opp_aware_v1)** — 795 行，v3 + 最小化对手模型。
+**`mybot_13_7_merged_v1` (merged_v1)** — 816 行，v4 + 翻后侵略调整 + 短码管理。
 
-8 种子 Swiss（24 场）：场均 **+4,203**，爆冷率 **4.2%**（v3 同场 +3,515, 0%；v1 +7,688, 12.5%）。
+强场 8 种子 Swiss（24 场）：场均 **+5,962**，爆冷率 20.8%，**排名 #2**（仅次于 Pav 8.1 +8,264）。
+v4 同场 +3,210 (8.3%)，v5 +1,982 (16.7%)，v1 -1,843 (37.5%)。
 
-基于 R3-R5 崩盘分析（Swiss 配对让 bot 对上强对手后无法适应），新增 ~55 行对手感知：
-- `_opponent_profile(state)`：从 `match_action_log` 提取每个对手的 VPIP/PFR/翻后侵略频率，含置信度评分
-- 翻前：面对高 PFR 对手放宽跟注阈值（+0.10~0.12），防止 blind-out death
-- 翻前：面对紧弱桌降低偷盲门槛（位置 0.78→0.68，分数 45→40），剥削 nit
-- 翻后：面对高 VPIP 对手禁用诈唬，不对跟注站浪费筹码
+合并了三个独立版本的特性：
+- v4 对手模型（VPIP/PFR/偷盲/诈唬抑制）
+- v5 翻后侵略调整减半版（±0.01-0.015）
+- v6 极短码 push/fold 版（<15BB）
 
-提交包: `提交/13.3-opponent-aware-v1/bot.zip`。沙盒验证 4/4 通过。
+跨场测试矩阵（v1/v3/v4/v5/v6/v7 × 强/中/弱场）→ v8 强场最优。
+提交包: `提交/13.7-merged-v1/bot.zip`。
 
-**`mybot_13_2_draw_discipline_v3` (drawdisc_v3)** — 727 行，v1 + River 加注限制 + Barrel 计数。
+**`mybot_13_3_opponent_aware_v1` (v4)** — 795 行，v3 + 对手模型。强场 +3,210 (8.3%)，弱场 #1 +3,924 (16.7%)。
+**`mybot_13_2_draw_discipline_v3` (v3)** — 727 行，v1 + River 加注限制 + Barrel 计数。30 场 Swiss #1 +7,413 (6.7%)。
 30 场 Swiss：场均 +7,413 (#1/17)，爆冷 6.7%（v1 同场 +633, 40%）。提交包: `提交/13.2-drawdiscipline-v3/bot.zip`。
 
 **`mybot_final_drawdiscipline_v1` (drawdisc_v1)** — 632 行，Draw Discipline。Q1 提交。
