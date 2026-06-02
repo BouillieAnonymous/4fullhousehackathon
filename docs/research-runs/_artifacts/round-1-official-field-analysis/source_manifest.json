@@ -1,0 +1,358 @@
+{
+  "exact_duplicate_groups": [
+    {
+      "files": [
+        "match-8bce00a3-90f2-4b30-915e-9265459c6726 (1).json",
+        "match-8bce00a3-90f2-4b30-915e-9265459c6726.json"
+      ],
+      "sha256": "0e62adc4f52e51074d35e810deabfe293ad544b8f0724ef35c5c6bcec5fc48a9"
+    }
+  ],
+  "json_file_count": 27,
+  "json_files": [
+    {
+      "bot_count": 6,
+      "bytes": 231016,
+      "file": "match-0ce87952-53b1-440a-9fc1-48031d4f14fc.json",
+      "hands_logged": 260,
+      "match_id": "0ce87952-53b1-440a-9fc1-48031d4f14fc",
+      "record_type": "full_hand_log",
+      "round": 1,
+      "sha256": "d0936f78e5e9f69293ba03bb356f1e5900bc126034ad3f7e03c21fb6112a8057",
+      "status": "complete",
+      "tournament": "INTERNAL-Fullhouse-2026-Qualifier-v3"
+    },
+    {
+      "bot_count": 6,
+      "bytes": 1302,
+      "file": "match-0f2dc4e8-2433-42a2-8b96-c673f1757e1c.json",
+      "hands_logged": 0,
+      "match_id": "0f2dc4e8-2433-42a2-8b96-c673f1757e1c",
+      "record_type": "compact_result",
+      "round": 1,
+      "sha256": "fc8f826228c0a204b8ac5a21bd878ec245b2e01d2edb0bf8acc7896318151579",
+      "status": "complete",
+      "tournament": null
+    },
+    {
+      "bot_count": 6,
+      "bytes": 1305,
+      "file": "match-2d13f10b-820a-45c3-bc11-d02ea2e16765.json",
+      "hands_logged": 0,
+      "match_id": "2d13f10b-820a-45c3-bc11-d02ea2e16765",
+      "record_type": "compact_result",
+      "round": 1,
+      "sha256": "b1f691cfa63b020fd994ccc891df778b3f62e1b7f7e2833238f6cee8af2bec3c",
+      "status": "complete",
+      "tournament": null
+    },
+    {
+      "bot_count": 6,
+      "bytes": 259733,
+      "file": "match-4c105272-d1fe-4dc7-bc48-f56af30506cd.json",
+      "hands_logged": 256,
+      "match_id": "4c105272-d1fe-4dc7-bc48-f56af30506cd",
+      "record_type": "full_hand_log",
+      "round": 3,
+      "sha256": "a87f0d539c956fb123ffde7037ce81bc77fe067ac49aee4fb7631f6fd5f97199",
+      "status": "complete",
+      "tournament": "INTERNAL-Qualifier-Final2-1780342706"
+    },
+    {
+      "bot_count": 6,
+      "bytes": 601261,
+      "file": "match-4cd7f9e9-9cf1-4963-abaf-735b29b58d02.json",
+      "hands_logged": 800,
+      "match_id": "4cd7f9e9-9cf1-4963-abaf-735b29b58d02",
+      "record_type": "full_hand_log",
+      "round": 1,
+      "sha256": "330bc80f55561d027d208294b504fcf87b7345e54f3ece27b3e9b3d7485b60e3",
+      "status": "complete",
+      "tournament": "INTERNAL-Qualifier-Final2-1780342706"
+    },
+    {
+      "bot_count": 6,
+      "bytes": 353805,
+      "file": "match-5ab42662-17bd-4664-be64-8f787ed43f89.json",
+      "hands_logged": 389,
+      "match_id": "5ab42662-17bd-4664-be64-8f787ed43f89",
+      "record_type": "full_hand_log",
+      "round": 1,
+      "sha256": "05498d28fdad9ba77f36cf1858fc714c87de0bf48dad40350306b114038bfe44",
+      "status": "complete",
+      "tournament": "INTERNAL-Qualifier-Final4-1780350666"
+    },
+    {
+      "bot_count": 6,
+      "bytes": 1302,
+      "file": "match-62726e74-5d4d-4c56-ac7f-3fafd5c2a6fe.json",
+      "hands_logged": 0,
+      "match_id": "62726e74-5d4d-4c56-ac7f-3fafd5c2a6fe",
+      "record_type": "compact_result",
+      "round": 1,
+      "sha256": "978a11d0863dae04e026a978f5ff9b4a75c86c57f3f88e3ab622ac6f7878144c",
+      "status": "failed",
+      "tournament": "INTERNAL-Qualifier-Final3-1780344653"
+    },
+    {
+      "bot_count": 6,
+      "bytes": 446108,
+      "file": "match-6aaa931f-e52a-47c0-992d-55987214c458.json",
+      "hands_logged": 365,
+      "match_id": "6aaa931f-e52a-47c0-992d-55987214c458",
+      "record_type": "full_hand_log",
+      "round": 2,
+      "sha256": "92a8dd5d877140f78d4d5bb1feb5856a913cf2de6dd2591072214fcb490e51a8",
+      "status": "complete",
+      "tournament": "INTERNAL-Qualifier-Final2-1780342706"
+    },
+    {
+      "bot_count": 6,
+      "bytes": 1296,
+      "file": "match-73c64ee9-978e-4440-8fee-e5f054a36311.json",
+      "hands_logged": 0,
+      "match_id": "73c64ee9-978e-4440-8fee-e5f054a36311",
+      "record_type": "compact_result",
+      "round": 1,
+      "sha256": "be1493baa87fb48b783d04b599b9c985bbb4006edf4d0c30ff2720218f2d6c9d",
+      "status": "complete",
+      "tournament": null
+    },
+    {
+      "bot_count": 6,
+      "bytes": 1343,
+      "file": "match-7a218541-0bb5-4f8a-a27d-dae54befc182.json",
+      "hands_logged": 0,
+      "match_id": "7a218541-0bb5-4f8a-a27d-dae54befc182",
+      "record_type": "compact_result",
+      "round": 2,
+      "sha256": "44aeb0214d3a543ff502f2ff23a8fed66090a58de84febb30cb7071218827808",
+      "status": "complete",
+      "tournament": null
+    },
+    {
+      "bot_count": 6,
+      "bytes": 509168,
+      "file": "match-889c0d65-eb05-4dcc-baed-3f1a6eff25d1.json",
+      "hands_logged": 591,
+      "match_id": "889c0d65-eb05-4dcc-baed-3f1a6eff25d1",
+      "record_type": "full_hand_log",
+      "round": 2,
+      "sha256": "f56dd186f992366b8f8e65e412af1ece316d1130612324573cf314819ad18b35",
+      "status": "complete",
+      "tournament": "INTERNAL-Qualifier-Final-1780340697"
+    },
+    {
+      "bot_count": 6,
+      "bytes": 1299,
+      "file": "match-8bce00a3-90f2-4b30-915e-9265459c6726 (1).json",
+      "hands_logged": 0,
+      "match_id": "8bce00a3-90f2-4b30-915e-9265459c6726",
+      "record_type": "compact_result",
+      "round": 2,
+      "sha256": "0e62adc4f52e51074d35e810deabfe293ad544b8f0724ef35c5c6bcec5fc48a9",
+      "status": "complete",
+      "tournament": null
+    },
+    {
+      "bot_count": 6,
+      "bytes": 1299,
+      "file": "match-8bce00a3-90f2-4b30-915e-9265459c6726.json",
+      "hands_logged": 0,
+      "match_id": "8bce00a3-90f2-4b30-915e-9265459c6726",
+      "record_type": "compact_result",
+      "round": 2,
+      "sha256": "0e62adc4f52e51074d35e810deabfe293ad544b8f0724ef35c5c6bcec5fc48a9",
+      "status": "complete",
+      "tournament": null
+    },
+    {
+      "bot_count": 12,
+      "bytes": 2324,
+      "file": "match-97ace80f-c3de-4d78-8355-370bf85276cb.json",
+      "hands_logged": 0,
+      "match_id": "97ace80f-c3de-4d78-8355-370bf85276cb",
+      "record_type": "compact_result",
+      "round": 1,
+      "sha256": "f872fae3c4a87556324021c3c679f227ccd734461f0c15e82166238ea006b1e6",
+      "status": "failed",
+      "tournament": null
+    },
+    {
+      "bot_count": 6,
+      "bytes": 754120,
+      "file": "match-abcdc7fa-5c6c-4d06-9932-bc67ead0fdd1.json",
+      "hands_logged": 800,
+      "match_id": "abcdc7fa-5c6c-4d06-9932-bc67ead0fdd1",
+      "record_type": "full_hand_log",
+      "round": 3,
+      "sha256": "852834af324c3fa531fdd80c63ed27b06c2d11c7b164d83860a719c5381078ab",
+      "status": "complete",
+      "tournament": "INTERNAL-Qualifier-Final-1780340697"
+    },
+    {
+      "bot_count": 12,
+      "bytes": 2323,
+      "file": "match-aca2528c-2bf1-486c-892b-b454d394f9d5.json",
+      "hands_logged": 0,
+      "match_id": "aca2528c-2bf1-486c-892b-b454d394f9d5",
+      "record_type": "compact_result",
+      "round": 1,
+      "sha256": "17f7b54e72333e576129bd9612ff9a9515dd6b317b2235685db595655acf6aef",
+      "status": "failed",
+      "tournament": null
+    },
+    {
+      "bot_count": 6,
+      "bytes": 779982,
+      "file": "match-c1ead251-9da6-4aea-9136-d6adf93093f7.json",
+      "hands_logged": 800,
+      "match_id": "c1ead251-9da6-4aea-9136-d6adf93093f7",
+      "record_type": "full_hand_log",
+      "round": 1,
+      "sha256": "319ce01e5b3990452240d7726ba01965f50c14909a5883a0a228a9f606ef4966",
+      "status": "complete",
+      "tournament": "INTERNAL-Qualifier-Final-1780340697"
+    },
+    {
+      "bot_count": 6,
+      "bytes": 1274,
+      "file": "match-c3c3d532-2bc8-42e8-8c8c-135609815718.json",
+      "hands_logged": 0,
+      "match_id": "c3c3d532-2bc8-42e8-8c8c-135609815718",
+      "record_type": "compact_result",
+      "round": 1,
+      "sha256": "ed62f0a04b72dba73a3530c5d07b53d9cfe22e17df397257da80ecd77ec2a3e8",
+      "status": "complete",
+      "tournament": null
+    },
+    {
+      "bot_count": 6,
+      "bytes": 342815,
+      "file": "match-cc94a403-554f-4834-8361-cb2170868af0.json",
+      "hands_logged": 400,
+      "match_id": "cc94a403-554f-4834-8361-cb2170868af0",
+      "record_type": "full_hand_log",
+      "round": 1,
+      "sha256": "c209196e92bed09400838b6efefec867da786d8746284d2a17aad1d97a06c426",
+      "status": "complete",
+      "tournament": "INTERNAL-Fullhouse-2026-Qualifier-v5"
+    },
+    {
+      "bot_count": 6,
+      "bytes": 364882,
+      "file": "match-d2eb7b3f-1d55-42b9-a91f-1b0676e8b8df.json",
+      "hands_logged": 400,
+      "match_id": "d2eb7b3f-1d55-42b9-a91f-1b0676e8b8df",
+      "record_type": "full_hand_log",
+      "round": 3,
+      "sha256": "0d9ffd6363740b84f09155653f7469e5cec201a47cdf7ebdf61265d99ce19e9e",
+      "status": "complete",
+      "tournament": "INTERNAL-Qualifier-Final3-1780344653"
+    },
+    {
+      "bot_count": 6,
+      "bytes": 101628,
+      "file": "match-e9d2cd47-e69a-46c1-bbc2-b7e9415353db.json",
+      "hands_logged": 100,
+      "match_id": "e9d2cd47-e69a-46c1-bbc2-b7e9415353db",
+      "record_type": "full_hand_log",
+      "round": 2,
+      "sha256": "030652530c19cd8685850ce094c1db01597b42f4e2a80f7582da44c415655eab",
+      "status": "complete",
+      "tournament": "INTERNAL-Qualifier-Final4-1780350666"
+    },
+    {
+      "bot_count": 6,
+      "bytes": 1285,
+      "file": "match-eea40e31-0cc9-442f-bc45-61baf7c9dfe2.json",
+      "hands_logged": 0,
+      "match_id": "eea40e31-0cc9-442f-bc45-61baf7c9dfe2",
+      "record_type": "compact_result",
+      "round": 2,
+      "sha256": "7916b24a95af3a7d50c33771cfe9ac9be07ef10aa0e0a14ee52ca0fd440b97e8",
+      "status": "failed",
+      "tournament": "INTERNAL-Qualifier-Final3-1780344653"
+    },
+    {
+      "bot_count": 6,
+      "bytes": 1309,
+      "file": "match-f0e5cba9-c7a1-4004-b37f-396e06f7316d.json",
+      "hands_logged": 0,
+      "match_id": "f0e5cba9-c7a1-4004-b37f-396e06f7316d",
+      "record_type": "compact_result",
+      "round": 1,
+      "sha256": "cdefa140516c390f81811e98ddaf87fe0fd8e70b972db62ffd6a9767552198d8",
+      "status": "failed",
+      "tournament": "INTERNAL-Fullhouse-2026-Qualifier-v2"
+    },
+    {
+      "bot_count": 6,
+      "bytes": 1290,
+      "file": "match-f26989aa-a8f9-472c-8a03-0ae25a3b71fe.json",
+      "hands_logged": 0,
+      "match_id": "f26989aa-a8f9-472c-8a03-0ae25a3b71fe",
+      "record_type": "compact_result",
+      "round": 2,
+      "sha256": "0084835c346c60a50a887dc746ee169507f00999921ec9cabd0c127aa071a089",
+      "status": "complete",
+      "tournament": null
+    },
+    {
+      "bot_count": 6,
+      "bytes": 102489,
+      "file": "match-f5714bf6-5962-4b42-93c5-f162710f423b.json",
+      "hands_logged": 115,
+      "match_id": "f5714bf6-5962-4b42-93c5-f162710f423b",
+      "record_type": "full_hand_log",
+      "round": 1,
+      "sha256": "e871bec440f0c28d8789092ca177d64b6409ebf4d1d5f3ca9e8ac1597b249b5a",
+      "status": "complete",
+      "tournament": "INTERNAL-Fullhouse-2026-Qualifier-v4"
+    },
+    {
+      "bot_count": 6,
+      "bytes": 1276,
+      "file": "match-f62d37af-6484-471e-ac2d-d5d10adbd188.json",
+      "hands_logged": 0,
+      "match_id": "f62d37af-6484-471e-ac2d-d5d10adbd188",
+      "record_type": "compact_result",
+      "round": 3,
+      "sha256": "79a4de81e70fa6dbc7934029f38523cf672b6d884aa15ca37ef8d9b32f16184a",
+      "status": "complete",
+      "tournament": null
+    },
+    {
+      "bot_count": 6,
+      "bytes": 1277,
+      "file": "match-fb9f0775-546f-41f1-9b74-22373a151a13.json",
+      "hands_logged": 0,
+      "match_id": "fb9f0775-546f-41f1-9b74-22373a151a13",
+      "record_type": "compact_result",
+      "round": 1,
+      "sha256": "ab56b88bc99cda3becc28100d7cccf051c3d269a4d7a070e23624898c208c7de",
+      "status": "complete",
+      "tournament": null
+    }
+  ],
+  "mhtml_file_count": 2,
+  "portal_snapshots": [
+    {
+      "bytes": 301245,
+      "content_location": "https://portal.fullhousehackathon.com/leaderboard",
+      "file": "Fullhouse Portal.mhtml",
+      "sha256": "0f7a9ccc2cedde6fe6d10e0ba10cf512ea8c970d356fe6d717858341c608ce7f",
+      "visible_text_chars": 5416
+    },
+    {
+      "bytes": 88666,
+      "content_location": "https://portal.fullhousehackathon.com/matches",
+      "file": "Fullhouse Portal_1.mhtml",
+      "sha256": "3fa062eb4d7de4b6ee07cfc52f5132cf88d15a51719ca4524283f990fd3da147",
+      "visible_text_chars": 4018
+    }
+  ],
+  "source_dir": "round1data",
+  "unique_content_hash_count": 26,
+  "unique_match_id_count": 26
+}

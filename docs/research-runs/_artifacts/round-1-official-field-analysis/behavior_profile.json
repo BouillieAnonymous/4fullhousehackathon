@@ -1,0 +1,1151 @@
+{
+  "action_counts": {
+    "all_in": 113,
+    "big_blind": 5276,
+    "call": 2195,
+    "check": 2707,
+    "fold": 11516,
+    "raise": 3961,
+    "small_blind": 5276
+  },
+  "aggressive_action_count_all_streets": 4074,
+  "aggressive_action_pct_all_streets": 19.88,
+  "bot_action_profiles": [
+    {
+      "actions": {
+        "all_in": 2,
+        "big_blind": 95,
+        "call": 9,
+        "check": 12,
+        "fold": 56,
+        "raise": 198,
+        "small_blind": 97
+      },
+      "aggressive_action_pct_all_streets": 72.2,
+      "aggressive_actions_all_streets": 200,
+      "bot_id": "27af2ec9-9e96-49e2-a16b-10e785f6ceb5",
+      "bot_names": [],
+      "decision_actions": 277,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 1,
+        "big_blind": 69,
+        "call": 11,
+        "check": 16,
+        "fold": 266,
+        "raise": 3,
+        "small_blind": 69
+      },
+      "aggressive_action_pct_all_streets": 1.35,
+      "aggressive_actions_all_streets": 4,
+      "bot_id": "8a0d2327-aa90-4b24-bebc-6b60980bbeb3",
+      "bot_names": [],
+      "decision_actions": 297,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 3,
+        "big_blind": 140,
+        "call": 164,
+        "check": 169,
+        "fold": 436,
+        "raise": 165,
+        "small_blind": 142
+      },
+      "aggressive_action_pct_all_streets": 17.93,
+      "aggressive_actions_all_streets": 168,
+      "bot_id": "9943fed9-5eda-4156-8820-1a5e35250b21",
+      "bot_names": [],
+      "decision_actions": 937,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "big_blind": 20,
+        "call": 1,
+        "check": 6,
+        "fold": 116,
+        "raise": 1,
+        "small_blind": 20
+      },
+      "aggressive_action_pct_all_streets": 0.81,
+      "aggressive_actions_all_streets": 1,
+      "bot_id": "9b25acb9-db8a-4801-a006-f9faa279854f",
+      "bot_names": [],
+      "decision_actions": 124,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "big_blind": 121,
+        "call": 38,
+        "check": 39,
+        "fold": 223,
+        "raise": 131,
+        "small_blind": 121
+      },
+      "aggressive_action_pct_all_streets": 30.39,
+      "aggressive_actions_all_streets": 131,
+      "bot_id": "b831355f-5ced-4807-a8bb-e466cf90c5ee",
+      "bot_names": [],
+      "decision_actions": 431,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 1,
+        "big_blind": 1,
+        "call": 1,
+        "fold": 3,
+        "raise": 10,
+        "small_blind": 1
+      },
+      "aggressive_action_pct_all_streets": 73.33,
+      "aggressive_actions_all_streets": 11,
+      "bot_id": "31668dca-33a0-44d9-961d-a2ed231cdbb0",
+      "bot_names": [
+        "50CentRaise"
+      ],
+      "decision_actions": 15,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 2,
+        "big_blind": 226,
+        "call": 53,
+        "check": 71,
+        "fold": 550,
+        "raise": 201,
+        "small_blind": 226
+      },
+      "aggressive_action_pct_all_streets": 23.15,
+      "aggressive_actions_all_streets": 203,
+      "bot_id": "cbc9c09f-acd9-4f1a-904b-92d1de445fa3",
+      "bot_names": [
+        "72o"
+      ],
+      "decision_actions": 877,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 2,
+        "big_blind": 98,
+        "call": 96,
+        "check": 221,
+        "fold": 227,
+        "raise": 187,
+        "small_blind": 98
+      },
+      "aggressive_action_pct_all_streets": 25.78,
+      "aggressive_actions_all_streets": 189,
+      "bot_id": "dd8d363c-21c0-4530-a1c4-7f0390267859",
+      "bot_names": [
+        "APEX"
+      ],
+      "decision_actions": 733,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 2,
+        "big_blind": 47,
+        "call": 19,
+        "check": 20,
+        "fold": 79,
+        "raise": 27,
+        "small_blind": 49
+      },
+      "aggressive_action_pct_all_streets": 19.73,
+      "aggressive_actions_all_streets": 29,
+      "bot_id": "1edbf8cc-4554-4098-8575-0e6f0d1a9e8d",
+      "bot_names": [
+        "ApexPredator"
+      ],
+      "decision_actions": 147,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "big_blind": 4,
+        "call": 8,
+        "check": 4,
+        "fold": 15,
+        "raise": 9,
+        "small_blind": 4
+      },
+      "aggressive_action_pct_all_streets": 25.0,
+      "aggressive_actions_all_streets": 9,
+      "bot_id": "780acb9c-753d-4c82-bc69-ca32a2b7f4dd",
+      "bot_names": [
+        "Axiom"
+      ],
+      "decision_actions": 36,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 2,
+        "big_blind": 351,
+        "call": 93,
+        "check": 76,
+        "fold": 418,
+        "raise": 74,
+        "small_blind": 349
+      },
+      "aggressive_action_pct_all_streets": 11.46,
+      "aggressive_actions_all_streets": 76,
+      "bot_id": "006f931e-c794-494f-9181-331bc6719df7",
+      "bot_names": [
+        "BeginnersLuck"
+      ],
+      "decision_actions": 663,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 9,
+        "big_blind": 127,
+        "call": 92,
+        "check": 74,
+        "fold": 343,
+        "raise": 103,
+        "small_blind": 126
+      },
+      "aggressive_action_pct_all_streets": 18.04,
+      "aggressive_actions_all_streets": 112,
+      "bot_id": "4a429981-ba9c-49bc-87d6-d8bc850eeb60",
+      "bot_names": [
+        "Bob"
+      ],
+      "decision_actions": 621,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 7,
+        "big_blind": 118,
+        "call": 24,
+        "check": 26,
+        "fold": 246,
+        "raise": 118,
+        "small_blind": 121
+      },
+      "aggressive_action_pct_all_streets": 29.69,
+      "aggressive_actions_all_streets": 125,
+      "bot_id": "62c6a84f-e315-44f7-9be5-6f46678f8e67",
+      "bot_names": [
+        "Bot1"
+      ],
+      "decision_actions": 421,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 1,
+        "big_blind": 47,
+        "call": 36,
+        "check": 35,
+        "fold": 136,
+        "raise": 44,
+        "small_blind": 46
+      },
+      "aggressive_action_pct_all_streets": 17.86,
+      "aggressive_actions_all_streets": 45,
+      "bot_id": "db316693-e221-4c8b-967b-5470aa74248d",
+      "bot_names": [
+        "Bot1"
+      ],
+      "decision_actions": 252,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 1,
+        "big_blind": 74,
+        "call": 20,
+        "check": 20,
+        "fold": 276,
+        "raise": 56,
+        "small_blind": 73
+      },
+      "aggressive_action_pct_all_streets": 15.28,
+      "aggressive_actions_all_streets": 57,
+      "bot_id": "67667b00-8bcc-4ecc-ad58-b79ca746172e",
+      "bot_names": [
+        "Breaker"
+      ],
+      "decision_actions": 373,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 1,
+        "big_blind": 9,
+        "call": 11,
+        "check": 10,
+        "fold": 47,
+        "raise": 7,
+        "small_blind": 8
+      },
+      "aggressive_action_pct_all_streets": 10.53,
+      "aggressive_actions_all_streets": 8,
+      "bot_id": "e9b9e43a-40f6-4079-bb19-9db7251c868c",
+      "bot_names": [
+        "BussBot"
+      ],
+      "decision_actions": 76,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 6,
+        "big_blind": 62,
+        "call": 87,
+        "check": 75,
+        "fold": 218,
+        "raise": 82,
+        "small_blind": 62
+      },
+      "aggressive_action_pct_all_streets": 18.8,
+      "aggressive_actions_all_streets": 88,
+      "bot_id": "d6097760-c142-4a7a-a60e-cab9f7f43319",
+      "bot_names": [
+        "CallMeMaybe"
+      ],
+      "decision_actions": 468,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 3,
+        "big_blind": 154,
+        "call": 31,
+        "check": 49,
+        "fold": 181,
+        "raise": 166,
+        "small_blind": 154
+      },
+      "aggressive_action_pct_all_streets": 39.3,
+      "aggressive_actions_all_streets": 169,
+      "bot_id": "6f1cb0db-a079-4114-90c9-4b8b6806f526",
+      "bot_names": [
+        "CcDemo"
+      ],
+      "decision_actions": 430,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 5,
+        "big_blind": 168,
+        "call": 127,
+        "check": 82,
+        "fold": 338,
+        "raise": 74,
+        "small_blind": 171
+      },
+      "aggressive_action_pct_all_streets": 12.62,
+      "aggressive_actions_all_streets": 79,
+      "bot_id": "7817dc5a-5b78-4e65-afd3-c69ca6aa0e4b",
+      "bot_names": [
+        "ChipDeltaMaxx"
+      ],
+      "decision_actions": 626,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "fold": 1
+      },
+      "aggressive_action_pct_all_streets": 0.0,
+      "aggressive_actions_all_streets": 0,
+      "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2",
+      "bot_names": [
+        "DevStack"
+      ],
+      "decision_actions": 1,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "big_blind": 2,
+        "check": 4,
+        "fold": 11,
+        "small_blind": 2
+      },
+      "aggressive_action_pct_all_streets": 0.0,
+      "aggressive_actions_all_streets": 0,
+      "bot_id": "b74a7044-4bf0-41f7-ad49-36253070a9c9",
+      "bot_names": [
+        "Eigen"
+      ],
+      "decision_actions": 15,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "big_blind": 2,
+        "call": 2,
+        "fold": 8,
+        "raise": 1,
+        "small_blind": 1
+      },
+      "aggressive_action_pct_all_streets": 9.09,
+      "aggressive_actions_all_streets": 1,
+      "bot_id": "b7d68bff-c778-4d82-9c0b-a816588b778a",
+      "bot_names": [
+        "EigenJoker"
+      ],
+      "decision_actions": 11,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 2,
+        "big_blind": 217,
+        "call": 64,
+        "check": 146,
+        "fold": 498,
+        "raise": 230,
+        "small_blind": 220
+      },
+      "aggressive_action_pct_all_streets": 24.68,
+      "aggressive_actions_all_streets": 232,
+      "bot_id": "2a6ee2ef-b476-4d68-8199-3245a1227dab",
+      "bot_names": [
+        "Fold Equity"
+      ],
+      "decision_actions": 940,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "fold": 1
+      },
+      "aggressive_action_pct_all_streets": 0.0,
+      "aggressive_actions_all_streets": 0,
+      "bot_id": "2590af92-946e-495e-901b-a1a4a8f80dfb",
+      "bot_names": [
+        "GurtYo2"
+      ],
+      "decision_actions": 1,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 1,
+        "big_blind": 7,
+        "call": 19,
+        "check": 19,
+        "fold": 16,
+        "raise": 13,
+        "small_blind": 6
+      },
+      "aggressive_action_pct_all_streets": 20.59,
+      "aggressive_actions_all_streets": 14,
+      "bot_id": "4d2fd415-a3af-4d5d-888e-b598713b2765",
+      "bot_names": [
+        "Hellmuth"
+      ],
+      "decision_actions": 68,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 1,
+        "big_blind": 257,
+        "call": 71,
+        "check": 77,
+        "fold": 243,
+        "raise": 192,
+        "small_blind": 258
+      },
+      "aggressive_action_pct_all_streets": 33.05,
+      "aggressive_actions_all_streets": 193,
+      "bot_id": "0e320459-d2d9-4d63-9780-849965b561d1",
+      "bot_names": [
+        "HentaiVirus-v1"
+      ],
+      "decision_actions": 584,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 1,
+        "big_blind": 35,
+        "call": 13,
+        "check": 30,
+        "fold": 108,
+        "raise": 52,
+        "small_blind": 34
+      },
+      "aggressive_action_pct_all_streets": 25.98,
+      "aggressive_actions_all_streets": 53,
+      "bot_id": "cb0f0df2-d87a-4d84-93fb-5dc8b2e9786e",
+      "bot_names": [
+        "HydraData"
+      ],
+      "decision_actions": 204,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 1,
+        "big_blind": 220,
+        "call": 56,
+        "check": 112,
+        "fold": 538,
+        "raise": 167,
+        "small_blind": 219
+      },
+      "aggressive_action_pct_all_streets": 19.22,
+      "aggressive_actions_all_streets": 168,
+      "bot_id": "5a46ad84-1683-44d9-a1af-938d70086414",
+      "bot_names": [
+        "I'mDeffoCappin"
+      ],
+      "decision_actions": 874,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 4,
+        "big_blind": 76,
+        "call": 20,
+        "check": 34,
+        "fold": 141,
+        "raise": 75,
+        "small_blind": 78
+      },
+      "aggressive_action_pct_all_streets": 28.83,
+      "aggressive_actions_all_streets": 79,
+      "bot_id": "93933328-ec1e-464d-8299-5cfdbf31fe4c",
+      "bot_names": [
+        "ImperialFlush"
+      ],
+      "decision_actions": 274,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "big_blind": 5,
+        "call": 1,
+        "check": 9,
+        "fold": 23,
+        "raise": 16,
+        "small_blind": 5
+      },
+      "aggressive_action_pct_all_streets": 32.65,
+      "aggressive_actions_all_streets": 16,
+      "bot_id": "89f8b4dc-2b68-4fad-a8af-c6bd4791b054",
+      "bot_names": [
+        "MXY1"
+      ],
+      "decision_actions": 49,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "big_blind": 3,
+        "call": 3,
+        "check": 4,
+        "fold": 16,
+        "small_blind": 3
+      },
+      "aggressive_action_pct_all_streets": 0.0,
+      "aggressive_actions_all_streets": 0,
+      "bot_id": "8d6cbd6b-8862-42f2-88b9-625754a736e3",
+      "bot_names": [
+        "Meridian"
+      ],
+      "decision_actions": 23,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 1,
+        "big_blind": 5,
+        "call": 4,
+        "check": 6,
+        "fold": 24,
+        "raise": 10,
+        "small_blind": 5
+      },
+      "aggressive_action_pct_all_streets": 24.44,
+      "aggressive_actions_all_streets": 11,
+      "bot_id": "f94e6e15-0111-46fe-987f-af9bf4c1fe06",
+      "bot_names": [
+        "Neumannn"
+      ],
+      "decision_actions": 45,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 3,
+        "big_blind": 56,
+        "call": 50,
+        "check": 20,
+        "fold": 139,
+        "raise": 47,
+        "small_blind": 54
+      },
+      "aggressive_action_pct_all_streets": 19.31,
+      "aggressive_actions_all_streets": 50,
+      "bot_id": "f856330b-aa7c-439f-9120-f265a80babb8",
+      "bot_names": [
+        "Oxvard"
+      ],
+      "decision_actions": 259,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 2,
+        "big_blind": 26,
+        "call": 52,
+        "check": 70,
+        "fold": 78,
+        "raise": 20,
+        "small_blind": 26
+      },
+      "aggressive_action_pct_all_streets": 9.91,
+      "aggressive_actions_all_streets": 22,
+      "bot_id": "a93f47b0-3193-4d0a-86de-e7ce304386bf",
+      "bot_names": [
+        "PleaseWorkINeedThis"
+      ],
+      "decision_actions": 222,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "big_blind": 10,
+        "call": 29,
+        "check": 30,
+        "fold": 34,
+        "raise": 18,
+        "small_blind": 10
+      },
+      "aggressive_action_pct_all_streets": 16.22,
+      "aggressive_actions_all_streets": 18,
+      "bot_id": "2ecbdd7d-602e-43fc-b3b3-c2cb4fa8fa25",
+      "bot_names": [
+        "Po_Kerr"
+      ],
+      "decision_actions": 111,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 3,
+        "big_blind": 46,
+        "call": 19,
+        "check": 13,
+        "fold": 47,
+        "raise": 36,
+        "small_blind": 47
+      },
+      "aggressive_action_pct_all_streets": 33.05,
+      "aggressive_actions_all_streets": 39,
+      "bot_id": "2baf5d6e-7ca6-44ec-bbdc-3ce5508563ed",
+      "bot_names": [
+        "PotDonator"
+      ],
+      "decision_actions": 118,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 3,
+        "big_blind": 170,
+        "call": 6,
+        "check": 89,
+        "fold": 253,
+        "raise": 18,
+        "small_blind": 169
+      },
+      "aggressive_action_pct_all_streets": 5.69,
+      "aggressive_actions_all_streets": 21,
+      "bot_id": "a1466aea-4958-4e20-8e5f-b7eb0ddc6f4f",
+      "bot_names": [
+        "QueenB"
+      ],
+      "decision_actions": 369,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 2,
+        "big_blind": 102,
+        "call": 9,
+        "check": 24,
+        "fold": 375,
+        "raise": 42,
+        "small_blind": 101
+      },
+      "aggressive_action_pct_all_streets": 9.73,
+      "aggressive_actions_all_streets": 44,
+      "bot_id": "c6224a63-56e5-457e-81c1-58be4f750667",
+      "bot_names": [
+        "Roar"
+      ],
+      "decision_actions": 452,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "big_blind": 40,
+        "call": 59,
+        "check": 75,
+        "fold": 95,
+        "raise": 64,
+        "small_blind": 39
+      },
+      "aggressive_action_pct_all_streets": 21.84,
+      "aggressive_actions_all_streets": 64,
+      "bot_id": "8cb82370-df86-400d-9fc3-3b3a8540ea21",
+      "bot_names": [
+        "Streeter"
+      ],
+      "decision_actions": 293,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "big_blind": 42,
+        "fold": 201,
+        "small_blind": 41
+      },
+      "aggressive_action_pct_all_streets": 0.0,
+      "aggressive_actions_all_streets": 0,
+      "bot_id": "497a024c-49e6-4338-969f-e0055f7e4647",
+      "bot_names": [
+        "TheBaldPigeon"
+      ],
+      "decision_actions": 201,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 6,
+        "big_blind": 333,
+        "call": 145,
+        "check": 183,
+        "fold": 551,
+        "raise": 229,
+        "small_blind": 333
+      },
+      "aggressive_action_pct_all_streets": 21.1,
+      "aggressive_actions_all_streets": 235,
+      "bot_id": "f286cfc8-6bd0-4573-bb56-532a57b6e1be",
+      "bot_names": [
+        "TheDrayZee"
+      ],
+      "decision_actions": 1114,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 12,
+        "big_blind": 1254,
+        "call": 438,
+        "check": 530,
+        "fold": 2691,
+        "raise": 656,
+        "small_blind": 1251
+      },
+      "aggressive_action_pct_all_streets": 15.44,
+      "aggressive_actions_all_streets": 668,
+      "bot_id": "73b5f367-f80a-47cf-9dbe-c48a2b3ebc24",
+      "bot_names": [
+        "Yunfei_8"
+      ],
+      "decision_actions": 4327,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "big_blind": 2,
+        "fold": 10,
+        "small_blind": 2
+      },
+      "aggressive_action_pct_all_streets": 0.0,
+      "aggressive_actions_all_streets": 0,
+      "bot_id": "a87903d5-2db5-4de0-aaaa-a20013b96d63",
+      "bot_names": [
+        "bot"
+      ],
+      "decision_actions": 10,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 2,
+        "big_blind": 15,
+        "call": 18,
+        "check": 18,
+        "fold": 25,
+        "raise": 18,
+        "small_blind": 13
+      },
+      "aggressive_action_pct_all_streets": 24.69,
+      "aggressive_actions_all_streets": 20,
+      "bot_id": "d77ab1a0-046f-4db1-9d34-bf09467674a3",
+      "bot_names": [
+        "bot"
+      ],
+      "decision_actions": 81,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 1,
+        "big_blind": 74,
+        "call": 34,
+        "check": 27,
+        "fold": 194,
+        "raise": 33,
+        "small_blind": 76
+      },
+      "aggressive_action_pct_all_streets": 11.76,
+      "aggressive_actions_all_streets": 34,
+      "bot_id": "bf396bf4-4c7c-4ef0-b088-361684343a79",
+      "bot_names": [
+        "gto"
+      ],
+      "decision_actions": 289,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 9,
+        "big_blind": 25,
+        "call": 37,
+        "check": 52,
+        "fold": 34,
+        "raise": 85,
+        "small_blind": 27
+      },
+      "aggressive_action_pct_all_streets": 43.32,
+      "aggressive_actions_all_streets": 94,
+      "bot_id": "b221791e-6cdd-47ff-8f2b-23c3d5cb0344",
+      "bot_names": [
+        "help"
+      ],
+      "decision_actions": 217,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "big_blind": 36,
+        "call": 17,
+        "check": 20,
+        "fold": 130,
+        "raise": 40,
+        "small_blind": 35
+      },
+      "aggressive_action_pct_all_streets": 19.32,
+      "aggressive_actions_all_streets": 40,
+      "bot_id": "c313e7a1-a962-43ad-8555-ca9d355063c6",
+      "bot_names": [
+        "make_no_mistakes"
+      ],
+      "decision_actions": 207,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 9,
+        "big_blind": 225,
+        "call": 85,
+        "check": 75,
+        "fold": 594,
+        "raise": 190,
+        "small_blind": 224
+      },
+      "aggressive_action_pct_all_streets": 20.88,
+      "aggressive_actions_all_streets": 199,
+      "bot_id": "646f833b-1404-43c2-b1e3-eb1e6d82c30d",
+      "bot_names": [
+        "ndrwbot"
+      ],
+      "decision_actions": 953,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "all_in": 2,
+        "big_blind": 22,
+        "call": 19,
+        "check": 12,
+        "fold": 89,
+        "raise": 14,
+        "small_blind": 22
+      },
+      "aggressive_action_pct_all_streets": 11.76,
+      "aggressive_actions_all_streets": 16,
+      "bot_id": "0b5299b3-e77f-4646-b102-ac3250fcc84a",
+      "bot_names": [
+        "paru"
+      ],
+      "decision_actions": 136,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "big_blind": 7,
+        "call": 1,
+        "check": 13,
+        "fold": 28,
+        "raise": 7,
+        "small_blind": 7
+      },
+      "aggressive_action_pct_all_streets": 14.29,
+      "aggressive_actions_all_streets": 7,
+      "bot_id": "1c01075c-657e-47c8-871c-3641a5792a32",
+      "bot_names": [
+        "rookie-v1"
+      ],
+      "decision_actions": 49,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    },
+    {
+      "actions": {
+        "big_blind": 31,
+        "call": 3,
+        "check": 10,
+        "fold": 146,
+        "raise": 32,
+        "small_blind": 31
+      },
+      "aggressive_action_pct_all_streets": 16.75,
+      "aggressive_actions_all_streets": 32,
+      "bot_id": "dd0f64ae-0b15-4f99-8938-bcce8b2b85ef",
+      "bot_names": [
+        "talan"
+      ],
+      "decision_actions": 191,
+      "postflop_labeled_actions": {},
+      "postflop_labeled_aggressive_actions": 0,
+      "preflop_actions": {},
+      "preflop_aggressive_actions": 0
+    }
+  ],
+  "completed_match_count": 21,
+  "completed_result_bot_count": 126,
+  "completed_result_bust_count": 72,
+  "decision_action_count": 20492,
+  "full_hand_log_match_count": 12,
+  "full_hand_log_match_ids": [
+    "0ce87952-53b1-440a-9fc1-48031d4f14fc",
+    "4c105272-d1fe-4dc7-bc48-f56af30506cd",
+    "4cd7f9e9-9cf1-4963-abaf-735b29b58d02",
+    "5ab42662-17bd-4664-be64-8f787ed43f89",
+    "6aaa931f-e52a-47c0-992d-55987214c458",
+    "889c0d65-eb05-4dcc-baed-3f1a6eff25d1",
+    "abcdc7fa-5c6c-4d06-9932-bc67ead0fdd1",
+    "c1ead251-9da6-4aea-9136-d6adf93093f7",
+    "cc94a403-554f-4834-8361-cb2170868af0",
+    "d2eb7b3f-1d55-42b9-a91f-1b0676e8b8df",
+    "e9d2cd47-e69a-46c1-bbc2-b7e9415353db",
+    "f5714bf6-5962-4b42-93c5-f162710f423b"
+  ],
+  "hands_with_any_allin": 90,
+  "hands_with_any_allin_pct": 1.71,
+  "hands_with_any_raise": 2509,
+  "hands_with_any_raise_pct": 47.55,
+  "hands_with_revealed_cards": 346,
+  "hands_with_revealed_cards_pct": 6.56,
+  "limitations": [
+    "Only locally downloaded matches with full hands contribute to action-level behavior metrics.",
+    "Compact and failed JSON records do not contain hand histories.",
+    "Exported action logs omit street labels and street-boundary events, so reliable preflop versus postflop aggression splits are unavailable."
+  ],
+  "pot_summary": {
+    "count": 5276,
+    "large_pot_count": 191,
+    "large_pot_pct": 3.62,
+    "large_pot_threshold": 5000,
+    "max": 60000,
+    "mean": 1004.65,
+    "median": 150.0,
+    "pot_at_least_10000_count": 103
+  },
+  "preflop_raise_frequency_available": false,
+  "street_action_counts": {
+    "unlabeled": {
+      "all_in": 113,
+      "big_blind": 5276,
+      "call": 2195,
+      "check": 2707,
+      "fold": 11516,
+      "raise": 3961,
+      "small_blind": 5276
+    }
+  },
+  "street_ended_counts": {
+    "flop": 448,
+    "preflop": 4110,
+    "river": 486,
+    "turn": 232
+  },
+  "street_labeled_action_count": 0,
+  "street_unlabeled_action_count": 31044,
+  "total_logged_hands": 5276
+}
