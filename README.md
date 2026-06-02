@@ -78,6 +78,19 @@ mybot_7_7_barrel_control_v2                            mybot_9_1 (方向停止) 
 - 10.x 停止是审慎证据门控，非放弃未完成实现 — 防止无依据的宽泛翻前重写
 - 11.x: Bot5→drawdisc 三大机制独立移植，11.0 消融 REJECT，11.1/11.2 方向 REJECT (激活窗口低于门槛)，桥梁关闭
 - 12.x: 保留 drawdisc 默认策略，只允许证据充分的窄带剥削 override；12.0 heads-up 条件在 6-max 中结构性零激活；12.1 两对手单次加注窗口也结构性为零；两个独立研究累计 404 个 call-site reaches，0 次激活
+
+13.x 系列 — Q1 实战数据驱动的窄带修复
+
+mybot_13_0_draw_discipline_v2 (4 修复 → 过度保守, REJECT)
+  → mybot_13_1_draw_discipline_v2_1 (放宽 Fix 3 → 更差, REJECT)
+  → mybot_13_2_draw_discipline_v3 (仅 Fix 1+4 → #1/17, PRIMARY)
+
+特点:
+- Q1 6 场爆冷逐手分析 → 4 代码级漏洞 → 3 版本迭代
+- v2/v2.1 实验证明: 翻前 cap 收紧 + river 危险牌面 auto-fold 在多人局反而有害
+- v3 极简取用: 仅 River 加注刹车 + Barrel 计数 (~70 行新增)
+- 30 场 Swiss: +7,413 场均 (6.7% 爆冷) vs v1 +633 (40% 爆冷)，排名 #1/17
+- 提交包: `提交/13.2-drawdiscipline-v3/bot.zip`
 ```
 
 ### v3 系列 (规则引擎 + 手牌公式)
@@ -185,21 +198,25 @@ Bot5 完整架构在特定场景中有剥削收益，但未知场泛化失败。
 
 详见 `docs/research-runs/2026-06-01-bot-12-0-confidence-exploit-override-build-and-smoke.md`、`docs/research-runs/2026-06-01-bot-12-1-small-multiway-exploit-direction.md`
 
-### drawdisc (Draw Discipline 独立组合 — 提交候选)
+### drawdisc (Draw Discipline 系列 — Q2 Primary)
 
-从 scratch 构建 (非 7.6 衍生)，632 行独立 draw discipline bot。
+从 scratch 构建的独立 Draw Discipline bot，Q1 实战验证后经 3 版本迭代到 v3。
 
 | 版本 | 状态 | 特点 |
 |------|------|------|
-| drawdisc_v1 | **Primary 提交候选** | `mybot_final_drawdiscipline_v1`，96 桌 38,400 手合成均值 +3,295 (58.3% 正, 24.0% 爆冷, mean rank 2.14)，提交包 `提交/drawdiscipline-v1-confirmed/bot.zip` |
+| drawdisc_v1 | Q1 Primary | `mybot_final_drawdiscipline_v1`，632 行，96 桌合成均值 +3,295 (58.3% 正, 24.0% 爆冷)，提交包 `提交/drawdiscipline-v1-confirmed/bot.zip` |
+| drawdisc_v2 (13.0) | **REJECT** | 四修复全上，30 场 Swiss +3,916 (20% 爆冷)，过度保守 |
+| drawdisc_v2.1 (13.1) | **REJECT** | 放宽 Fix 3，30 场 +1,592 (33.3% 爆冷)，更差 |
+| **drawdisc_v3 (13.2)** | **Q2 Primary** | 仅 Fix 1+4，30 场 Swiss **#1/17 +7,413 (6.7% 爆冷)**，提交包 `提交/13.2-drawdiscipline-v3/bot.zip` |
 
 ### 提交候选决策总结
 
 | 候选 | 包路径 | 角色 | 依据 |
 |------|--------|------|------|
-| drawdisc_v1 | `提交/drawdiscipline-v1-confirmed/bot.zip` | **Primary** | 未知场先验下综合最优，先验权重审计确认 |
-| Bot 7.6 | `提交/7.6-barrel-control-v1/bot.zip` | Pav-heavy 回退 | Pav 权重 >64.5% 时反超 drawdisc_v1 |
-| v3 | `mybot_value_risk_v3` | Minimax 备选 | 混合场最优 (+4,633 mean, 20.8% 爆冷)，提交包未构建 |
+| **drawdisc_v3** | `提交/13.2-drawdiscipline-v3/bot.zip` | **Q2 Primary** | 30 场 Swiss #1 +7,413 (6.7% 爆冷)，碾压 v1 #8 +633 (40% 爆冷) |
+| drawdisc_v1 | `提交/drawdiscipline-v1-confirmed/bot.zip` | Q1 Primary / Q2 备选 | 未知场先验下综合最优，96 桌合成验证 |
+| Bot 7.6 | `提交/7.6-barrel-control-v1/bot.zip` | Pav-heavy 回退 | Pav 权重 >64.5% 时反超 |
+| v3 | `mybot_value_risk_v3` | Minimax 备选 | 混合场最优 (+4,633 mean, 20.8% 爆冷) |
 
 详见 `docs/research-runs/2026-06-01-submission-prior-weight-audit-and-drawdisc-package.md`
 
@@ -280,6 +297,8 @@ cd docs\official-fullhouse-engine
 
 | 日期 | 报告 | 内容 |
 |------|------|------|
+| 2026-06-02 | [drawdisc v2 Build & Smoke](docs/research-runs/2026-06-02-drawdisc-v2-build-and-smoke/2026-06-02-drawdisc-v2构建与冒烟测试.md) | v2 构建、沙盒验证、H2H vs v1 (3-0)，v2 过度保守导致 Swiss 爆冷率上升 |
+| 2026-06-02 | [Q1 Bust Deep Loss Analysis](docs/research-runs/2026-06-02-qualification-1-bust-analysis/2026-06-02-Q1爆冷比赛深度损失分析.md) | 6 场爆冷 1,736 手逐手分析；23 个大额损失分类为 5 模式；drawdisc_v1 代码审计定位 4 漏洞；预期 65 行修复挽回 110-140k |
 | 2026-06-02 | [Qualification 1 Failure Analysis](docs/research-runs/2026-06-02-round-1-failure-analysis.md) | 失败记录口径纠正：5 条 `status=failed` 中 3 条无计分占位、2 条部分结果；失败记录不混入策略收益。纠正后 `Yunfei_8` 本地 12 场 complete 合计 +122,516，与 portal 官方行完全一致；下一步只读 unopened-pot / steal 剖析 |
 | 2026-06-02 | [Qualification 1 Official Field Analysis](docs/research-runs/2026-06-02-round-1-official-field-analysis.md) | 主办方 portal 快照与本地下载子集分析；`Yunfei_8` Qualification 1 排名 #31，平均 +10,210/场，对可见 Top 64 cutoff +5,884/场领先 +4,326；12 个完整日志共 5,276 手，77.90% 手牌翻前结束；5 条 failed 记录与策略收益分离；后续优先做只读 unopened-pot / steal 剖析 |
 | 2026-06-01 | [Bot 12.1 Small-Multiway Exploit Direction](docs/research-runs/2026-06-01-bot-12-1-small-multiway-exploit-direction.md) | 方向研究: instrumented drawdisc_v1 上两对手单次加注剥削 override 剖析；6 桌 2,400 手，35 候选，所有被 g1 (单次加注) 挡住，0 合格；playable-fold call site 在 6-max 中缺乏可利用面；决策 B: REJECT；12.x 两个独立研究累计 404 个 call-site reaches，0 激活 |
