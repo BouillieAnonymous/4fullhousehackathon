@@ -22,11 +22,25 @@
 - **禁止**使用系统 Python（`python`、`python3`、`py`）运行 bot 相关脚本
 - py_compile 检查也用引擎 venv：`docs/official-fullhouse-engine/.venv310/Scripts/python.exe -m py_compile <file>`
 
-### 3. 新 Bot 版本必须同步更新 README.md
+### 3. 新 Bot 版本按编号顺序递增，并同步更新 README.md
+
+**版本编号规则：**
+
+- 命名格式：`mybot_<major>_<minor>[_<patch>][_<描述性后缀>]`
+  - `major`：大版本号，重大架构/策略变更时递增
+  - `minor`：小版本号，功能迭代时递增
+  - `patch`：补丁号，小幅修复时递增（可选）
+  - `描述性后缀`：可选，简要描述如 `barrel_control_v1`、`deep_stack_variance_penalty_v1`
+- **禁止手动指定版本号**，必须先扫描 `docs/official-fullhouse-engine/bots/` 下所有 `mybot_*` 目录，找到已有最高版本，然后按序递增
+- 当前版本线：12.x（最高 major=12，`mybot_12_0_confidence_exploit_override_v1`），下一新 major 为 `mybot_13_0`
+- 同一 major 下新增 minor：如已有 `mybot_7_6`，下一个为 `mybot_7_7`
+- 同一 minor 下新增 patch：如已有 `mybot_5_2_8`，下一个为 `mybot_5_2_9`
+
+**README 同步要求：**
 
 - 每次创建新 bot 版本时，必须在 README.md 中同步更新版本信息，包括：
   - **版本号与命名**：新 bot 的目录名和定位
-  - **技术路线**：本次迭代采用的核心策略/算法思路（如 draw discipline、barrel control、Kelly gate 等）
+  - **技术路线**：本次迭代采用的核心策略/算法思路
   - **相比上一版的关键改动**：改了什么、为什么改
   - **预期收益与风险**：期望改进的方向和已知的取舍
 - 保持 README.md 可以作为完整的版本演进索引，随时查阅每个版本的来龙去脉
