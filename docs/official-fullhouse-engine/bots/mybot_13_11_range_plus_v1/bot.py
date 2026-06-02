@@ -2,7 +2,7 @@
 
 import eval7
 
-BOT_NAME = "RangeModelV1_13_10"
+BOT_NAME = "RangePlusV1_13_11"
 
 # v11: Preflop range templates for range-aware equity (adapted from rank12 approach)
 _RANGE_DEFS = {
@@ -427,13 +427,30 @@ def _villain_range_key(state, villain_seat):
     if not villain_acted_voluntary:
         return None  # Random sampling
 
-    # Ladder: 4bet+ → NUTTED, 3bet → THREEBET, open → OPEN, call/limp → WIDE
+    # v12: Passive-rocket override — confirmed passive villain who raises → NUTTED
+    opp = _opponent_profile(state)
+    if villain_raised and villain_seat in opp and opp[villain_seat]["confidence"] > 0.4:
+        if opp[villain_seat]["pfr"] < 0.10:
+            return "NUTTED"
+
+    # Ladder: 4bet+ → NUTTED, 3bet → THREEBET, open → position-split OPEN, call/limp → WIDE
     if raises_pre >= 3 and villain_raised:
         return "NUTTED"
     if raises_pre >= 2 and villain_raised:
         return "THREEBET"
     if raises_pre == 1 and villain_raised:
-        return "OPEN"
+        # Position-split opener range
+        n_players = len(state.get("players", []))
+        pos = villain_seat
+        # Approximate: seat 0-1 = early, 2-3 = middle, 4-5 = late (6-max)
+        if n_players <= 2:
+            return "OPEN"
+        rel = pos / max(1, n_players - 1)
+        if rel < 0.25:
+            return "OPEN_E"
+        if rel > 0.70:
+            return "OPEN_L"
+        return "OPEN_M"
     if villain_called:
         return "WIDE"
     return None
