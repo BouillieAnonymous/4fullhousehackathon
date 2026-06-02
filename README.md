@@ -5,6 +5,20 @@ Fullhouse Hackathon No-Limit Texas Hold'em Python bot 研发仓库。
 
 ## 当前提交版本
 
+**`mybot_13_10_range_model_v1` (range_model_v1)** — 984 行，v7 + eval7 范围感知 equity。
+
+混合场 8 种子 Swiss：场均 **+4,689**，爆冷率 12.5%，**排名 #1**。
+v7 同场 +2,045。首次在混合场击败 Pav 7.9 (+4,014) 和 Pav 8 (+3,655)。
+
+从 rank12 v16_ship (Q1 #5) 借鉴范围模板，独立验证后精简实现：
+- eval7 HandRange 模板：WIDE (~55%) / OPEN (~22%) / THREEBET (~7%) / NUTTED (~3%)
+- 翻前行动阶梯选择范围（4bet→NUTTED, 3bet→THREEBET, open→OPEN, call→WIDE）
+- eval7.py_hand_vs_range_monte_carlo (HU fast path) + 组合级采样 (多人)
+- 回退到随机 MC 当范围数据不足
+- 位置分表和 passive-rocket 经 v12 验证后退回（过拟合噪音）
+
+提交包: `提交/13.10-range-model-v1/bot.zip`。
+
 **`mybot_13_6_field_adapt_v1` (field_adapt_v1)** — 810 行，v4 + 动态场适应。
 
 **混合场 10 种子 Swiss（30 场）：场均 +6,187，爆冷率 6.7%，排名 #2**（仅次于 Pav 8.1）。
