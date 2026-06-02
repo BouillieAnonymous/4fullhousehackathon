@@ -1,0 +1,73 @@
+# CLAUDE.md — Fullhouse Poker Bot Research
+
+## 核心规则
+
+### 1. 每次改动后必须 Git 提交并推送
+
+- **做完任何代码改动后，立即 commit 并 push**，不允许有未提交的修改留在工作区
+- 每次改完检查 `git status`，确认没有遗漏的 untracked 或 modified 文件
+- Commit message 使用英文，简洁描述改动内容
+- 如果有多个逻辑独立的改动，分多次 commit
+- 结尾加上 `Co-Authored-By: Claude <noreply@anthropic.com>`
+
+### 2. 所有 Bot 测试使用项目自带的 Python 环境
+
+- 项目有三个 venv，根据不同场景使用：
+
+| 场景 | Python 路径 |
+|------|------------|
+| **Bot 开发/测试（主）** | `.venv-bot10/Scripts/python.exe`（Python 3.10） |
+| **资格赛数据分析** | `.venv-qualifier/Scripts/python.exe`（Python 3.12） |
+| **官方引擎/沙盒** | `docs/official-fullhouse-engine/.venv310/Scripts/python.exe`（Python 3.10） |
+
+- **禁止**使用系统 Python（`python`、`python3`、`py`）运行 bot 相关脚本
+- py_compile 检查也用项目 venv：`./.venv-bot10/Scripts/python.exe -m py_compile <file>`
+
+### 3. 每次研究完成后生成中文 Markdown 报告
+
+- 每次完成一项研究分析（基准测试、消融实验、对手对比、数据分析等），在对应模块目录下生成一份**中文** Markdown 格式的详细报告
+- 报告命名格式：`<日期>-<研究主题>.md`，例如 `2026-06-02-5_2_8消融实验结果.md`
+- 报告应包含：研究目的、实验方法、原始数据、关键发现、结论与建议
+- 图表和关键数字必须保留在报告中
+- 报告存放位置：`docs/research-runs/<对应实验目录>/`
+
+## 项目概览
+
+Fullhouse Hackathon No-Limit Texas Hold'em 扑克 Bot 研究与开发项目（6-max, 100BB, Swiss 赛制）。
+
+- **语言**：Python 3.10
+- **核心依赖**：`eval7`（蒙特卡洛手牌评估）
+- **Bot 接口**：`def decide(game_state: dict) -> dict`，接收游戏状态，返回动作
+- **运行时约束**：2 秒动作超时、无网络、只读、~768MB 内存、0.5 CPU 核
+
+## 关键目录
+
+| 目录 | 用途 |
+|------|------|
+| `test/bots/` | ~50 个 bot 版本，每个子目录含 `bot.py` |
+| `scripts/` | ~70 个测试/评估/分析脚本 |
+| `docs/official-fullhouse-engine/` | 官方引擎副本 + 沙盒验证器 |
+| `docs/research-runs/` | 研究报告归档 |
+| `提交/` | 已提交的 bot 包（源码 + .zip） |
+| `round1data/` | 资格赛第 1 轮比赛数据 |
+| `solver_external/` | TexasSolver GTO 求解器（v0.2.0） |
+| `tools/` | 工具脚本、GTO 图表转换器 |
+
+## 常用命令
+
+```bash
+# 验证 bot 是否通过沙盒检查
+./.venv-bot10/Scripts/python.exe sandbox/validator.py test/bots/<bot_dir>/bot.py --json
+
+# 打包 bot 为 .zip
+./.venv-bot10/Scripts/python.exe test/bots/<bot_dir>/bundle.py
+
+# Swiss 锦标赛基准测试
+./.venv-bot10/Scripts/python.exe scripts/swiss_massive_v2.py
+
+# 编译检查
+./.venv-bot10/Scripts/python.exe -m py_compile test/bots/<bot_dir>/bot.py
+
+# 查看 git 状态
+git status
+```
