@@ -16,12 +16,12 @@
 
 | 场景 | Python 路径 |
 |------|------------|
-| **Bot 开发/测试（主）** | `.venv-bot10/Scripts/python.exe`（Python 3.10） |
+| **Bot 开发/测试/沙盒验证（主）** | `docs/official-fullhouse-engine/.venv310/Scripts/python.exe`（Python 3.10） |
+| **Bot 10 系列** | `.venv-bot10/Scripts/python.exe`（Python 3.10） |
 | **资格赛数据分析** | `.venv-qualifier/Scripts/python.exe`（Python 3.12） |
-| **官方引擎/沙盒** | `docs/official-fullhouse-engine/.venv310/Scripts/python.exe`（Python 3.10） |
 
 - **禁止**使用系统 Python（`python`、`python3`、`py`）运行 bot 相关脚本
-- py_compile 检查也用项目 venv：`./.venv-bot10/Scripts/python.exe -m py_compile <file>`
+- py_compile 检查也用引擎 venv：`docs/official-fullhouse-engine/.venv310/Scripts/python.exe -m py_compile <file>`
 
 ### 3. 每次研究完成后生成中文 Markdown 报告
 
@@ -44,9 +44,10 @@ Fullhouse Hackathon No-Limit Texas Hold'em 扑克 Bot 研究与开发项目（6-
 
 | 目录 | 用途 |
 |------|------|
-| `test/bots/` | ~50 个 bot 版本，每个子目录含 `bot.py` |
+| `docs/official-fullhouse-engine/bots/` | **所有 bot 代码**（~148 个），含自己的 bot 和参考 bot，新建 bot 也放这里 |
+| `docs/official-fullhouse-engine/sandbox/` | 沙盒验证器 `validator.py` |
+| `docs/official-fullhouse-engine/.venv310/` | 引擎专用 Python 3.10 venv |
 | `scripts/` | ~70 个测试/评估/分析脚本 |
-| `docs/official-fullhouse-engine/` | 官方引擎副本 + 沙盒验证器 |
 | `docs/research-runs/` | 研究报告归档 |
 | `提交/` | 已提交的 bot 包（源码 + .zip） |
 | `round1data/` | 资格赛第 1 轮比赛数据 |
@@ -57,16 +58,16 @@ Fullhouse Hackathon No-Limit Texas Hold'em 扑克 Bot 研究与开发项目（6-
 
 ```bash
 # 验证 bot 是否通过沙盒检查
-./.venv-bot10/Scripts/python.exe sandbox/validator.py test/bots/<bot_dir>/bot.py --json
+docs/official-fullhouse-engine/.venv310/Scripts/python.exe docs/official-fullhouse-engine/sandbox/validator.py docs/official-fullhouse-engine/bots/<bot_name>/bot.py --json
 
-# 打包 bot 为 .zip
-./.venv-bot10/Scripts/python.exe test/bots/<bot_dir>/bundle.py
-
-# Swiss 锦标赛基准测试
-./.venv-bot10/Scripts/python.exe scripts/swiss_massive_v2.py
+# 新加坡 bot：在 bots/ 下新建目录，放入 bot.py，然后验证
+# mkdir -p docs/official-fullhouse-engine/bots/mybot_<version>/
 
 # 编译检查
-./.venv-bot10/Scripts/python.exe -m py_compile test/bots/<bot_dir>/bot.py
+docs/official-fullhouse-engine/.venv310/Scripts/python.exe -m py_compile docs/official-fullhouse-engine/bots/<bot_name>/bot.py
+
+# Swiss 锦标赛基准测试
+docs/official-fullhouse-engine/.venv310/Scripts/python.exe scripts/swiss_massive_v2.py
 
 # 查看 git 状态
 git status
