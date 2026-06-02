@@ -23,7 +23,16 @@
 - **禁止**使用系统 Python（`python`、`python3`、`py`）运行 bot 相关脚本
 - py_compile 检查也用引擎 venv：`docs/official-fullhouse-engine/.venv310/Scripts/python.exe -m py_compile <file>`
 
-### 3. 每次研究完成后生成中文 Markdown 报告
+### 3. 新 Bot 版本必须同步更新 README.md
+
+- 每次创建新 bot 版本时，必须在 README.md 中同步更新版本信息，包括：
+  - **版本号与命名**：新 bot 的目录名和定位
+  - **技术路线**：本次迭代采用的核心策略/算法思路（如 draw discipline、barrel control、Kelly gate 等）
+  - **相比上一版的关键改动**：改了什么、为什么改
+  - **预期收益与风险**：期望改进的方向和已知的取舍
+- 保持 README.md 可以作为完整的版本演进索引，随时查阅每个版本的来龙去脉
+
+### 4. 每次研究完成后生成中文 Markdown 报告
 
 - 每次完成一项研究分析（基准测试、消融实验、对手对比、数据分析等），在对应模块目录下生成一份**中文** Markdown 格式的详细报告
 - 报告命名格式：`<日期>-<研究主题>.md`，例如 `2026-06-02-5_2_8消融实验结果.md`
