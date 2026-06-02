@@ -53,6 +53,8 @@
 - 图表和关键数字必须保留在报告中
 - 报告存放位置：`docs/research-runs/<对应实验目录>/`
 
+### 5. 每次回答结束发一个“完毕”
+
 ## 项目概览
 
 Fullhouse Hackathon No-Limit Texas Hold'em 扑克 Bot 研究与开发项目（6-max, 100BB, Swiss 赛制）。
