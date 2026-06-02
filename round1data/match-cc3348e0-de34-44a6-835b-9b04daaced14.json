@@ -1,0 +1,56 @@
+{
+  "match_id": "cc3348e0-de34-44a6-835b-9b04daaced14",
+  "tournament": "INTERNAL-Q1Extra-1780398339",
+  "round": 2,
+  "status": "failed",
+  "started_at": null,
+  "completed_at": null,
+  "n_hands_target": 400,
+  "seed": null,
+  "bots": [
+    {
+      "bot_id": "46fc99e7-01c9-4837-afe5-a90dd53fb947",
+      "bot_name": "EquityBot",
+      "seat": 0,
+      "final_stack": null,
+      "chip_delta": null
+    },
+    {
+      "bot_id": "4fbd61ae-c90e-40b4-8577-cf92119b3bc6",
+      "bot_name": "SharpeRatioed",
+      "seat": 1,
+      "final_stack": null,
+      "chip_delta": null
+    },
+    {
+      "bot_id": "62c6a84f-e315-44f7-9be5-6f46678f8e67",
+      "bot_name": "Bot1",
+      "seat": 2,
+      "final_stack": null,
+      "chip_delta": null
+    },
+    {
+      "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2",
+      "bot_name": "DevStack",
+      "seat": 3,
+      "final_stack": null,
+      "chip_delta": null
+    },
+    {
+      "bot_id": "73b5f367-f80a-47cf-9dbe-c48a2b3ebc24",
+      "bot_name": "Yunfei_8",
+      "seat": 4,
+      "final_stack": null,
+      "chip_delta": null,
+      "bot_errors": []
+    },
+    {
+      "bot_id": "742c6e83-f957-4db6-b721-3010852d23f2",
+      "bot_name": "Peershing",
+      "seat": 5,
+      "final_stack": null,
+      "chip_delta": null
+    }
+  ],
+  "hands": []
+}

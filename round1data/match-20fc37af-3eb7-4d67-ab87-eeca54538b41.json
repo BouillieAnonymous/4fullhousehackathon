@@ -1,0 +1,8215 @@
+{
+  "match_id": "20fc37af-3eb7-4d67-ab87-eeca54538b41",
+  "tournament": "INTERNAL-Q1Extra800-1780402832",
+  "round": 2,
+  "status": "complete",
+  "started_at": null,
+  "completed_at": "2026-06-02T13:01:41.835416+00:00",
+  "n_hands_target": 800,
+  "seed": null,
+  "bots": [
+    {
+      "bot_id": "60f3a515-2154-43cb-bd4f-84de6512a78e",
+      "bot_name": "The Funder",
+      "seat": 0,
+      "final_stack": 0,
+      "chip_delta": -10000
+    },
+    {
+      "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc",
+      "bot_name": "Quad Erat Demonstrandum",
+      "seat": 1,
+      "final_stack": 0,
+      "chip_delta": -10000
+    },
+    {
+      "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2",
+      "bot_name": "DevStack",
+      "seat": 2,
+      "final_stack": 60000,
+      "chip_delta": 50000
+    },
+    {
+      "bot_id": "705e1cea-1e36-4c7f-85da-f2367b216263",
+      "bot_name": "ChineseAlan",
+      "seat": 3,
+      "final_stack": 0,
+      "chip_delta": -10000
+    },
+    {
+      "bot_id": "73b5f367-f80a-47cf-9dbe-c48a2b3ebc24",
+      "bot_name": "Yunfei_8",
+      "seat": 4,
+      "final_stack": 0,
+      "chip_delta": -10000,
+      "bot_errors": []
+    },
+    {
+      "bot_id": "77673806-2841-4e50-b3bc-4f4bcef81ff1",
+      "bot_name": "never played poker",
+      "seat": 5,
+      "final_stack": 0,
+      "chip_delta": -10000
+    }
+  ],
+  "hands": [
+    {
+      "hand_num": 0,
+      "street_ended": "preflop",
+      "pot": 750,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 2,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 600
+        },
+        {
+          "seat": 5,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 750,
+          "bot_id": "73b5f367-f80a-47cf-9dbe-c48a2b3ebc24"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 1,
+      "street_ended": "river",
+      "pot": 20725,
+      "community_cards": [
+        "7h",
+        "3c",
+        "Ac",
+        "5s",
+        "Jc"
+      ],
+      "action_log": [
+        {
+          "seat": 2,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 3,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 5,
+          "action": "raise",
+          "amount": 250
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 250
+        },
+        {
+          "seat": 2,
+          "action": "call",
+          "amount": 200
+        },
+        {
+          "seat": 3,
+          "action": "raise",
+          "amount": 575
+        },
+        {
+          "seat": 5,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 325
+        },
+        {
+          "seat": 2,
+          "action": "call",
+          "amount": 325
+        },
+        {
+          "seat": 2,
+          "action": "raise",
+          "amount": 1224
+        },
+        {
+          "seat": 3,
+          "action": "raise",
+          "amount": 2448
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "call",
+          "amount": 1224
+        },
+        {
+          "seat": 2,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "raise",
+          "amount": 4648
+        },
+        {
+          "seat": 2,
+          "action": "call",
+          "amount": 4648
+        },
+        {
+          "seat": 2,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "all_in",
+          "amount": 2329
+        },
+        {
+          "seat": 2,
+          "action": "call",
+          "amount": 2329
+        }
+      ],
+      "revealed_cards": {
+        "6d7a6251-921c-4f87-af18-12b46744aae2": [
+          "2d",
+          "Ad"
+        ],
+        "705e1cea-1e36-4c7f-85da-f2367b216263": [
+          "Ts",
+          "Tc"
+        ]
+      },
+      "winners": [
+        {
+          "amount": 20625,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        },
+        {
+          "amount": 100,
+          "bot_id": "705e1cea-1e36-4c7f-85da-f2367b216263"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 2,
+      "street_ended": "preflop",
+      "pot": 400,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 3,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 4,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 5,
+          "action": "raise",
+          "amount": 250
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 400,
+          "bot_id": "77673806-2841-4e50-b3bc-4f4bcef81ff1"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 3,
+      "street_ended": "river",
+      "pot": 3235,
+      "community_cards": [
+        "4c",
+        "As",
+        "Qh",
+        "5d",
+        "9c"
+      ],
+      "action_log": [
+        {
+          "seat": 4,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 5,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "call",
+          "amount": 100
+        },
+        {
+          "seat": 4,
+          "action": "call",
+          "amount": 50
+        },
+        {
+          "seat": 5,
+          "action": "raise",
+          "amount": 250
+        },
+        {
+          "seat": 4,
+          "action": "call",
+          "amount": 150
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 357
+        },
+        {
+          "seat": 5,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 761
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 1567
+        }
+      ],
+      "revealed_cards": {
+        "705e1cea-1e36-4c7f-85da-f2367b216263": [
+          "Ks",
+          "9h"
+        ],
+        "73b5f367-f80a-47cf-9dbe-c48a2b3ebc24": [
+          "Ac",
+          "9d"
+        ]
+      },
+      "winners": [
+        {
+          "amount": 3235,
+          "bot_id": "73b5f367-f80a-47cf-9dbe-c48a2b3ebc24"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 4,
+      "street_ended": "river",
+      "pot": 1260,
+      "community_cards": [
+        "Qc",
+        "2s",
+        "Qh",
+        "2d",
+        "Ad"
+      ],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 250
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 200
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 150
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 510
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 1260,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 5,
+      "street_ended": "preflop",
+      "pot": 1000,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 2,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 3,
+          "action": "call",
+          "amount": 100
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 750
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 1000,
+          "bot_id": "60f3a515-2154-43cb-bd4f-84de6512a78e"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 6,
+      "street_ended": "turn",
+      "pot": 677,
+      "community_cards": [
+        "Ts",
+        "Ac",
+        "Kc",
+        "2c"
+      ],
+      "action_log": [
+        {
+          "seat": 2,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 3,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 427
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 677,
+          "bot_id": "60f3a515-2154-43cb-bd4f-84de6512a78e"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 7,
+      "street_ended": "preflop",
+      "pot": 600,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 3,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 4,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 450
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 600,
+          "bot_id": "60f3a515-2154-43cb-bd4f-84de6512a78e"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 8,
+      "street_ended": "turn",
+      "pot": 2913,
+      "community_cards": [
+        "4s",
+        "Jh",
+        "Qs",
+        "Ks"
+      ],
+      "action_log": [
+        {
+          "seat": 4,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 100
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "call",
+          "amount": 100
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 250
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "call",
+          "amount": 150
+        },
+        {
+          "seat": 4,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "raise",
+          "amount": 364
+        },
+        {
+          "seat": 4,
+          "action": "call",
+          "amount": 364
+        },
+        {
+          "seat": 4,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "raise",
+          "amount": 1485
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 2913,
+          "bot_id": "73b5f367-f80a-47cf-9dbe-c48a2b3ebc24"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 9,
+      "street_ended": "turn",
+      "pot": 4883,
+      "community_cards": [
+        "Js",
+        "Jd",
+        "Qh",
+        "Ks"
+      ],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "call",
+          "amount": 100
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 250
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 200
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "call",
+          "amount": 150
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "raise",
+          "amount": 476
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 476
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 3081
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 4883,
+          "bot_id": "60f3a515-2154-43cb-bd4f-84de6512a78e"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 10,
+      "street_ended": "river",
+      "pot": 5715,
+      "community_cards": [
+        "5h",
+        "5c",
+        "Ac",
+        "Ts",
+        "6h"
+      ],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 2,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 250
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 200
+        },
+        {
+          "seat": 2,
+          "action": "call",
+          "amount": 150
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "raise",
+          "amount": 465
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 465
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "raise",
+          "amount": 924
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 924
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "raise",
+          "amount": 2187
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 5715,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 11,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 2,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 3,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "73b5f367-f80a-47cf-9dbe-c48a2b3ebc24"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 12,
+      "street_ended": "preflop",
+      "pot": 600,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 3,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 4,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 450
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 600,
+          "bot_id": "60f3a515-2154-43cb-bd4f-84de6512a78e"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 13,
+      "street_ended": "preflop",
+      "pot": 900,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 4,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "call",
+          "amount": 100
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 750
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 900,
+          "bot_id": "60f3a515-2154-43cb-bd4f-84de6512a78e"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 14,
+      "street_ended": "preflop",
+      "pot": 750,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "raise",
+          "amount": 600
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 750,
+          "bot_id": "73b5f367-f80a-47cf-9dbe-c48a2b3ebc24"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 15,
+      "street_ended": "preflop",
+      "pot": 600,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 2,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 450
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 600,
+          "bot_id": "60f3a515-2154-43cb-bd4f-84de6512a78e"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 16,
+      "street_ended": "preflop",
+      "pot": 450,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 2,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 3,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 300
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 450,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 17,
+      "street_ended": "preflop",
+      "pot": 400,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 3,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 4,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 250
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 400,
+          "bot_id": "77673806-2841-4e50-b3bc-4f4bcef81ff1"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 18,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 4,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "60f3a515-2154-43cb-bd4f-84de6512a78e"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 19,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 20,
+      "street_ended": "turn",
+      "pot": 1789,
+      "community_cards": [
+        "Kh",
+        "Ts",
+        "Jc",
+        "6h"
+      ],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 2,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 250
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "call",
+          "amount": 150
+        },
+        {
+          "seat": 2,
+          "action": "raise",
+          "amount": 302
+        },
+        {
+          "seat": 4,
+          "action": "call",
+          "amount": 302
+        },
+        {
+          "seat": 2,
+          "action": "raise",
+          "amount": 635
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 1789,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 21,
+      "street_ended": "preflop",
+      "pot": 450,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 2,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 3,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 300
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 450,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 22,
+      "street_ended": "river",
+      "pot": 900,
+      "community_cards": [
+        "Qc",
+        "Ah",
+        "Qs",
+        "4s",
+        "2c"
+      ],
+      "action_log": [
+        {
+          "seat": 3,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 4,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 100
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 112
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 112
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 213
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 213
+        },
+        {
+          "seat": 4,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {
+        "68d4351f-60a0-44cc-bac3-630a4f5ef0bc": [
+          "Js",
+          "Th"
+        ],
+        "77673806-2841-4e50-b3bc-4f4bcef81ff1": [
+          "Tc",
+          "7h"
+        ]
+      },
+      "winners": [
+        {
+          "amount": 900,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 23,
+      "street_ended": "preflop",
+      "pot": 350,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 4,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 250
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 350,
+          "bot_id": "77673806-2841-4e50-b3bc-4f4bcef81ff1"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 24,
+      "street_ended": "river",
+      "pot": 2572,
+      "community_cards": [
+        "Td",
+        "7h",
+        "2d",
+        "3h",
+        "Ks"
+      ],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "call",
+          "amount": 100
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 250
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "call",
+          "amount": 150
+        },
+        {
+          "seat": 3,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "raise",
+          "amount": 338
+        },
+        {
+          "seat": 4,
+          "action": "call",
+          "amount": 338
+        },
+        {
+          "seat": 3,
+          "action": "raise",
+          "amount": 1246
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 2572,
+          "bot_id": "73b5f367-f80a-47cf-9dbe-c48a2b3ebc24"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 25,
+      "street_ended": "preflop",
+      "pot": 400,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 2,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 250
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 400,
+          "bot_id": "77673806-2841-4e50-b3bc-4f4bcef81ff1"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 26,
+      "street_ended": "preflop",
+      "pot": 400,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 2,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 3,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 250
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 400,
+          "bot_id": "77673806-2841-4e50-b3bc-4f4bcef81ff1"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 27,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 3,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 4,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "77673806-2841-4e50-b3bc-4f4bcef81ff1"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 28,
+      "street_ended": "turn",
+      "pot": 485,
+      "community_cards": [
+        "Ah",
+        "9h",
+        "4s",
+        "2d"
+      ],
+      "action_log": [
+        {
+          "seat": 4,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "call",
+          "amount": 100
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "raise",
+          "amount": 235
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 485,
+          "bot_id": "73b5f367-f80a-47cf-9dbe-c48a2b3ebc24"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 29,
+      "street_ended": "preflop",
+      "pot": 550,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 450
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 550,
+          "bot_id": "60f3a515-2154-43cb-bd4f-84de6512a78e"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 30,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 2,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 31,
+      "street_ended": "flop",
+      "pot": 1067,
+      "community_cards": [
+        "9d",
+        "As",
+        "Ks"
+      ],
+      "action_log": [
+        {
+          "seat": 2,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 3,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 250
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "call",
+          "amount": 150
+        },
+        {
+          "seat": 3,
+          "action": "raise",
+          "amount": 517
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 1067,
+          "bot_id": "73b5f367-f80a-47cf-9dbe-c48a2b3ebc24"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 32,
+      "street_ended": "river",
+      "pot": 736,
+      "community_cards": [
+        "9s",
+        "Qs",
+        "6d",
+        "Jh",
+        "4d"
+      ],
+      "action_log": [
+        {
+          "seat": 3,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 4,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "call",
+          "amount": 100
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "raise",
+          "amount": 193
+        },
+        {
+          "seat": 4,
+          "action": "call",
+          "amount": 193
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "check",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {
+        "6d7a6251-921c-4f87-af18-12b46744aae2": [
+          "Th",
+          "7h"
+        ],
+        "77673806-2841-4e50-b3bc-4f4bcef81ff1": [
+          "3h",
+          "9d"
+        ]
+      },
+      "winners": [
+        {
+          "amount": 736,
+          "bot_id": "77673806-2841-4e50-b3bc-4f4bcef81ff1"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 33,
+      "street_ended": "preflop",
+      "pot": 350,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 4,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 250
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 350,
+          "bot_id": "77673806-2841-4e50-b3bc-4f4bcef81ff1"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 34,
+      "street_ended": "preflop",
+      "pot": 550,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 450
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 550,
+          "bot_id": "60f3a515-2154-43cb-bd4f-84de6512a78e"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 35,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 2,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 36,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 2,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 3,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "73b5f367-f80a-47cf-9dbe-c48a2b3ebc24"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 37,
+      "street_ended": "preflop",
+      "pot": 600,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 3,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 4,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 450
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 600,
+          "bot_id": "60f3a515-2154-43cb-bd4f-84de6512a78e"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 38,
+      "street_ended": "preflop",
+      "pot": 875,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 4,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 250
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 625
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 875,
+          "bot_id": "60f3a515-2154-43cb-bd4f-84de6512a78e"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 39,
+      "street_ended": "preflop",
+      "pot": 400,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 250
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 400,
+          "bot_id": "77673806-2841-4e50-b3bc-4f4bcef81ff1"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 40,
+      "street_ended": "preflop",
+      "pot": 750,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 2,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 3,
+          "action": "raise",
+          "amount": 600
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 750,
+          "bot_id": "73b5f367-f80a-47cf-9dbe-c48a2b3ebc24"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 41,
+      "street_ended": "preflop",
+      "pot": 400,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 2,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 3,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 250
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 400,
+          "bot_id": "77673806-2841-4e50-b3bc-4f4bcef81ff1"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 42,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 3,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 4,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "77673806-2841-4e50-b3bc-4f4bcef81ff1"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 43,
+      "street_ended": "preflop",
+      "pot": 1300,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 4,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 100
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "call",
+          "amount": 100
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 1050
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 1300,
+          "bot_id": "60f3a515-2154-43cb-bd4f-84de6512a78e"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 44,
+      "street_ended": "preflop",
+      "pot": 400,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 250
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 400,
+          "bot_id": "77673806-2841-4e50-b3bc-4f4bcef81ff1"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 45,
+      "street_ended": "turn",
+      "pot": 10037,
+      "community_cards": [
+        "5d",
+        "Ks",
+        "8s",
+        "Ts"
+      ],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 2,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 450
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "call",
+          "amount": 350
+        },
+        {
+          "seat": 2,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 1377
+        },
+        {
+          "seat": 2,
+          "action": "call",
+          "amount": 1377
+        },
+        {
+          "seat": 2,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 6333
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 10037,
+          "bot_id": "60f3a515-2154-43cb-bd4f-84de6512a78e"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 46,
+      "street_ended": "river",
+      "pot": 550,
+      "community_cards": [
+        "3s",
+        "3h",
+        "6d",
+        "5h",
+        "2s"
+      ],
+      "action_log": [
+        {
+          "seat": 2,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 3,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 250
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "call",
+          "amount": 150
+        },
+        {
+          "seat": 3,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "check",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {
+        "73b5f367-f80a-47cf-9dbe-c48a2b3ebc24": [
+          "Jd",
+          "8d"
+        ],
+        "77673806-2841-4e50-b3bc-4f4bcef81ff1": [
+          "8h",
+          "Kd"
+        ]
+      },
+      "winners": [
+        {
+          "amount": 550,
+          "bot_id": "77673806-2841-4e50-b3bc-4f4bcef81ff1"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 47,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 3,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 4,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "77673806-2841-4e50-b3bc-4f4bcef81ff1"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 48,
+      "street_ended": "river",
+      "pot": 1928,
+      "community_cards": [
+        "6d",
+        "2h",
+        "6c",
+        "9s",
+        "8d"
+      ],
+      "action_log": [
+        {
+          "seat": 4,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 300
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "call",
+          "amount": 250
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 315
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 315
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 598
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 1928,
+          "bot_id": "77673806-2841-4e50-b3bc-4f4bcef81ff1"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 49,
+      "street_ended": "river",
+      "pot": 1100,
+      "community_cards": [
+        "7d",
+        "7h",
+        "4s",
+        "Ac",
+        "9c"
+      ],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 250
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 150
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 275
+        },
+        {
+          "seat": 4,
+          "action": "call",
+          "amount": 275
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "check",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {
+        "68d4351f-60a0-44cc-bac3-630a4f5ef0bc": [
+          "8c",
+          "8d"
+        ],
+        "77673806-2841-4e50-b3bc-4f4bcef81ff1": [
+          "5h",
+          "4c"
+        ]
+      },
+      "winners": [
+        {
+          "amount": 1100,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 50,
+      "street_ended": "preflop",
+      "pot": 400,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 2,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 300
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 400,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 51,
+      "street_ended": "preflop",
+      "pot": 400,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 2,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 3,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 250
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 400,
+          "bot_id": "77673806-2841-4e50-b3bc-4f4bcef81ff1"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 52,
+      "street_ended": "turn",
+      "pot": 3430,
+      "community_cards": [
+        "Ks",
+        "8c",
+        "Kh",
+        "3d"
+      ],
+      "action_log": [
+        {
+          "seat": 3,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 4,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 450
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 450
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "call",
+          "amount": 350
+        },
+        {
+          "seat": 4,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 2030
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 3430,
+          "bot_id": "60f3a515-2154-43cb-bd4f-84de6512a78e"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 53,
+      "street_ended": "preflop",
+      "pot": 450,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 4,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 300
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 4,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 450,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 54,
+      "street_ended": "river",
+      "pot": 18080,
+      "community_cards": [
+        "Ac",
+        "Ah",
+        "7h",
+        "3c",
+        "9c"
+      ],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "raise",
+          "amount": 600
+        },
+        {
+          "seat": 4,
+          "action": "call",
+          "amount": 600
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "raise",
+          "amount": 999
+        },
+        {
+          "seat": 4,
+          "action": "raise",
+          "amount": 3074
+        },
+        {
+          "seat": 3,
+          "action": "raise",
+          "amount": 7303
+        },
+        {
+          "seat": 4,
+          "action": "call",
+          "amount": 4229
+        },
+        {
+          "seat": 3,
+          "action": "all_in",
+          "amount": 2473
+        }
+      ],
+      "revealed_cards": {
+        "73b5f367-f80a-47cf-9dbe-c48a2b3ebc24": [
+          "As",
+          "Kd"
+        ],
+        "77673806-2841-4e50-b3bc-4f4bcef81ff1": [
+          "Ks",
+          "7s"
+        ]
+      },
+      "winners": [
+        {
+          "amount": 18080,
+          "bot_id": "73b5f367-f80a-47cf-9dbe-c48a2b3ebc24"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 55,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 56,
+      "street_ended": "flop",
+      "pot": 658,
+      "community_cards": [
+        "4h",
+        "9s",
+        "Kc"
+      ],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 2,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 408
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 658,
+          "bot_id": "60f3a515-2154-43cb-bd4f-84de6512a78e"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 57,
+      "street_ended": "river",
+      "pot": 420,
+      "community_cards": [
+        "Js",
+        "Ah",
+        "9d",
+        "2h",
+        "2s"
+      ],
+      "action_log": [
+        {
+          "seat": 2,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 3,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 100
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 3,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 170
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 420,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 58,
+      "street_ended": "river",
+      "pot": 34499,
+      "community_cards": [
+        "7c",
+        "6c",
+        "5h",
+        "8s",
+        "Ad"
+      ],
+      "action_log": [
+        {
+          "seat": 3,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 2,
+          "action": "call",
+          "amount": 100
+        },
+        {
+          "seat": 3,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 362
+        },
+        {
+          "seat": 2,
+          "action": "call",
+          "amount": 362
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 1412
+        },
+        {
+          "seat": 2,
+          "action": "raise",
+          "amount": 4830
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 3418
+        },
+        {
+          "seat": 0,
+          "action": "all_in",
+          "amount": 9211
+        },
+        {
+          "seat": 2,
+          "action": "all_in",
+          "amount": 14654
+        }
+      ],
+      "revealed_cards": {
+        "60f3a515-2154-43cb-bd4f-84de6512a78e": [
+          "Td",
+          "6d"
+        ],
+        "6d7a6251-921c-4f87-af18-12b46744aae2": [
+          "As",
+          "9c"
+        ]
+      },
+      "winners": [
+        {
+          "amount": 34499,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 59,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 2,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 60,
+      "street_ended": "river",
+      "pot": 52479,
+      "community_cards": [
+        "6d",
+        "6c",
+        "2d",
+        "Qc",
+        "Kh"
+      ],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 2,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 50
+        },
+        {
+          "seat": 2,
+          "action": "raise",
+          "amount": 400
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 1340
+        },
+        {
+          "seat": 2,
+          "action": "raise",
+          "amount": 3600
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 2260
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 4464
+        },
+        {
+          "seat": 2,
+          "action": "call",
+          "amount": 4464
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 9999
+        },
+        {
+          "seat": 2,
+          "action": "call",
+          "amount": 9999
+        },
+        {
+          "seat": 1,
+          "action": "all_in",
+          "amount": 16486
+        }
+      ],
+      "revealed_cards": {
+        "6d7a6251-921c-4f87-af18-12b46744aae2": [
+          "6h",
+          "Ac"
+        ],
+        "73b5f367-f80a-47cf-9dbe-c48a2b3ebc24": [
+          "Ah",
+          "Ad"
+        ]
+      },
+      "winners": [
+        {
+          "amount": 52479,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 61,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 62,
+      "street_ended": "flop",
+      "pot": 930,
+      "community_cards": [
+        "8h",
+        "6s",
+        "4s"
+      ],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 300
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 200
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 330
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 930,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 63,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 64,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 65,
+      "street_ended": "flop",
+      "pot": 310,
+      "community_cards": [
+        "8c",
+        "4d",
+        "Ts"
+      ],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 110
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 310,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 66,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 67,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 68,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 69,
+      "street_ended": "river",
+      "pot": 1367,
+      "community_cards": [
+        "8s",
+        "9c",
+        "Qd",
+        "7c",
+        "8h"
+      ],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 110
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 110
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 231
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 231
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 485
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 1367,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 70,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 71,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 72,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 73,
+      "street_ended": "river",
+      "pot": 1852,
+      "community_cards": [
+        "8c",
+        "Ac",
+        "Jc",
+        "4h",
+        "5d"
+      ],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 110
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 110
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 231
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 231
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 485
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 485
+        }
+      ],
+      "revealed_cards": {
+        "68d4351f-60a0-44cc-bac3-630a4f5ef0bc": [
+          "Js",
+          "7c"
+        ],
+        "6d7a6251-921c-4f87-af18-12b46744aae2": [
+          "3c",
+          "As"
+        ]
+      },
+      "winners": [
+        {
+          "amount": 1852,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 74,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 75,
+      "street_ended": "flop",
+      "pot": 310,
+      "community_cards": [
+        "Tc",
+        "Js",
+        "Jh"
+      ],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 110
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 310,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 76,
+      "street_ended": "preflop",
+      "pot": 500,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 400
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 500,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 77,
+      "street_ended": "flop",
+      "pot": 310,
+      "community_cards": [
+        "Js",
+        "2h",
+        "Ad"
+      ],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 110
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 310,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 78,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 79,
+      "street_ended": "river",
+      "pot": 1412,
+      "community_cards": [
+        "Qd",
+        "3s",
+        "Js",
+        "6h",
+        "2d"
+      ],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 136
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 136
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 370
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 370
+        }
+      ],
+      "revealed_cards": {
+        "68d4351f-60a0-44cc-bac3-630a4f5ef0bc": [
+          "Kd",
+          "6c"
+        ],
+        "6d7a6251-921c-4f87-af18-12b46744aae2": [
+          "3d",
+          "Ac"
+        ]
+      },
+      "winners": [
+        {
+          "amount": 1412,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 80,
+      "street_ended": "preflop",
+      "pot": 400,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 300
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 400,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 81,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 82,
+      "street_ended": "preflop",
+      "pot": 500,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 400
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 500,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 83,
+      "street_ended": "flop",
+      "pot": 310,
+      "community_cards": [
+        "3s",
+        "3d",
+        "7h"
+      ],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 110
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 310,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 84,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 85,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 86,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 87,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 88,
+      "street_ended": "river",
+      "pot": 1112,
+      "community_cards": [
+        "3h",
+        "2d",
+        "3d",
+        "Ts",
+        "4h"
+      ],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 136
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 136
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 320
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 320
+        }
+      ],
+      "revealed_cards": {
+        "68d4351f-60a0-44cc-bac3-630a4f5ef0bc": [
+          "Th",
+          "Qd"
+        ],
+        "6d7a6251-921c-4f87-af18-12b46744aae2": [
+          "7c",
+          "Kh"
+        ]
+      },
+      "winners": [
+        {
+          "amount": 1112,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 89,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 90,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 91,
+      "street_ended": "river",
+      "pot": 882,
+      "community_cards": [
+        "3h",
+        "Tc",
+        "8d",
+        "6d",
+        "9d"
+      ],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 110
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 110
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 231
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 231
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {
+        "68d4351f-60a0-44cc-bac3-630a4f5ef0bc": [
+          "3s",
+          "Ad"
+        ],
+        "6d7a6251-921c-4f87-af18-12b46744aae2": [
+          "Ah",
+          "Kh"
+        ]
+      },
+      "winners": [
+        {
+          "amount": 882,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 92,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 93,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 94,
+      "street_ended": "river",
+      "pot": 500,
+      "community_cards": [
+        "5s",
+        "Ac",
+        "5c",
+        "7c",
+        "7s"
+      ],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 150
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 150
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {
+        "68d4351f-60a0-44cc-bac3-630a4f5ef0bc": [
+          "Th",
+          "Qc"
+        ],
+        "6d7a6251-921c-4f87-af18-12b46744aae2": [
+          "9c",
+          "Tc"
+        ]
+      },
+      "winners": [
+        {
+          "amount": 500,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 95,
+      "street_ended": "river",
+      "pot": 200,
+      "community_cards": [
+        "Qd",
+        "Ks",
+        "Jd",
+        "2s",
+        "6c"
+      ],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {
+        "68d4351f-60a0-44cc-bac3-630a4f5ef0bc": [
+          "Ac",
+          "5h"
+        ],
+        "6d7a6251-921c-4f87-af18-12b46744aae2": [
+          "9c",
+          "8c"
+        ]
+      },
+      "winners": [
+        {
+          "amount": 200,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 96,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 97,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 98,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 99,
+      "street_ended": "river",
+      "pot": 200,
+      "community_cards": [
+        "9c",
+        "7s",
+        "Ad",
+        "6c",
+        "5c"
+      ],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {
+        "68d4351f-60a0-44cc-bac3-630a4f5ef0bc": [
+          "Ts",
+          "3c"
+        ],
+        "6d7a6251-921c-4f87-af18-12b46744aae2": [
+          "Th",
+          "Qh"
+        ]
+      },
+      "winners": [
+        {
+          "amount": 200,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 100,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 101,
+      "street_ended": "flop",
+      "pot": 1240,
+      "community_cards": [
+        "2d",
+        "5h",
+        "3s"
+      ],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 400
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 300
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 440
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 1240,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 102,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 103,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 104,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 105,
+      "street_ended": "river",
+      "pot": 200,
+      "community_cards": [
+        "Ts",
+        "6s",
+        "5s",
+        "Tc",
+        "Ah"
+      ],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {
+        "68d4351f-60a0-44cc-bac3-630a4f5ef0bc": [
+          "8d",
+          "Ad"
+        ],
+        "6d7a6251-921c-4f87-af18-12b46744aae2": [
+          "3d",
+          "Kd"
+        ]
+      },
+      "winners": [
+        {
+          "amount": 200,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 106,
+      "street_ended": "turn",
+      "pot": 3500,
+      "community_cards": [
+        "Js",
+        "Ah",
+        "8h",
+        "6c"
+      ],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 400
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 300
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 600
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 600
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 1500
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 3500,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 107,
+      "street_ended": "river",
+      "pot": 420,
+      "community_cards": [
+        "4c",
+        "Js",
+        "2d",
+        "7s",
+        "Jh"
+      ],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 110
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 110
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {
+        "68d4351f-60a0-44cc-bac3-630a4f5ef0bc": [
+          "5d",
+          "4s"
+        ],
+        "6d7a6251-921c-4f87-af18-12b46744aae2": [
+          "Tc",
+          "Qd"
+        ]
+      },
+      "winners": [
+        {
+          "amount": 420,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 108,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 109,
+      "street_ended": "turn",
+      "pot": 735,
+      "community_cards": [
+        "4d",
+        "Qd",
+        "4s",
+        "Qc"
+      ],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 110
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 110
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 315
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 735,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 110,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 111,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 112,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 113,
+      "street_ended": "flop",
+      "pot": 310,
+      "community_cards": [
+        "Tc",
+        "5c",
+        "7s"
+      ],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 110
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 310,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 114,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 115,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 116,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 117,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 118,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 119,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 120,
+      "street_ended": "river",
+      "pot": 200,
+      "community_cards": [
+        "Jc",
+        "6c",
+        "8c",
+        "2d",
+        "7d"
+      ],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {
+        "68d4351f-60a0-44cc-bac3-630a4f5ef0bc": [
+          "7h",
+          "7s"
+        ],
+        "6d7a6251-921c-4f87-af18-12b46744aae2": [
+          "2h",
+          "Ah"
+        ]
+      },
+      "winners": [
+        {
+          "amount": 200,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 121,
+      "street_ended": "river",
+      "pot": 735,
+      "community_cards": [
+        "8d",
+        "6h",
+        "Jd",
+        "7h",
+        "Qs"
+      ],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 110
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 110
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 315
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 735,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 122,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 123,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 124,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 125,
+      "street_ended": "river",
+      "pot": 5092,
+      "community_cards": [
+        "2s",
+        "Kc",
+        "Qh",
+        "8c",
+        "Jh"
+      ],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 330
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 230
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 363
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 363
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 762
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 762
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 2182
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 5092,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 126,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 127,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 128,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 129,
+      "street_ended": "river",
+      "pot": 882,
+      "community_cards": [
+        "5d",
+        "2s",
+        "9d",
+        "Jc",
+        "Ks"
+      ],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 110
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 110
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 231
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 231
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {
+        "68d4351f-60a0-44cc-bac3-630a4f5ef0bc": [
+          "Qc",
+          "2c"
+        ],
+        "6d7a6251-921c-4f87-af18-12b46744aae2": [
+          "Ad",
+          "Td"
+        ]
+      },
+      "winners": [
+        {
+          "amount": 882,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 130,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 131,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 132,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 133,
+      "street_ended": "river",
+      "pot": 944,
+      "community_cards": [
+        "9c",
+        "Jd",
+        "Jh",
+        "Js",
+        "2c"
+      ],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 272
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 272
+        }
+      ],
+      "revealed_cards": {
+        "68d4351f-60a0-44cc-bac3-630a4f5ef0bc": [
+          "Qd",
+          "5s"
+        ],
+        "6d7a6251-921c-4f87-af18-12b46744aae2": [
+          "As",
+          "3d"
+        ]
+      },
+      "winners": [
+        {
+          "amount": 944,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 134,
+      "street_ended": "preflop",
+      "pot": 400,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 300
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 400,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 135,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 136,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 137,
+      "street_ended": "flop",
+      "pot": 350,
+      "community_cards": [
+        "Ad",
+        "5c",
+        "Ac"
+      ],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 150
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 350,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 138,
+      "street_ended": "river",
+      "pot": 200,
+      "community_cards": [
+        "Jd",
+        "5s",
+        "7c",
+        "8s",
+        "8d"
+      ],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {
+        "68d4351f-60a0-44cc-bac3-630a4f5ef0bc": [
+          "Ad",
+          "7d"
+        ],
+        "6d7a6251-921c-4f87-af18-12b46744aae2": [
+          "2s",
+          "4s"
+        ]
+      },
+      "winners": [
+        {
+          "amount": 200,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 139,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 140,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 141,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 142,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 143,
+      "street_ended": "flop",
+      "pot": 350,
+      "community_cards": [
+        "2h",
+        "3h",
+        "Ad"
+      ],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 150
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 350,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 144,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 145,
+      "street_ended": "river",
+      "pot": 1680,
+      "community_cards": [
+        "5c",
+        "Ts",
+        "5s",
+        "6c",
+        "Ac"
+      ],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 500
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 400
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 680
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 1680,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 146,
+      "street_ended": "preflop",
+      "pot": 400,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 300
+        },
+        {
+          "seat": 1,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 400,
+          "bot_id": "68d4351f-60a0-44cc-bac3-630a4f5ef0bc"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 147,
+      "street_ended": "turn",
+      "pot": 2148,
+      "community_cards": [
+        "7c",
+        "5h",
+        "2s",
+        "3h"
+      ],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 330
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 230
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 363
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 363
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 762
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 2148,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 148,
+      "street_ended": "preflop",
+      "pot": 150,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 150,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 149,
+      "street_ended": "river",
+      "pot": 7000,
+      "community_cards": [
+        "Jc",
+        "Jd",
+        "7s",
+        "As",
+        "Ts"
+      ],
+      "action_log": [
+        {
+          "seat": 1,
+          "action": "small_blind",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 1,
+          "action": "call",
+          "amount": 50
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 150
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 150
+        },
+        {
+          "seat": 0,
+          "action": "raise",
+          "amount": 250
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 1150
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 900
+        },
+        {
+          "seat": 0,
+          "action": "check",
+          "amount": 0
+        },
+        {
+          "seat": 1,
+          "action": "raise",
+          "amount": 2100
+        },
+        {
+          "seat": 0,
+          "action": "call",
+          "amount": 2100
+        }
+      ],
+      "revealed_cards": {
+        "68d4351f-60a0-44cc-bac3-630a4f5ef0bc": [
+          "3d",
+          "Ad"
+        ],
+        "6d7a6251-921c-4f87-af18-12b46744aae2": [
+          "Jh",
+          "8c"
+        ]
+      },
+      "winners": [
+        {
+          "amount": 7000,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    },
+    {
+      "hand_num": 150,
+      "street_ended": "preflop",
+      "pot": 118,
+      "community_cards": [],
+      "action_log": [
+        {
+          "seat": 0,
+          "action": "small_blind",
+          "amount": 18
+        },
+        {
+          "seat": 1,
+          "action": "big_blind",
+          "amount": 100
+        },
+        {
+          "seat": 0,
+          "action": "fold",
+          "amount": 0
+        }
+      ],
+      "revealed_cards": {},
+      "winners": [
+        {
+          "amount": 118,
+          "bot_id": "6d7a6251-921c-4f87-af18-12b46744aae2"
+        }
+      ],
+      "my_decisions": []
+    }
+  ]
+}
