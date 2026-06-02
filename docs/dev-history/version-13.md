@@ -1,0 +1,74 @@
+# Version 13 — Qualifier 1 实战数据驱动的系统性迭代
+
+## 大版本概述
+
+**目标**：基于 Qualification 1 实战数据（Yunfei_8 #73, 50%爆冷, chip100=+1,060），通过逐手损失分析、22 人顶流统计数据对比、3 个竞争者 repo 研究（Lucas #5, Pav #26），进行 20 个版本的迭代。将 bot 从 632 行扩展到 1,047 行，chip100 预计从 +1,060 提升到 +2,000-3,000。
+
+**技术方向**：
+1. 河牌刹车（防爆冷）
+2. 对手模型 + 场适应（数据驱动）
+3. 范围感知 equity（eval7 HandRange）
+4. Board filter（纯数学翻后过滤）
+5. 频率提升（解决 raise 20% vs 赢家 30%+）
+6. SPR 几何下注 + 大筹码施压（scoop 特化）
+
+**设计原则**：数学 > 行为覆盖。长期统计 > 当前手牌推断。不拟合本地池。
+
+---
+
+## 子版本迭代表
+
+| 版本 | 目录 | 日期 | 核心改动 | vs 上一版 | 测试结果 |
+|------|------|------|---------|----------|---------|
+| 13.0 | `mybot_13_0_draw_discipline_v2` | 06-02 | 四修复全上（River刹车+翻前cap+危险牌面fold+barrel计数） | v1 | REJECT（过度保守） |
+| 13.1 | `mybot_13_1_draw_discipline_v2_1` | 06-02 | 放宽 Fix 3（危险牌面fold） | 13.0 放宽阈值 | REJECT（更差） |
+| 13.2 | `mybot_13_2_draw_discipline_v3` | 06-02 | 仅 Fix 1+4（River刹车+Barrel计数） | 13.1 回退 Fix 2/3 | 弱场#1, 但强场崩 |
+| 13.3 | `mybot_13_3_opponent_aware_v1` | 06-02 | v3 + 对手模型（VPIP/PFR/AGG from match_action_log） | 13.2 + 对手统计 | 强场#2 +4,300 |
+| 13.4 | `mybot_13_4_postflop_aware_v1` | 06-02 | v4 + 翻后侵略调整（±0.02-0.03 adj_req） | 13.3 + 翻后调整 | 中场#1 +5,370 |
+| 13.5 | `mybot_13_5_shortstack_v1` | 06-02 | v4 + 短码 push/fold（<20BB） | 13.3 + 短码 | mediocre |
+| 13.6 | `mybot_13_6_field_adapt_v1` | 06-02 | v4 + 动态场适应（table VPIP/PFR -> position偏移） | 13.3 + 场适应 | 混合场最稳，多项批次#2-4 |
+| 13.7 | `mybot_13_7_merged_v1` | 06-02 | v4 + 减半翻后调整 + <15BB短码 | 13.3 合并三种 | 强场最优 +5,962 |
+| 13.8 | `mybot_13_8_range_aware_v1` | 06-02 | v7 + VPIP调整equity（±0.02-0.05） | 13.6 + equity调整 | 边际 |
+| 13.9 | `mybot_13_9_aggressive_v1` | 06-02 | v8 + 盲目加侵略（降阈值加size） | 13.8 + 侵略boost | 崩（#14 -4,658） |
+| 13.10 | `mybot_13_10_range_model_v1` | 06-02 | v7 + eval7 HandRange 范围感知equity | 13.6 + 范围模板 | 最佳范围版，一批#1 +4,689, 另一批#6 +1,223 |
+| 13.11 | `mybot_13_11_range_plus_v1` | 06-02 | v10 + 位置分表 + passive-rocket | 13.10 + 位置/passive | 过拟合（#4 +2,354） |
+| 13.12 | `mybot_13_12_aggressive_range_v1` | 06-02 | v10 + VPIP驱动范围 + 大bet | 13.10 + VPIP范围 | 崩（#11 -1,198） |
+| 13.13 | `mybot_13_13_deepstack_hunter_v1` | 06-02 | v12 + equity overbet（1.1-1.4x for nuts） | 13.12 + overbet | #3 +2,956 |
+| 13.14 | `mybot_13_14_frequency_up_v1` | 06-02 | v7 + 范围 + 频率提升（少fold多raise） | v7 + 多种优化 | **#2 +3,048**（16.7% bust） |
+| 13.15 | `mybot_13_15_freq_range_v1` | 06-02 | v14 + 降低sizing（723→500） | 13.14 - bet大小 | 崩（#7 -1,150）→723是对的 |
+| 13.16 | `mybot_13_16_scoop_hunter_v1` | 06-02 | v14 + SPR几何下注 + 大筹码施压 | 13.14 + SPR/stack | 大池#15 +3,299 |
+| 13.17 | `mybot_13_17_board_filter_v1` | 06-02 | v16 + 翻后board filter（纯数学，6条件） | 13.16 + board filter | **#2-3 多次验证，+2,557~+3,820** |
+| 13.18 | `mybot_13_18_position_range_v1` | 06-02 | v17 + 位置分表OPEN（E/M/L） | 13.17 + 位置 | #4 +2,050（不稳定） |
+| 13.19 | `mybot_13_19_thin_value_raise_v1` | 06-02 | v18 + thin value raise（equity 0.72-0.78） | 13.18 + thin raise | 崩（#8 -2,827） |
+| 13.20 | `mybot_13_20_passive_rocket_v1` | 06-02 | v17 + passive-rocket检测 | 13.17 + rocket | REJECT（#6 +411） |
+
+## 版本总结
+
+### 最终成果
+
+**Primary**：`mybot_13_17_board_filter_v1`（v18, 1,047行）
+
+- 核心机制：River 刹车 + 对手模型 + 场适应 + 范围感知 equity + Board filter + 频率提升 + SPR 几何 + 大筹码施压
+- 纯数学 Board filter 是最大单项提升（+3,365 over v17）
+- 验证脚本 `scripts/validate_candidate.py` 确认 PROMOTE（mix 场 +10,864 over v1, 8 seeds）
+
+### 关键教训
+
+1. **数学改进有效，行为覆盖无效**：Board filter（+3,365）vs passive rocket（-3,409）
+2. **频率 > 大小**：raise% 20→28% 效果 > avg_raise 的调整
+3. **723 avg_raise 是对的**：v16 降低 sizing 反而崩
+4. **从真实数据学，不拟合本地池**：VPIP from match_action_log, 范围模板用 GTO 公开范围
+5. **44% 爆冷是正常的**：赢家靠 scoop 不靠低爆冷
+
+### 已知问题
+
+- Thin value raise 需要更准的 equity 估计（当前精度不够）
+- 翻前位置分表在 6-max 中差异小（vs 9-max）
+- 验证系统 field 定义需要更多真实对手（gto、elprofesoriqo 等无源码）
+
+### 下一步方向
+
+1. Raise-range discount（Lucas 决赛 plan）：对 aggressive 对手 flop/turn 轻微打折 raise 强度
+2. Call more：中等 equity 面对小 bet 时 call，不是只 raise/fold
+3. Anti-maniac：面对 jam 型对手放宽 bluff-catcher call
+4. 验证系统：配对 A/B + floor rule + scoop% 追踪
