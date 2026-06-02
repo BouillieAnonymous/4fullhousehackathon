@@ -41,6 +41,9 @@
 | 13.18 | `mybot_13_18_position_range_v1` | 06-02 | v17 + 位置分表OPEN（E/M/L） | 13.17 + 位置 | #4 +2,050（不稳定） |
 | 13.19 | `mybot_13_19_thin_value_raise_v1` | 06-02 | v18 + thin value raise（equity 0.72-0.78） | 13.18 + thin raise | 崩（#8 -2,827） |
 | 13.20 | `mybot_13_20_passive_rocket_v1` | 06-02 | v17 + passive-rocket检测 | 13.17 + rocket | REJECT（#6 +411） |
+| 13.21 | `mybot_13_21_raise_discount_v1` | 06-03 | v18 + raise-range discount（-0.02 adj_req） | 13.17 + raise discount | WEAK PROMOTE（+6,447） |
+| 13.22 | `mybot_13_22_call_more_v1` | 06-03 | v21 + call more（中等equity vs 小bet） | 13.21 + call more | **PROMOTE（+11,879）** |
+| 13.23 | `mybot_13_23_anti_maniac_v1` | 06-03 | v22 + anti-maniac（PFR>0.40 更强discount） | 13.22 + maniac | **PROMOTE（+15,018）** |
 
 ## 版本总结
 
