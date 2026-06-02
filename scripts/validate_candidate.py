@@ -208,12 +208,11 @@ def main():
             busts_b += result[baseline]["busts"]
             scoops_c += result[candidate]["scoops"]
             scoops_b += result[baseline]["scoops"]
-            n_matches_c = result[candidate]["matches"]
-            n_matches_b = result[baseline]["matches"]
+            n_matches_c += result[candidate]["matches"]
+            n_matches_b += result[baseline]["matches"]
 
         if deltas:
             avg_d = sum(deltas) / len(deltas)
-            total_matches = sum(1 for _ in deltas) * (3 if 'rounds' not in locals() else 3)  # 3 rounds
             br_c = 100 * busts_c / max(1, n_matches_c)
             br_b = 100 * busts_b / max(1, n_matches_b)
             sc_c = 100 * scoops_c / max(1, n_matches_c)
