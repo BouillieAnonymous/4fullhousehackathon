@@ -129,9 +129,21 @@
 - 翻前位置分表在 6-max 中差异小（vs 9-max）
 - 验证系统 field 定义需要更多真实对手（gto、elprofesoriqo 等无源码）
 
-### 下一步方向
+### 下一步方向（按优先级）
 
-1. Raise-range discount（Lucas 决赛 plan）：对 aggressive 对手 flop/turn 轻微打折 raise 强度
-2. Call more：中等 equity 面对小 bet 时 call，不是只 raise/fold
-3. Anti-maniac：面对 jam 型对手放宽 bluff-catcher call
-4. 验证系统：配对 A/B + floor rule + scoop% 追踪
+#### 高优先级（纯数学/逻辑，不拟合）
+
+1. **Big-stack pot-control** (Lucas "best finals idea")：筹码>1.5x均码时减少薄价值 raise，多用 call 保护领先
+2. **Scoop专项**：检测"明显领先"→切换到全压模式（当前 scoop 4-8% vs 赢家 24-36%）
+3. ✅ **Fold-to-raise 追踪**（v26 已完成）：对手面对 raise 的 fold 率 → 翻前偷盲 + 翻后诈唬决策
+
+#### 中优先级
+
+4. **River danger discipline**：保护 top pair/overpair 在危险河牌不 payoff（比当前 v3 更精细）
+5. **Call rate 显式追踪**：验证系统输出 call% 指标
+6. **v7 场适应门控化**：v25 证明了门控价值，position 偏移也应按场型开关
+
+#### 低优先级
+
+7. Sizing jitter（仅 A/B 中性时加，边际收益）
+8. Cold 4bet defense（触发极罕见）
