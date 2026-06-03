@@ -129,6 +129,45 @@
 - 翻前位置分表在 6-max 中差异小（vs 9-max）
 - 验证系统 field 定义需要更多真实对手（gto、elprofesoriqo 等无源码）
 
+### 13.25 Fold-to-Raise（v26）— 当前 Primary
+
+**迭代逻辑与动机**：当前对手模型只有 VPIP/PFR/AGG，缺少"对手会不会 fold to raise"。翻前偷盲和翻后诈唬都依赖这个判断。基于 match_action_log 中"有人 raise 后对手 fold"的序列，纯数学提取 f2r 统计。
+
+**详细实现逻辑**：
+- `_opponent_profile` 新增 f2r 统计：第二遍扫描 match_action_log，按 hand_num 分组，检测"raise 发生后该对手 fold"的事件
+- f2r = fold_to_raise_actions / fold_to_raise_opportunities
+- 翻前偷盲：对手平均 f2r > 0.60 → steal 门槛再降 0.06，频率 +10pp
+- 翻后诈唬：对手 f2r > 0.65 → `_good_bluff_spot` 频率从 18% 提升到 30%
+
+**验证方式与结果**：
+- 编译OK，沙盒4/4通过
+- 增量链（vs v25）：mix D=+18,026 PROMOTE, scoop 4%
+- 绝对链（vs v1, 三场）：强 +1,444 / 中 +9,514 / 混 +2,590 全 PASS, scoop 8%（中场）
+- **当前 Primary**，提交包 `提交/13.25-fold-to-raise-v1/bot.zip`
+
+### 13.26-13.28 Big-Stack / Scoop / Gated（v27-v29）
+
+**迭代逻辑与动机**：Lucas 决赛 plan #1 (big-stack pot-control) 和 #2 (scoop 专项)。保护大筹码领先 + 在 passive 桌面施压。
+
+**详细实现逻辑**：
+- v27 (13.26): big_stack (>1.5x均码) → 跳过中等价值 raise 和 thin value bet
+- v28 (13.27): scoop_mode → big_stack 时 all-in SPR 阈值从 1.5 扩大到 3.0
+- v29 (13.28): 场型门控版 — pot_control 仅在 table_has_agg 时激活, scoop_mode 仅在 NOT table_has_agg 时激活
+
+**验证方式与结果**：
+- v27: 三场 REJECT（太被动）
+- v28: 两场 PASS 但中场 -19k REJECT
+- v29: 两场 PASS 但强场 -7,911 REJECT
+- 结论：方向正确但场型门控需更精细——可能需要对 VPIP 范围而非 PFR 阈值做 gate
+
+### 验证系统升级
+
+双链验证脚本 `scripts/validate_candidate.py` 升级到 v2：
+- 链1（增量，Lucas 式）：candidate vs 直接 parent
+- 链2（绝对，我们的式）：candidate vs v1
+- 合并判定：两条链都需 PASS 才 APPROVED
+- 追踪指标：H2H Δ、各场 Swiss Δ、bust%、scoop%
+
 ### 下一步方向（按优先级）
 
 #### 高优先级（纯数学/逻辑，不拟合）

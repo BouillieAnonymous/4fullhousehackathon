@@ -5,10 +5,20 @@ Fullhouse Hackathon No-Limit Texas Hold'em Python bot 研发仓库。
 
 ## 当前提交版本
 
-**`mybot_13_24_gated_lucas_v1` (gated_lucas_v1)** — 1,069 行，v18 + 场型门控 Lucas 三项。
+**`mybot_13_25_fold_to_raise_v1` (fold_to_raise_v1)** — 1,106 行，v25 + 对手 fold-to-raise 追踪。
 
-**首个三场全过的版本**：强 +8,673 / 中 +9,593 / 混 +6,350（8种子配对 A/B）。
-scoop 4-8%，bust 持续低于 baseline。
+**三场全过**：强 +1,444 / 中 +9,514 / 混 +2,590（8种子配对 A/B vs v1）。
+scoop 8%（中场），bust 持续低于 baseline。
+
+v26 在对手画像中新增 f2r（fold-to-raise）统计，从 match_action_log 纯数学提取。
+用于翻前偷盲定位（高 f2r 对手多偷）和翻后诈唬频率调节（高 f2r→30% 诈唬频率）。
+双链验证通过（增量 PROMOTE +18,026 vs v25，绝对 PROMOTE +4,516 vs v1）。
+
+v27-v29 尝试了 big-stack pot-control 和 scoop 专项，但需更精细场型门控。
+提交包: `提交/13.25-fold-to-raise-v1/bot.zip`。
+
+**`mybot_13_24_gated_lucas_v1` (v25)** — 1,069 行，场型门控 Lucas 三项（首个三场全过）。
+**`mybot_13_17_board_filter_v1` (v18)** — 1,047 行，纯数学 board filter。
 
 场型门控：检测对手池特征后自动开关三项 Lucas 改进
 - raise discount：仅当桌面存在 PFR>0.25 对手
