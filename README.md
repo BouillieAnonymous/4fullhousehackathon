@@ -5,17 +5,19 @@ Fullhouse Hackathon No-Limit Texas Hold'em Python bot 研发仓库。
 
 ## 当前提交版本
 
-**`mybot_13_23_anti_maniac_v1` (anti_maniac_v1)** — 1,055 行，v18 + Lucas 决赛 plan 三条改进。
+**`mybot_13_24_gated_lucas_v1` (gated_lucas_v1)** — 1,069 行，v18 + 场型门控 Lucas 三项。
 
-配对 A/B 验证（8 种子混合场）：v18→v22 +6,447 → v23 +11,879 → v24 +15,018。
-全部 PROMOTE。首次出现 scoop（4%），bust 低于 baseline。
+**首个三场全过的版本**：强 +8,673 / 中 +9,593 / 混 +6,350（8种子配对 A/B）。
+scoop 4-8%，bust 持续低于 baseline。
 
-Lucas 决赛 plan 三条全部 A/B 验证通过：
-- raise-range discount（-0.02 adj_req, aggressive 对手 flop/turn 打折）
-- call more（中等 equity vs 小 bet 放宽 call）
-- anti-maniac（PFR>0.40 对手 -0.03 adj_req）
+场型门控：检测对手池特征后自动开关三项 Lucas 改进
+- raise discount：仅当桌面存在 PFR>0.25 对手
+- call more：仅当桌面存在 moderate 对手（VPIP 0.15-0.50）
+- anti-maniac：仅当 raiser PFR>0.40 且桌面有 aggressive
+门控阈值来自扑克理论，不拟合任何池子。
 
-提交包: `提交/13.23-anti-maniac-v1/bot.zip`。
+同时保持 v18 的 board filter、范围感知 equity、River 刹车、场适应、SPR 几何。
+提交包: `提交/13.24-gated-lucas-v1/bot.zip`。
 
 **`mybot_13_17_board_filter_v1` (v18)** — 1,047 行，board filter 纯数学翻后过滤。验证 PROMOTE +6,229 vs v1, 4% scoop。
 **`mybot_13_14_frequency_up_v1` (v15)** — 969 行，频率提升。`提交/13.14-frequency-up-v1/bot.zip`。

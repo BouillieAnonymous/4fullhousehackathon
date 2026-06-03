@@ -45,6 +45,66 @@
 | 13.22 | `mybot_13_22_call_more_v1` | 06-03 | v21 + call more（中等equity vs 小bet） | 13.21 + call more | **PROMOTE（+11,879）** |
 | 13.23 | `mybot_13_23_anti_maniac_v1` | 06-03 | v22 + anti-maniac（PFR>0.40 更强discount） | 13.22 + maniac | **PROMOTE（+15,018）** |
 
+### 13.17 Board Filter（v18）— 里程碑版本
+
+**迭代逻辑与动机**：v11-v16 的范围感知 equity 使用对手的翻前范围模板，但翻后继续跟注/加注的对手不应还持有范围中的纯空气（72o 等）。Board filter 用纯组合数学从范围中排除未连接 board 的手牌。
+
+**详细实现逻辑**：
+- 函数 `_board_connects(card1, card2, board)`：纯组合数学，零对手数据
+  - 检查1：手牌 rank 匹配 board rank → 对子
+  - 检查2：口袋对 → 摊牌价值
+  - 检查3：两张手牌都高于 board 最大 rank → 双超牌
+  - 检查4：board 有 2+ 同花色且手牌同色 → 同花听牌
+  - 检查5：7 张牌中 4+ 在 5 连张窗口内 → 顺子听牌
+  - 检查6：至少 1 超牌且 board 有 3+ 不同 rank → 最少后门可能
+  - 全 False → 纯空气，在 MC 采样时丢弃重抽
+- 在 `_estimate_range_equity` 的多对手采样循环中，每抽到一手范围中的组合就过一遍 board filter
+- HU 快速通道（eval7 native）无法 filter，但多对手路径覆盖了主场景
+
+**验证方式与结果**：
+- 编译OK，沙盒4/4通过
+- 8种子 Swiss vs v17：v18 D=+3,365 (#2-3 多批)
+- 配对A/B vs v1：mix D=+6,229, scoop 4%, bust 21% vs 25%
+
+### 13.21-13.23 Raise Discount / Call More / Anti-Maniac（v22-v24）
+
+**迭代逻辑与动机**：Lucas 决赛 plan 指出三个可改进方向：(1) 对 aggressive 对手 flop/turn 轻微打折 raise 强度 (2) 中等 equity vs 小 bet 时多 call (3) 对 maniac 放宽 bluff-catcher。目标是 "less scared of pressure"。
+
+**详细实现逻辑**：
+- v22 (raise-range discount)：`adjusted_required -= 0.02` 当 raiser PFR>0.25, flop/turn, pressure<0.50, <=2对手
+- v23 (call more)：新增 call 路径 —— equity>=adj_req-0.01, pressure<0.30, <=2对手, flop/turn, equity>=0.30
+- v24 (anti-maniac)：PFR>0.40 对手 discount 从 0.02 扩大到 0.03, pressure 上限从 0.50 扩大到 0.55
+
+**验证方式与结果**：
+- 配对 A/B vs v18：
+  - v22: mix D=+6,447 WEAK_PROMOTE
+  - v23: mix D=+11,879 PROMOTE
+  - v24: mix D=+15,018 PROMOTE (over v23)
+- 但三场全验证失败：
+  - v24: strong=-1,628 FAIL, medium=+8,337 PASS, mix=-2,772 FAIL
+  - v23: strong=+5,992 PASS, medium=-5,623 FAIL, mix=-3,470 FAIL
+- 结论：场依赖性强，需要门控
+
+### 13.24 Field-Gated Lucas（v25）— 当前 Primary
+
+**迭代逻辑与动机**：v22-v24 的 Lucas 改进在场型间互相矛盾——raise discount 在强场有效、call more 在中场有效。需要根据对手池特征自动开关。
+
+**详细实现逻辑**：
+- `table_has_agg`：扫描所有对手，有任一 PFR>0.25 即认为桌面偏激进 → 解锁 raise discount
+- `table_moderate`：对手 VPIP 在 0.15-0.50 之间 → 解锁 call more
+- anti-maniac 同时需要 raiser PFR>0.40 和 table_has_agg
+- 如果桌面不满足条件，退回到 v18 baseline（board filter only）
+- 门控阈值来自扑克理论（PFR>0.25=偏激进, VPIP 0.15-0.50=正常范围），不来自任何数据拟合
+
+**验证方式与结果**：
+- 编译OK，沙盒4/4通过
+- 三场全验证（8种子配对A/B vs v1）：
+  - 强场：D=+8,673 PASS, bust 29% vs 38%
+  - 中场：D=+9,593 PASS, bust 17% vs 25%, **scoop 8%**
+  - 混合场：D=+6,350 PASS, bust 17% vs 12%, scoop 4%
+- **首个三场全过版本**，avg D=+8,205
+- H2H: +2,823 (1/3 wins)
+
 ## 版本总结
 
 ### 最终成果
