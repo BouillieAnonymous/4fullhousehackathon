@@ -66,6 +66,86 @@
 - 8种子 Swiss vs v17：v18 D=+3,365 (#2-3 多批)
 - 配对A/B vs v1：mix D=+6,229, scoop 4%, bust 21% vs 25%
 
+### 13.2 River 刹车（v3）— 里程碑
+
+**迭代逻辑与动机**：Q1 6 场爆冷分析发现 23 个大额损失中 44% 来自河牌无限加注。Bot 在 `made_rank>=5` 就无上限加注，没有"这是第几次 raise"的记忆。
+
+**详细实现逻辑**：
+- `_street_raise_count(state)`：用 `your_bet_this_street / min_raise_to` 估算当前街道已 raise 次数
+- `_is_effective_nuts(cards, board, made_rank)`：只有四条+/坚果葫芦/A-high 同花才能在第 2+ 次 raise 后继续
+- `_hero_board_two_pair(cards, board, made_rank)`：检测"公共牌两对"（如 KK22Q 上拿 77），禁止以此为基础加注
+- Flop bluff-raise 防护：flop 上已 raise 一次后被 reraise → 没有强牌就 fold
+- 所有 raise 决策前加 `river_raise_ok` / `river_bet_ok` 门控
+
+**验证方式与结果**：
+- 编译OK，沙盒4/4通过
+- H2H vs v1: 3-0 全胜，场均 +3,637
+- Swiss vs v1: 弱场 #1 +3,463 (8.3% bust)，但强场崩（-155, 33.3% bust）
+- 教训：River 刹车止损但不进攻——需要在后续版本加频率提升
+
+### 13.7 场适应（v7）— 混合场稳定之选
+
+**迭代逻辑与动机**：v4 的对手模型是针对单个对手的，但整个桌面的总体特征（紧还是松？激进还是被动？）也应该影响决策。
+
+**详细实现逻辑**：
+- `table_tight`：桌面平均 VPIP < 0.18 → position 偏移 +0.12（整体打得更松）
+- `table_agg`：桌面平均 PFR > 0.25 → position 偏移 -0.05（收紧）
+- 用在 `_preflop` 的 steal 决策和 playable/weak 组的门槛调整
+
+**验证方式与结果**：
+- 编译OK，沙盒4/4通过
+- 跨场矩阵：混合场最优（+6,187, 6.7% bust），强场 +2,045，弱场 +3,749
+- v7 是混合场中最稳定的版本——多次 Swiss 排名 #2-4
+- 核心教训：场适应在异质对手池（混合场）中最有效
+
+### 13.10 范围感知 Equity（v11）— 评估精度跃升
+
+**迭代逻辑与动机**：随机 MC 采样把对手当均匀 1326 组合——对手 3bet 了还当他可能拿 72o。需要基于 VPIP 给对手分配合理范围。
+
+**详细实现逻辑**：
+- eval7 HandRange 模板：WIDE (~55%), OPEN (~22%), THREEBET (~7%), NUTTED (~3%)
+- `_villain_range_key(state, villain_seat)`：按对手 VPIP 映射到范围桶
+  - VPIP < 0.12 → NUTTED, < 0.20 → THREEBET, < 0.32 → OPEN, < 0.50 → WIDE, ≥ 0.50 → random
+- `_estimate_range_equity`：HU 走 eval7.py_hand_vs_range_monte_carlo fast path，多人从 HandRange.hands 组合采样
+- 回退机制：范围数据不足（confidence < 0.3）→ 退回随机 MC
+
+**验证方式与结果**：
+- 编译OK，沙盒4/4通过
+- 一批 #1 +4,689 (12.5% bust)，另一批 #6 +1,223
+- 方差大——范围模型精度的上限受 VPIP 统计稳定性限制
+- 后续 v12 的位置分表和 passive-rocket 经独立验证后退回（过拟合）
+
+### 13.17 Board Filter（v18）— 纯数学翻后过滤
+
+**迭代逻辑与动机**：v11 的范围模板只在翻前生效。对手翻后继续（call/raise），说明他的手牌至少和 board 有点关系——应该从范围中排除"纯空气"。
+
+**详细实现逻辑**：
+- `_board_connects(card1, card2, board)`：六个纯组合数学检查——
+  对子、口袋对、双超牌、同花听牌、顺子听牌、最少后门可能。全 False → 丢弃重抽
+- 在 `_estimate_range_equity` 的多对手采样循环中，每抽到范围中的一手牌就过 board filter
+- 零对手数据，零拟合——同一套逻辑在任何场型适用
+
+**验证方式与结果**：
+- 编译OK，沙盒4/4通过
+- vs v17：D=+3,365（最大单项提升）
+- vs v1（配对A/B）：mix +6,229, scoop 4%, bust 21% vs 25%
+- 是唯一在所有场型中稳定 PROMOTE 的基础版本
+
+### 13.14 频率提升（v15）
+
+**迭代逻辑与动机**：22 人数据分析表明赢家 raise 30%+，我们只有 20%。需要少 fold、多 raise——不是改 bet 大小，是改频率。
+
+**详细实现逻辑**：
+- 翻前 playable 组：call 阈值从 0.35 提到 0.42, position 从 0.35 降到 0.30
+- 翻前 weak 组：steal position 从 0.68 降到 0.55, 频率从 38% 提到 48%
+- 翻前 weak cheap call：owed/pot 从 0.16 提到 0.22
+- 翻后 thin showdown fold：pressure 阈值从 0.38 提到 0.42, turn/river 从 0.22 提到 0.26
+
+**验证方式与结果**：
+- 编译OK，沙盒4/4通过
+- 混合场 #2 +3,048 (16.7% bust)，vs v7 +1,650
+- v16 尝试降低 sizing 反跌至 -1,150——证明 723 avg_raise 是对的，问题只在频率
+
 ### 13.21-13.23 Raise Discount / Call More / Anti-Maniac（v22-v24）
 
 **迭代逻辑与动机**：Lucas 决赛 plan 指出三个可改进方向：(1) 对 aggressive 对手 flop/turn 轻微打折 raise 强度 (2) 中等 equity vs 小 bet 时多 call (3) 对 maniac 放宽 bluff-catcher。目标是 "less scared of pressure"。
@@ -109,25 +189,36 @@
 
 ### 最终成果
 
-**Primary**：`mybot_13_17_board_filter_v1`（v18, 1,047行）
+**Primary**：`mybot_13_25_fold_to_raise_v1`（v26, 1,106行）
 
-- 核心机制：River 刹车 + 对手模型 + 场适应 + 范围感知 equity + Board filter + 频率提升 + SPR 几何 + 大筹码施压
-- 纯数学 Board filter 是最大单项提升（+3,365 over v17）
-- 验证脚本 `scripts/validate_candidate.py` 确认 PROMOTE（mix 场 +10,864 over v1, 8 seeds）
+**版本演进**：v1 (632行) → v3 (River刹车) → v7 (场适应) → v18 (board filter) → v25 (门控Lucas) → v26 (f2r)
+
+v26 是当前唯一稳定三场全过的版本（强 +1,444 / 中 +9,514 / 混 +2,590 vs v1）。在 v25 基础上新增 fold-to-raise 追踪。
+
+**核心机制栈**：
+- River 刹车（v3）— 防止河牌无限加注
+- 对手模型 VPIP/PFR/AGG/f2r（v4 + v26）
+- 场适应（v7）
+- 范围感知 equity（v11）
+- Board filter 纯数学翻后过滤（v18）
+- 场型门控 Lucas 三项（v25）
+- 双链验证系统（scripts/validate_candidate.py）
 
 ### 关键教训
 
-1. **数学改进有效，行为覆盖无效**：Board filter（+3,365）vs passive rocket（-3,409）
+1. **数学改进有效，行为覆盖无效**：Board filter（+3,365）vs passive rocket（REJECT）
 2. **频率 > 大小**：raise% 20→28% 效果 > avg_raise 的调整
-3. **723 avg_raise 是对的**：v16 降低 sizing 反而崩
-4. **从真实数据学，不拟合本地池**：VPIP from match_action_log, 范围模板用 GTO 公开范围
-5. **44% 爆冷是正常的**：赢家靠 scoop 不靠低爆冷
+3. **场型门控是行为改进的前置条件**：Lucas 三项 + pot-control + scoop 都需要门控才能全场通过
+4. **f2r 是价值最高的对手统计维度**：翻前偷盲和翻后诈唬都直接受益
+5. **Big-stack 功能门控需要更细粒度**：当前 PFR>0.25 在强场过宽
 
 ### 已知问题
 
-- Thin value raise 需要更准的 equity 估计（当前精度不够）
+- Big-stack pot-control 门控精度不足（v27-v29 均未通过）
+- Scoop 率 4-8% 仍远低于赢家 24-36%
 - 翻前位置分表在 6-max 中差异小（vs 9-max）
 - 验证系统 field 定义需要更多真实对手（gto、elprofesoriqo 等无源码）
+- 双链验证中种子波动导致增量 PROMOTE + 绝对 REJECT 的不一致
 
 ### 13.25 Fold-to-Raise（v26）— 当前 Primary
 
