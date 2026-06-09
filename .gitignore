@@ -23,7 +23,19 @@ Thumbs.db
 .idea/
 .vscode/
 
+# Local assistant/tool configuration
+.claude/
+.codex/
+.agents/
+
 # Nested clone metadata from copied official sources
 docs/official-fullhouse-engine/.git/
 docs/_git-backups/
 docs/external-sources/
+
+# Local/private research snapshots
+_mix/
+round1data/*.mhtml
+
+# Generated submission/archive payloads
+*.zip
